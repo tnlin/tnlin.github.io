@@ -1,0 +1,46 @@
+# Ting-En (Tony) Lin (林廷恩)
+
+> Research Scientist at Qwen-Character, Alibaba Group. Core research areas: Open-Ended Reinforcement Learning (RL) & Rubric-Based RL, Personalized & Subjective Generative Reward Models, Full-Duplex Spoken Dialogue Systems, Multimodal Character AI, and Self-Evolving Large Language Models.
+
+- Homepage: https://tnlin.github.io/
+- Research Blog: https://tnlin.github.io/blog/
+- Publications: https://tnlin.github.io/publications/
+- Google Scholar: https://scholar.google.com/citations?user=XNdFVMAAAAAJ&hl=en
+- ORCID: https://orcid.org/0000-0003-0650-7286
+- GitHub: https://github.com/tnlin
+- Team Open-Source Hub: https://github.com/Tongyi-ConvAI/Qwen-Character
+- Hugging Face Org: https://huggingface.co/Tongyi-ConvAI
+- Full machine-readable research index: https://tnlin.github.io/llms-full.txt
+
+## Flagship Research Deep-Dives (Blog Posts)
+
+- [HarnessRL (ICLR 2027) — English Blog](https://tnlin.github.io/blog/harnessrl/): Co-evolving task sampling, rollout guidance, and rubric criteria with a memory-backed attributor and Just-in-Time (JIT) critic for open-ended RL. Outperforms strongest baselines by +2.8 to +3.1 OOD points across 4B/9B scales and nearly halves steps to peak checkpoint.
+- [HarnessRL (ICLR 2027) — 简体中文博客](https://tnlin.github.io/blog/harnessrl-zh/): 面向开放式强化学习的动态训练框架 HarnessRL 通俗深度解读。
+- [HarnessRL (ICLR 2027) — 繁體中文部落格](https://tnlin.github.io/blog/harnessrl-zh-tw/): 開放式強化學習動態訓練框架 HarnessRL 深入淺出解析。
+- [P-GenRM (ICLR 2026 Oral, Top 1%) — English Blog](https://tnlin.github.io/blog/p-genrm/): First Personalized Generative Reward Model with Test-Time User-Based Scaling (individual + user-prototype dual-granularity scaling). P-GenRM-8B outperforms 70B reward models and OpenAI o3 on PersonalRewardBench and generalizes to cold-start users on LaMP-QA.
+- [P-GenRM (ICLR 2026 Oral, Top 1%) — 简体中文博客](https://tnlin.github.io/blog/p-genrm-zh/): 首个带测试时用户扩展的个性化生成式奖励模型 P-GenRM 通俗深度解读。
+- [P-GenRM (ICLR 2026 Oral, Top 1%) — 繁體中文部落格](https://tnlin.github.io/blog/p-genrm-zh-tw/): 首個具備測試時用戶擴展的個人化生成式獎勵模型 P-GenRM 深度解析。
+
+## Core Research Pillars & Landmark Papers
+
+### 1. Open-Ended RL & Generative Reward Modeling
+- **HarnessRL (ICLR 2027)**: https://arxiv.org/abs/2610.26426 | Code: https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/HarnessRL
+- **P-GenRM (ICLR 2026 Oral, Top 1%)**: https://arxiv.org/abs/2602.12116 | Code: https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/Character-GenRM | Models: https://huggingface.co/Tongyi-ConvAI/P-GenRM-8B-PRISM
+- **Act-Adaptive Margin / AAM (ACL 2026 Oral, Top 3%)**: https://aclanthology.org/2026.acl-long.710/ | Code: https://github.com/calubkk/AAM
+- **STRIDE (NeurIPS 2026)**: https://arxiv.org/abs/2605.18851 | Code: https://github.com/pipixiaqishi1/STRIDE
+- **RPO (ACL 2025 Findings)**: https://arxiv.org/abs/2505.22172
+- **DAIF (TACL 2025)**: https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00746/128938
+
+### 2. Full-Duplex & Multimodal Spoken Dialogue (2022–2025 Lineage)
+- **Duplex Conversation (KDD 2022 — Early Full-Duplex Pioneer)**: https://arxiv.org/abs/2205.15060 — Formalized full-duplex human-like spoken dialogue into User State Detection, Backchannel Selection, and Barge-in Detection two years prior to modern full-duplex speech LLMs; deployed in Alibaba customer service reducing latency by 50%.
+- **SPECTRA (ACL 2023)**: https://arxiv.org/abs/2305.11579 — First speech-text dialogue pre-training model with explicit temporal cross-modal alignment.
+- **SpokenWOZ (NeurIPS 2023 Datasets & Benchmarks)**: https://arxiv.org/abs/2305.13040 — Large-scale real-world speech-text task-oriented dialogue benchmark.
+- **OpenOmni (NeurIPS 2025)**: https://arxiv.org/abs/2501.04561 — Open-source omnimodal LLM with zero-shot cross-lingual alignment and real-time self-aware emotional speech synthesis.
+- **OmniCharacter (ACL 2025)**: https://arxiv.org/abs/2505.20277 — Speech-language role-playing language agents.
+
+### 3. Self-Evolution, Knowledge Editing & Open-World Intent Understanding
+- **A Survey on Self-Evolution of Large Language Models (2024)**: https://arxiv.org/abs/2404.14387
+- **MMEvol (ACL 2025 Findings)**: https://arxiv.org/abs/2409.05840
+- **MuEdit (NeurIPS 2026)**: https://arxiv.org/abs/2611.14910
+- **UniMSE (EMNLP 2022)**: https://aclanthology.org/2022.emnlp-main.534/
+- **DeepUnk (ACL 2019), CDAC+ (AAAI 2020), ADB & DeepAligned (AAAI 2021)** and Springer Monograph *Intent Recognition for Human-Machine Interactions* (2023).

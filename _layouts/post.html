@@ -1,0 +1,89 @@
+---
+layout: default
+---
+{% assign is_zh_cn = false %}
+{% assign is_zh_tw = false %}
+{% if page.lang == "zh-Hans" %}{% assign is_zh_cn = true %}{% endif %}
+{% if page.lang == "zh-Hant" %}{% assign is_zh_tw = true %}{% endif %}
+
+<div class="post-shell">
+  <article class="post-article" itemscope itemtype="https://schema.org/TechArticle">
+    <header class="post-header">
+      <div class="post-lang-bar">
+        <div class="post-meta-row">
+          {% if page.venue %}<span class="badge badge-venue">{{ page.venue }}</span>{% endif %}
+          {% if page.honor %}<span class="badge badge-honor">{{ page.honor }}</span>{% endif %}
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+          {% if page.read_time %}<span>· {{ page.read_time }}</span>{% endif %}
+        </div>
+
+        {% if page.translations %}
+        <div class="post-langs" aria-label="Language versions">
+          {% for tr in page.translations %}
+            <a class="lang-chip{% if tr.url == page.url %} active{% endif %}" href="{{ tr.url | relative_url }}" hreflang="{{ tr.lang }}">{{ tr.label }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+      {% if page.subtitle %}
+      <p class="post-subtitle">{{ page.subtitle }}</p>
+      {% endif %}
+
+      <div class="post-resources">
+        {% if page.paper_url %}<a class="link-pill primary" href="{{ page.paper_url }}" target="_blank" rel="noopener">arXiv Paper</a>{% endif %}
+        {% if page.openreview_url %}<a class="link-pill" href="{{ page.openreview_url }}" target="_blank" rel="noopener">OpenReview</a>{% endif %}
+        {% if page.code_url %}<a class="link-pill" href="{{ page.code_url }}" target="_blank" rel="noopener">GitHub Code</a>{% endif %}
+        {% if page.hf_url %}<a class="link-pill" href="{{ page.hf_url }}" target="_blank" rel="noopener">Hugging Face</a>{% endif %}
+        {% if page.bibtex %}<a class="link-pill" href="#bibtex-citation">BibTeX</a>{% endif %}
+      </div>
+
+      {% if page.cover %}
+      <figure class="post-cover">
+        <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}">
+      </figure>
+      {% endif %}
+    </header>
+
+    <div class="post-content" itemprop="articleBody">
+      {{ content }}
+
+      {% if page.faqs %}
+      <section class="faq-section" id="faq">
+        <h2>{% if is_zh_cn %}常见问题与核心问答（FAQ）{% elsif is_zh_tw %}常見問題與核心問答（FAQ）{% else %}Frequently Asked Questions{% endif %}</h2>
+        {% for faq in page.faqs %}
+        <details class="faq-item"{% if forloop.first %} open{% endif %}>
+          <summary>{{ faq.q }}</summary>
+          <div class="faq-answer">{{ faq.a }}</div>
+        </details>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if page.bibtex %}
+      <section class="citation-box" id="bibtex-citation">
+        <h3>{% if is_zh_cn %}引用本文（BibTeX）{% elsif is_zh_tw %}引用本文（BibTeX）{% else %}Citation (BibTeX){% endif %}</h3>
+        <button class="copy-btn" type="button" data-copy-target="post-bib-code">{% if is_zh_cn %}复制 BibTeX{% elsif is_zh_tw %}複製 BibTeX{% else %}Copy BibTeX{% endif %}</button>
+        <pre id="post-bib-code">{{ page.bibtex | strip }}</pre>
+      </section>
+      {% endif %}
+
+      {% if page.related_links %}
+      <section class="related-research">
+        <h3>{% if is_zh_cn %}延伸阅读 · 团队相关工作{% elsif is_zh_tw %}延伸閱讀 · 團隊相關工作{% else %}Related Research from Our Team{% endif %}</h3>
+        <ul>
+          {% for item in page.related_links %}
+          <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a> — {{ item.note }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
+  </article>
+
+  <aside class="post-toc" aria-label="Table of contents">
+    <p class="toc-title">{% if is_zh_cn %}目录导航{% elsif is_zh_tw %}目錄導覽{% else %}On This Page{% endif %}</p>
+    <ul id="toc-list" class="toc-list"></ul>
+  </aside>
+</div>

@@ -1,10 +1,7 @@
-# main links links
 main:
+  - title: "About"
+    url: /
+  - title: "Blog"
+    url: /blog/
   - title: "Publications"
     url: /publications/
-      
-  # - title: "Blog"
-  #   url: "medium link"
-    
-  # - title: "CV"
-  #   url: /cv/

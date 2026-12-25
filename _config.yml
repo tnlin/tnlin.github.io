@@ -1,127 +1,86 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your entire site, values
-# which you are expected to set up once and rarely need to edit after that.
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# `jekyll serve`. If you change this file, please restart the server process.
-
-# Site Settings
+# Site Settings — Optimized for Google SEO & AI Engine GEO
 locale                   : "en-US"
-title                    : "Tony Lin"
-title_separator          : "-"
-name                     : &name "Tony Lin"
-description              : &description "personal description"
-url                      : https://tnlin.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
-baseurl                  : "" # the subpath of your site, e.g. "/blog"
+title                    : "Ting-En (Tony) Lin"
+title_separator          : "·"
+name                     : "Ting-En (Tony) Lin"
+chinese_name             : "林廷恩"
+description              : "Ting-En (Tony) Lin (林廷恩) — Research Scientist at Qwen-Character, Alibaba Group. Research on Open-Ended RL (HarnessRL, ICLR 2027), Personalized Generative Reward Models (P-GenRM, ICLR 2026 Oral), Subjective Reward Modeling (AAM, ACL 2026 Oral), and Full-Duplex Spoken Dialogue (Duplex Conversation, KDD 2022; OpenOmni, NeurIPS 2025)."
+url                      : "https://tnlin.github.io"
+baseurl                  : ""
 repository               : "tnlin/tnlin.github.io"
-teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
-breadcrumbs              : false # true, false (default)
-words_per_minute         : 160
-future                   : true
-read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
-talkmap_link             : false #change to true to add link to talkmap on talks page
-comments:
-  provider               : # false (default), "disqus", "discourse", "facebook", "google-plus", "staticman", "custom"
-  disqus:
-    shortname            :
-  discourse:
-    server               : # https://meta.discourse.org/t/embedding-discourse-comments-via-javascript/31963 , e.g.: meta.discourse.org
-  facebook:
-    appid                :
-    num_posts            : # 5 (default)
-    colorscheme          : # "light" (default), "dark"
-staticman:
-  allowedFields          : ['name', 'email', 'url', 'message']
-  branch                 : "gh-pages" # "master", "gh-pages"
-  commitMessage          : "New comment."
-  filename               : comment-{@timestamp}
-  format                 : "yml"
-  moderation             : true
-  path                   : "_data/comments/{options.slug}"
-  requiredFields         : ['name', 'email', 'message']
-  transforms:
-    email                : "md5"
-  generatedFields:
-    date:
-      type               : "date"
-      options:
-        format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
-atom_feed:
-  path                   : # blank (default) uses feed.xml
+og_image                 : "/images/blog/harnessrl/cover.jpg"
 
-# SEO Related
-google_site_verification :
-bing_site_verification   :
-alexa_site_verification  :
-yandex_site_verification :
+# Search Engine Verification (fill in after adding site to Google Search Console & Bing Webmaster Tools)
+google_site_verification : ""
+bing_site_verification   : ""
 
-# Social Sharing
+# Social & Entity Graph (JSON-LD sameAs)
 twitter:
-  username               : &twitter
-facebook:
-  username               :
-  app_id                 :
-  publisher              :
-og_image                 :  # Open Graph/Twitter default site image
-# For specifying social profiles
-# - https://developers.google.com/structured-data/customize/social-profiles
-social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
+  username               : "tnlin_tw"
 
-
-# Analytics
-analytics:
-  provider               :  "google-universal" # false (default), "google", "google-universal", "custom"
-  google:
-    tracking_id          :
-
-
-# Site Author
 author:
-  name             : "Ting-En Lin (林廷恩)"
-  avatar           : "profile-TonyLin-2019.jpg"
-  bio              : "LLM, Conversational AI, Multimodal Understanding"
-  location         : 
-  employer         :
-  pubmed           : 
-  googlescholar    : "https://scholar.google.com/citations?user=XNdFVMAAAAAJ&hl=en"
-  email            : "sss950123@gmail.com"
-  researchgate     :  
-  uri              :
-  bitbucket        :
-  codepen          :
-  dribbble         :
-  flickr           :
-  facebook         : "tnlin.tw"
-  foursquare       :
-  github           : "tnlin"
-  google_plus      :
-  keybase          :
-  instagram        :
-  impactstory      : 
-  lastfm           :
-  linkedin         : "tnlin"
-  orcid            : 
-  pinterest        :
-  soundcloud       :
-  stackoverflow    : 
-  steam            :
-  tumblr           : 
-  twitter          : "tnlin_tw"
-  vine             :
-  weibo            :
-  xing             :
-  youtube          :
-  wikipedia        :
+  name                   : "Ting-En (Tony) Lin"
+  chinese_name           : "林廷恩"
+  role                   : "Research Scientist"
+  affiliation            : "Qwen-Character Team, Alibaba Group"
+  affiliation_url        : "https://qwen.ai/"
+  avatar                 : "/images/profile-TonyLin-2019.jpg"
+  bio                    : "Open-Ended RL, Generative Reward Models, Full-Duplex Spoken Dialogue, and Multimodal Character AI."
+  email                  : "sss950123@gmail.com"
+  github                 : "tnlin"
+  twitter                : "tnlin_tw"
+  linkedin               : "tnlin"
+  googlescholar          : "https://scholar.google.com/citations?user=XNdFVMAAAAAJ&hl=en"
+  orcid                  : "https://orcid.org/0000-0003-0650-7286"
+  openalex               : "https://openalex.org/authors/A5069007219"
+  alphaxiv               : "https://www.alphaxiv.org/@ting-en-lin"
+  huggingface            : "https://huggingface.co/Tongyi-ConvAI"
 
+social_links:
+  - "https://scholar.google.com/citations?user=XNdFVMAAAAAJ&hl=en"
+  - "https://orcid.org/0000-0003-0650-7286"
+  - "https://github.com/tnlin"
+  - "https://twitter.com/tnlin_tw"
+  - "https://www.linkedin.com/in/tnlin"
+  - "https://openalex.org/authors/A5069007219"
+  - "https://www.alphaxiv.org/@ting-en-lin"
+  - "https://huggingface.co/Tongyi-ConvAI"
 
-# Reading Files
+# Build & Markdown
+markdown                 : kramdown
+highlighter              : rouge
+encoding                 : "utf-8"
+future                   : true
+permalink                : /blog/:title/
+timezone                 : Asia/Taipei
+
+kramdown:
+  input                  : GFM
+  hard_wrap              : false
+  auto_ids               : true
+  footnote_nr            : 1
+  entity_output          : as_char
+  toc_levels             : 2..3
+  smart_quotes           : lsquo,rsquo,ldquo,rdquo
+  syntax_highlighter     : rouge
+
+# GitHub Pages Native Plugins (100% compatible with github-pages gem)
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-redirect-from
+
+feed:
+  path                   : feed.xml
+  posts_limit            : 30
+
+# Include / Exclude (Keep sitemap.xml completely clean of template artifacts)
 include:
-  - .htaccess
   - _pages
-  - files
+  - robots.txt
+  - llms.txt
+  - llms-full.txt
+
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -129,183 +88,32 @@ exclude:
   - .bundle
   - .jekyll-assets-cache
   - .sass-cache
-  - CHANGELOG
-  - Capfile
+  - CHANGELOG.md
+  - CONTRIBUTING.md
   - Gemfile
-  - Gruntfile.js
+  - Gemfile.lock
   - LICENSE
-  - README
-  - Rakefile
-  - assets/js/_main.js
-  - assets/js/plugins
-  - assets/js/vendor
-  - config
-  - gulpfile.js
-  - log
-  - node_modules
+  - README.md
   - package.json
-  - tmp
+  - markdown_generator
+  - _drafts
+  - _publications
+  - _data/comments
+  - _config.dev.yml
+  - node_modules
   - vendor
-keep_files:
-  - .git
-  - .svn
-encoding: "utf-8"
-markdown_ext: "markdown,mkdown,mkdn,mkd,md"
-
-
-# Conversion
-markdown: kramdown
-highlighter: rouge
-lsi: false
-excerpt_separator: "\n\n"
-incremental: false
-
-
-# Markdown Processing
-kramdown:
-  input: GFM
-  hard_wrap: false
-  auto_ids: true
-  footnote_nr: 1
-  entity_output: as_char
-  toc_levels: 1..6
-  smart_quotes: lsquo,rsquo,ldquo,rdquo
-  enable_coderay: false
-
-
-# Collections
-collections:
-  teaching:
-    output: true
-    permalink: /:collection/:path/
-  publications:
-    output: true
-    permalink: /:collection/:path/
-  portfolio:
-    output: true
-    permalink: /:collection/:path/
-  talks:
-    output: true
-    permalink: /:collection/:path/
-
+  - tmp
 
 # Defaults
 defaults:
-  # _posts
   - scope:
-      path: ""
-      type: posts
+      path               : ""
+      type               : posts
     values:
-      layout: single
-      author_profile: true
-      read_time: true
-      comments: true
-      share: true
-      related: true
-  # _pages
+      layout             : post
+      author             : "Ting-En (Tony) Lin"
   - scope:
-      path: ""
-      type: pages
+      path               : ""
+      type               : pages
     values:
-      layout: single
-      author_profile: true
-  # _teaching
-  - scope:
-      path: ""
-      type: teaching
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
-  # _publications
-  - scope:
-      path: ""
-      type: publications
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
-  # _portfolio
-  - scope:
-      path: ""
-      type: portfolio
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comment: true
-  # _talks
-  - scope:
-      path: ""
-      type: talks
-    values:
-      layout: talk
-      author_profile: true
-      share: true
-
-# Sass/SCSS
-sass:
-  sass_dir: _sass
-  style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
-
-
-# Outputting
-permalink: /:categories/:title/
-# paginate: 5 # amount of posts to show
-# paginate_path: /page:num/
-timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-
-
-# Plugins
-plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jekyll-redirect-from
-# mimic GitHub Pages with --safe
-whitelist:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
-
-
-# Archives
-#  Type
-#  - GitHub Pages compatible archive pages built with Liquid ~> type: liquid (default)
-#  - Jekyll Archives plugin archive pages ~> type: jekyll-archives
-#  Path (examples)
-#  - Archive page should exist at path when using Liquid method or you can
-#    expect broken links (especially with breadcrumbs enabled)
-#  - <base_path>/tags/my-awesome-tag/index.html ~> path: /tags/
-#  - <base_path/categories/my-awesome-category/index.html ~> path: /categories/
-#  - <base_path/my-awesome-category/index.html ~> path: /
-category_archive:
-  type: liquid
-  path: /categories/
-tag_archive:
-  type: liquid
-  path: /tags/
-# https://github.com/jekyll/jekyll-archives
-# jekyll-archives:
-#   enabled:
-#     - categories
-#     - tags
-#   layouts:
-#     category: archive-taxonomy
-#     tag: archive-taxonomy
-#   permalinks:
-#     category: /categories/:name/
-#     tag: /tags/:name/
-
-
-# HTML Compression
-# - http://jch.penibelst.de/
-compress_html:
-  clippings: all
-  ignore:
-    envs: development
+      layout             : page

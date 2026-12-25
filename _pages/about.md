@@ -1,79 +1,209 @@
 ---
+layout: page
 permalink: /
-title: "About me"
-excerpt: ""
-author_profile: true
-redirect_from: 
+title: "Ting-En (Tony) Lin"
+seo_title: "Ting-En (Tony) Lin (林廷恩) · Research Scientist | RL, Reward Models & Full-Duplex AI"
+description: "Ting-En (Tony) Lin (林廷恩) is a Research Scientist at Qwen-Character, Alibaba Group, focusing on Open-Ended RL (HarnessRL, ICLR 2027), Personalized Generative Reward Models (P-GenRM, ICLR 2026 Oral), Subjective Reward Modeling (AAM, ACL 2026 Oral), and Full-Duplex Spoken Dialogue (Duplex Conversation, KDD 2022; OpenOmni, NeurIPS 2025)."
+redirect_from:
   - /about/
   - /about.html
+  - /cv/
 ---
 
-<!-- ## Welcome! -->
+<section class="hero">
+  <img class="hero-avatar" src="{{ '/images/profile-TonyLin-2019.jpg' | relative_url }}" alt="Ting-En (Tony) Lin portrait">
+  <div>
+    <p class="hero-eyebrow">Research Scientist · Qwen-Character, Alibaba Group</p>
+    <h1 class="hero-title">Ting-En (Tony) Lin <span class="zh-sub">林廷恩</span></h1>
+    <p class="hero-bio">
+      I am a Research Scientist at <a href="https://qwen.ai/" target="_blank" rel="noopener"><strong>Qwen-Character, Alibaba Group</strong></a>.
+      My research spans <strong>Open-Ended Reinforcement Learning</strong>, <strong>Personalized &amp; Generative Reward Modeling</strong>, <strong>Full-Duplex Spoken Dialogue</strong>, and <strong>Multimodal Character AI</strong>.
+      Previously, I received my MPhil in Computer Science and Technology from <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener">Tsinghua University</a> (advised by Prof. <a href="https://thuiar.github.io/" target="_blank" rel="noopener">Hua Xu</a>) and my B.S. in Electrical and Computer Engineering from National Chiao Tung University (NCTU / NYCU).
+    </p>
+    <div class="hero-links">
+      <a class="link-pill primary" href="{{ '/blog/' | relative_url }}">Research Blog</a>
+      <a class="link-pill" href="{{ '/publications/' | relative_url }}">Publications</a>
+      <a class="link-pill" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="link-pill" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>
+      <a class="link-pill" href="{{ site.author.huggingface }}" target="_blank" rel="noopener">Hugging Face</a>
+      <a class="link-pill" href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID</a>
+      <a class="link-pill" href="https://twitter.com/{{ site.author.twitter }}" target="_blank" rel="noopener">X / Twitter</a>
+      <a class="link-pill" href="mailto:{{ site.author.email }}">Email</a>
+    </div>
+    <div class="affil-strip" aria-label="Affiliations">
+      <img src="{{ '/images/logo-Tongyi.png' | relative_url }}" alt="Tongyi Lab / Qwen">
+      <img src="{{ '/images/logo-alibaba.jpg' | relative_url }}" alt="Alibaba Group">
+      <img src="{{ '/images/logo-thu.jpg' | relative_url }}" alt="Tsinghua University">
+      <img src="{{ '/images/logo-nctu.png' | relative_url }}" alt="National Chiao Tung University">
+    </div>
+  </div>
+</section>
 
-<p align="center">
-  <img src="https://tnlin.github.io/images/logo-Tongyi.png" width="50" hspace="20" vspace="10">
-  <img src="https://tnlin.github.io/images/logo-alibaba.jpg" width="200" hspace="20" vspace="10"> 
-  <img src="https://tnlin.github.io/images/logo-thu.jpg" width="150" hspace="20" vspace="10">
-  <img src="https://tnlin.github.io/images/logo-nctu.png" width="150" hspace="20" vspace="10">
-</p>
+<section class="section-block" aria-labelledby="pillars-heading">
+  <div class="section-head">
+    <h2 id="pillars-heading" class="section-title">Research Pillars</h2>
+    <a class="section-more" href="{{ '/publications/' | relative_url }}">All publications &rarr;</a>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <span class="pillar-num">01 · RL &amp; Reward Modeling</span>
+      <h3>Open-Ended RL &amp; Generative Reward Models</h3>
+      <p>Moving post-training beyond static verifiers: co-evolving RL training harnesses, personalized generative reward models with test-time user scaling, and dynamic margin calibration for subjective alignment.</p>
+      <div class="pillar-papers">
+        <strong>Key works:</strong> <a href="{{ '/blog/harnessrl/' | relative_url }}">HarnessRL</a> (ICLR'27), <a href="{{ '/blog/p-genrm/' | relative_url }}">P-GenRM</a> (ICLR'26 Oral, Top 1%), AAM (ACL'26 Oral, Top 3%), STRIDE (NeurIPS'26), DAIF (TACL'25).
+      </div>
+    </div>
 
-Ting-En (Tony) Lin is a research scientist at [Qwen-Character, Alibaba Group](https://qwen.ai/). His research focuses on [Large Language Model](https://tnlin.github.io/), [Conversational AI](https://tnlin.github.io/), and [Multimodal Understanding](https://tnlin.github.io/). He publishes papers and serves on the program committees of various leading conferences, including ACL/AAAI/ICLR/NeurIPS. Ting-En received his MPhil degree in Computer Science and Technology at Tsinghua University ([THU](https://www.tsinghua.edu.cn/en/)), working with Prof. [Hua Xu](https://thuiar.github.io/), and his bachelor’s degree from Electrical and Computer Engineering at the National Chiao Tung University ([NCTU](https://www.nctu.edu.tw/)).
+    <div class="pillar-card">
+      <span class="pillar-num">02 · Full-Duplex &amp; Omnimodal AI</span>
+      <h3>Full-Duplex Spoken Dialogue &amp; Character AI</h3>
+      <p>Pioneered industrial full-duplex spoken dialogue in 2022 — formalizing user state detection, backchanneling, and barge-in handling (-50% latency) — evolving into speech-text pre-training, benchmarks, and emotional omnimodal LLMs.</p>
+      <div class="pillar-papers">
+        <strong>Lineage:</strong> <a href="https://arxiv.org/abs/2205.15060" target="_blank" rel="noopener">Duplex Conversation</a> (KDD'22) &rarr; SPECTRA (ACL'23) &rarr; SpokenWOZ (NeurIPS'23) &rarr; OpenOmni (NeurIPS'25) &rarr; OmniCharacter (ACL'25).
+      </div>
+    </div>
 
-## News
-### 2026
-- Dec. 2026: We introduce **[HarnessRL](https://arxiv.org/abs/2610.26426)**, a framework that adapts task sampling, rollout guidance, and evaluation rubrics as the policy improves. Our paper has been accepted at **[ICLR 2027](https://iclr.cc/Conferences/2027)**!@San Francisco, California
-- Sep. 2026: Our two papers, **[MuEdit](https://arxiv.org/abs/2611.14910)** on resolving knowledge conflicts across domains and **[STRIDE](https://arxiv.org/abs/2605.18851)** on learning to give step-by-step feedback for LLM reasoning, have been accepted at **[NeurIPS 2026](https://neurips.cc/Conferences/2026)**!@Sydney, Australia
-- May. 2026: Our paper **[Act-Adaptive Margin: Dynamically Calibrating Reward Models for Subjective Ambiguity](https://arxiv.org/abs/2505.23923)** has been accepted as an **Oral (top 3%)** at **[ACL 2026](https://2026.aclweb.org/)**!@San Diego, California
-- Jan. 2026: We propose **[P-GenRM](https://openreview.net/forum?id=hXNApWLBZG)**, a novel personalized generative reward modeling framework that generalizes across preference modeling settings and enables effective downstream RL optimization. Our paper has been accepted as an **Oral (top 1%)** at [ICLR 2026](https://iclr.cc/Conferences/2026)!@Rio de Janeiro, Brazil.
+    <div class="pillar-card">
+      <span class="pillar-num">03 · Self-Evolution &amp; Open-World NLP</span>
+      <h3>LLM Self-Evolution &amp; Knowledge Editing</h3>
+      <p>Enabling models to autonomously evolve data and capabilities, resolve inter-domain knowledge conflicts during multi-task editing, and detect/discover unknown intents in open-world dialogue.</p>
+      <div class="pillar-papers">
+        <strong>Key works:</strong> Self-Evolution Survey (2024), MuEdit (NeurIPS'26), MMEvol (ACL'25), Masked Thought (ACL'24), DeepUnk / CDAC+ / ADB (ACL'19, AAAI'20–21).
+      </div>
+    </div>
+  </div>
+</section>
 
-### 2025
-- Oct. 2025: **[Qwen-Character](https://help.aliyun.com/zh/model-studio/role-play)**, our latest model for immersive role-playing, emotional support, and plot advancement, is publicly available on Alibaba Cloud - feel free to try it out and share feedback or suggestions!
-- May. 2025: We are excited to announce that our three papers—**[OmniCharacter](https://arxiv.org/abs/2505.20277)**, **[RPO](https://arxiv.org/abs/2505.22172)**, and **[MMEvol](https://arxiv.org/abs/2409.05840)**—, covering a range of topics, including role-playing language agents (RPLA), instruction following (IF), and the self-evolution of large language models (LLM), have been accepted to [ACL 2025](https://2025.aclweb.org/)!@Vienna.
-- Jan. 2025: We are excited to release **[OpenOmni](https://arxiv.org/abs/2501.04561)**, a state-of-the-art open-source model that achieves zero-shot omnimodal alignment across languages with self-aware emotional speech synthesis. Explore the [code](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/OpenOmni) on GitHub, and access the [data](https://huggingface.co/datasets/Tongyi-ConvAI/OpenOmni) and [model](https://huggingface.co/Tongyi-ConvAI/OpenOmni) on Huggingface.
+<section class="section-block" aria-labelledby="featured-blog-heading">
+  <div class="section-head">
+    <h2 id="featured-blog-heading" class="section-title">Featured Research Deep-Dives</h2>
+    <a class="section-more" href="{{ '/blog/' | relative_url }}">View all posts &rarr;</a>
+  </div>
+  <div class="blog-grid">
+    <article class="blog-card">
+      <a class="blog-card-cover" href="{{ '/blog/harnessrl/' | relative_url }}">
+        <img src="{{ '/images/blog/harnessrl/cover.jpg' | relative_url }}" alt="HarnessRL editorial illustration">
+      </a>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">
+          <span class="badge badge-venue">ICLR 2027</span>
+          <span class="badge badge-gain">+3.1 OOD · ~2× Faster</span>
+        </div>
+        <h3 class="blog-card-title">
+          <a href="{{ '/blog/harnessrl/' | relative_url }}">Why Static Rubrics Fail in Open-Ended RL — And How HarnessRL Co-Evolves the Training Harness</a>
+        </h3>
+        <p class="blog-card-desc">
+          61.6% of rollout pairs in rubric-based GRPO fail via blind, saturated, or spurious rewards. HarnessRL co-evolves task sampling, rollout guidance, and rubrics via memory + a Just-in-Time Critic.
+        </p>
+        <div class="blog-card-langs">
+          <a class="lang-chip active" href="{{ '/blog/harnessrl/' | relative_url }}">English</a>
+          <a class="lang-chip" href="{{ '/blog/harnessrl-zh/' | relative_url }}">简体中文</a>
+          <a class="lang-chip" href="{{ '/blog/harnessrl-zh-tw/' | relative_url }}">繁體中文</a>
+        </div>
+      </div>
+    </article>
 
-### 2024
-- Oct. 2024: Thrilled to share that our work, **[DAIF](https://arxiv.org/pdf/2310.06450)**, which leverages diverse AI feedback for efficient LLM alignment, has been accepted for publication in [TACL 2025](https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00746/128938)
-- Sep. 2024: Our work **MMEvol: Empowering Multimodal Large Language Models with Evol-Instruct** has released code, data, and models on the [Huggingface](https://huggingface.co/datasets/Tongyi-ConvAI/MMEvol). You can check it on [arXiv](https://arxiv.org/abs/2409.05840).
-- Aug. 2024: Our two papers, **Attention Bucket** and **Masked Thought** on LLM tools and planning, have been accepted to [ACL 2024](https://2024.aclweb.org/)!@Bangkok
-- May. 2024: <b>Self-Explanation</b>, a simple yet effective LLM prompting method to improve task-oriented dialogue understanding, is accepted to [LREC-COLING 2024](https://lrec-coling-2024.org/)!@Torino
-- Apr. 2024: We are pleased to present our latest survey, **[A Survey on Self-Evolution of Large Language Models](https://arxiv.org/abs/2404.14387)**. This work introduces a conceptual framework for the self-evolution of LLMs, including models like WizardLM, LLaMA, and Phi. Explore the full survey on [arXiv](https://arxiv.org/abs/2404.14387).  
+    <article class="blog-card">
+      <a class="blog-card-cover" href="{{ '/blog/p-genrm/' | relative_url }}">
+        <img src="{{ '/images/blog/p-genrm/cover.jpg' | relative_url }}" alt="P-GenRM editorial illustration">
+      </a>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">
+          <span class="badge badge-venue">ICLR 2026</span>
+          <span class="badge badge-honor">Oral · Top 1%</span>
+          <span class="badge badge-gain">8B Beats 70B &amp; o3</span>
+        </div>
+        <h3 class="blog-card-title">
+          <a href="{{ '/blog/p-genrm/' | relative_url }}">One Reward Model Cannot Fit All: P-GenRM &amp; Test-Time User-Based Scaling</a>
+        </h3>
+        <p class="blog-card-desc">
+          The first personalized generative reward model turning hybrid user signals into dynamic personas &amp; rubrics, plus collaborative-filtering-inspired user prototype scaling for cold-start users.
+        </p>
+        <div class="blog-card-langs">
+          <a class="lang-chip active" href="{{ '/blog/p-genrm/' | relative_url }}">English</a>
+          <a class="lang-chip" href="{{ '/blog/p-genrm-zh/' | relative_url }}">简体中文</a>
+          <a class="lang-chip" href="{{ '/blog/p-genrm-zh-tw/' | relative_url }}">繁體中文</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
 
-### 2023
-- Dec. 2023: <b>SpokenWoz</b>, a bi-modal new benchmark for spoken dialogue agents, is accepted to [NeurIPS 2023](https://nips.cc/Conferences/2023/Dates)!@New Orleans
-- Oct. 2023: <b>UniSA</b>, a unified multimodal generative framework for sentiment analysis, is accepted to [ACM MM 2023](https://www.acmmm2023.org/)!@Ottawa
-- Jul. 2023: <b>SPECTRA</b>, the first-ever speech-text dialogue pre-training model, is accepted to [ACL 2023](https://2023.aclweb.org/)!@Toronto
-- Jun. 2023: <b>[Tongyi Tingwu](https://tingwu.aliyun.com/)</b> - Unveiled as Alibaba's state-of-the-art AI Assistant for both Work and Study, it stands as China's first LLM application product to enter public beta, boasting powerful summarization capabilities powered by us.
-- Apr. 2023: <b>Dial-Start</b>, a method for unsupervised dialogue topic segmentation, is accepted to [SIGIR 2023](https://sigir.org/sigir2023/)!@Taipei
-- Feb. 2023: <b>ECTG</b>, an empathetic response generation method, is accepted to [ICASSP 2023](https://2023.ieeeicassp.org/)!@Rhodes
+<section class="section-block" aria-labelledby="news-heading">
+  <div class="section-head">
+    <h2 id="news-heading" class="section-title">Latest News</h2>
+  </div>
+  <ul class="news-list">
+    <li class="news-item">
+      <span class="news-date">Dec 2026</span>
+      <span class="news-text"><strong><a href="https://arxiv.org/abs/2610.26426" target="_blank" rel="noopener">HarnessRL</a></strong> — co-evolving task sampling, rollout guidance, and rubrics for open-ended RL — is accepted at <strong>ICLR 2027</strong>! Read our <a href="{{ '/blog/harnessrl/' | relative_url }}">English</a> / <a href="{{ '/blog/harnessrl-zh/' | relative_url }}">简体中文</a> / <a href="{{ '/blog/harnessrl-zh-tw/' | relative_url }}">繁體中文</a> deep-dive.</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">Sep 2026</span>
+      <span class="news-text">Two papers — <strong><a href="https://arxiv.org/abs/2611.14910" target="_blank" rel="noopener">MuEdit</a></strong> (multi-task knowledge editing) and <strong><a href="https://arxiv.org/abs/2605.18851" target="_blank" rel="noopener">STRIDE</a></strong> (learnable stepwise feedback for LLM reasoning) — are accepted at <strong>NeurIPS 2026</strong>!</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">May 2026</span>
+      <span class="news-text"><strong><a href="https://aclanthology.org/2026.acl-long.710/" target="_blank" rel="noopener">Act-Adaptive Margin (AAM)</a></strong> on dynamically calibrating reward models for subjective ambiguity is accepted as an <strong>Oral (Top 3%)</strong> at <strong>ACL 2026</strong>!</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">Jan 2026</span>
+      <span class="news-text"><strong><a href="https://arxiv.org/abs/2602.12116" target="_blank" rel="noopener">P-GenRM</a></strong>, the first personalized generative reward model with test-time user-based scaling, is accepted as an <strong>Oral (Top 1%)</strong> at <strong>ICLR 2026</strong>! Read our <a href="{{ '/blog/p-genrm/' | relative_url }}">English</a> / <a href="{{ '/blog/p-genrm-zh/' | relative_url }}">简体中文</a> / <a href="{{ '/blog/p-genrm-zh-tw/' | relative_url }}">繁體中文</a> blog post.</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">Oct 2025</span>
+      <span class="news-text"><strong><a href="https://help.aliyun.com/zh/model-studio/role-play" target="_blank" rel="noopener">Qwen-Character</a></strong>, our model for immersive role-playing, emotional support, and plot advancement, is publicly available on Alibaba Cloud!</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">Sep 2025</span>
+      <span class="news-text"><strong><a href="https://arxiv.org/abs/2501.04561" target="_blank" rel="noopener">OpenOmni</a></strong> (zero-shot omnimodal alignment with self-aware emotional speech synthesis) is accepted at <strong>NeurIPS 2025</strong>!</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">May 2025</span>
+      <span class="news-text">Three papers — <strong><a href="https://arxiv.org/abs/2505.20277" target="_blank" rel="noopener">OmniCharacter</a></strong>, <strong><a href="https://arxiv.org/abs/2505.22172" target="_blank" rel="noopener">RPO</a></strong>, and <strong><a href="https://arxiv.org/abs/2409.05840" target="_blank" rel="noopener">MMEvol</a></strong> — are accepted to <strong>ACL 2025</strong>!</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">Oct 2024</span>
+      <span class="news-text"><strong><a href="https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00746/128938" target="_blank" rel="noopener">DAIF</a></strong> (Diverse AI Feedback for LLM alignment) is accepted to <strong>TACL 2025</strong>.</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">Apr 2024</span>
+      <span class="news-text">Released <strong><a href="https://arxiv.org/abs/2404.14387" target="_blank" rel="noopener">A Survey on Self-Evolution of Large Language Models</a></strong>; two papers (<strong>Attention Bucket</strong> &amp; <strong>Masked Thought</strong>) accepted at <strong>ACL 2024</strong>.</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2023</span>
+      <span class="news-text"><strong>SpokenWOZ</strong> (NeurIPS'23), <strong>UniSA</strong> (ACM MM'23), <strong>SPECTRA</strong> (ACL'23), <strong>Dial-Start</strong> (SIGIR'23), <strong>ECTG</strong> (ICASSP'23), and <strong><a href="https://tingwu.aliyun.com/" target="_blank" rel="noopener">Tongyi Tingwu</a></strong> public launch.</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2019–2022</span>
+      <span class="news-text"><strong>UniMSE</strong> (EMNLP'22), <strong><a href="https://arxiv.org/abs/2205.15060" target="_blank" rel="noopener">Duplex Conversation</a></strong> (KDD'22 — early industrial full-duplex spoken dialogue system), <strong>DeepAligned &amp; ADB</strong> (AAAI'21), <strong>CDAC+</strong> (AAAI'20), <strong>DeepUnk</strong> (ACL'19).</span>
+    </li>
+  </ul>
+</section>
 
-### ~ 2022
-- Oct. 2022: <b>UniMSE</b>, our work that unified multimodal sentiment analysis and emotion recognition in conversation, is accepted to [EMNLP 2022](https://2022.emnlp.org/)!@Abu Dhabi
-- May. 2022: <b>Duplex Conversation</b>, our multimodal spoken dialogue system that enables human-like interactions, is accepted to [KDD 2022](https://www.kdd.org/kdd2022/)! @Washington DC
-- Feb. 2021: Two papers (open intent detection and discovery) are accepted to [AAAI 2021](https://aaai.org/Conferences/AAAI-21/)!
-<!-- , - Jun. 2020: Received Tsinghua outstanding dissertation and graduate award! (Top 5%)-->
-- Feb. 2020: <b>CDAC+</b>, a semi-supervised clustering method for open intent discovery, is presented at [AAAI 2020](https://aaai.org/Conferences/AAAI-20/)! @New York
-- Jul. 2019: <b>DeepUnk (LMCL)</b>, a simple yet effective method for open intent detection, is presented at [ACL 2019](https://acl2019.org/)! @Florence
-<!-- , - Jun. 2016: Received NCTU outstanding contribution award! (Top 1%)-->
-- Dec. 2015: Visited Stanford Research Institute (SRI) for a two-week innovation workshop! @California
+<section class="section-block" aria-labelledby="honors-heading">
+  <div class="info-grid">
+    <div>
+      <h2 id="honors-heading" class="section-title" style="margin-bottom: 16px;">Selected Awards</h2>
+      <ul class="compact-list">
+        <li><strong>Outstanding Dissertation and Graduate Award (Top 5%)</strong>, Tsinghua University, 2020.</li>
+        <li><strong>Special Prize Scholarship for Overseas Students (Top 2%)</strong>, Ministry of Education, 2018 &amp; 2019.</li>
+        <li><strong>Outstanding Contribution Award (Top 1%)</strong>, National Chiao Tung University, 2016.</li>
+        <li><strong>Winner</strong>, Booking.com Hackathon, Taipei, 2017.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="section-title" style="margin-bottom: 16px;">Academic Service</h2>
+      <ul class="compact-list">
+        <li><strong>NLP</strong>: Area / Reviewer for ACL, EMNLP, NAACL, ARR (2021–present)</li>
+        <li><strong>AI &amp; ML</strong>: Reviewer for NeurIPS, ICLR, ICML, AAAI, COLM (2021–present)</li>
+        <li><strong>Data Mining</strong>: Reviewer for KDD, WSDM (2022–present)</li>
+        <li><strong>Journals</strong>: TKDE, TMM, Neural Networks, ICASSP, IJCAI</li>
+      </ul>
+    </div>
+  </div>
 
-## Awards
-- <b>Outstanding Dissertation and Graduate Award (Top 5%)</b>, Tsinghua University, 2020.
-- <b>Special Prize Scholarship for Overseas Students (Top 2%)</b>, Ministry of Education, 2019.
-- <b>Special Prize Scholarship for Overseas Students (Top 2%)</b>, Ministry of Education, 2018.
-- <b>Outstanding Contribution Award (Top 1%)</b>, National Chiao Tung University, 2016.
-- Winner of Booking.com Hackathon, Taipei, 2017.
-<!-- - Winner of Mei-Chu Hackathon, National Chiao Tung and Tsinghua University, 2015. -->
-<!-- - Runner-up of the TUAT Entrepreneurship Competition, Japan, 2015. -->
-
-## Professional Services
-Reviewer / Program Committee Member in:
-- **Natural Language Processing (NLP)**: ACL/EMNLP/NAACL/ARR 21 ~ now
-- **Artificial Intelligent (AI)**: AAAI 21 ~ now, NeurIPS/ICLR/COLM 24 ~ now
-- **Data Mining (DM)**: KDD/WSDM 22 ~ now
-- **Journal and Others**: TKDE / TMM / NN / ICASSP / IJCAI / ...
-
-## We Are Hiring! (2026.1)
-We are actively hiring research scientists and interns. Please do not hesitate to contact me if you require any additional information.
-
-<script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=400&t=tt&d=qhBuDaoMi9s7yNPWZvMsyT0S2IpyxUIMI5gPHrm2BCM&co=2d78ad&cmo=3acc3a&cmn=ff5353&ct=ffffff'></script>
-<!-- , fresh grads, and [research interns](https://talent.alibaba.com/campus/position-detail?positionId=2000738) -->
+  <div class="hiring-box">
+    <strong>We Are Hiring! (Qwen-Character, Alibaba Group)</strong> — We are actively recruiting research scientists and research interns working on open-ended RL, generative reward modeling, social intelligence, and multimodal character AI. Feel free to reach out via <a href="mailto:{{ site.author.email }}">email</a>.
+  </div>
+</section>
