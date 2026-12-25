@@ -21,6 +21,8 @@ Ting-En (Tony) Lin is a research scientist at [Qwen-Character, Alibaba Group](ht
 
 ## News
 ### 2026
+- Dec. 2026: We introduce **[HarnessRL](https://arxiv.org/abs/2610.26426)**, a framework that adapts task sampling, rollout guidance, and evaluation rubrics as the policy improves. Our paper has been accepted at **[ICLR 2027](https://iclr.cc/Conferences/2027)**!@San Francisco, California
+- Sep. 2026: Our two papers, **[MuEdit](https://arxiv.org/abs/2611.14910)** on resolving knowledge conflicts across domains and **[STRIDE](https://arxiv.org/abs/2605.18851)** on learning to give step-by-step feedback for LLM reasoning, have been accepted at **[NeurIPS 2026](https://neurips.cc/Conferences/2026)**!@Sydney, Australia
 - May. 2026: Our paper **[Act-Adaptive Margin: Dynamically Calibrating Reward Models for Subjective Ambiguity](https://arxiv.org/abs/2505.23923)** has been accepted as an **Oral (top 3%)** at **[ACL 2026](https://2026.aclweb.org/)**!@San Diego, California
 - Jan. 2026: We propose **[P-GenRM](https://openreview.net/forum?id=hXNApWLBZG)**, a novel personalized generative reward modeling framework that generalizes across preference modeling settings and enables effective downstream RL optimization. Our paper has been accepted as an **Oral (top 1%)** at [ICLR 2026](https://iclr.cc/Conferences/2026)!@Rio de Janeiro, Brazil.
 

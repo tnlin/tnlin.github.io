@@ -8,7 +8,17 @@ Please check my [Google Scholar](https://scholar.google.com/citations?user=XNdFV
 
 ## Papers
 
+### 2027
+[**HarnessRL: Co-Evolving Policies with a Just-in-Time Training Harness for Open-Ended RL**](https://arxiv.org/abs/2610.26426)<br>
+Xiaoqiang Wang, **Ting-En Lin**, Yuchuan Wu, Pinyi Zhang, Caixin Kang, Ling Li, Bingxue Qiu, Jieping Ye, Yongbin Li, Bang Liu. <I>ICLR 2027</I>.  [[Code]](https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/HarnessRL)
+
 ### 2026
+[**MuEdit: An efficient multi-task editing method towards inter-domain knowledge conflicts**](https://arxiv.org/abs/2611.14910)<br>
+Songshi Liang, **Ting-En Lin**, Zixuan Huang, Yuchuan Wu, Yongbin Li, Zihe Wang, Rui Yan. <I>NeurIPS 2026</I>.
+
+[**STRIDE: Learnable Stepwise Language Feedback for LLM Reasoning**](https://arxiv.org/abs/2605.18851)<br>
+Junjie Zhang, Guozheng Ma, Shunyu Liu, Zetian Hu, Yongcheng Jing, **Ting-En Lin**, Yongbin Li, Dacheng Tao. <I>NeurIPS 2026</I>.  [[Code]](https://github.com/pipixiaqishi1/STRIDE)
+
 [**P-GenRM: Personalized Generative RewardModel with Test-time User-based Scaling**](https://openreview.net/forum?id=hXNApWLBZG)<br>
 Pinyi Zhang, **Ting-En Lin**, Yuchuan Wu, Jingyang Chen, Zongqi Wang, Hua Yang, Xu Ze, Fei Huang, Yongbin Li, Kai Zhang. <I>ICLR 2026</i>. `Oral Presentation, Top 1%`  [[Code]](https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/Character-GenRM)
 
