@@ -20,22 +20,123 @@ redirect_from:
       My research spans <strong>Open-Ended Reinforcement Learning</strong>, <strong>Personalized &amp; Generative Reward Modeling</strong>, <strong>Full-Duplex Spoken Dialogue</strong>, and <strong>Multimodal Character AI</strong>.
       Previously, I received my MPhil in Computer Science and Technology from <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener">Tsinghua University</a> (advised by Prof. <a href="https://thuiar.github.io/" target="_blank" rel="noopener">Hua Xu</a>) and my B.S. in Electrical and Computer Engineering from National Chiao Tung University (NCTU / NYCU).
     </p>
-    <div class="hero-links">
-      <a class="link-pill primary" href="{{ '/blog/' | relative_url }}">Research Blog</a>
-      <a class="link-pill" href="{{ '/publications/' | relative_url }}">Publications</a>
-      <a class="link-pill" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>
-      <a class="link-pill" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>
-      <a class="link-pill" href="{{ site.author.huggingface }}" target="_blank" rel="noopener">Hugging Face</a>
-      <a class="link-pill" href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID</a>
-      <a class="link-pill" href="https://twitter.com/{{ site.author.twitter }}" target="_blank" rel="noopener">X / Twitter</a>
-      <a class="link-pill" href="mailto:{{ site.author.email }}">Email</a>
+
+    <div class="hero-social-row" aria-label="Academic and contact links">
+      <a class="social-link" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span>Google Scholar</span>
+      </a>
+      <a class="social-link" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="social-link" href="https://twitter.com/{{ site.author.twitter }}" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+        <span>X / Twitter</span>
+      </a>
+      <a class="social-link" href="mailto:{{ site.author.email }}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span>Email</span>
+      </a>
+      <details class="more-links">
+        <summary>
+          <span>More</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="more-menu" role="menu">
+          <a href="{{ site.author.huggingface }}" target="_blank" rel="noopener">Hugging Face <span>&nearr;</span></a>
+          <a href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID <span>&nearr;</span></a>
+          <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener">LinkedIn <span>&nearr;</span></a>
+          <a href="{{ site.author.alphaxiv }}" target="_blank" rel="noopener">alphaXiv <span>&nearr;</span></a>
+          <a href="{{ site.author.openalex }}" target="_blank" rel="noopener">OpenAlex <span>&nearr;</span></a>
+          <a href="{{ '/feed.xml' | relative_url }}">RSS Feed</a>
+        </div>
+      </details>
     </div>
+
     <div class="affil-strip" aria-label="Affiliations">
-      <img src="{{ '/images/logo-Tongyi.png' | relative_url }}" alt="Tongyi Lab / Qwen">
-      <img src="{{ '/images/logo-alibaba.jpg' | relative_url }}" alt="Alibaba Group">
-      <img src="{{ '/images/logo-thu.jpg' | relative_url }}" alt="Tsinghua University">
-      <img src="{{ '/images/logo-nctu.png' | relative_url }}" alt="National Chiao Tung University">
+      <img class="affil-logo affil-logo--mark" src="{{ '/images/logos/tongyi.png' | relative_url }}" alt="Tongyi Lab / Qwen">
+      <img class="affil-logo" src="{{ '/images/logos/alibaba.png' | relative_url }}" alt="Alibaba Group">
+      <img class="affil-logo" src="{{ '/images/logos/thu.png' | relative_url }}" alt="Tsinghua University">
+      <img class="affil-logo" src="{{ '/images/logos/nctu.png' | relative_url }}" alt="National Chiao Tung University">
     </div>
+  </div>
+</section>
+
+<section class="section-block" aria-labelledby="featured-blog-heading">
+  <div class="section-head">
+    <h2 id="featured-blog-heading" class="section-title">Featured Research Deep-Dives</h2>
+    <a class="section-more" href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
+  </div>
+  <div class="blog-grid blog-grid--three">
+    <article class="blog-card">
+      <a class="blog-card-cover" href="{{ '/blog/harnessrl/' | relative_url }}">
+        <img src="{{ '/images/blog/harnessrl/cover.jpg' | relative_url }}" alt="HarnessRL editorial illustration">
+      </a>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">
+          <span class="badge badge-venue">ICLR 2027</span>
+          <span class="badge badge-gain">+3.1 OOD</span>
+        </div>
+        <h3 class="blog-card-title">
+          <a href="{{ '/blog/harnessrl/' | relative_url }}">Why Static Rubrics Fail in Open-Ended RL — HarnessRL</a>
+        </h3>
+        <p class="blog-card-desc">
+          61.6% of rollout pairs in rubric-based GRPO fail. Co-evolving task sampling, rollout guidance, and rubrics with a JIT Critic cuts reversals to 1.6% and halves steps to peak OOD.
+        </p>
+        <div class="blog-card-langs">
+          <a class="lang-chip active" href="{{ '/blog/harnessrl/' | relative_url }}">EN</a>
+          <a class="lang-chip" href="{{ '/blog/harnessrl-zh/' | relative_url }}">简中</a>
+          <a class="lang-chip" href="{{ '/blog/harnessrl-zh-tw/' | relative_url }}">繁中</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="blog-card">
+      <a class="blog-card-cover" href="{{ '/blog/p-genrm/' | relative_url }}">
+        <img src="{{ '/images/blog/p-genrm/cover.jpg' | relative_url }}" alt="P-GenRM editorial illustration">
+      </a>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">
+          <span class="badge badge-venue">ICLR 2026</span>
+          <span class="badge badge-honor">Oral · Top 1%</span>
+        </div>
+        <h3 class="blog-card-title">
+          <a href="{{ '/blog/p-genrm/' | relative_url }}">One Reward Model Cannot Fit All — P-GenRM</a>
+        </h3>
+        <p class="blog-card-desc">
+          Dynamic personas, weighted evaluation chains, and user-prototype test-time scaling let an 8B reward model beat 70B baselines, OpenAI o3, and Qwen3-235B on cold-start users.
+        </p>
+        <div class="blog-card-langs">
+          <a class="lang-chip active" href="{{ '/blog/p-genrm/' | relative_url }}">EN</a>
+          <a class="lang-chip" href="{{ '/blog/p-genrm-zh/' | relative_url }}">简中</a>
+          <a class="lang-chip" href="{{ '/blog/p-genrm-zh-tw/' | relative_url }}">繁中</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="blog-card">
+      <a class="blog-card-cover" href="{{ '/blog/full-duplex-spoken-dialogue/' | relative_url }}">
+        <img src="{{ '/images/blog/duplex/cover.jpg' | relative_url }}" alt="Full-Duplex Spoken Dialogue evolution illustration">
+      </a>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">
+          <span class="badge badge-venue">2022–2026 Review</span>
+          <span class="badge badge-lang">KDD'22 &rarr; Omni</span>
+        </div>
+        <h3 class="blog-card-title">
+          <a href="{{ '/blog/full-duplex-spoken-dialogue/' | relative_url }}">Four Years of Full-Duplex Spoken Dialogue</a>
+        </h3>
+        <p class="blog-card-desc">
+          From early industrial turn-taking (Duplex Conversation, KDD 2022) and speech-text alignment (SPECTRA, SpokenWOZ) to Moshi, OpenOmni, and modern native duplex LLMs.
+        </p>
+        <div class="blog-card-langs">
+          <a class="lang-chip active" href="{{ '/blog/full-duplex-spoken-dialogue/' | relative_url }}">EN</a>
+          <a class="lang-chip" href="{{ '/blog/full-duplex-spoken-dialogue-zh/' | relative_url }}">简中</a>
+          <a class="lang-chip" href="{{ '/blog/full-duplex-spoken-dialogue-zh-tw/' | relative_url }}">繁中</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -59,7 +160,7 @@ redirect_from:
       <h3>Full-Duplex Spoken Dialogue &amp; Character AI</h3>
       <p>Pioneered industrial full-duplex spoken dialogue in 2022 — formalizing user state detection, backchanneling, and barge-in handling (-50% latency) — evolving into speech-text pre-training, benchmarks, and emotional omnimodal LLMs.</p>
       <div class="pillar-papers">
-        <strong>Lineage:</strong> <a href="https://arxiv.org/abs/2205.15060" target="_blank" rel="noopener">Duplex Conversation</a> (KDD'22) &rarr; SPECTRA (ACL'23) &rarr; SpokenWOZ (NeurIPS'23) &rarr; OpenOmni (NeurIPS'25) &rarr; OmniCharacter (ACL'25).
+        <strong>Lineage:</strong> <a href="{{ '/blog/full-duplex-spoken-dialogue/' | relative_url }}">Duplex Conversation</a> (KDD'22) &rarr; SPECTRA (ACL'23) &rarr; SpokenWOZ (NeurIPS'23) &rarr; OpenOmni (NeurIPS'25) &rarr; OmniCharacter (ACL'25).
       </div>
     </div>
 
@@ -71,61 +172,6 @@ redirect_from:
         <strong>Key works:</strong> Self-Evolution Survey (2024), MuEdit (NeurIPS'26), MMEvol (ACL'25), Masked Thought (ACL'24), DeepUnk / CDAC+ / ADB (ACL'19, AAAI'20–21).
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section-block" aria-labelledby="featured-blog-heading">
-  <div class="section-head">
-    <h2 id="featured-blog-heading" class="section-title">Featured Research Deep-Dives</h2>
-    <a class="section-more" href="{{ '/blog/' | relative_url }}">View all posts &rarr;</a>
-  </div>
-  <div class="blog-grid">
-    <article class="blog-card">
-      <a class="blog-card-cover" href="{{ '/blog/harnessrl/' | relative_url }}">
-        <img src="{{ '/images/blog/harnessrl/cover.jpg' | relative_url }}" alt="HarnessRL editorial illustration">
-      </a>
-      <div class="blog-card-body">
-        <div class="blog-card-meta">
-          <span class="badge badge-venue">ICLR 2027</span>
-          <span class="badge badge-gain">+3.1 OOD · ~2× Faster</span>
-        </div>
-        <h3 class="blog-card-title">
-          <a href="{{ '/blog/harnessrl/' | relative_url }}">Why Static Rubrics Fail in Open-Ended RL — And How HarnessRL Co-Evolves the Training Harness</a>
-        </h3>
-        <p class="blog-card-desc">
-          61.6% of rollout pairs in rubric-based GRPO fail via blind, saturated, or spurious rewards. HarnessRL co-evolves task sampling, rollout guidance, and rubrics via memory + a Just-in-Time Critic.
-        </p>
-        <div class="blog-card-langs">
-          <a class="lang-chip active" href="{{ '/blog/harnessrl/' | relative_url }}">English</a>
-          <a class="lang-chip" href="{{ '/blog/harnessrl-zh/' | relative_url }}">简体中文</a>
-          <a class="lang-chip" href="{{ '/blog/harnessrl-zh-tw/' | relative_url }}">繁體中文</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="blog-card">
-      <a class="blog-card-cover" href="{{ '/blog/p-genrm/' | relative_url }}">
-        <img src="{{ '/images/blog/p-genrm/cover.jpg' | relative_url }}" alt="P-GenRM editorial illustration">
-      </a>
-      <div class="blog-card-body">
-        <div class="blog-card-meta">
-          <span class="badge badge-venue">ICLR 2026</span>
-          <span class="badge badge-honor">Oral · Top 1%</span>
-          <span class="badge badge-gain">8B Beats 70B &amp; o3</span>
-        </div>
-        <h3 class="blog-card-title">
-          <a href="{{ '/blog/p-genrm/' | relative_url }}">One Reward Model Cannot Fit All: P-GenRM &amp; Test-Time User-Based Scaling</a>
-        </h3>
-        <p class="blog-card-desc">
-          The first personalized generative reward model turning hybrid user signals into dynamic personas &amp; rubrics, plus collaborative-filtering-inspired user prototype scaling for cold-start users.
-        </p>
-        <div class="blog-card-langs">
-          <a class="lang-chip active" href="{{ '/blog/p-genrm/' | relative_url }}">English</a>
-          <a class="lang-chip" href="{{ '/blog/p-genrm-zh/' | relative_url }}">简体中文</a>
-          <a class="lang-chip" href="{{ '/blog/p-genrm-zh-tw/' | relative_url }}">繁體中文</a>
-        </div>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -176,7 +222,7 @@ redirect_from:
     </li>
     <li class="news-item">
       <span class="news-date">2019–2022</span>
-      <span class="news-text"><strong>UniMSE</strong> (EMNLP'22), <strong><a href="https://arxiv.org/abs/2205.15060" target="_blank" rel="noopener">Duplex Conversation</a></strong> (KDD'22 — early industrial full-duplex spoken dialogue system), <strong>DeepAligned &amp; ADB</strong> (AAAI'21), <strong>CDAC+</strong> (AAAI'20), <strong>DeepUnk</strong> (ACL'19).</span>
+      <span class="news-text"><strong>UniMSE</strong> (EMNLP'22), <strong><a href="{{ '/blog/full-duplex-spoken-dialogue/' | relative_url }}">Duplex Conversation</a></strong> (KDD'22 — early industrial full-duplex spoken dialogue system), <strong>DeepAligned &amp; ADB</strong> (AAAI'21), <strong>CDAC+</strong> (AAAI'20), <strong>DeepUnk</strong> (ACL'19).</span>
     </li>
   </ul>
 </section>

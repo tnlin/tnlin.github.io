@@ -27,7 +27,7 @@ This document provides authoritative, structured summaries, verified metrics, ca
   - **Rollout Guidance Interface (g_t)**: Injects `<criterion>`, `<reference>`, or `<critique>` scaffolds for blind criteria and withdraws them once internalized so evaluation runs with zero guidance.
   - **Rubric Interface (c_t)**: Rewrites, splits, merges, reweights, creates, or deletes spurious criteria while keeping anchor criteria stable.
   - **Harness Memory (M_t) + Harness Evolver (E)**: Combines dual-index memory (time index + semantic cross-task ChromaDB index), an **Attributor** diagnosing failures, a **Proposer**, and a **Just-in-Time (JIT) Critic** that empirically tests every candidate harness edit on the current frozen policy within calibrated acceptance bands before accepting (reducing rubric reversal rate from 22.3% to 1.6%).
-- **Key Benchmark Results (Rubric-Mix-10k: 8,600 train + 1,250 held-out + 5 OOD benchmarks: MedQA, GPQA-Diamond, WritingBench, RoleBench, IFBench)**:
+- **Key Benchmark Results (Five-domain open-ended RL suite across medical, science, writing, role-play, and instruction following; OOD benchmarks: MedQA, GPQA-Diamond, WritingBench, RoleBench, IFBench)**:
   - **Qwen3.5-4B**: 64.5 In-Domain (+6.7 over GRPO, +3.0 over AMARIS++), 49.8 OOD (+5.9 over GRPO, +2.8 over AMARIS++).
   - **Qwen3.5-9B**: 69.5 In-Domain (+5.9 over GRPO, +2.9 over AMARIS++), 57.3 OOD (+5.9 over GRPO, +3.1 over AMARIS++).
   - **Reward-Oracle Agreement**: 48.9% vs. 38.4% under static GRPO.

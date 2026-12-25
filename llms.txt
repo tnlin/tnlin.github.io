@@ -20,6 +20,8 @@
 - [P-GenRM (ICLR 2026 Oral, Top 1%) — English Blog](https://tnlin.github.io/blog/p-genrm/): First Personalized Generative Reward Model with Test-Time User-Based Scaling (individual + user-prototype dual-granularity scaling). P-GenRM-8B outperforms 70B reward models and OpenAI o3 on PersonalRewardBench and generalizes to cold-start users on LaMP-QA.
 - [P-GenRM (ICLR 2026 Oral, Top 1%) — 简体中文博客](https://tnlin.github.io/blog/p-genrm-zh/): 首个带测试时用户扩展的个性化生成式奖励模型 P-GenRM 通俗深度解读。
 - [P-GenRM (ICLR 2026 Oral, Top 1%) — 繁體中文部落格](https://tnlin.github.io/blog/p-genrm-zh-tw/): 首個具備測試時用戶擴展的個人化生成式獎勵模型 P-GenRM 深度解析。
+- [Four Years of Full-Duplex Spoken Dialogue (2022–2026) — English Review](https://tnlin.github.io/blog/full-duplex-spoken-dialogue/): Technical retrospective tracing full-duplex spoken dialogue from industrial turn-taking (Duplex Conversation, KDD 2022) through SPECTRA (ACL 2023) and SpokenWOZ (NeurIPS 2023) to Moshi, OpenOmni, and modern native duplex speech LLMs.
+- [全双工口语对话演进脉络（2022–2026）— 简体中文](https://tnlin.github.io/blog/full-duplex-spoken-dialogue-zh/): 从 KDD 2022 三元轮次控制架构到端到端全双工语音大模型的系统梳理。
 
 ## Core Research Pillars & Landmark Papers
 

@@ -22,7 +22,7 @@ description: "Accessible, illustrated deep-dives into our ICLR, NeurIPS, ACL, an
   </div>
 </div>
 
-<div class="blog-grid">
+<div class="blog-grid blog-grid--three">
   {% for post in site.posts %}
   <article class="blog-card" data-card-lang="{{ post.lang | default: 'en' }}">
     {% if post.cover %}

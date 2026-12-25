@@ -161,6 +161,8 @@ img {
   font-weight: 600;
   letter-spacing: -0.015em;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .site-brand:hover {
@@ -293,11 +295,102 @@ img {
   font-weight: 600;
 }
 
-.hero-links {
+.hero-social-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+  align-items: center;
+  gap: 6px 18px;
+  margin-bottom: 22px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 4px 0;
+  transition: color 0.15s ease;
+}
+
+.social-link svg {
+  opacity: 0.78;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+
+.social-link:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.social-link:hover svg {
+  opacity: 1;
+}
+
+.more-links {
+  position: relative;
+  display: inline-block;
+}
+
+.more-links summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.more-links summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-links summary:hover,
+.more-links[open] summary {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.more-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 176px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 6px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.more-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.more-menu a:hover {
+  background: var(--surface-subtle);
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .link-pill {
@@ -334,23 +427,45 @@ img {
   color: var(--on-accent, #FFFFFF);
 }
 
+/* Seamless Transparent Institution Logos (Light & Dark Adaptive) */
 .affil-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
-  padding-top: 8px;
+  gap: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
 }
 
-.affil-strip img {
-  height: 28px;
+.affil-logo {
+  height: 26px;
   width: auto;
+  max-width: 132px;
   object-fit: contain;
-  border-radius: 4px;
-  opacity: 0.9;
-  background: #FFFFFF;
-  padding: 2px 6px;
-  border: 1px solid var(--border);
+  display: block;
+  opacity: 0.78;
+  mix-blend-mode: multiply;
+  filter: grayscale(20%);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.affil-logo:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+.affil-logo--mark {
+  height: 28px;
+}
+
+[data-theme="dark"] .affil-logo {
+  mix-blend-mode: normal;
+  filter: brightness(0) invert(1);
+  opacity: 0.68;
+}
+
+[data-theme="dark"] .affil-logo:hover {
+  opacity: 0.96;
 }
 
 /* Section Headers */
@@ -1122,7 +1237,8 @@ body.lang-zh .post-title {
 .post-content table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
   margin: 24px 0;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1135,16 +1251,16 @@ body.lang-zh .post-title {
 
 .post-content th,
 .post-content td {
-  padding: 10px 14px;
+  padding: 9px 11px;
   border-bottom: 1px solid var(--border);
   text-align: left;
+  vertical-align: top;
 }
 
 .post-content th {
   background: var(--surface-subtle);
   font-weight: 600;
   color: var(--text);
-  white-space: nowrap;
 }
 
 .post-content tr.highlight-row td {
@@ -1365,9 +1481,221 @@ body.lang-zh .post-title {
   color: var(--accent);
 }
 
+/* ==========================================================================
+   ICLR Blog Track / Distill-Style Interactive Figures & Visual Modules
+   ========================================================================== */
+.distill-widget {
+  margin: 28px 0;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.widget-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.widget-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+
+.widget-title {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin: 2px 0 0;
+  color: var(--text);
+}
+
+.widget-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.w-btn {
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.w-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.w-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent, #FFFFFF);
+}
+
+.w-panel {
+  display: none;
+}
+
+.w-panel.active {
+  display: block;
+}
+
+.w-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.w-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.w-box {
+  padding: 14px 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+}
+
+.w-box h4 {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.w-box p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.bar-row {
+  margin-bottom: 10px;
+}
+
+.bar-row:last-child {
+  margin-bottom: 0;
+}
+
+.bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+}
+
+.bar-meta strong {
+  color: var(--text);
+}
+
+.bar-track {
+  height: 11px;
+  background: var(--surface-subtle);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.bar-val {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--accent);
+  transition: width 0.35s ease;
+}
+
+.bar-val.warm {
+  background: var(--warm);
+}
+
+.bar-val.sage {
+  background: var(--sage);
+}
+
+.bar-val.muted {
+  background: var(--text-muted);
+  opacity: 0.65;
+}
+
+.figure-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.figure-triple {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.pub-jump-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.pub-jump-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.pub-jump-links a {
+  color: var(--text-secondary);
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+}
+
+.pub-jump-links a:hover,
+.pub-jump-links a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  text-decoration: none;
+}
+
+.patent-item.hidden {
+  display: none;
+}
+
+.blog-grid--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 980px) {
-  .pillars-grid {
+  .pillars-grid,
+  .blog-grid--three {
     grid-template-columns: 1fr;
   }
   .post-shell {
@@ -1389,7 +1717,11 @@ body.lang-zh .post-title {
   }
   .blog-grid,
   .info-grid,
-  .kpi-strip {
+  .kpi-strip,
+  .w-grid-2,
+  .w-grid-3,
+  .figure-pair,
+  .figure-triple {
     grid-template-columns: 1fr;
   }
   .news-item {
@@ -1402,5 +1734,24 @@ body.lang-zh .post-title {
   .search-input {
     width: 100%;
     min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .header-inner {
+    gap: 8px;
+  }
+  .site-brand {
+    font-size: 1.04rem;
+  }
+  .site-brand-mid {
+    display: none;
+  }
+  .site-nav {
+    gap: 2px;
+  }
+  .site-nav a {
+    padding: 5px 8px;
+    font-size: 0.85rem;
   }
 }

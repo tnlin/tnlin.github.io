@@ -13,7 +13,7 @@ papers:
     code_url: "https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/HarnessRL"
     blog_url: "/blog/harnessrl/"
     blog_zh_url: "/blog/harnessrl-zh/"
-    tldr: "Diagnoses three rubric-reward failure modes (blind, saturated, spurious; 61.6% of pairs in static GRPO) and co-evolves task sampling, rollout guidance, and rubric criteria via a memory-backed attributor + just-in-time critic; +2.8 to +3.1 OOD gain and nearly 2× faster convergence on Rubric-Mix-10k."
+    tldr: "Diagnoses three rubric-reward failure modes (blind, saturated, spurious; 61.6% of pairs in static GRPO) and co-evolves task sampling, rollout guidance, and rubric criteria via a memory-backed attributor + just-in-time critic; +2.8 to +3.1 OOD gain and nearly 2× faster convergence across five open-ended domains."
     bibtex: |
       @inproceedings{wang2027harnessrl,
         title={HarnessRL: Co-Evolving Policies with a Just-in-Time Training Harness for Open-Ended RL},
@@ -414,6 +414,8 @@ papers:
     category: "speech-duplex"
     tags: ["Full-Duplex Dialogue", "Turn-Taking", "Backchannel", "Barge-In"]
     paper_url: "https://arxiv.org/abs/2205.15060"
+    blog_url: "/blog/full-duplex-spoken-dialogue/"
+    blog_zh_url: "/blog/full-duplex-spoken-dialogue-zh/"
     tldr: "One of the earliest industry-deployed full-duplex spoken dialogue frameworks (2022), formalizing full-duplex turn-taking into three core subtasks — User State Detection, Backchannel Selection, and Barge-in Detection — cutting production response latency by 50% in Alibaba customer service."
     bibtex: |
       @inproceedings{lin2022duplex,
@@ -520,6 +522,16 @@ papers:
       }
 
 patents:
+  - number: "CN116136869B"
+    title: "对话内容生成、虚拟对话、对话内容的数据处理方法"
+    inventors: "<strong>林廷恩</strong>, 武玉川, 黄非, 李永彬"
+    year: 2026
+    url: "https://patents.google.com/patent/CN116136869B/zh"
+  - number: "CN116758917B"
+    title: "机器学习模型训练、对话方法、装置、设备及介质"
+    inventors: "<strong>林廷恩</strong>, 余天枢, 高浩瑜, 杨敏, 武玉川, 马文涛, 黄非, 李永彬"
+    year: 2026
+    url: "https://patents.google.com/patent/CN116758917B/zh"
   - number: "CN116188851B"
     title: "图像识别方法、图像识别的数据处理方法及计算设备"
     inventors: "<strong>林廷恩</strong>, 武玉川, 黄非, 李永彬"

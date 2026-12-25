@@ -92,11 +92,13 @@
     });
   });
 
-  // 5. Publications filter & live search
+  // 5. Publications & Patents live search
   const pubFilterBtns = document.querySelectorAll('[data-pub-filter]');
   const pubSearch = document.getElementById('pub-search');
   const pubItems = document.querySelectorAll('.pub-item');
-  if (pubItems.length > 0) {
+  const patentItems = document.querySelectorAll('.patent-item');
+  const patentsSection = document.getElementById('patents');
+  if (pubItems.length > 0 || patentItems.length > 0) {
     let activeCat = 'all';
     const applyPubFilter = () => {
       const q = (pubSearch ? pubSearch.value : '').trim().toLowerCase();
@@ -109,6 +111,17 @@
         const visible = grp.querySelectorAll('.pub-item:not(.hidden)').length;
         grp.style.display = visible > 0 ? '' : 'none';
       });
+      if (patentItems.length > 0) {
+        let visPat = 0;
+        patentItems.forEach((pat) => {
+          const match = !q || pat.textContent.toLowerCase().includes(q);
+          pat.classList.toggle('hidden', !match);
+          if (match) visPat++;
+        });
+        if (patentsSection) {
+          patentsSection.style.display = visPat > 0 ? '' : 'none';
+        }
+      }
     };
     pubFilterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -136,4 +149,32 @@
       });
     });
   }
+
+  // 7. Interactive Distill / ICLR Blog Track widgets
+  document.querySelectorAll('[data-widget]').forEach((widget) => {
+    const btns = widget.querySelectorAll('[data-w-tab]');
+    const panels = widget.querySelectorAll('[data-w-panel]');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-w-tab');
+        btns.forEach((b) => b.classList.toggle('active', b === btn));
+        panels.forEach((p) => p.classList.toggle('active', p.getAttribute('data-w-panel') === key));
+      });
+    });
+  });
+
+  // 8. Wrap bare markdown tables in responsive .table-wrap
+  document.querySelectorAll('.post-content > table').forEach((tbl) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    tbl.parentNode.insertBefore(wrap, tbl);
+    wrap.appendChild(tbl);
+  });
+
+  // 9. Close "More" dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll('details.more-links[open]').forEach((d) => {
+      if (!d.contains(e.target)) d.removeAttribute('open');
+    });
+  });
 })();
