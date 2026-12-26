@@ -8,13 +8,13 @@ description: "Research blog posts on open-ended reinforcement learning, personal
 <header class="page-header">
   <h1 data-i18n="blog.title">Research Blog</h1>
   <p data-lang-block="en">
-    Research notes and technical walkthroughs on open-ended reinforcement learning, generative reward modeling, and full-duplex spoken dialogue.
+    Research notes and technical walkthroughs across all peer-reviewed papers — spanning open-ended RL, generative reward modeling, spoken &amp; multimodal dialogue, self-evolution, and open-world NLP.
   </p>
   <p data-lang-block="zh-Hans">
-    面向开放式强化学习、生成式奖励模型与全双工口语对话的研究博客与技术拆解。
+    涵盖全部已录用论文的研究博客与技术拆解——涉及开放式强化学习、生成式奖励模型、语音与多模态交互、模型演化编辑与开放世界自然语言理解。
   </p>
   <p data-lang-block="zh-Hant">
-    面向開放式強化學習、生成式獎勵模型與全雙工口語對話的研究部落格與技術解析。
+    涵蓋全部已錄用論文的研究部落格與技術解析——橫跨開放式強化學習、生成式獎勵模型、語音與多模態互動、模型演化編輯與開放世界自然語言理解。
   </p>
 </header>
 
@@ -23,9 +23,11 @@ description: "Research blog posts on open-ended reinforcement learning, personal
     <button class="filter-btn active" type="button" data-blog-cat="all" data-i18n="cat.all">All</button>
     <button class="filter-btn" type="button" data-blog-cat="rl" data-i18n="cat.rl">Reinforcement Learning</button>
     <button class="filter-btn" type="button" data-blog-cat="rm" data-i18n="cat.rm">Reward Modeling</button>
-    <button class="filter-btn" type="button" data-blog-cat="editing" data-i18n="cat.editing">Model Editing</button>
-    <button class="filter-btn" type="button" data-blog-cat="speech" data-i18n="cat.speech">Spoken Dialogue</button>
+    <button class="filter-btn" type="button" data-blog-cat="speech" data-i18n="cat.speech">Spoken &amp; Multimodal</button>
+    <button class="filter-btn" type="button" data-blog-cat="editing" data-i18n="cat.editing">Evolution &amp; Editing</button>
+    <button class="filter-btn" type="button" data-blog-cat="open-world" data-i18n="cat.openworld">Open-World NLP</button>
   </div>
+  <input id="blog-search" class="search-input" type="search" placeholder="Search posts..." aria-label="Search blog posts">
 </div>
 
 <div class="blog-grid blog-grid--three">
@@ -51,7 +53,7 @@ description: "Research blog posts on open-ended reinforcement learning, personal
           {% if post.lang == "zh-Hans" %}阅读全文 &rarr;{% elsif post.lang == "zh-Hant" %}閱讀全文 &rarr;{% else %}Read &rarr;{% endif %}
         </a>
         {% if post.paper_url %}
-        <a class="lang-chip" href="{{ post.paper_url }}" target="_blank" rel="noopener">arXiv</a>
+        <a class="lang-chip" href="{{ post.paper_url }}" target="_blank" rel="noopener">{% if post.paper_url contains 'arxiv.org' %}arXiv{% else %}Paper{% endif %}</a>
         {% endif %}
         {% if post.code_url %}
         <a class="lang-chip" href="{{ post.code_url }}" target="_blank" rel="noopener">Code</a>

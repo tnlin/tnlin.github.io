@@ -45,8 +45,10 @@
       'cat.all': 'All',
       'cat.rl': 'Reinforcement Learning',
       'cat.rm': 'Reward Modeling',
-      'cat.editing': 'Model Editing',
-      'cat.speech': 'Spoken Dialogue',
+      'cat.speech': 'Spoken & Multimodal',
+      'cat.editing': 'Evolution & Editing',
+      'cat.openworld': 'Open-World NLP',
+      'blog.searchPlaceholder': 'Search posts...',
       'pub.title': 'Publications',
       'pub.papers': 'Papers',
       'pub.patents': 'Granted Patents',
@@ -72,8 +74,10 @@
       'cat.all': '全部',
       'cat.rl': '强化学习',
       'cat.rm': '奖励模型',
-      'cat.editing': '模型编辑',
-      'cat.speech': '口语对话',
+      'cat.speech': '语音与多模态',
+      'cat.editing': '演化与编辑',
+      'cat.openworld': '开放世界 NLP',
+      'blog.searchPlaceholder': '搜索文章或会议...',
       'pub.title': '论文与专利',
       'pub.papers': '学术论文',
       'pub.patents': '授权专利',
@@ -99,8 +103,10 @@
       'cat.all': '全部',
       'cat.rl': '強化學習',
       'cat.rm': '獎勵模型',
-      'cat.editing': '模型編輯',
-      'cat.speech': '口語對話',
+      'cat.speech': '語音與多模態',
+      'cat.editing': '演化與編輯',
+      'cat.openworld': '開放世界 NLP',
+      'blog.searchPlaceholder': '搜尋文章或會議...',
       'pub.title': '論文與專利',
       'pub.papers': '學術論文',
       'pub.patents': '授權專利',
@@ -121,15 +127,23 @@
   }
 
   let activeBlogCat = 'all';
+  const blogSearch = document.getElementById('blog-search');
 
   const applyBlogCategoryFilter = () => {
     const cards = document.querySelectorAll('[data-card-cat]');
     if (!cards.length) return;
+    const q = blogSearch ? blogSearch.value.trim().toLowerCase() : '';
     cards.forEach((card) => {
       const catMatch = activeBlogCat === 'all' || card.dataset.cardCat === activeBlogCat;
+      const textMatch = !q || card.textContent.toLowerCase().includes(q);
       card.classList.toggle('cat-hidden', !catMatch);
+      card.classList.toggle('search-hidden', !textMatch);
     });
   };
+
+  if (blogSearch) {
+    blogSearch.addEventListener('input', applyBlogCategoryFilter);
+  }
 
   const blogHrefForLang = (slug, lang) => {
     if (lang === 'zh-Hans') return '/blog/' + slug + '-zh/';
@@ -157,6 +171,9 @@
     const searchInput = document.getElementById('pub-search');
     if (searchInput && dict['pub.searchPlaceholder']) {
       searchInput.setAttribute('placeholder', dict['pub.searchPlaceholder']);
+    }
+    if (blogSearch && dict['blog.searchPlaceholder']) {
+      blogSearch.setAttribute('placeholder', dict['blog.searchPlaceholder']);
     }
 
     document.querySelectorAll('[data-blog-slug]').forEach((a) => {

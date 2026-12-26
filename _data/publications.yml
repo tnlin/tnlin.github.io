@@ -124,6 +124,8 @@ papers:
     paper_url: "https://arxiv.org/abs/2501.04561"
     code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/OpenOmni"
     hf_url: "https://huggingface.co/Tongyi-ConvAI/OpenOmni"
+    blog_url: "/blog/openomni/"
+    blog_slug: "openomni"
     tldr: "Open-source omnimodal LLM achieving zero-shot cross-lingual speech-vision-text alignment with real-time self-aware emotional speech synthesis."
     bibtex: |
       @inproceedings{luo2025openomni,
@@ -144,6 +146,8 @@ papers:
     tags: ["Role-Playing Agent", "Speech-Language", "Character AI"]
     paper_url: "https://arxiv.org/abs/2505.20277"
     hf_url: "https://huggingface.co/datasets/Tongyi-ConvAI/OmniCharacter"
+    blog_url: "/blog/omnicharacter/"
+    blog_slug: "omnicharacter"
     tldr: "Seamless speech-language personality interaction for immersive multimodal role-playing agents."
     bibtex: |
       @inproceedings{zhang2025omnicharacter,
@@ -163,6 +167,8 @@ papers:
     category: "rl-rm"
     tags: ["Preference Optimization", "Instruction Following"]
     paper_url: "https://arxiv.org/abs/2505.22172"
+    blog_url: "/blog/rpo/"
+    blog_slug: "rpo"
     bibtex: |
       @inproceedings{huang2025rpo,
         title={Reverse Preference Optimization for Complex Instruction Following},
@@ -182,6 +188,8 @@ papers:
     tags: ["Multimodal LLM", "Evol-Instruct", "Self-Evolution"]
     paper_url: "https://arxiv.org/abs/2409.05840"
     hf_url: "https://huggingface.co/datasets/Tongyi-ConvAI/MMEvol"
+    blog_url: "/blog/mmevol/"
+    blog_slug: "mmevol"
     bibtex: |
       @inproceedings{luo2025mmevol,
         title={MMEvol: Empowering Multimodal Large Language Models with Evol-Instruct},
@@ -201,6 +209,8 @@ papers:
     tags: ["RLAIF", "LLM Alignment", "Feedback Diversity"]
     paper_url: "https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00746/128938"
     arxiv_url: "https://arxiv.org/abs/2310.06450"
+    blog_url: "/blog/daif/"
+    blog_slug: "daif"
     bibtex: |
       @article{yu2025daif,
         title={Diverse AI Feedback for Large Language Model Alignment},
@@ -237,6 +247,8 @@ papers:
     category: "evolution-nlp"
     tags: ["Mathematical Reasoning", "Chain-of-Thought"]
     paper_url: "https://arxiv.org/abs/2403.02178"
+    blog_url: "/blog/masked-thought/"
+    blog_slug: "masked-thought"
     bibtex: |
       @inproceedings{chen2024masked,
         title={Masked Thought: Simply Masking Partial Reasoning Steps Can Improve Mathematical Reasoning Learning of Language Models},
@@ -255,6 +267,8 @@ papers:
     category: "evolution-nlp"
     tags: ["Tool Use", "Long Context", "Attention"]
     paper_url: "https://arxiv.org/abs/2312.04455"
+    blog_url: "/blog/attention-bucket/"
+    blog_slug: "attention-bucket"
     bibtex: |
       @inproceedings{chen2024fortify,
         title={Fortify the Shortest Stave in Attention: Enhancing Context Awareness of Large Language Models for Effective Tool Use},
@@ -273,6 +287,8 @@ papers:
     category: "evolution-nlp"
     tags: ["Prompting", "Dialogue Understanding"]
     paper_url: "https://arxiv.org/abs/2309.12940"
+    blog_url: "/blog/self-explanation/"
+    blog_slug: "self-explanation"
     bibtex: |
       @inproceedings{gao2024self,
         title={Self-Explanation Prompting Improves Dialogue Understanding in Large Language Models},
@@ -309,6 +325,8 @@ papers:
     category: "speech-duplex"
     tags: ["Spoken Dialogue", "Speech-Text Benchmark", "Audio"]
     paper_url: "https://arxiv.org/abs/2305.13040"
+    blog_url: "/blog/spokenwoz/"
+    blog_slug: "spokenwoz"
     tldr: "Large-scale real-world speech-text benchmark (249 hours, 5.7k dialogues) for spoken task-oriented dialogue systems."
     bibtex: |
       @inproceedings{si2023spokenwoz,
@@ -328,6 +346,8 @@ papers:
     category: "multimodal"
     tags: ["Sentiment Analysis", "Multimodal", "Generative"]
     paper_url: "https://arxiv.org/abs/2309.01339"
+    blog_url: "/blog/unisa/"
+    blog_slug: "unisa"
     bibtex: |
       @inproceedings{li2023unisa,
         title={UniSA: Unified Generative Framework for Sentiment Analysis},
@@ -346,6 +366,8 @@ papers:
     category: "speech-duplex"
     tags: ["Speech-Text Pre-training", "Spoken Dialogue", "Cross-Modal"]
     paper_url: "https://arxiv.org/abs/2305.11579"
+    blog_url: "/blog/spectra/"
+    blog_slug: "spectra"
     tldr: "The first speech-text dialogue pre-training model with explicit temporal cross-modal alignment for spoken dialogue understanding."
     bibtex: |
       @inproceedings{yu2023spectra,
@@ -365,6 +387,8 @@ papers:
     category: "evolution-nlp"
     tags: ["Dialogue Segmentation", "Unsupervised"]
     paper_url: "https://arxiv.org/abs/2305.02747"
+    blog_url: "/blog/dial-start/"
+    blog_slug: "dial-start"
     bibtex: |
       @inproceedings{gao2023dialstart,
         title={Unsupervised Dialogue Topic Segmentation with Topic-aware Utterance Representation},
@@ -382,6 +406,8 @@ papers:
     category: "multimodal"
     tags: ["Empathetic Dialogue", "Emotion Cause"]
     paper_url: "https://arxiv.org/abs/2302.11787"
+    blog_url: "/blog/ectg/"
+    blog_slug: "ectg"
     bibtex: |
       @inproceedings{qian2023ectg,
         title={Empathetic Response Generation via Emotion Cause Transition Graph},
@@ -402,6 +428,8 @@ papers:
     paper_url: "https://aclanthology.org/2022.emnlp-main.534/"
     arxiv_url: "https://arxiv.org/abs/2211.11256"
     code_url: "https://github.com/lemei/unimse"
+    blog_url: "/blog/unimse/"
+    blog_slug: "unimse"
     bibtex: |
       @inproceedings{hu2022unimse,
         title={UniMSE: Towards Unified Multimodal Sentiment Analysis and Emotion Recognition},
@@ -444,6 +472,8 @@ papers:
     tags: ["Open Intent Discovery", "Clustering"]
     paper_url: "https://ojs.aaai.org/index.php/AAAI/article/view/17689/17496"
     code_url: "https://github.com/thuiar/TEXTOIR"
+    blog_url: "/blog/deepaligned/"
+    blog_slug: "deepaligned"
     bibtex: |
       @inproceedings{zhang2021discovering,
         title={Discovering New Intents with Deep Aligned Clustering},
@@ -462,6 +492,8 @@ papers:
     tags: ["Open Intent Classification", "OOD Detection"]
     paper_url: "https://www.aaai.org/AAAI21Papers/AAAI-9723.ZhangH.pdf"
     code_url: "https://github.com/thuiar/TEXTOIR"
+    blog_url: "/blog/adb/"
+    blog_slug: "adb"
     bibtex: |
       @inproceedings{zhang2021deep,
         title={Deep Open Intent Classification with Adaptive Decision Boundary},
@@ -480,6 +512,8 @@ papers:
     tags: ["Open Intent Discovery", "Semi-Supervised Clustering"]
     paper_url: "https://ojs.aaai.org/index.php/AAAI/article/download/6353/6209"
     code_url: "https://github.com/thuiar/CDAC-plus/"
+    blog_url: "/blog/cdac/"
+    blog_slug: "cdac"
     bibtex: |
       @inproceedings{lin2020cdac,
         title={Discovering New Intents via Constrained Deep Adaptive Clustering with Cluster Refinement},
@@ -497,6 +531,10 @@ papers:
     category: "evolution-nlp"
     tags: ["Unknown Intent Detection", "Dialogue Systems"]
     paper_url: "https://www.sciencedirect.com/science/article/abs/pii/S0950705119304034"
+    arxiv_url: "https://arxiv.org/abs/2003.03504"
+    code_url: "https://github.com/tnlin/SMDN"
+    blog_url: "/blog/smdn/"
+    blog_slug: "smdn"
     bibtex: |
       @article{lin2019post,
         title={A Post-processing Method for Detecting Unknown Intent of Dialogue System via Pre-trained Deep Neural Network Classifier},
@@ -517,6 +555,8 @@ papers:
     tags: ["Unknown Intent Detection", "Margin Loss"]
     paper_url: "https://aclanthology.org/P19-1548.pdf"
     code_url: "https://github.com/thuiar/DeepUnkID"
+    blog_url: "/blog/deepunk/"
+    blog_slug: "deepunk"
     bibtex: |
       @inproceedings{lin2019deepunk,
         title={Deep Unknown Intent Detection with Margin Loss},

@@ -794,24 +794,24 @@ img {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 8px;
   margin-bottom: 28px;
 }
 
 .filter-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .filter-btn {
-  padding: 6px 13px;
+  padding: 5px 9px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -829,14 +829,19 @@ img {
 }
 
 .search-input {
-  padding: 7px 12px;
+  padding: 6px 11px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 0.88rem;
-  min-width: 240px;
+  font-size: 0.83rem;
+  min-width: 190px;
+}
+
+.filter-toolbar .search-input {
+  min-width: 168px;
+  width: 178px;
 }
 
 .search-input:focus {
@@ -1691,7 +1696,8 @@ body.lang-zh .post-title {
 [data-site-lang="en"] [data-card-lang]:not([data-card-lang="en"]),
 [data-site-lang="zh-Hans"] [data-card-lang]:not([data-card-lang="zh-Hans"]),
 [data-site-lang="zh-Hant"] [data-card-lang]:not([data-card-lang="zh-Hant"]),
-.blog-card.cat-hidden {
+.blog-card.cat-hidden,
+.blog-card.search-hidden {
   display: none !important;
 }
 

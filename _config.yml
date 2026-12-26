@@ -72,7 +72,7 @@ plugins:
 
 feed:
   path                   : feed.xml
-  posts_limit            : 30
+  posts_limit            : 80
 
 # Include / Exclude (Keep sitemap.xml completely clean of template artifacts)
 include:

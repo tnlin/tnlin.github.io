@@ -2,12 +2,12 @@
 layout: post
 featured: false
 category_key: speech
-category_label: "口語對話"
+category_label: "語音與多模態"
 title: "Duplex Conversation：面向類人互動的全雙工口語對話系統"
 seo_title: "Duplex Conversation（KDD 2022）：面向類人互動的全雙工口語對話系統"
 subtitle: "為什麼傳統語音助手總像「對講機」？將全雙工口語互動拆解為用戶狀態偵測、回饋語選擇與打斷偵測三個多模態子任務，於真實電話客服將線上回應延遲降低 50%。"
 card_summary: "將全雙工口語互動形式化為多模態用戶狀態偵測、回饋語選擇與打斷偵測三項子任務，於工業級電話客服線上 A/B 實驗中將回應延遲降低 50%。"
-date: 2026-12-25 08:00:00 +0800
+date: 2022-08-14 08:50:00 +0800
 permalink: /blog/duplex-conversation-zh-tw/
 redirect_from:
   - /blog/full-duplex-spoken-dialogue-zh-tw/

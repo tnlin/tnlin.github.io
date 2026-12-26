@@ -2,7 +2,7 @@
 layout: post
 featured: false
 category_key: editing
-category_label: "模型編輯"
+category_label: "演化與編輯"
 title: "MuEdit：化解多任務模型編輯中的跨領域知識衝突"
 seo_title: "MuEdit（NeurIPS 2026）：化解多任務模型編輯中的跨領域知識衝突"
 subtitle: "零空間投影在單一領域表現優異，卻在跨事實、安全、推理與多語言的連續編輯中迅速坍塌。MuEdit 透過衝突指數量化幾何干擾、重排編輯順序並壓縮保護矩陣，於五個領域上維持高精度。"

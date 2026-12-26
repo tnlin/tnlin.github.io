@@ -2,12 +2,12 @@
 layout: post
 featured: false
 category_key: speech
-category_label: "Spoken Dialogue"
+category_label: "Spoken & Multimodal"
 title: "Duplex Conversation: Towards Human-Like Turn-Taking in Spoken Dialogue"
 seo_title: "Duplex Conversation (KDD 2022): Human-Like Turn-Taking in Spoken Dialogue Systems"
 subtitle: "Why traditional voice assistants feel like walkie-talkies — and how formulating full-duplex interaction as multimodal User State Detection, Backchannel Selection, and Barge-in Detection cuts production response latency by 50%."
 card_summary: "Formulating full-duplex spoken dialogue as multimodal User State Detection, Backchannel Selection, and Barge-in Detection — cutting production response latency by 50% in real phone calls."
-date: 2026-12-25 08:10:00 +0800
+date: 2022-08-14 09:00:00 +0800
 permalink: /blog/duplex-conversation/
 redirect_from:
   - /blog/full-duplex-spoken-dialogue/
