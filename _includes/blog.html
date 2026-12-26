@@ -15,9 +15,12 @@
 {% include filter-status.html %}
 <div class="blog-grid blog-grid--three archive-grid">
   {% assign posts = site.posts | where: 'lang', lang %}
-  {% for post in posts %}
-  {% assign slug = post.publication %}
-  {% assign work = site.data.publications.papers | where: 'blog_slug', slug | first %}
+  {% comment %}Use Publications order so a new write-up of an older paper stays with its year.{% endcomment %}
+  {% for work in site.data.publications.papers %}
+  {% unless work.blog_slug %}{% continue %}{% endunless %}
+  {% assign slug = work.blog_slug %}
+  {% assign post = posts | where: 'publication', slug | first %}
+  {% unless post %}{% continue %}{% endunless %}
   <article class="blog-card" data-card-cat="{{ post.category_key }}" data-search="{{ slug }} {{ post.keywords | join: ' ' | escape }} {{ post.tags | join: ' ' | escape }} {{ work.title | escape }} {{ work.authors | strip_html | escape }} {{ post.card_summary | escape }}">
     <a class="blog-card-cover" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
       <img src="{{ post.cover | relative_url }}" width="1344" height="756" alt="{{ post.cover_alt | default: post.title | escape }}" {% if forloop.index > 3 %}loading="lazy" {% endif %}decoding="async">

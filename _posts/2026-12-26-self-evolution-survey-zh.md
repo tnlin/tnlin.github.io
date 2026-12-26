@@ -2,12 +2,12 @@
 layout: post
 featured: false
 category_key: editing
-category_label: "大模型自我演化"
-title: "大模型自进化，怎样证明它真的学会了？"
+category_label: "演化与编辑"
+title: "大语言模型自进化综述"
 seo_title: "大语言模型自进化综述 · 模型怎样从经验中学习"
-subtitle: "学生说「我只想要个提示」，AI 家教改口了。用四个步骤追踪这次经验，看看它能否影响明天的回答。"
-card_summary: "学生说「我只想要个提示」，AI 家教改口了。用四个步骤追踪这次经验，看看它能否影响明天的回答。"
-last_modified_at: 2026-12-26 11:29:03 +0800
+subtitle: "模型收到反馈后改对了一道题。换一道新题，怎么检验它能不能用上这次经验？"
+card_summary: "模型收到反馈后改对了一道题。换一道新题，怎么检验它能不能用上这次经验？"
+last_modified_at: 2026-12-26 11:41:34 +0800
 date: 2026-12-26 08:55:00 +0800
 permalink: /blog/self-evolution-survey-zh/
 lang: zh-Hans

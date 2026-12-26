@@ -2,12 +2,12 @@
 layout: post
 featured: false
 category_key: editing
-category_label: "LLM Self-Evolution"
-title: "LLM self-evolution: What survives the next conversation?"
+category_label: "Evolution & Editing"
+title: "A Survey of LLM Self-Evolution"
 seo_title: "LLM Self-Evolution Survey · How models learn from experience"
-subtitle: "An AI tutor learns to offer a hint. What survives when the chat ends, the student changes and the next lesson begins?"
-card_summary: "An AI tutor learns to offer a hint. What survives when the chat ends, the student changes and the next lesson begins?"
-last_modified_at: 2026-12-26 11:29:03 +0800
+subtitle: "A model can correct an answer after feedback. How do we test whether it has learned something it can use on a new task?"
+card_summary: "A model can correct an answer after feedback. How do we test whether it has learned something it can use on a new task?"
+last_modified_at: 2026-12-26 11:41:34 +0800
 date: 2026-12-26 09:00:00 +0800
 permalink: /blog/self-evolution-survey/
 lang: en

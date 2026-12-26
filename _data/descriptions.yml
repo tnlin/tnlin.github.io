@@ -3,9 +3,9 @@ dpo-survey:
   zh-Hans: 两个用户的选择刚好相反。用一个 3 比 1 的例子，算清参考模型在直接偏好优化中起了什么作用。
   zh-Hant: 兩位使用者的選擇剛好相反。用一個 3 比 1 的例子，算清參考模型在直接偏好最佳化中扮演的角色。
 self-evolution-survey:
-  en: An AI tutor learns to offer a hint. What survives when the chat ends, the student changes and the next lesson begins?
-  zh-Hans: 学生说「我只想要个提示」，AI 家教改口了。用四个步骤追踪这次经验，看看它能否影响明天的回答。
-  zh-Hant: 學生說「我只想要個提示」，AI 家教改口了。用四個步驟追蹤這次經驗，看看它能否影響明天的回答。
+  en: A model can correct an answer after feedback. How do we test whether it has learned something it can use on a new task?
+  zh-Hans: 模型收到反馈后改对了一道题。换一道新题，怎么检验它能不能用上这次经验？
+  zh-Hant: 模型收到回饋後答對了原本做錯的題目。換一道新題，怎麼驗證它能不能用上這次經驗？
 harnessrl:
   en: One science question, two checkpoints, two different grading guides. What happens when the training rules change along with the model?
   zh-Hans: 同一道科学题，训练到一半，评分标准变了。怎么判断模型学会了什么，又该让它接着练什么？
