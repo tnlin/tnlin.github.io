@@ -1,7 +1,6 @@
 ---
 layout: post
 featured: false
-featured_reading: true
 category_key: editing
 category_label: "語言模型自我演化"
 title: "大型語言模型自我演化綜述"

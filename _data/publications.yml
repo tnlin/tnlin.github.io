@@ -245,6 +245,29 @@ papers:
         url={https://aclanthology.org/2025.tacl-1.19/}
       }
 
+  - id: dpo-survey-2025
+    year: 2025
+    title: "A Survey of Direct Preference Optimization"
+    authors: "Shunyu Liu, Wenkai Fang, Zetian Hu, Junjie Zhang, Yang Zhou, Kongcheng Zhang, Rongcheng Tu, <strong>Ting-En Lin</strong>, Fei Huang, Mingli Song, Yongbin Li, Dacheng Tao"
+    venue: "arXiv 2025"
+    category: "rl-rm"
+    tags: ["Direct Preference Optimization", "DPO", "RLHF", "Survey", "Preference Learning"]
+    paper_url: "https://arxiv.org/abs/2503.11701"
+    blog_url: "/blog/dpo-survey/"
+    blog_slug: "dpo-survey"
+    project_url: "https://github.com/liushunyu/awesome-direct-preference-optimization"
+    doi: "10.48550/arXiv.2503.11701"
+    tldr: "We compare DPO variants on shared benchmarks and trace their differences to the data, learning framework, constraints, and model properties."
+    bibtex: |
+      @article{liu2025survey,
+        title={A Survey of Direct Preference Optimization},
+        author={Liu, Shunyu and Fang, Wenkai and Hu, Zetian and Zhang, Junjie and Zhou, Yang and Zhang, Kongcheng and Tu, Rongcheng and Lin, Ting-En and Huang, Fei and Song, Mingli and Li, Yongbin and Tao, Dacheng},
+        journal={arXiv preprint arXiv:2503.11701},
+        year={2025},
+        doi={10.48550/arXiv.2503.11701},
+        url={https://arxiv.org/abs/2503.11701}
+      }
+
   - id: self-evolution-survey-2024
     year: 2024
     title: "A Survey on Self-Evolution of Large Language Models"

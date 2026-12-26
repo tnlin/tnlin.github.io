@@ -46,7 +46,8 @@ social_links:
   - "https://www.linkedin.com/in/tnlin"
   - "https://openalex.org/authors/A5069007219"
   - "https://www.alphaxiv.org/@ting-en-lin"
-  - "https://huggingface.co/Tongyi-ConvAI"
+  - "https://huggingface.co/tnlin"
+  - "https://aclanthology.org/people/ting-en-lin/"
 
 # Build & Markdown
 markdown                 : kramdown
@@ -74,7 +75,7 @@ plugins:
 
 feed:
   path                   : feed.xml
-  posts_limit            : 80
+  posts_limit            : 100
 
 # Include / Exclude (Keep sitemap.xml completely clean of template artifacts)
 include:

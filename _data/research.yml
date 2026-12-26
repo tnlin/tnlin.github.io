@@ -43,6 +43,7 @@ topics:
       - {slug: p-genrm, name: P-GenRM, venue: "ICLR’26 Oral"}
       - {slug: aam, name: AAM, venue: "ACL’26 Oral"}
       - {slug: rpo, name: RPO, venue: "ACL’25 Findings"}
+      - {slug: dpo-survey, name: DPO Survey, venue: "arXiv’25"}
 
   - category: speech
     en:

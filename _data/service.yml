@@ -1,0 +1,26 @@
+# Selected reviewing service. Years refer to the venue edition or ARR cycle.
+- label:
+    en: Program committees
+    zh-Hans: 程序委员会
+    zh-Hant: 議程委員會
+  venues: ["AAAI 2023–2027", "WSDM 2023–2025"]
+- label:
+    en: Conference reviewing
+    zh-Hans: 会议审稿
+    zh-Hant: 研討會審稿
+  venues: ["ICLR 2026–2027", "NeurIPS 2026", "COLM 2024–2025", "ICASSP 2024–2025"]
+- label:
+    en: NLP reviewing
+    zh-Hans: 自然语言处理审稿
+    zh-Hant: 自然語言處理審稿
+  venues: ["ACL Rolling Review 2021–2026", "ACL 2023", "EMNLP 2021–2023"]
+- label:
+    en: Industry track reviewing
+    zh-Hans: 工业界赛道审稿
+    zh-Hant: 產業論文審稿
+  venues: ["EMNLP 2023–2026", "NAACL 2025", "EACL 2026"]
+- label:
+    en: Journal reviewing
+    zh-Hans: 期刊审稿
+    zh-Hant: 期刊審稿
+  venues: ["IEEE TPAMI", "IEEE TKDE", "Pattern Recognition", "Neural Networks"]

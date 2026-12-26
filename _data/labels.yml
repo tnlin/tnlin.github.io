@@ -17,7 +17,7 @@ en:
   archive: Research Blog
   all: All
   rl: Reinforcement Learning
-  rm: Reward Modeling
+  rm: Preference Learning
   speech: Speech & Vision
   editing: Evolution & Editing
   openworld: Open-World NLP
@@ -70,7 +70,7 @@ zh-Hans:
   archive: 研究博客
   all: 全部
   rl: 强化学习
-  rm: 奖励模型
+  rm: 偏好学习
   speech: 语音与视觉
   editing: 演化与编辑
   openworld: 开放世界 NLP
@@ -123,7 +123,7 @@ zh-Hant:
   archive: 研究部落格
   all: 全部
   rl: 強化學習
-  rm: 獎勵模型
+  rm: 偏好學習
   speech: 語音與視覺
   editing: 演化與編輯
   openworld: 開放世界 NLP

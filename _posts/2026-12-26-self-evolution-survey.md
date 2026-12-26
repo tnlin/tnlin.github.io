@@ -1,7 +1,6 @@
 ---
 layout: post
 featured: false
-featured_reading: true
 category_key: editing
 category_label: "LLM Self-Evolution"
 title: "A Survey on Self-Evolution of Large Language Models"

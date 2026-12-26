@@ -71,17 +71,11 @@ timeline:
   - date: Apr 2024
     date_zh: 2024年4月
     links:
-      survey:
-        name: A Survey on Self-Evolution of Large Language Models
-        zh-Hans: 大语言模型自我演化综述
-        zh-Hant: 大型語言模型自我演化綜述
-        slug: self-evolution-survey
-        url: https://arxiv.org/abs/2404.14387
       attention: {name: Attention Buckets, slug: attention-bucket}
       masked: {name: Masked Thought, slug: masked-thought}
-    en: We released {survey}. <strong>ACL 2024</strong> accepted {attention} and {masked}.
-    zh-Hans: 我们发布了{survey}。{attention} 和 {masked} 获 <strong>ACL 2024</strong> 录用。
-    zh-Hant: 我們發表了{survey}。{attention} 和 {masked} 入選 <strong>ACL 2024</strong>。
+    en: <strong>ACL 2024</strong> accepted {attention} and {masked}.
+    zh-Hans: "{attention} 和 {masked} 获 <strong>ACL 2024</strong> 录用。"
+    zh-Hant: "{attention} 和 {masked} 入選 <strong>ACL 2024</strong>。"
 
   - date: "2023"
     links:
@@ -121,17 +115,3 @@ awards:
   - en: <strong>Outstanding Contribution Award (top 1%)</strong>, National Chiao Tung University, 2016
     zh-Hans: 国立交通大学<strong>杰出贡献奖（前 1%）</strong>，2016 年
     zh-Hant: 國立交通大學<strong>傑出貢獻獎（前 1%）</strong>，2016 年
-
-service:
-  - en: <strong>NLP</strong> · Area reviewing and peer review for ACL, EMNLP, NAACL, and ARR since 2021
-    zh-Hans: <strong>自然语言处理</strong> · 2021 年起参与 ACL、EMNLP、NAACL 和 ARR 的领域评审与论文审稿
-    zh-Hant: <strong>自然語言處理</strong> · 自 2021 年起參與 ACL、EMNLP、NAACL 及 ARR 的領域評審與論文審查
-  - en: <strong>AI and machine learning</strong> · Reviewer for NeurIPS, ICLR, ICML, AAAI, and COLM since 2021
-    zh-Hans: <strong>人工智能与机器学习</strong> · 2021 年起为 NeurIPS、ICLR、ICML、AAAI 和 COLM 审稿
-    zh-Hant: <strong>人工智慧與機器學習</strong> · 自 2021 年起為 NeurIPS、ICLR、ICML、AAAI 及 COLM 審稿
-  - en: <strong>Data mining</strong> · Reviewer for KDD and WSDM since 2022
-    zh-Hans: <strong>数据挖掘</strong> · 2022 年起为 KDD 和 WSDM 审稿
-    zh-Hant: <strong>資料探勘</strong> · 自 2022 年起為 KDD 及 WSDM 審稿
-  - en: <strong>Other reviewing</strong> · TKDE, TMM, Neural Networks, ICASSP, and IJCAI
-    zh-Hans: <strong>其他期刊与会议审稿</strong> · TKDE、TMM、Neural Networks、ICASSP 和 IJCAI
-    zh-Hant: <strong>其他期刊與研討會審稿</strong> · TKDE、TMM、Neural Networks、ICASSP 及 IJCAI

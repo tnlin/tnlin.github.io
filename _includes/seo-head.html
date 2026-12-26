@@ -13,7 +13,14 @@
   {% assign full_title = site.title %}
 {% endif %}
 
-{% assign meta_desc = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 240 %}
+{% assign meta_desc = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines %}
+{% if page.layout == 'post' %}
+  {% assign work = site.data.publications.papers | where: 'blog_slug', page.publication | first %}
+  {% if lang == 'en' and meta_desc.size > 240 and work.tldr %}
+    {% assign meta_desc = work.tldr | strip_html | strip_newlines %}
+  {% endif %}
+{% endif %}
+{% assign meta_desc = meta_desc | truncate: 240 %}
 {% assign canonical_url = page.url | replace: "index.html", "" | prepend: site.url %}
 {% assign og_img = page.og_image | default: page.cover | default: site.og_image %}
 {% unless og_img contains "://" %}
@@ -30,7 +37,11 @@
 <meta name="keywords" content="Ting-En Lin, 林廷恩, Recursive Self-Improvement, Large Language Models, LLMs, Collective Alignment, Multimodal Dialogue, Qwen-Character, Alibaba Group, HarnessRL, P-GenRM, Act-Adaptive Margin, Duplex Conversation, Generative Reward Model, Rubric RL, Full-Duplex Spoken Dialogue, Personalized Alignment">
 {% endif %}
 <meta name="author" content="Ting-En Lin (林廷恩)">
+{% if page.url == '/404.html' %}
+<meta name="robots" content="noindex, follow">
+{% else %}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+{% endif %}
 <link rel="canonical" href="{{ canonical_url }}">
 
 {% if page.hreflangs %}
@@ -48,7 +59,7 @@
 
 <!-- Open Graph -->
 <meta property="og:site_name" content="{{ site.title }} ({{ site.chinese_name }})">
-<meta property="og:title" content="{{ page_title | default: site.title | escape }}">
+<meta property="og:title" content="{{ full_title | escape }}">
 <meta property="og:description" content="{{ meta_desc | escape }}">
 <meta property="og:url" content="{{ canonical_url }}">
 <meta property="og:image" content="{{ og_img }}">
@@ -66,7 +77,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@{{ site.twitter.username }}">
 <meta name="twitter:creator" content="@{{ site.twitter.username }}">
-<meta name="twitter:title" content="{{ page_title | default: site.title | escape }}">
+<meta name="twitter:title" content="{{ full_title | escape }}">
 <meta name="twitter:description" content="{{ meta_desc | escape }}">
 <meta name="twitter:image" content="{{ og_img }}">
 
@@ -83,7 +94,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 {% endif %}
 
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261226">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261226b">
 
 {% if page.math %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
@@ -92,7 +103,6 @@
   onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\[', right: '\\]', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
 {% endif %}
 
-{% if page.layout == 'post' %}{% assign work = site.data.publications.papers | where: 'blog_slug', page.publication | first %}{% endif %}
 <!-- Author, article and original publication are distinct entities. -->
 <script type="application/ld+json">
 {
@@ -142,6 +152,8 @@
     {% if page.section == 'home' %},
     {
       "@type": "ProfilePage",
+      "name": {{ full_title | jsonify }},
+      "description": {{ meta_desc | jsonify }},
       "url": {{ canonical_url | jsonify }},
       "inLanguage": {{ html_lang | jsonify }},
       "mainEntity": { "@id": "https://tnlin.github.io/#person" }

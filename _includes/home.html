@@ -69,7 +69,7 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </summary>
         <div class="more-menu" role="menu">
-          <a href="{{ site.author.huggingface }}" target="_blank" rel="noopener">Hugging Face <span>&nearr;</span></a>
+          <a href="{{ site.author.huggingface }}" target="_blank" rel="noopener">Hugging Face · Tongyi <span>&nearr;</span></a>
           <a href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID <span>&nearr;</span></a>
           <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener">LinkedIn <span>&nearr;</span></a>
           <a href="{{ site.author.alphaxiv }}" target="_blank" rel="noopener">alphaXiv <span>&nearr;</span></a>
@@ -120,18 +120,6 @@
       {% endif %}
     {% endfor %}
   </div>
-
-  {% assign readings = site.posts | where: 'featured_reading', true | where: 'lang', lang %}
-  {% for post in readings %}
-  <a class="featured-reading" href="{{ post.url | relative_url }}">
-    <img src="{{ post.cover | relative_url }}" alt="">
-    <span>
-      <span class="pillar-num">{{ post.category_label }} · {{ post.venue }}</span>
-      <span class="reading-title">{{ post.title }}</span>
-    </span>
-    <span class="reading-arrow" aria-hidden="true">&rarr;</span>
-  </a>
-  {% endfor %}
 </section>
 
 <section class="section-block" aria-labelledby="pillars-heading">
@@ -140,7 +128,7 @@
     <a class="section-more" href="{{ ui.prefix | append: '/publications/' | relative_url }}">{{ ui.allPubs }}</a>
   </div>
 
-    <div class="pillars-grid">
+  <div class="pillars-grid">
     {% for topic in site.data.research.topics %}
     {% assign copy = topic[edition.lang] %}
     <div class="pillar-card" id="{{ topic.category }}">
@@ -201,14 +189,15 @@
         {% endfor %}
       </ul>
     </div>
-    <div>
-      <h2 class="section-title" style="margin-bottom: 16px;">{{ ui.service }}</h2>
-      <ul class="compact-list">
-        {% for item in site.data.news.service %}
-        <li>{{ item[lang] }}</li>
+    <section id="academic-service" aria-labelledby="service-heading">
+      <h2 id="service-heading" class="section-title">{{ ui.service }}</h2>
+      <dl class="service-list">
+        {% for group in site.data.service %}
+        <dt>{{ group.label[lang] }}</dt>
+        <dd>{% for venue in group.venues %}<span>{{ venue }}</span>{% unless forloop.last %} · {% endunless %}{% endfor %}</dd>
         {% endfor %}
-      </ul>
-    </div>
+      </dl>
+    </section>
   </div>
 
   {% if site.show_hiring %}

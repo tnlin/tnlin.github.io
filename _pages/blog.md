@@ -1,5 +1,6 @@
 ---
 layout: page
+last_modified_at: 2026-12-26
 section: blog
 permalink: /blog/
 lang: en

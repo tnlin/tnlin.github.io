@@ -1,3 +1,7 @@
+dpo-survey:
+  en: "Two users see the same two answers and make opposite choices. What does direct preference optimization (DPO) learn from a tie?"
+  zh-Hans: "同样的两个回答，两位用户各选一个。面对平票，直接偏好优化（DPO）会学到什么？"
+  zh-Hant: "同樣的兩個回答，兩位使用者各選一個。遇到平手，直接偏好最佳化（DPO）會學到什麼？"
 self-evolution-survey:
   en: "An AI tutor learns to give a better hint. What will it do tomorrow with a different student and a new problem?"
   zh-Hans: "学生说「我只想要个提示」，AI 家教改口了。明天换个学生、换道题，它还会直接报答案吗？"
