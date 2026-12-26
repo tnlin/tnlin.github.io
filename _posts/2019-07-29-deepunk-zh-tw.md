@@ -1,14 +1,10 @@
 ---
 layout: post
 featured: false
-category_key: open-world
-category_label: "開放世界 NLP"
-title: "聽起來很熟悉，卻是新需求？DeepUnk 如何偵測未知意圖"
-seo_title: "聽起來很熟悉，卻是新需求？DeepUnk 如何偵測未知意圖"
-subtitle: "每天都在播音樂的助理，第一次聽到「把這首歌加進歌單」會怎麼做？"
-card_summary: "每天都在播音樂的助理，第一次聽到「把這首歌加進歌單」會怎麼做？"
+title: "DeepUnk 如何從熟悉的詞裡辨認陌生的請求？"
+seo_title: "DeepUnk 如何從熟悉的詞裡辨認陌生的請求？"
 date: 2019-07-29 08:50:00 +0800
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 permalink: /blog/deepunk-zh-tw/
 lang: zh-Hant
 lang_label: "繁體中文"
@@ -48,13 +44,13 @@ faqs:
 related_links:
   - title: "SMDN"
     url: "/blog/smdn-zh-tw/"
-    note: "給訓練好的分類器加一道偵測。"
+    note: "分類器訓練完成後，如何用信心分數和隱藏向量辨識陌生請求。"
   - title: "ADB"
     url: "/blog/adb-zh-tw/"
-    note: "讓每種意圖自己決定需要多大空間。"
+    note: "如何為不同意圖找出合適的半徑，辨識落在範圍之外的請求。"
   - title: "CDAC+"
     url: "/blog/cdac-zh-tw/"
-    note: "從助理接不住的請求裡找出反覆出現的需求。"
+    note: "少量標註如何幫助模型從陌生請求裡發現新類別。"
 ---
 
 「回家路上播這首歌吧。」音樂助理照做了。換幾個字試試。
@@ -63,9 +59,9 @@ related_links:
 
 假設這款助理會播歌，還不會編輯歌單。兩句話裡都有「回家」和「這首歌」。但如果第二次也直接響起音樂，使用者多半會伸手去按下暫停。
 
-讓分類器從有限的操作裡選一個，它很可能把票都投給「播放」。**如果訓練時從沒見過「加入歌單」，怎麼讓模型給這個陌生操作留點餘地？**
+分類器只能從已有的操作裡選一個。就算沒有一項合適，分給它們的機率加起來也得是 100%，「播放」很可能拿到高分。**訓練時從沒見過「加入歌單」，怎麼讓模型認出這個陌生操作？**
 
-DeepUnk 換個角度想。既然猜不到使用者下次還會提出什麼要求，能不能先摸清楚大家平常怎麼點歌？如果幾十種點歌的說法都聚在一起，偏偏「加入歌單」跟它們有一段距離，助理就有理由先別急著播歌。
+DeepUnk 先從熟悉的請求著手。如果幾十種點歌的說法都聚在一起，偏偏「加入歌單」跟它們有一段距離，助理就有理由先別急著播歌。
 
 ## 既然答對了，為什麼還要扣分？
 
@@ -73,22 +69,22 @@ DeepUnk 換個角度想。既然猜不到使用者下次還會提出什麼要求
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/deepunk/architecture.png' | relative_url }}" alt="雙向 LSTM 對音樂請求編碼，偵測器再比較附近的樣本。">
-  <figcaption><strong>圖 1</strong> · 訓練階段只接觸已知請求。測試時，偵測器拿到整句話的向量，還能看到分類結果背後的位置關係。</figcaption>
+  <figcaption><strong>圖 1</strong> · 訓練時，模型只接觸已知意圖。測試時，偵測器用句子向量找到新請求在訓練樣本中的相對位置。</figcaption>
 </figure>
 
-舉個計分的例子。正確操作的餘弦相似度是 0.80，第二名是 0.70，已經選對了。訓練時，我們故意給正確答案扣 **0.35** 分。只剩 0.45，它就輸給第二名了。模型還得繼續學，讓句子的方向更接近正確的那一類。
+我們用餘弦相似度比較句子向量和各個操作向量的方向。假設正確操作得了 0.80，第二名是 0.70，本來已經選對了。訓練時，我們故意給正確答案扣 **0.35** 分。只剩 0.45，它就輸給第二名了。想再贏回來，模型就得讓句子向量更接近正確操作的方向，或是離競爭對手更遠。
 
 這就是大間隔餘弦損失（LMCL）。比較之前先把向量長度統一，模型沒法靠把向量拉長來彌補差距。
 
-## 看看鄰居平時靠得有多近
+## 離得近，也可能是離群點
 
-新請求進來後，局部離群因子（LOF）會做兩次比較。先看「加入歌單」離附近的播放請求有多遠，再看這些播放請求彼此隔多遠。
+新請求進來後，局部離群因子（LOF）會比較新請求周圍的樣本密度，以及每個近鄰周圍的樣本密度。
 
 「加入歌單」看起來和最近的播放請求滿像的，可是那群播放請求彼此之間還要近得多。這個落差越大，助理就越有理由先別急著播歌。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/deepunk/tsne.png' | relative_url }}" alt="SNIPS 的句子分布，左側用普通分類損失，右側加入餘弦間隔。">
-  <figcaption><strong>圖 2</strong> · 留意彩色點之間的灰點，右圖裡更容易看到空隙。實際偵測在原始向量空間裡完成，二維投影只用來輔助觀察。</figcaption>
+  <figcaption><strong>圖 2</strong> · 右圖加入餘弦間隔後，同一意圖的請求聚得更緊，各組之間也有了更明顯的空隙。實際偵測在原始向量空間裡完成，二維投影只用來輔助觀察。</figcaption>
 </figure>
 
 ## 如果大家問的都是航班呢？
@@ -97,7 +93,7 @@ DeepUnk 換個角度想。既然猜不到使用者下次還會提出什麼要求
 
 <div class="distill-widget" data-widget>
 <div class="widget-header">
-<div class="widget-title">已知意圖比例變化時，未知意圖的 F1 如何變化？</div>
+<div class="widget-title">已知意圖比例與未知意圖 F1</div>
 <div class="widget-controls">
 <button type="button" class="w-btn active" data-w-tab="snips">SNIPS</button>
 <button type="button" class="w-btn" data-w-tab="atis">ATIS</button>
@@ -109,7 +105,7 @@ DeepUnk 換個角度想。既然猜不到使用者下次還會提出什麼要求
 <tr><th scope="row">LOF + Softmax</th><td>76.0</td><td>69.4</td><td>65.8</td></tr>
 <tr class="highlight-row"><th scope="row">LOF + LMCL</th><td>79.2</td><td>84.1</td><td>78.8</td></tr>
 </tbody></table></div>
-<p>最後兩行用的是同一種偵測器。看中間一列，改用大間隔損失後，F1 高了 14.7 分。</p>
+<p>已知意圖占一半時，保持 LOF 偵測器不變，改用大間隔損失讓 F1 從 69.4 提高到 84.1。</p>
 </div>
 <div class="w-panel" data-w-panel="atis">
 <div class="table-wrap"><table aria-label="ATIS"><thead><tr><th scope="col">偵測方法</th><th scope="col">25%</th><th scope="col">50%</th><th scope="col">75%</th></tr></thead><tbody>
@@ -117,10 +113,10 @@ DeepUnk 換個角度想。既然猜不到使用者下次還會提出什麼要求
 <tr><th scope="row">LOF + Softmax</th><td>67.3</td><td>61.8</td><td>38.9</td></tr>
 <tr class="highlight-row"><th scope="row">LOF + LMCL</th><td>69.6</td><td>63.4</td><td>39.6</td></tr>
 </tbody></table></div>
-<p>已知意圖佔 75% 時，兩種 LOF 方法都不到 40 分。旅客問的是同一趟航班，只是想知道的資訊不同，區分起來就難多了。</p>
+<p>已知意圖占 75% 時，兩種 LOF 方法都不到 40 分，加入間隔只多了 0.7 分。</p>
 </div>
 </div>
 
-已知意圖佔一半時，加入間隔給 SNIPS 帶來 **14.7 分**的提升，在 ATIS 上只多了 **1.6 分**。一個可能的原因是，「今晚有哪些航班」和「今晚那趟航班的編號是多少」用詞太接近了。如果句子向量沒能保留這個差別，後面查密度也很難補救。
+已知意圖占一半時，加入間隔給 SNIPS 帶來 **14.7 分**的提升，在 ATIS 上只多了 **1.6 分**。一個可能的原因是，「今晚有哪些航班」和「今晚那趟航班的編號是多少」用詞太接近了。如果句子向量沒能保留這個差別，後面查密度也很難補救。
 
 測試音樂助理時，我會先把「編輯歌單」這個功能藏起來，再試「播放通勤歌單」和「把這首歌加進通勤歌單」。前一句該照做，後一句該停一下。**想知道助理能不能認出陌生的要求，最值得試的往往是聽起來特別熟悉的句子。**

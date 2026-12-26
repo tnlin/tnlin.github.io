@@ -1,0 +1,67 @@
+# Blog filters describe the articles. The homepage research areas link to these
+# filters but can have different names and a different selection of papers.
+- category: self-improvement
+  aliases: recursive-self-improvement
+  en:
+    title: Self-Improvement
+    blog: An LLM can learn to pass a test. Can it spot what the test misses and design a better one?
+  zh-Hans:
+    title: 自我改进
+    blog: 大模型学会了答题，能不能也看出这张试卷漏考了什么，再自己出一套更好的题？
+  zh-Hant:
+    title: 自我改進
+    blog: 大型語言模型學會了答題，能不能也看出這份考卷漏考了什麼，再自己出一份更好的題目？
+- category: alignment
+  aliases: collective-alignment rm rl
+  en:
+    title: RL & Alignment
+    blog: A split vote can hide two perfectly clear preferences. What should a reward model learn when people disagree?
+  zh-Hans:
+    title: 强化学习与对齐
+    blog: 两个回答各得一半选票，可能是因为两群人各有明确的偏好。奖励模型该怎样利用这种分歧？
+  zh-Hant:
+    title: 強化學習與對齊
+    blog: 兩個回答各得一半選票，可能是因為兩群人各有明確的偏好。獎勵模型該怎麼利用這種分歧？
+- category: reasoning-tools
+  en:
+    title: Reasoning & Tools
+    blog: A model makes a mistake on the last line of a calculation. How far back should it go to try again?
+  zh-Hans:
+    title: 推理与工具
+    blog: 模型在最后一行算错了。重算这一行就够了吗，还是该从头换一种解法？
+  zh-Hant:
+    title: 推理與工具
+    blog: 模型在最後一行算錯了。重算這一行就夠了嗎，還是該從頭換一種解法？
+- category: model-editing
+  aliases: editing
+  en:
+    title: Model Editing
+    blog: Updating one fact in a language model can undo an earlier correction. Does the order of the edits matter?
+  zh-Hans:
+    title: 模型编辑
+    blog: 模型刚记住博物馆的新地址，更新了几条别的知识，又报出了旧地址。调整编辑顺序能避免这种干扰吗？
+  zh-Hant:
+    title: 模型編輯
+    blog: 模型才剛記住博物館的新地址，更新幾筆其他資料後，又報出舊地址。調整編輯順序能避免這種干擾嗎？
+- category: speech-vision
+  aliases: multimodal-dialogue speech
+  en:
+    title: Speech & Vision
+    blog: You ask a question aloud and the answer is on a screen. How does a model connect what it hears to what it sees?
+  zh-Hans:
+    title: 语音与视觉
+    blog: 你开口提问，答案在眼前的屏幕上。模型怎么把听到的问题和看到的画面对起来？
+  zh-Hant:
+    title: 語音與視覺
+    blog: 你開口提問，答案就在眼前的螢幕上。模型怎麼把聽到的問題和看到的畫面連起來？
+- category: dialogue-intent
+  aliases: open-world
+  en:
+    title: Dialogue & Intent
+    blog: People change their minds, switch topics and ask for things a system has never seen. A useful assistant has to tell those situations apart.
+  zh-Hans:
+    title: 对话与意图
+    blog: 一句话可能是在改口，也可能是换了话题，甚至提出了系统从没见过的需求。对话系统得先分清这几种情况。
+  zh-Hant:
+    title: 對話與意圖
+    blog: 同一句話，可能是改口、換了話題，或是提出系統沒見過的需求。對話系統得先分清這幾種情況。

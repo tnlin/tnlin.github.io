@@ -836,7 +836,7 @@ img {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 14px;
   margin-bottom: 28px;
 }
 
@@ -2002,7 +2002,11 @@ a.badge-category { text-decoration: none; }
 .pub-item:target { border-color: var(--accent); }
 #empty-search { margin: 48px 0; text-align: center; }
 #pub-search { flex: 1 1 255px; max-width: 325px; }
-.filter-toolbar { gap: 14px; }
+@media (max-width: 980px) {
+  .filter-toolbar .search-input { flex: 1 1 100%; max-width: none; }
+  .filter-btn { min-height: 36px; }
+  .filter-tabs { gap: 6px; }
+}
 button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;

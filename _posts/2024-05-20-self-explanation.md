@@ -1,14 +1,10 @@
 ---
 layout: post
 featured: false
-category_key: editing
-category_label: "Evolution & Editing"
-title: "How self-explanation helps a language model follow a change of plans"
-seo_title: "How self-explanation helps a language model follow a change of plans"
-subtitle: "The traveler says 13:15, then 13:45. Both are departure times. Why does one end up in the arrival field?"
-card_summary: "The traveler says 13:15, then 13:45. Both are departure times. Why does one end up in the arrival field?"
+title: "Following a change of plans with self-explanation"
+seo_title: "Following a change of plans with self-explanation"
 date: 2024-05-20 09:00:00 +0800
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 permalink: /blog/self-explanation/
 lang: en
 lang_label: "English"
@@ -43,15 +39,15 @@ hreflangs:
 faqs:
   - q: "What counts as a correct dialogue state?"
     a: "Joint goal accuracy gives credit only if all required values match for that turn. A correct destination and day cannot compensate for assigning the time to the wrong field."
-  - q: "Did we need to write examples of good explanations?"
-    a: "The zero-shot setup gives the task and the instruction without demonstrations. Producing a turn-by-turn interpretation still takes extra output tokens. Measure latency and cost alongside task accuracy."
+  - q: "Does the prompt need examples of good explanations?"
+    a: "In the zero-shot setup we provided only the task and the instruction. Explaining each turn still uses extra output tokens, which can add to both cost and response time."
 related_links:
   - title: "Dial-START"
     url: "/blog/dial-start/"
-    note: "Tell when a conversation moves to a different task."
+    note: "How to spot a change of topic in a conversation."
   - title: "SpokenWOZ"
     url: "/blog/spokenwoz/"
-    note: "See what changes when a booking happens over the phone."
+    note: "What makes tracking a booking over the phone difficult."
 ---
 
 A traveler wants a train out of Cambridge after 13:15. The agent describes the timetable. The traveler then asks for a Thursday train to Birmingham New Street, leaving after **13:45**.
@@ -65,21 +61,21 @@ Just one. The second request replaces the first. In an example from [our LREC-CO
   <figcaption><strong>Figure 1</strong> · In the upper answer, 13:45 appears under arrival. In the lower one, it replaces 13:15 under departure. The traveler never requested an arrival time.</figcaption>
 </figure>
 
-The mistake is easy to miss if you check only whether the model found the right facts. **It found both times. It missed the relationship between them.** That suggested a different way to ask the question.
+A check for invented numbers would miss this mistake. **The model found both times. It missed the relationship between them.** What if we asked it to explain what changed before filling in the booking?
 
-## Give the model a specific reading task
+## What changed in the last turn?
 
-When you read a conversation, you keep track of what each person has done with each turn. One person made a request. The other offered a schedule. The first person then revised their request. That last verb, **revised**, tells you what to do with the earlier time.
+The traveler made a request. The agent described the schedule. The traveler then **revised** the request. That last verb tells us what to do with the earlier time.
 
-Self-explanation prompting asks a language model to interpret each utterance before answering. To try it on a booking, you can adapt the instruction like this.
+Self-explanation prompting asks a language model to interpret each utterance before answering. Here’s one way to adapt the prompt for a booking assistant.
 
 > For each turn, briefly state what the speaker added, confirmed or changed. Then fill in the current booking details. Leave unspecified fields empty.
 
-For the traveler, the timetable describes available trains. The later departure time updates a preference. The distinction gives the model a reason to replace an entry and leave the arrival field empty.
+The timetable tells us which trains are available. Only the traveler’s reply changes when they want to leave. That gives the model a reason to replace the departure time and leave the arrival field empty.
 
-## Would any extra reading step help?
+## A summary can leave out a change of plans
 
-On MultiWOZ 2.1, direct answers got the entire state right **35.93%** of the time. Asking the model to understand the dialogue first produced **36.52%**. Asking for a summary reached **40.98%**. Interpreting each utterance reached **44.44%**. These are the published results in Table 4. A summary can compress a long booking, but it might also compress away the moment someone changed their mind.
+On MultiWOZ 2.1, ChatGPT got every field right on **35.93%** of turns when answering directly. Asking it to understand the dialogue first raised that figure to **36.52%**. Asking for a summary yielded **40.98%**, and interpreting each utterance yielded **44.44%**. One possible explanation for the gap in Table 4 is that a summary can preserve both times while losing the point at which the traveler changed their mind.
 
 <div class="distill-widget" data-widget>
 <div class="widget-header">
@@ -97,7 +93,7 @@ On MultiWOZ 2.1, direct answers got the entire state right **35.93%** of the tim
 <tr><th scope="row">Four examples</th><td>40.38</td><td>52.39</td></tr>
 <tr class="highlight-row"><th scope="row">Self-explanation</th><td>44.44</td><td>63.66</td></tr>
 </tbody></table></div>
-<p>The first column checks the whole dialogue state. STARv2 asks the model to predict the next action and reports weighted F1.</p>
+<p>MultiWOZ checks whether the entire dialogue state is correct at each turn. STARv2 scores the model’s next-action predictions using weighted F1.</p>
 </div>
 <div class="w-panel" data-w-panel="dst">
 <div class="table-wrap"><table aria-label="More state tracking"><thead><tr><th scope="col">Prompt</th><th scope="col">SGD · JGA</th><th scope="col">SpokenWOZ · JGA</th></tr></thead><tbody>
@@ -115,14 +111,14 @@ On MultiWOZ 2.1, direct answers got the entire state right **35.93%** of the tim
 <tr><th scope="row">Four examples</th><td>55.09</td><td>72.51</td></tr>
 <tr class="highlight-row"><th scope="row">Self-explanation</th><td>61.71</td><td>71.58</td></tr>
 </tbody></table></div>
-<p>On MuTual, choosing the best reply works slightly better with four examples. The order reverses on emotion recognition in MELD.</p>
+<p>Four examples work slightly better than self-explanation for choosing a reply on MuTual. Self-explanation leads on MELD’s emotion recognition task.</p>
 </div>
 </div>
 
-## When an explanation costs more than it buys
+## A different model, a different result
 
-There are two reasons to test this on your own model. First, on MuTual, Llama 2-70B-Chat dropped from **56.09% to 45.26%** when asked for self-explanations. Second, our ChatGPT experiments used temperature 0 for prompting without explanations and 1 for self-explanation. The higher temperature allows more variation in the output, so that comparison changes the sampling setting along with the instruction. We cannot attribute the full difference to wording alone.
+On MuTual, asking Llama 2-70B-Chat to explain each turn reduced accuracy from **56.09% to 45.26%**. The ChatGPT results also come with a caveat. We used temperature 0 for direct answers and 1 for self-explanation to encourage more varied explanations. Since both the prompt and the sampling settings changed, we can’t attribute the full difference to the wording alone.
 
-For a booking assistant, the result is a reason to test explanations first on changes of plan. Even with the better prompt, the model got fewer than half of the complete MultiWOZ states right. A real reservation still needs a check of the final details.
+For a booking assistant, I’d start by testing self-explanation on changes of plan. Even with the better prompt, the model filled in every field correctly on fewer than half of the MultiWOZ turns. I’d still confirm the final details with the traveler before booking.
 
 A useful next test is to hold the decoding settings fixed and change one line in the dialogue. Try “leave after 13:45” and then “arrive by 13:45.” A system that follows the revision should replace the old departure constraint in the first case and keep it alongside a new arrival deadline in the second. This small change tests whether the model treats the new time as a correction or a second constraint.

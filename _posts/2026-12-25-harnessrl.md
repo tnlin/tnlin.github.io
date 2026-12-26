@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: true
-category_key: rl
-category_label: "Reinforcement Learning"
-title: "HarnessRL: When a better answer earns a lower reward"
+title: "Why better answers earned less reward in HarnessRL"
 seo_title: "HarnessRL · Adaptive rewards in open-ended RL"
-subtitle: "One science question, two checkpoints, two different grading guides. What happens when the training rules change along with the model?"
-card_summary: "One science question, two checkpoints, two different grading guides. What happens when the training rules change along with the model?"
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2026-12-25 10:10:00 +0800
 permalink: /blog/harnessrl/
 lang: en
@@ -16,7 +12,7 @@ venue: "ICLR 2027"
 read_time: "9 min read"
 math: false
 cover: /images/blog/harnessrl/cover.jpg
-cover_alt: "Illustration of HarnessRL's three co-evolving training harness interfaces"
+cover_alt: "Three concentric rings surround a glowing geometric network."
 description: "Follow one science question through HarnessRL training and see how task sampling, temporary hints and scoring rules affect generalization in open-ended RL."
 keywords: ["HarnessRL", "Open-Ended RL", "Rubric-Based RL", "GRPO", "Reward Hacking", "Training Harness", "ICLR 2027", "Ting-En Lin", "Qwen-Character"]
 tags: ["Reinforcement Learning", "Open-Ended RL", "Rubric Rewards", "GRPO"]
@@ -50,13 +46,13 @@ faqs:
 related_links:
 - title: LLM Self-Evolution Survey
   url: /blog/self-evolution-survey/
-  note: An AI tutor learns to offer a hint. What survives when the chat ends, the student changes and the next lesson begins?
+  note: "How to tell whether a model has learned from feedback once the hint disappears."
 - title: DAIF
   url: /blog/daif/
-  note: Three reviewers can help with the same weak draft in different ways. The useful question is which kind of feedback the model can act on.
+  note: "When would a critique teach the model more than a rewrite?"
 - title: STRIDE
   url: /blog/stride/
-  note: A calculation goes wrong on the last line. Should we fix the subtraction or go back to the moment the solver chose to expand two squares?
+  note: "How a verifier decides where a solver should restart."
 ---
 
 > What makes cellulose filter paper useful in analytical and clinical work?
@@ -71,7 +67,7 @@ The clue was in the two versions of the grading sheet. By step 260 the system ha
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/fig-case-trace.png' | relative_url }}" alt="Single-task lifecycle trace showing sampling weight, rollout guidance, and rubric updates across 500 steps">
-  <figcaption>Start with the two curves in the middle. Now look down at what changed between steps 130 and 260. Only the independent judge kept its reference answers fixed. This is one training task.</figcaption>
+  <figcaption>For this one science question, the training rubric changed between steps 130 and 260. The independent judge kept the same set of reference answers throughout.</figcaption>
 </figure>
 
 ## What can a perfect score teach a model?
@@ -103,12 +99,12 @@ Those three categories add up to **61.6%**. That is the share of pairs without a
     <img src="{{ '/images/blog/harnessrl/fig-cards.png' | relative_url }}" alt="Failure classes: blind, saturated, spurious">
     <img src="{{ '/images/blog/harnessrl/fig-curves.png' | relative_url }}" alt="Failure class percentages and reward vs oracle divergence">
   </div>
-  <figcaption>At left, compare the rubric and independent rankings. At right, follow the training reward after the quality curve turns down. Optimizing that reward can take the policy in the wrong direction.</figcaption>
+  <figcaption>The rubric and independent judge often rank the same answers differently (left). Even as the training reward rises, the judge’s quality score can fall (right).</figcaption>
 </figure>
 
 ## Who designs the next exercise?
 
-The filter paper question needed three different interventions over its lifetime.
+The training log for the filter paper question shows how the system responded as the model improved.
 
 1. **Step 30. Change what earns credit.** A broad chemistry criterion was too forgiving. The system made separate checks for the number of hydroxyl groups and the coupling chemistry.
 2. **Step 55. Change what the model sees.** None of the sampled answers named the reaction. Another round of penalties would give the model little to imitate. The system temporarily supplied a criterion and reference material.
@@ -118,10 +114,10 @@ We call the combination of **task sampling, generation guidance and grading crit
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/motivation.png' | relative_url }}" alt="HarnessRL system architecture showing inner RL loop and outer Harness Evolver">
-  <figcaption>Trace the inner loop to follow one ordinary policy update. The outer loop asks whether it still makes sense to train the same way on the next pass.</figcaption>
+  <figcaption>The inner loop updates the policy. The outer loop uses the policy’s latest answers to revise the task mix, the hints and the rubric for the next round.</figcaption>
 </figure>
 
-## A proposal has to survive a small experiment
+## Testing a change before the model trains on it
 
 A hint that practically gives away the answer will make the score jump. It may leave the model just as dependent on that hint next time.
 
@@ -129,7 +125,7 @@ Our just-in-time critic holds the current policy fixed and tries out a proposed 
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/pipeline-elegant.png' | relative_url }}" alt="Single-step HarnessRL walkthrough showing JIT Critic rejection and calibrated Round 2 acceptance">
-  <figcaption>In this writing example, a proposed hint raised the score by 31.7 points, above the calibrated upper limit. The critic sent it back for revision. Follow the second attempt to see what changed.</figcaption>
+  <figcaption>On a writing task, a hint raised the score by 31.7 points. That exceeded the limit set during calibration, so the critic rejected the hint and accepted a revised version on the second try.</figcaption>
 </figure>
 
 Removing the critic dropped the 4B model’s average on external benchmarks from 49.8 to 45.9. It also changed how often the system undid a recent edit to the same criterion. In the last 100 steps, that reversal rate was **1.6% with the critic and 14.1% without it**.
@@ -144,7 +140,7 @@ We tested the policies without guidance on five external benchmarks spanning med
 | AMARIS++ | 47.0 | 54.2 |
 | **HarnessRL** | **49.8** | **57.3** |
 
-AMARIS++ also changes all three parts of the harness. Comparing against it tests how much the extra validation and memory design add beyond simply making these controls adjustable.
+AMARIS++ also adjusts task sampling, guidance and grading. Comparing the two systems helps us estimate how much the validation step and the memory of past changes contribute together.
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
@@ -159,7 +155,7 @@ AMARIS++ also changes all three parts of the harness. Comparing against it tests
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/fig-signal-classes.png' | relative_url }}" alt="Blind, saturated, and spurious failure curves across 500 training steps">
-  <figcaption>Return to the original diagnostic at 4B. The three failure rates fell to 10.5%, 13.4% and 27.2%. Agreement rose from 38.4% to 48.9%. That still leaves more than half of the pairs without a matching ranking.</figcaption>
+  <figcaption>For the 4B model, the three failure rates fell to 10.5%, 13.4% and 27.2%. Agreement with the independent judge rose from 38.4% to 48.9%, still less than half of all pairs.</figcaption>
 </figure>
 
 ## What if we have only 17.5 hours?

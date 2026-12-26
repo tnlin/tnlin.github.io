@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: false
-category_key: rm
-category_label: "Preference Optimization"
 title: "Why a tie in DPO can still favor one reply"
 seo_title: "DPO Survey · What direct preference optimization learns from a tie"
-subtitle: "Two users rank the same replies in opposite orders. A three-to-one example shows how the reference model shapes what DPO learns."
-card_summary: "Two users rank the same replies in opposite orders. A three-to-one example shows how the reference model shapes what DPO learns."
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2026-12-26 08:45:00 +0800
 permalink: /blog/dpo-survey/
 lang: en
@@ -41,7 +37,7 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/dpo-survey/"
 faqs:
-  - q: "Would collecting more votes solve this?"
+  - q: "Would collecting more votes resolve the disagreement?"
     a: "More votes can pin down the population average. Predicting what this person wants also requires context that distinguishes the two situations."
   - q: "Does the result depend on the DPO temperature?"
     a: "For this isolated pair, every positive β gives the same optimum under an even split. Changing β does change the gradients during training."
@@ -54,7 +50,7 @@ related_links:
     note: "How large should the reward gap be for a close call?"
   - title: "RPO (ACL 2025 Findings)"
     url: "/blog/rpo/"
-    note: "Rewriting instructions to clarify which constraints matter."
+    note: "How two drafts can tie on a checklist while meeting completely different requirements."
 ---
 
 “Can you help me with 84 ÷ 4?”
@@ -63,16 +59,16 @@ related_links:
 
 **B** shows the work. “Split 84 into 80 and 4. Divide each by 4 to get 20 and 1. Add them to get 21.”
 
-One person is checking a receipt. The other is helping a child learn division. They pick opposite replies. Remove that context from the training data and we have the same prompt twice, with one vote each way.
+A shopper checking a receipt picks A. A parent teaching a child division picks B. Drop those details and the training data contains the same question twice, with one vote each way.
 
 Would [Direct Preference Optimization (DPO)](https://arxiv.org/abs/2305.18290) learn to generate A and B equally often? **It depends on the reference model.**
 
-We can answer that question without training a model. First separate two probabilities that often get conflated.
+Two quantities matter here.
 
-* **Generation.** If the model starts from this prompt, how likely is it to write A compared with B? Other answers are possible too.
+* **Generation ratio.** How many times as likely is the model to generate A as B? It can also write other answers.
 * **Preference.** Given exactly these two replies, how likely does the model think a person is to choose A?
 
-In standard DPO the second prediction depends on how much the policy has shifted the first ratio away from a reference model, typically the checkpoint we started from. Giving A one vote and B one vote asks the preference prediction to land at 50%. It says nothing yet about how often the reference model writes each answer.
+In standard DPO, the predicted vote depends on how far the generation ratio has moved from the reference model’s ratio. The reference is usually a copy of the model before preference training. An even split asks DPO to predict a 50% chance of a vote for A. Whether the two replies are equally likely to appear is a separate question.
 
 ## What does a tie mean?
 
@@ -117,26 +113,22 @@ Suppose the reference model assigns A three times as much probability as B. Keep
 
 Here’s the calculation. Let *r* be the ratio of the model’s probabilities for the two complete replies, A over B. With β = 1 and reference ratio 3, [Equation 7 of the original paper](https://arxiv.org/pdf/2305.18290#page=4) gives the predicted probability of a vote for A as **q = r / (r + 3)**.
 
-Each vote has equal weight. The average loss is **−½ ln[q(1 − q)]**. The product inside the logarithm peaks at q = ½. Solving for *r* gives **3**. The change in log odds relative to the reference is zero. The model can still shift probability to other replies.
+Each vote has equal weight. The average loss is **−½ ln(q(1 − q))**. The product inside the logarithm peaks at q = ½. Solving for *r* gives **3**. The change in log odds relative to the reference is zero. The model can still shift probability to other replies.
 
 This is a calculation for one isolated pair. The numbers come from the loss function. A training run with shared parameters and many other examples can move this ratio.
 
-## What would I change first?
+## Four questions a split vote raises
 
-[Our survey](https://arxiv.org/abs/2503.11701) organizes DPO research along four dimensions. I use them as a checklist when users disagree.
+[Our survey](https://arxiv.org/abs/2503.11701) groups DPO research along four dimensions. For the division problem, each suggests a different question.
 
 1. **Data strategy.** Did we keep the part of the conversation that explains why someone chose a reply?
 2. **Learning framework.** Do we train on saved comparisons, or collect fresh judgments on what the current model writes?
 3. **Constraint mechanism.** What odds does the reference model already assign? A split vote can preserve a strong starting preference.
 4. **Model property.** Could length explain the result? Try two equally short replies that use different teaching strategies.
 
-I’d start with the data. Give the model the original request again, this time with either “I’m checking a receipt” or “I’m teaching my daughter.” Then test on new arithmetic problems and report the results separately for each setting.
+## Does one method win across starting models?
 
-That’s the part of **collective alignment** I find most interesting. Two people can give perfectly consistent feedback and still look like noise to a model that missed the first sentence.
-
-## Which variant should we try?
-
-The division example isolates a property of the loss. We also ran actual training experiments for [Table II of the survey](https://arxiv.org/html/2503.11701v1#S4). Here are three rows for Mistral-7B. Each cell is a mean over six tasks, including instruction following, math and reasoning.
+In [Table II of the survey](https://arxiv.org/html/2503.11701v1#S4), we trained Mistral-7B from two starting checkpoints. Each score below is a mean across six tasks, including instruction following, math and reasoning. These experiments measure overall performance. The division example above isolates a property of the loss.
 
 | Training | Starting from Base | Starting from Instruct |
 |:--|--:|--:|
@@ -144,8 +136,10 @@ The division example isolates a property of the loss. We also ran actual trainin
 | DPO | 26.8 | 34.2 |
 | ORPO | **31.6** | 32.6 |
 
-ORPO, which combines supervised learning and an odds-ratio preference objective, leads these rows by a wide margin on the left. On the right it finishes below the supervised baseline. We also prepared the preference data differently for the instruction-tuned models, regenerating responses to the UltraFeedback prompts. This comparison cannot isolate the effect of a starting checkpoint.
+ORPO combines supervised learning with an odds-ratio preference objective. It scores highest among these three methods when training starts from Base, but falls below supervised fine-tuning when we start from Instruct. The preference data changed too. For Instruct we generated fresh replies to the UltraFeedback prompts. The difference between columns can’t be attributed to the starting checkpoint alone.
 
-For our tutor, I would run the cheaper test first. Recover the two missing contexts. Check whether the short reply wins for a person verifying a bill and the explanation wins for a person teaching division. Repeat with unseen problems and swap the order of the replies. If that alone resolves most ties, we have learned where to spend our next labeling budget.
+## What did the vote leave out?
 
-That also tells us when to move beyond a single population average. [RPO](/blog/rpo/) asks whether the request itself conceals conflicting constraints. [P-GenRM](/blog/p-genrm/) asks which preferences from this particular person are relevant. Both start by recovering information a single vote leaves out.
+For the division example, I’d run a simple test. Add “I’m checking a receipt” or “I’m teaching my daughter” to the same question. Does the model now prefer the short answer in the first setting and the explanation in the second? Repeat with unseen problems, swap the order of the replies and report results separately for each setting.
+
+That’s a practical question for **collective alignment**. A split vote can hide two consistent preferences. [RPO](/blog/rpo/) looks at the requirements each answer met. [P-GenRM](/blog/p-genrm/) looks at which past choices matter for this user now. In the division example, a single sentence about the purpose of the question might be enough.

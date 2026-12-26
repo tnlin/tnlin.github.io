@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: false
-category_key: speech
-category_label: "語音與多模態"
 title: "OmniCharacter 讓語音模型讀懂台詞背後的劇情"
 seo_title: "OmniCharacter（ACL 2025）：289ms 低延遲沉浸式語音-語言角色扮演代理人"
-subtitle: "音色明明很像，怎麼一開口就讓人出戲？我們讓語音合成器也能讀懂角色剛剛經歷了什麼。"
-card_summary: "音色明明很像，怎麼一開口就讓人出戲？我們讓語音合成器也能讀懂角色剛剛經歷了什麼。"
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2025-07-28 08:50:00 +0800
 permalink: /blog/omnicharacter-zh-tw/
 lang: zh-Hant
@@ -41,35 +37,35 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/omnicharacter/"
 faqs:
-  - q: "音色相似度高就夠了嗎？"
-    a: "同一個人可以如釋重負，也可以很不耐煩。只認出是誰在說話，還分不清這兩種讀法。"
-  - q: "語音響應有多快？"
+  - q: "音色相似度能衡量表演是否合適嗎？"
+    a: "兩段錄音都可能一聽就是站長的聲音。至於哪段透著不耐煩，哪段讓人聽出如釋重負，還需要聽眾判斷。"
+  - q: "語音回應的延遲是多少？"
     a: "論文表 8 的實驗條件下，OmniCharacter 的語音響應延遲為 289 毫秒，LLaMA-Omni 為 226 毫秒。"
 related_links:
 - title: OpenOmni
   url: /blog/openomni-zh-tw/
-  note: 看圖問答的練習題都是文字。到了機場，旅客開口問登機門在哪，模型還能讀懂同一面看板嗎？
+  note: "OmniCharacter 的語音和語言模組從 OpenOmni 的預訓練權重起步。"
 - title: Act-Adaptive Margin
   url: /blog/aam-zh-tw/
-  note: 兩句台詞，一句稍微傳神些。再換一組，其中一個角色連自己的身分都忘了。兩次選擇在訓練資料裡卻長得一樣。
+  note: "兩句台詞難分高下，和其中一句明顯不合人設，獎勵模型該怎樣區分？"
 - title: P-GenRM
   url: /blog/p-genrm-zh-tw/
-  note: 你平常買機票總要貨比三家。今天手機只剩 1% 的電，助理還該列一張比較表給你嗎？
+  note: "同一句台詞，聽眾的喜好可能不同。P-GenRM 從每個人以往的選擇裡學習偏好。"
 ---
 
 試著把這句台詞念兩遍。
 
 > 你來晚了。
 
-第一遍，你是站長，手裡拿著時刻表，正在等一個遲到的同事。第二遍，你還是那位站長，可這回，推門進來的是那個失聯多日、大家以為再也見不到的同事。
+第一遍，你是站長，同事遲遲沒來接班，你正用手指敲著時刻表。第二遍，你還是那位站長。推門進來的同事已經失聯好幾天了。
 
-台詞沒變，說話的人也沒變。可你希望在聲音裡聽到的東西，幾乎全變了。
+台詞沒變，說話的人也沒變。第二遍，你會在哪裡稍微停頓？
 
 如果對話助理只把最後一句話和一段參考錄音交給語音合成器，兩場戲送進去的內容就一模一樣。**從對話到聲音的路上，劇情丟了。**
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/omnicharacter/intro.png' | relative_url }}" alt="純文字角色扮演與 OmniCharacter 語音人設對比：呈現鍾離、萬葉與雷電將軍截然不同的聲線風格與情緒張力">
-  <figcaption><strong>圖 1</strong>　想像一下圖中角色的聲音。配音演員看過前面的對話，能讀出哪些只拿到最後一句台詞的人聽不出來的意思？</figcaption>
+  <figcaption><strong>圖 1</strong>　逐字稿留下了台詞，聲音還保留著每個角色的節奏、重音和語氣。</figcaption>
 </figure>
 
 ## 如果你是導演，會怎麼給演員講戲？
@@ -84,15 +80,15 @@ related_links:
 
 ## 把劇情和台詞一起傳下去
 
-在 **OmniCharacter** 裡，對話模型能讀到人設和先前對話，還可以透過語音編碼器聽使用者說話。當它寫下回答時，內部的隱藏狀態保留了形成這句話時的部分資訊。我們讓一個較小的語音模型也讀到這些狀態。這樣，對話本身就能提供表演的線索。
+在 **OmniCharacter** 裡，對話模型能讀到角色設定和前面的對話，還能透過語音編碼器聽使用者說話。它寫下台詞時，隱藏狀態裡還留著劇情的線索。我們把這些狀態也傳給一個較小的語音模型。
 
 為什麼要分成兩個模型？我們可以把短短一段聲音編碼成一個符號，叫作語音單元。最初，我們試過讓同一個語言模型直接預測文字和語音單元。有時它會重複發音，有時說出來的內容和寫出來的文字對不上。於是，我們把訓練目標拆開，在兩個模型之間保留一條傳遞語境的通道。
 
-第一步訓練語音適配器和 7B 語言模型，讓它們根據輸入寫出回答。第二步訓練一個線性投影層和 0.5B 語音模型。小模型每次預測下一個語音單元，既能參考自己已經生成的單元，也能看到經過投影的對話狀態。
+第一步訓練語音轉接模組和 7B 語言模型，讓它們根據輸入寫出回答。第二步訓練一個線性投影層和 0.5B 語音模型。小模型每次預測下一個語音單元，既能參考自己已經生成的單元，也能看到經過投影的對話狀態。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/omnicharacter/framework.png' | relative_url }}" alt="OmniCharacter 整體架構：語音-語言協同模型與包含 SpeechLLM 及 OT-CFM 的角色語音解碼器">
-  <figcaption><strong>圖 2</strong>　沿著兩條路線看語音合成模組的輸入。一條帶來這場戲的背景，說話者向量則告訴模型該用誰的聲音。</figcaption>
+  <figcaption><strong>圖 2</strong>　對話狀態保留了劇情線索，說話者向量決定合成器用誰的聲音。</figcaption>
 </figure>
 
 最後，條件流匹配模型結合語音單元、對話背景和說話者向量，生成一幅**梅爾頻譜圖**。它紀錄了不同頻段的能量如何隨時間變化。聲碼器再把這幅圖還原成能播放的聲音。
@@ -105,23 +101,23 @@ related_links:
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/omnicharacter/data.png' | relative_url }}" alt="OmniCharacter-10K 四步資料建構流程與資料集統計特性">
-  <figcaption><strong>圖 3</strong>　從設計人設一路看到品質檢查。寫對白和表演對白分兩步完成，兩步都可能引入偏差。</figcaption>
+  <figcaption><strong>圖 3</strong>　我們根據角色設定生成對話，再給對白配音，最後檢查文字和語音能否對得上。</figcaption>
 </figure>
 
 OmniCharacter-10K 有 9,672 段訓練對話和 400 段測試對話，平均每段 15 輪。訓練和測試用的是同一批 20 個角色，適合觀察熟悉的角色遇到新情境時怎麼表現。遇到一個全新的聲音，難度又不同。
 
 ## 聽眾究竟聽到了什麼？
 
-五位專家從六個角度給語音打分，每項 1 到 10 分。先看**沈浸感**，再切到**合宜度**。沈浸感關心這個聲音能不能把你帶進故事，合宜度關心這句台詞在此時此刻說得合不合適。前者得到 8.52 分，後者只有 5.63 分。就像你聽得出這位站長很有威嚴，卻不一定聽得出他終於放下心來。
+五位專家從六個角度給語音打分，每項 1 到 10 分。OmniCharacter 的**沉浸感平均為 8.52 分**，**合宜度平均為 5.63 分**。拿站長來說，你也許一聽就相信他管著這座車站，卻沒聽出老同事平安歸來讓他松了一口氣。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">讀實驗結果</div>
+      <div class="widget-eyebrow">實驗結果</div>
       <div class="widget-title">同一段聲音，可以怎麼評？</div>
     </div>
     <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="human">沈浸感</button>
+      <button class="w-btn active" type="button" data-w-tab="human">沉浸感</button>
       <button class="w-btn" type="button" data-w-tab="fit">合宜度</button>
       <button class="w-btn" type="button" data-w-tab="speechif">風格</button>
       <button class="w-btn" type="button" data-w-tab="ceval">CharacterEval</button>
@@ -160,9 +156,9 @@ OmniCharacter-10K 有 9,672 段訓練對話和 400 段測試對話，平均每�
   </div>
 </div>
 
-和 LLaMA-Omni 相比，沈浸感相差 3.84 分，合宜度只差 0.85 分。評審人數有限，兩套系統的差異也遠不止傳給語音解碼器的內容。
+和 LLaMA-Omni 相比，沉浸感提高了 3.84 分，合宜度提高了 0.85 分。評審人數有限，兩套系統也有多處差異，很難判斷其中有多少提升來自傳給語音模型的上下文。
 
-另一個實驗把訓練中的語音去掉，在角色與訓練集不同的 CharacterEval 上比較**文字回答**。不加語音的總分是 3.206，加上語音後是 3.221。兩套實驗的角色和評分尺度都不同。對做語音助理的人來說，一個實際的啟發是，即使文字評測看起來不錯，也得給聽眾留一場試聽。
+我們還訓練了一個去掉語音的版本。CharacterEval 用訓練集之外的角色評估**文字回答**，去掉語音後總分是 3.206，加入語音時是 3.221。單看文字成績，很難判斷聽眾更喜歡哪種演法。
 
 我想接著做一場盲聽。固定說話者、台詞和音量，讓聽眾讀完兩段劇情，再隨機播放兩個版本的「你來晚了」。他們能把錄音和劇情一一配對嗎？這樣就能直接檢驗，劇情有沒有一路傳到聲音裡。
 

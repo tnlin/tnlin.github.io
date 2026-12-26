@@ -6,23 +6,23 @@
 
     {% if lang == 'en' %}
     <p class="hero-bio">
-      At <a href="https://qwen.ai/" target="_blank" rel="noopener">Qwen-Character</a>, I study <strong>Recursive Self-Improvement</strong> in large language models (LLMs). Can a model identify what it struggles with and design its own training to get better? I also work on collective alignment and multimodal dialogue.
+      At <a href="https://qwen.ai/" target="_blank" rel="noopener">Qwen-Character</a>, I study <strong>recursive self-improvement</strong> in large language models (LLMs). My goal is to build models that can identify gaps in their own training, design experiments to address them, and test whether the changes work.
     </p>
     {% endif %}
     {% if lang == 'zh-Hans' %}
     <p class="hero-bio">
-      我在阿里巴巴 <a href="https://qwen.ai/" target="_blank" rel="noopener">Qwen-Character</a> 团队研究大语言模型（LLM）的<strong>递归自我改进（RSI）</strong>。模型能否自己发现短板，进而设计下一轮训练？我也关注群体偏好对齐与多模态对话。
+      我在阿里巴巴 <a href="https://qwen.ai/" target="_blank" rel="noopener">Qwen-Character</a> 团队研究大语言模型（LLM）的<strong>递归自我改进（RSI）</strong>。我希望模型能自己找出训练中遗漏的问题，设计下一轮实验，再验证改动是否有效。
     </p>
     {% endif %}
     {% if lang == 'zh-Hant' %}
     <p class="hero-bio">
-      我在阿里巴巴 <a href="https://qwen.ai/" target="_blank" rel="noopener">Qwen-Character</a> 團隊研究大型語言模型（LLM）的<strong>遞迴自我改進（RSI）</strong>。模型能否自己找出弱點，進而設計下一輪訓練？我也關注群體偏好對齊與多模態對話。
+      我在阿里巴巴 <a href="https://qwen.ai/" target="_blank" rel="noopener">Qwen-Character</a> 團隊研究大型語言模型（LLM）的<strong>遞迴自我改進（RSI）</strong>。我希望模型能自己找出訓練中忽略的問題，設計下一輪實驗，再驗證改動是否有效。
     </p>
     {% endif %}
 
     {% if lang == 'en' %}
     <p class="hero-bio">
-      I earned my MPhil in Computer Science and Technology at <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener">Tsinghua University</a>, advised by Prof. <a href="https://thuiar.github.io/" target="_blank" rel="noopener">Hua Xu</a>, and my B.S. in Electrical and Computer Engineering at National Chiao Tung University (now NYCU).
+      I earned my MPhil in Computer Science and Technology at <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener">Tsinghua University</a>, where Prof. <a href="https://thuiar.github.io/" target="_blank" rel="noopener">Hua Xu</a> was my advisor. I received my B.S. in Electrical and Computer Engineering from National Chiao Tung University (now NYCU).
     </p>
     {% endif %}
     {% if lang == 'zh-Hans' %}
@@ -98,7 +98,7 @@
   {% assign localized = featured | where: 'lang', edition.lang %}
   <div class="blog-grid blog-grid--three">
     {% for topic in site.data.research.topics %}
-      {% assign slugs = site.data.publications.papers | where: 'category', topic.category | map: 'blog_slug' %}
+      {% assign slugs = topic.papers | map: 'slug' %}
       {% assign post = localized | where_exp: 'candidate', 'slugs contains candidate.publication' | first %}
       {% if post %}
       <article class="blog-card">
@@ -115,7 +115,7 @@
             <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
           </h3>
           {% assign slug = post.publication %}
-          <p class="blog-card-desc">{{ site.data.descriptions[slug][lang] | default: post.card_summary }}</p>
+          <p class="blog-card-desc">{{ site.data.descriptions[slug][lang] | default: post.description | escape }}</p>
         </div>
       </article>
       {% endif %}

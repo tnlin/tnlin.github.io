@@ -1,14 +1,10 @@
 ---
 layout: post
 featured: false
-category_key: editing
-category_label: "演化與編輯"
 title: "MMEvol：燈的總數答對了，為什麼還要刪掉這道題？"
 seo_title: "MMEvol：燈的總數答對了，為什麼還要刪掉這道題？"
-subtitle: "模型數對了六盞燈，解釋時卻把壁燈和吊燈的數量弄反了。怎麼讓看圖問答更有挑戰，又不把錯誤教給下一個模型？"
-card_summary: "模型數對了六盞燈，解釋時卻把壁燈和吊燈的數量弄反了。怎麼讓看圖問答更有挑戰，又不把錯誤教給下一個模型？"
 date: 2025-07-24 08:50:00 +0800
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 permalink: /blog/mmevol-zh-tw/
 lang: zh-Hant
 lang_label: "繁體中文"
@@ -42,19 +38,19 @@ hreflangs:
     url: "/blog/mmevol/"
 faqs:
   - q: "44.7 萬筆樣本就有 44.7 萬張新照片嗎？"
-    a: "這裡統計的是演化出的圖文指令樣本。同一張種子影像可以產生多個指令。"
+    a: "這裡統計的是圖文指令的筆數。同一張圖片可以用來出好幾道題。"
   - q: "篩選後每一項都提高了嗎？"
-    a: "在 6,000 筆樣本的實驗中，平均分提高的同時，MME 認知部分從 40.1 略降到 39.9。所以還要逐項看成績。"
+    a: "沒有。用 6,000 筆樣本做實驗時，平均分數提高了，MME 認知部分卻從 40.1 略降到 39.9。"
 related_links:
   - title: "OpenOmni（NeurIPS 2025）"
     url: "/blog/openomni-zh-tw/"
-    note: "把模型看到的內容、說出的話和說話的語氣聯繫起來。"
+    note: "用看圖問答訓練過的模型，能聽懂同一個問題並用語音回答嗎？"
   - title: "MuEdit（NeurIPS 2026）"
     url: "/blog/muedit-zh-tw/"
-    note: "調整模型編輯的順序，哪些知識能保留下來？"
+    note: "下次更新模型時，上次修正的知識還能保留嗎？"
   - title: "HarnessRL（ICLR 2027）"
     url: "/blog/harnessrl-zh-tw/"
-    note: "當模型進步時，如何調整它接下來練習的題目？"
+    note: "根據模型還會犯哪些錯，決定下一輪出什麼題。"
 wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
 ---
 
@@ -70,16 +66,16 @@ wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/mmevol/overview.png' | relative_url }}" alt="MMEvol 三輪演化與淘汰總覽：呈現認知推理演化、互動演化與細粒度感知演化分支，以及淘汰計數錯誤與幻覺樣本的過程">
-  <figcaption>從底部往上看。第一輪被淘汰的解答把兩類燈的數量寫反了，第二輪被淘汰的故事添了一杯牛奶。沿著綠色方框，可以看到哪些樣本還能用來出新題。</figcaption>
+  <figcaption>綠色方框標出每輪篩選後留下的樣本。第一輪淘汰的解答把兩種燈的數量寫反了，第二輪淘汰的故事憑空多出一杯牛奶。</figcaption>
 </figure>
 
 ## 一張球賽照片，能出幾種題目？
 
-假設你手上有一張[籃球賽的照片](https://arxiv.org/html/2409.05840v5/evo_example_base_prompt.png)。原本的題目是「有幾位球員穿橘色球衣？」答案是三位。請模型把問題改得更豐富一些，論文裡用簡單提示得到的結果，大意是「圖中穿著橘色球衣的有多少人？」
+看這張[籃球賽的照片](https://arxiv.org/html/2409.05840v5/evo_example_base_prompt.png)。原題問「有幾位球員穿橘色球衣？」答案是三位。我們只請模型改寫題目，得到的結果大意是「圖中穿著橘色球衣的有多少人？」
 
 再蒐集一萬筆這樣的改寫，模型練習的還是數人頭。反過來，假如要它盡量提高難度，問「這次投籃拿了幾分」，照片裡球都還沒出手，誰也不知道答案。**題目可以任意改，照片卻停在同一秒。**
 
-我們換了個方式請模型出題。每次從三個方向隨機抽一個，讓新題目用上先前忽略的細節，或換一種互動方式，或多幾個步驟才能從畫面找出答案。切換下方三輪改寫，看看這張照片能提供哪些線索。
+在 MMEvol 裡，每輪隨機選一種方式改題。可以讓答題的人注意先前忽略的細節，改變使用者要求的回答形式，也可以讓答題的人多幾個步驟才能從圖中找到答案。論文裡的籃球賽照片剛好經歷了三種改寫。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
@@ -97,7 +93,7 @@ wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
   </div>
 </div>
 
-這只是其中一次實際的演化順序。第三輪最難的地方是確認哪個分數屬於哪支球隊。即使看清楚比數，也未必知道誰領先，更不能把比賽中的領先寫成最後的勝負。
+即使看清楚比數，也未必知道誰領先。就算知道誰領先，也不能從比賽中的一張照片斷定誰贏了。
 
 ## 怎麼讓模型把題目和畫面連起來？
 
@@ -105,18 +101,18 @@ wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
 
 因此，每道題都要記錄用到哪些物件、需要哪些能力、看圖時要做哪些操作，以及使用者期待什麼形式的回答。以球賽為例，「讀數字」是一種能力，「找到計分板、讀出兩隊分數，再核對隊名」才是一連串可以逐步檢查的操作。
 
-這樣做也能看出訓練資料裡哪些東西老是被忽略。下圖前景的九個人很顯眼。先別看放大圖，試著找找看，遠處有幾面旗子？各是什麼顏色？
+把這些記錄放在一起，就能看出哪些物件很少出現在題目裡。下圖的原題只問前景有幾個人，改寫後問的是遠處有幾面旗子，各是什麼顏色。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/mmevol/fpe.png' | relative_url }}" alt="細粒度感知演化提示與案例：由數前景九個人演化為辨識遠方三面旗幟的數量與顏色">
-  <figcaption>看左上角的紅框。放大才容易認出三面旗子，分別是藍色、黃色和紅色。要回答原本有幾個人的問題，完全可以略過這個角落。</figcaption>
+  <figcaption>數出前景的九個人時，很容易忽略紅框裡的三面旗子。放大後能辨認出藍、黃、紅三種顏色。</figcaption>
 </figure>
 
 如果每張街景都只問人和車，模型就很少練習辨認這些小物件。這是**細粒度感知演化**想補足的地方。到了下一張街景，我們又請模型把不同位置的線索串起來，這就是**認知推理演化**。一塊招牌被擋住了一部分，旁邊另一塊招牌能幫我們補出哪些字？
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/mmevol/cre.png' | relative_url }}" alt="認知推理演化提示與案例：透過交叉比對兩塊招牌上的局部字元推測被遮擋的店名">
-  <figcaption>先找重複出現的 254 和 LORS。這些線索可以支持對殘缺文字的推測。再看招牌頂部的店名，你會發現證據弱得多。</figcaption>
+  <figcaption>兩塊招牌上都看得到 254 和 LORS，可以據此推測部分缺字。至於頂端的店名，現有線索還不足以確認。</figcaption>
 </figure>
 
 **互動演化**讓模型練習寫詩、說故事等不同的任務。這裡有個微妙的分際。寫一個人回家的故事，當然可以虛構人物。可是一旦把「她喝了一杯牛奶」當成照片裡的事實，下一輪就可以接著問「那杯牛奶放在哪裡？」每句話都接得上，最初那杯牛奶卻從沒在照片裡出現。
@@ -127,7 +123,7 @@ wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
 
 先看題目。我們隨機抽出 3 萬筆種子樣本，比較演化前後的標註。平均每題多用到 0.68 項基本能力，視覺推理過程也多了 0.86 步。再看答題的模型，結論就有點不同了。
 
-在 6,000 筆樣本的實驗裡，三種演化方式都用上後，七項測試的平均分數從 44.0 提高到 47.6。但專門測試「圖裡到底有沒有這個物件」的 **POPE** 反而從 84.8 降到 83.6。加入篩選後，平均分數提高到 **48.7**，POPE 回升到 **86.5**。切換下方兩個標示 6K 的頁籤，可以看到兩者的走勢從哪裡開始分歧。
+在 6,000 筆樣本的實驗裡，三種演化方式都用上後，七項測試的平均分數從 44.0 提高到 47.6。但專門測試「圖裡到底有沒有這個物件」的 **POPE** 反而從 84.8 降到 83.6。加入篩選後，平均分數提高到 **48.7**，POPE 回升到 **86.5**。這組 6K 實驗裡，篩選前的平均分數掩蓋了模型在判斷物件是否存在時的退步。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
@@ -147,7 +143,7 @@ wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
     <div class="bar-row"><div class="bar-meta"><span>MMEvol · Llama 3 8B</span><strong>60.0</strong></div><div class="bar-track"><div class="bar-val warm" style="width:60%"></div></div></div>
     <div class="bar-row"><div class="bar-meta"><span>LLaVA-NeXT · Qwen2 7B</span><strong>58.4</strong></div><div class="bar-track"><div class="bar-val muted" style="width:58.4%"></div></div></div>
     <div class="bar-row"><div class="bar-meta"><span>MMEvol · Qwen2 7B</span><strong>62.4</strong></div><div class="bar-track"><div class="bar-val warm" style="width:62.4%"></div></div></div>
-    <p>請在相同語言模型下比較。這裡的 LLaVA-NeXT 對應表 4 中用種子資料訓練、帶星號的兩列。</p>
+    <p>每組比較都使用同一個語言模型。LLaVA-NeXT 的結果來自表 4 中標有星號的兩列，訓練時使用了種子資料。</p>
   </div>
   <div class="w-panel" data-w-panel="skills">
     <div class="bar-row"><div class="bar-meta"><span>種子資料</span><strong>84.8</strong></div><div class="bar-track"><div class="bar-val muted" style="width:84.8%"></div></div></div>
@@ -161,7 +157,7 @@ wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
     <div class="bar-row"><div class="bar-meta"><span>再改變互動方式</span><strong>45.8</strong></div><div class="bar-track"><div class="bar-val muted" style="width:45.8%"></div></div></div>
     <div class="bar-row"><div class="bar-meta"><span>再增加推理步驟</span><strong>47.6</strong></div><div class="bar-track"><div class="bar-val sage" style="width:47.6%"></div></div></div>
     <div class="bar-row"><div class="bar-meta"><span>演化並篩選後</span><strong>48.7</strong></div><div class="bar-track"><div class="bar-val warm" style="width:48.7%"></div></div></div>
-    <p>各列依序加入新的處理步驟。比較最後兩列，可以看到這組實驗中篩選的效果。</p>
+    <p>每一列都比上一列多一個步驟。最後兩列的差別只在於有沒有篩選改寫後的樣本。</p>
   </div>
   <div class="w-panel" data-w-panel="method">
     <div class="bar-row"><div class="bar-meta"><span>MIMIC-IT</span><strong>34.1</strong></div><div class="bar-track"><div class="bar-val muted" style="width:34.1%"></div></div></div>
@@ -179,4 +175,4 @@ wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
 
 如果讓我為下一輪留一道題目，我會留下「請依位置分組，分別數出每種燈有幾盞，再算總數」，刪掉那份分錯組的解答。審核時，可以在照片裡一一指出兩盞壁燈、三盞吊燈和一盞檯燈。
 
-現在看一筆演化後的資料，我最想問的是，題目改寫以後，答題的人得多看圖裡哪個地方？能把它指出來，下一輪就多了值得學習、也能查證的新東西。
+判斷一道新題目值不值得留下來，我會問，改寫以後，答題的人得多看圖裡哪個地方？只算總數，可以不管燈裝在哪裡。要求分組，就得分清楚哪幾盞在牆上，哪幾盞吊在廚房裡。

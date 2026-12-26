@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: true
-category_key: rm
-category_label: "獎勵模型"
-title: "P-GenRM 如何判斷你這一次想要什麼？"
+title: "P-GenRM 怎麼判斷過去哪些偏好仍然適用？"
 seo_title: "P-GenRM · 個人化獎勵模型如何評分"
-subtitle: "你平常買機票總要貨比三家。今天手機只剩 1% 的電，助理還該列一張比較表給你嗎？"
-card_summary: "你平常買機票總要貨比三家。今天手機只剩 1% 的電，助理還該列一張比較表給你嗎？"
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2026-12-25 09:00:00 +0800
 permalink: /blog/p-genrm-zh-tw/
 lang: zh-Hant
@@ -17,7 +13,7 @@ honor: "Oral"
 read_time: "約 10 分鐘"
 math: false
 cover: /images/blog/p-genrm/cover.jpg
-cover_alt: "P-GenRM 動態評估鏈與用戶原型擴展示意圖"
+cover_alt: "幾組節點發出的光線穿過稜鏡，折射成不同顏色的光束。"
 description: "P-GenRM 如何用對話歷史生成評分標準，再結合相似使用者的偏好做個人化判斷。對照 Chatbot Arena、PRISM 和 LaMP-QA 上的收益與例外。"
 keywords: ["P-GenRM", "個人化獎勵模型", "生成式獎勵模型", "GenRM", "Test-Time Scaling", "測試時擴展", "RLHF", "ICLR 2026 Oral", "林廷恩", "Qwen-Character"]
 tags: ["獎勵模型", "個人化對齊", "測試時擴展", "RLHF"]
@@ -51,13 +47,13 @@ faqs:
 related_links:
 - title: Act-Adaptive Margin
   url: /blog/aam-zh-tw/
-  note: 兩句台詞，一句稍微傳神些。再換一組，其中一個角色連自己的身分都忘了。兩次選擇在訓練資料裡卻長得一樣。
+  note: "兩個回覆難分高下時，獎勵分數該差多少？"
 - title: DPO 綜述
   url: /blog/dpo-survey-zh-tw/
-  note: 兩位使用者的選擇剛好相反。用一個 3 比 1 的例子，算清參考模型在直接偏好最佳化中扮演的角色。
+  note: "使用者的選擇各占一半，模型怎麼還會偏向其中一方？"
 - title: RPO
   url: /blog/rpo-zh-tw/
-  note: 一句通知，必須寫時間，不能寫地點。兩份候選稿各違反了一條要求。把它們都扔掉以前，試著換一下題目。
+  note: "兩個回答各自滿足一項要求，改寫指令可以讓兩者都派上用場。"
 wechat: "https://mp.weixin.qq.com/s/HYtUrbaehA2tyx_qRiAJuQ"
 ---
 
@@ -100,12 +96,12 @@ wechat: "https://mp.weixin.qq.com/s/HYtUrbaehA2tyx_qRiAJuQ"
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/p-genrm/workflow.png' | relative_url }}" alt="P-GenRM 端對端工作流與雙粒度測試時擴展">
-  <figcaption>順著圖中的一條路徑看。模型先挑出和目前問題有關的偏好，寫成評分標準，再給兩個回答打分。換了問題，標準也可以改變。</figcaption>
+  <figcaption>P-GenRM 會根據眼前的問題判斷哪些偏好值得參考。同一個人過去的選擇，面對不同問題時可以產生不同的評分標準。</figcaption>
 </figure>
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/p-genrm/evaluation_chain.png' | relative_url }}" alt="P-GenRM 真實評估鏈輸出與結構化 JSON 評分">
-  <figcaption>論文裡的真實輸出。先看上半部分選了哪些維度，再看下半部分怎麼給分。即使最終選對了，也可能把權重給錯了理由。</figcaption>
+  <figcaption>這是論文中一次實際評分。模型寫下每項標準的依據和兩個回答的得分。即使它選對了，我們也能檢查它的理由是否成立。</figcaption>
 </figure>
 
 ## 使用者沒填過評分表，模型怎麼學？
@@ -122,7 +118,7 @@ wechat: "https://mp.weixin.qq.com/s/HYtUrbaehA2tyx_qRiAJuQ"
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/p-genrm/training.png' | relative_url }}" alt="P-GenRM 三階段訓練框架：SFT、過程+結果獎勵 GRPO 與難負樣本課程學習">
-  <figcaption>讀這張圖時，留意哪些資訊只出現在訓練獎勵中。上線評分時，模型不需要使用者事先填好一張標準表。</figcaption>
+  <figcaption>訓練時，我們用額外資訊評估模型給出的理由。實際使用時，模型要從當下的問題和使用者過去的選擇推論評分標準。</figcaption>
 </figure>
 
 ## 只有三筆紀錄，多想幾次能補上缺的資訊嗎？
@@ -136,10 +132,10 @@ wechat: "https://mp.weixin.qq.com/s/HYtUrbaehA2tyx_qRiAJuQ"
 <figure class="blog-figure">
   <img src="{{ '/images/blog/p-genrm/visual_part.png' | relative_url }}" alt="用戶原型分佈視覺化：簇內共享偏好與個體差異">
   <img src="{{ '/images/blog/p-genrm/proto_info.png' | relative_url }}" alt="PCA 資訊保留率與原型數性能拐點" style="margin-top: 14px;">
-  <figcaption>上圖展示偏好的共同部分和個體差異。下圖比較原型數的影響。作者在這套資料中選了 50 個原型，換到別的使用者群需要重新驗證。</figcaption>
+  <figcaption>同一組使用者的偏好仍有差異（上）。我們根據下圖的實驗結果選了 50 個原型，換一批使用者可能需要重新選擇。</figcaption>
 </figure>
 
-下面的數字來自 PersonalRewardBench，表示模型選中使用者實際偏好回答的比例。切換取樣方案時，尤其留意最後一組。
+我們在 PersonalRewardBench 的 Chatbot Arena 和 PRISM 兩組資料中，統計 P-GenRM 和使用者選中同一個回答的比例。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
@@ -154,9 +150,9 @@ wechat: "https://mp.weixin.qq.com/s/HYtUrbaehA2tyx_qRiAJuQ"
   </div>
 </div>
 
-最值得注意的是最後一組。兩組分數已經各自求過平均。多加八位使用者不會讓群體評分的係數翻倍，卻會改變進入平均值的那批人。檢索範圍擴大後，後來加入的人可能沒那麼像你。要確認這個原因，還得把相似度與人數分開做實驗。
+把個人評分次數固定在 16 次，參考人數從 8 人增加到 16 人，Chatbot Arena 的準確率從 **75.92% 降到 72.59%**，PRISM 從 **68.06% 降到 64.61%**。個人和群體評分各自取平均，兩者的權重沒變，變的是**哪些人參與了評分**。後加入的八個人可能和目標使用者沒那麼相似。要驗證這個推測，還得把相似度和人數分開做實驗。
 
-## 平均領先，在哪些人身上會失手？
+## 哪些問題上，個人化評分反而落後了？
 
 論文還在 LaMP-QA 上做了冷啟動測試。每位使用者只提供三筆紀錄，比較模型與參考排序的吻合程度。這裡使用的是 Spearman 相關係數，參照排序由三個模型根據評分標準生成，和上一節的真人二選一準確率不同。
 
@@ -167,7 +163,7 @@ wechat: "https://mp.weixin.qq.com/s/HYtUrbaehA2tyx_qRiAJuQ"
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/p-genrm/scaling_generalization.png' | relative_url }}" alt="雙粒度測試時擴展對比與 LaMP-QA 域外冷啟動泛化結果">
-  <figcaption>左圖比較如何分配評分預算。右圖請單獨看藝術娛樂這一列，整體平均的優勢並沒有延伸到每個領域。</figcaption>
+  <figcaption>三個領域取平均，P-GenRM 領先。在藝術娛樂領域，Qwen3 的排序與參考排名更接近，相關係數為 0.600，P-GenRM 為 0.543。</figcaption>
 </figure>
 
 ## 評委更準了，助手也會答得更好嗎？
@@ -178,6 +174,6 @@ wechat: "https://mp.weixin.qq.com/s/HYtUrbaehA2tyx_qRiAJuQ"
 
 這一次，**期末考換了評委**。我們請 GPT-4o、Claude Sonnet 4 和 Gemini 2.5 Pro 根據回答對使用者偏好的契合程度打 1 到 5 分。五次獨立實驗中，原模型平均 **2.954** 分，經過 DPO 訓練後是 **3.316** 分，經過 GRPO 訓練後是 **3.354** 分（[附錄 A.12，表 14](https://arxiv.org/html/2602.12116v1)）。
 
-這說明在另外三位模型評委看來，助手自己寫的回答也更貼近使用者了。旅客本人會不會滿意，還得請旅客來判斷。
+這三組分數來自模型評審。要知道使用者本人是否也覺得回覆更合適，下一步可以請提供偏好紀錄的使用者親自比較這些回答。
 
 如果把這套系統用回訂票助手，我會留出一類專門的測試。歷史上喜歡詳細表格的人，這一次明確要求只給結論。還有一組平常偏好簡短回答的人，這次卻想看完整的比較表。兩組都能跟上，才有理由相信模型聽懂了「這一次」。

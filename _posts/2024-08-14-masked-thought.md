@@ -1,14 +1,10 @@
 ---
 layout: post
 featured: false
-category_key: rl
-category_label: "Reinforcement Learning"
-title: "Masked Thought: Can a Model Catch a Mistake in Its Own Math?"
-seo_title: "Masked Thought: Can a Model Catch a Mistake in Its Own Math?"
-subtitle: "The question says five eggs. The draft says three. We hid parts of worked solutions during training to see which number a model would trust."
-card_summary: "The question says five eggs. The draft says three. We hid parts of worked solutions during training to see which number a model would trust."
+title: "Can Masked Thought help a model catch its own math errors?"
+seo_title: "Can Masked Thought help a model catch its own math errors?"
 date: 2024-08-14 09:00:00 +0800
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 permalink: /blog/masked-thought/
 lang: en
 lang_label: "English"
@@ -42,16 +38,16 @@ hreflangs:
     url: "/blog/masked-thought/"
 faqs:
   - q: "Which part gets masked?"
-    a: "We perturb tokens in the worked answer that form the input history. The problem statement and the training targets remain intact."
+    a: "We hide or replace tokens in the solution prefix the model reads. The question and the correct next-token targets stay intact."
   - q: "Can MFT use additional model-generated solutions?"
     a: "Yes. Table 2 adds sampled solutions with correct final answers. On that expanded data, GSM8K accuracy for Llama 2 7B rose from 47.6% with SFT to 51.4% with MFT."
 related_links:
   - title: "STRIDE (NeurIPS 2026)"
     url: "/blog/stride/"
-    note: "What happens when a verifier can tell the solver where to try again?"
+    note: "When an early step leads to a mistake later, where should a solver restart?"
   - title: "HarnessRL (ICLR 2027)"
     url: "/blog/harnessrl/"
-    note: "How should training tasks change as the learner improves?"
+    note: "How to change the training tasks as the model learns."
   - title: "Act-Adaptive Margin (ACL 2026 Oral)"
     url: "/blog/aam/"
     note: "When two replies are nearly tied, how far apart should a reward model score them?"
@@ -59,13 +55,13 @@ related_links:
 
 A farmer collects 16 eggs and eats five for breakfast. How many remain just after breakfast?
 
-Now read the first line of a draft solution.
+Suppose a draft solution begins this way.
 
 > Eggs left after breakfast = 16 − 3 = …
 
 If the next thing you write is **13**, the subtraction is right and the answer to the question is wrong.
 
-In [one of our experiments](https://aclanthology.org/2024.acl-long.320.pdf#page=8), we changed a number in a math problem and left the old calculation in place. A model trained with standard supervised fine-tuning (SFT) continued with 13. The model trained with **Masked Thought fine-tuning (MFT)** switched back to the five in the question and gave 11. This is one diagnostic example. To find out how often the effect matters, we also tested on problems full of irrelevant details.
+This is a shortened version of [an experiment in the paper](https://aclanthology.org/2024.acl-long.320.pdf#page=8). We changed the number in the question and kept the old calculation. A model trained with standard supervised fine-tuning (SFT) continued with 13. A model trained with **Masked Thought fine-tuning (MFT)** used the five in the question and answered 11. What made the first model trust the draft?
 
 ## Why hide a correct step?
 
@@ -76,29 +72,29 @@ MFT makes that shortcut less dependable. We leave the question visible and rando
 | During training | What the model sees before predicting the result | Target |
 |:--|:--|:--|
 | Standard SFT | 16 − 5 = | 11 |
-| One possible masked input | 16 − [mask] = | 11 |
+| One possible masked input | 16 − `[mask]` = | 11 |
 
-The question supplies the missing five. At inference time we add no masks. The example shows the idea at the level of numbers. The implementation predicts one token at a time, and the seven-thousand-example GSM8K run used **random replacement tokens** in the selected positions.
+The question still tells us how many eggs the farmer ate. The table shows whole numbers for clarity. In training, the model predicts one token at a time. In the GSM8K run with roughly seven thousand examples, we used **random replacement tokens** in the selected positions. At test time the model gets the unmodified problem.
 
 ## How do we tell which number mattered?
 
-We changed one numeric token and tested whether the prediction of a later number changed. A model sensitive to the question should respond when breakfast changes from three eggs to five. It should be more skeptical when only the draft changes.
+We changed one numeric token and checked whether it altered the prediction of a later number. If the question changes from three eggs to five, the answer should change too. If only the draft changes, the answer should stay the same.
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/masked-thought/dist.png' | relative_url }}" alt="Histogram of dependent token pairs by distance inside chain-of-thought reasoning comparing SFT and MFT">
-  <figcaption>We perturbed pairs of numbers in 300 GSM8K examples. Within the solution, look at how the gap changes with distance. When the first number comes from the question, MFT shows stronger dependence on that input.</figcaption>
+  <figcaption>On 300 GSM8K examples, SFT predictions depended more on nearby numbers in the solution. MFT predictions showed stronger dependence on distant numbers and on the numbers in the question.</figcaption>
 </figure>
 
 Mask too much of a proof and even a careful reader may have no way to reconstruct it. We gradually increased the corruption rate during training. Our GSM8K runs targeted 40%. On formula-heavy MATH problems, the target was 10% or 20%, depending on the model.
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/masked-thought/mask_rate.png' | relative_url }}" alt="GSM8K accuracy versus mask ratio on Llama-2-7B comparing fixed MFT, linear warm-up MFT, and SFT baseline">
-  <figcaption>Compare the two schedules toward the right of the plot. Starting with heavy masking hurts more than gradually reaching the same target on this dataset.</figcaption>
+  <figcaption>At high masking rates, accuracy was better when we increased the rate gradually than when we started at the target rate.</figcaption>
 </figure>
 
 ## What changed on unfamiliar problems?
 
-After training Llama 2 7B on the same GSM8K examples, test accuracy rose from **41.6% to 47.1%**. On GSM-IC, a separate test that inserts irrelevant context into word problems, the change was larger, from **48.0% to 59.2%**. Compare methods within a test. The two tests use different sets of questions.
+On the GSM8K test set, Llama 2 7B scored **41.6% with SFT and 47.1% with MFT**. On GSM-IC, which adds irrelevant context to a different set of word problems, accuracy rose from **48.0% to 59.2%**. Both training runs used the same GSM8K examples.
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
@@ -146,11 +142,11 @@ One important cost is easy to miss in those numbers. [Appendix C](https://aclant
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/masked-thought/trend.png' | relative_url }}" alt="GSM8K accuracy across training steps on Mistral-7B trained with MathInstruct comparing SFT and MFT">
-  <figcaption>Pick the same training step on both curves. This compares what the two models have learned after seeing similar numbers of examples on MathInstruct. The vertical axis measures GSM8K accuracy.</figcaption>
+  <figcaption>The curves show GSM8K accuracy as Mistral 7B trains on MathInstruct. At any point on the horizontal axis both runs have completed the same number of training steps.</figcaption>
 </figure>
 
-## A useful failure to keep in the test set
+## Can the model still use a correct draft?
 
-When trained only on GSM8K, the same Llama model slipped from 4.5% to 4.4% on MATH. Hiding parts of a primary-school calculation offers little practice in unfamiliar mathematical techniques.
+The benefit didn’t extend to every setting. After training only on GSM8K, the same Llama model scored 4.5% with SFT and 4.4% with MFT on MATH. The result gives us little evidence of transfer to more advanced mathematics.
 
-I’d keep two versions of the egg question in a test set. Change the question in one and change only the draft in the other. A model that ignores the draft entirely might look good on the second test. Give it a third case where the draft contains a valid intermediate result it needs, and see whether it can use that too.
+I’d keep three versions of the egg problem. In the first, change the breakfast count in the question. In the second, change only the draft. A model that always ignores the draft could pass both. In the third, put a correct intermediate result in the draft and ask the model to use it in the next calculation. That tests whether it can tell when the draft is worth following.

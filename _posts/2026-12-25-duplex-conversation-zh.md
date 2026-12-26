@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: false
-category_key: speech
-category_label: "语音与多模态"
 title: "全双工对话中的停顿，什么时候该接话？"
 seo_title: "Duplex Conversation（KDD 2022）：面向类人交互的全双工口语对话系统"
-subtitle: "电话那头安静了 800 毫秒。一个人在等答复，另一个人还在找订单号，语音助手怎么分辨？"
-card_summary: "电话那头安静了 800 毫秒。一个人在等答复，另一个人还在找订单号，语音助手怎么分辨？"
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2022-08-14 08:55:00 +0800
 permalink: /blog/duplex-conversation-zh/
 redirect_from:
@@ -45,18 +41,18 @@ hreflangs:
 faqs:
   - q: "什么是附和语？"
     a: "指听者用「嗯」「好的」等简短回应表示自己在听，同时让对方继续说下去。"
-  - q: "机器人会主动打断客户吗？"
-    a: "当时的客服策略允许来电者打断机器人。来电者还在讲话时，机器人不会主动抢过话来。"
+  - q: "来电者还在说话，助手会抢话吗？"
+    a: "来电者随时可以打断助手。按当时的客服规则，助手会等到对方停顿才回应。"
 related_links:
 - title: SPECTRA
   url: /blog/spectra-zh/
-  note: 一句话里提到堵车，听起来像在抱怨。模型怎么知道，说话的人其实是想说自己要走了？
+  note: "根据词语在录音中出现的时间，分辨意思相近的两种说话意图。"
 - title: SpokenWOZ
   url: /blog/spokenwoz-zh/
-  note: 电话里同一个「五」出现了两次。什么时候该记两遍，什么时候第二遍只是确认？
+  note: "一通预订电话里，助手得分清来电者是在接着报号码，还是在纠正上一位数字。"
 - title: OpenOmni
   url: /blog/openomni-zh/
-  note: 看图问答练习里的问题都是文字。到了机场，旅客开口问登机口在哪，模型还能看懂同一块屏幕吗？
+  note: "决定开口以后，助手能多快把一句话说清楚、说得自然？"
 ---
 
 「能帮我查一下退款进度吗？」
@@ -75,18 +71,16 @@ related_links:
     <img src="{{ '/images/blog/duplex/example_2.png' | relative_url }}" alt="半双工对讲机轮流发言">
     <img src="{{ '/images/blog/duplex/example_3.png' | relative_url }}" alt="全双工同时听与说">
   </div>
-  <figcaption><strong>图 1</strong>　顺着箭头看。到了最后一种通话方式，系统即使还在播放自己的声音，也能听见来电者。</figcaption>
+  <figcaption><strong>图 1</strong>　半双工系统轮流收发声音。全双工系统在回答的同时，也能听见来电者。</figcaption>
 </figure>
 
-全双工让电话两端可以同时收发声音。线路允许两个人同时说话，可谁该先开口、谁该停下来听，仍然得有人判断。
+全双工让双方随时都能开口。可每遇到一次停顿，助手仍然得判断，下一句该谁说？
 
 ## 停顿里藏着两个决定
 
 我们把「让对方知道我在听」和「接过话来」拆开了。一声「嗯」能让对方知道电话还通着。开始正式回答，就意味着系统已经认定自己听懂了请求。
 
-当时上线的策略会在静音 200 毫秒时做第一次判断。到 800 毫秒，助手可以开始回答、继续听，或者先安抚对方。回想开头那三通电话，换成你会怎么选？
-
-在下方依次切换前三种情况，再试试最后的「打断」。这次轮到机器人说话，同样一声「嗯」，又有了不同的作用。
+系统在静音 200 毫秒时第一次判断对方有没有说完。到了 800 毫秒，停顿前的措辞和语调会让它在三通电话里做出不同选择。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
@@ -121,7 +115,7 @@ related_links:
   </div>
   <div class="w-panel" data-w-panel="bargein">
     <div class="w-grid-2">
-      <div class="w-box"><h4>电话里</h4><p>这次是机器人在说话。「嗯嗯」和「等一下，订单弄错了」都会打破安静，但只有后一句是在要求接话。</p></div>
+      <div class="w-box"><h4>电话里</h4><p>助手正在说话，来电者可能说「嗯嗯」，也可能说「等一下，订单弄错了」。只有后一句需要助手停下来。</p></div>
       <div class="w-box"><h4>助手</h4><p>听到附和就继续说。听到对方要纠正订单，就停下播报，听他说完。</p></div>
     </div>
   </div>
@@ -135,7 +129,7 @@ related_links:
     <img src="{{ '/images/blog/duplex/ability_4.png' | relative_url }}" alt="犹豫停顿时的耐心引导">
     <img src="{{ '/images/blog/duplex/ability_6.png' | relative_url }}" alt="抗背景噪声的语义打断">
   </div>
-  <figcaption><strong>图 2</strong>　看看短短应一声和正式回答分别在什么时候出现。只有后者需要确认对方说完了。</figcaption>
+  <figcaption><strong>图 2</strong>　助手可以应一声、等对方想好再说，也可以在对方插话时停下来听。</figcaption>
 </figure>
 
 ## 电话里又有了声音
@@ -149,7 +143,7 @@ related_links:
     <img src="{{ '/images/blog/duplex/barge-in-analysis.png' | relative_url }}" alt="规则打断在真实电话中的误触发归因">
     <img src="{{ '/images/blog/duplex/model.png' | relative_url }}" alt="多模态融合 + Mixup 数据增强 + 半监督学习架构">
   </div>
-  <figcaption><strong>图 3</strong>　把引起误打断的原因和模型能看到的输入对照起来。光看一行转写文字，很难判断声音是不是来自背景。</figcaption>
+  <figcaption><strong>图 3</strong>　背景声和简短附和都可能被误判成打断。分类器结合声音、文字、时机和上一句回答来判断。</figcaption>
 </figure>
 
 选哪句简短回应又是另一道题。「好的」和「明白」可能都合适。我们允许一个问题对应多个可用回应，再把相似请求归为一组，估计各种回应在这类情境中出现的频率。
@@ -157,7 +151,7 @@ related_links:
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">读实验结果</div>
+      <div class="widget-eyebrow">实验结果</div>
       <div class="widget-title">哪种线索最有用？</div>
     </div>
     <div class="widget-controls">
@@ -189,7 +183,7 @@ related_links:
   </div>
 </div>
 
-注意前两个任务里排名的反转。判断对方有没有说完，只看文字比只听声音好。判断对方是不是想打断，只听声音却比只看文字高了 **28.59 个 F1 点**。看到「我的订单号是」这几个字，就很容易猜到后面还有话。可要判断机器人说话时突然冒出来的声音是不是有人想插话，得先听听那声音像不像有人在对着电话说话。
+判断一个人说完没有，只看文字比只听声音更准。「我的订单号是」这几个字就足以让人期待下文。判断对方想不想打断，结果反过来了，单用声音的 **F1 高出 28.59 分**。电话旁边开着的电视也可能触发误报，光看转写文字就难分辨了。
 
 ## 省下的 700 毫秒从哪里来？
 

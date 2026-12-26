@@ -1,14 +1,10 @@
 ---
 layout: post
 featured: false
-category_key: open-world
-category_label: "開放世界 NLP"
-title: "DeepAligned 怎麼認出昨天的第 7 組？"
-seo_title: "DeepAligned 怎麼認出昨天的第 7 組？"
-subtitle: "退款問題昨天分到第 7 組，今天變成第 2 組。用組號教模型，怎麼避免今天又得從頭學？"
-card_summary: "退款問題昨天分到第 7 組，今天變成第 2 組。用組號教模型，怎麼避免今天又得從頭學？"
+title: "DeepAligned 如何在多輪分群中認出同一種意圖？"
+seo_title: "DeepAligned 如何在多輪分群中認出同一種意圖？"
 date: 2021-02-05 08:50:00 +0800
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 permalink: /blog/deepaligned-zh-tw/
 lang: zh-Hant
 lang_label: "繁體中文"
@@ -43,15 +39,15 @@ hreflangs:
 faqs:
   - q: "對齊中心會把每組的成員也固定下來嗎？"
     a: "不會。隨著模型改進，單條訊息可以改分到別組。對齊只決定新形成的每組沿用哪個舊編號。"
-  - q: "評測時也要對齊，做的是同一件事嗎？"
+  - q: "評測時，演算法又在配對什麼？"
     a: "兩步都用到了配對演算法。訓練時按距離把本輪中心與上輪中心配對。評測時把組號與真實類別配對，統計分對了多少條。"
 related_links:
   - title: "CDAC+"
     url: "/blog/cdac-zh-tw/"
-    note: "用一對對例子教會模型怎樣分組。"
+    note: "成對的問題如何教會模型分辨哪些差別最重要。"
   - title: "ADB"
     url: "/blog/adb-zh-tw/"
-    note: "判斷現有類別裡有沒有合適的去處。"
+    note: "怎麼判斷一則請求是否超出所有已知類別的範圍。"
 ---
 
 昨天，模型把「我的退款到哪裡了」和「商家說錢退回來了，我怎麼沒看到」放在同一組，編號 **7**。今天又跑了一次，這兩句話依然在一起，卻成了第 **2** 組。現在第 7 組裡說的都是遺失卡片。
@@ -75,16 +71,16 @@ related_links:
 
 [DeepAligned](https://arxiv.org/pdf/2012.08987) 會保存每一組的中心。下一輪，計算所有新舊中心之間的距離，再找出一種一對一的配對方式，讓距離總和最小。這個配對問題可以交給匈牙利演算法來解。
 
-為什麼要讓**所有組一起配對**？可能有兩個新組都覺得，離自己最近的是昨天的退款組。可編號 7 只能給其中一個。看看雙方還有哪些候選，才能判斷怎樣分配更合適。
+兩個新組的中心都可能離昨天的退款組中心最近。可編號 7 只能給其中一個。把**所有組一起配對**，才能同時考慮兩個組各自還有哪些選擇。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/deepaligned/architecture.png' | relative_url }}" alt="訓練過程中，模型將相鄰兩輪的 k-means 中心配對，繼續沿用分類器。">
-  <figcaption><strong>圖 2</strong> · 沿著循環看各組中心傳到了哪裡。下一輪拿到一批新編號之後，就靠這些位置找到對應的舊編號。</figcaption>
+  <figcaption><strong>圖 2</strong> · 上一輪的中心給新組提供了參照。即使 k-means 改變了分組順序，分類器也能保留已經學到的規律。</figcaption>
 </figure>
 
 這樣，即使成員稍有變化，今天的退款組也能沿用編號 7。分類器可以接著昨天的進度往下學。
 
-## 對齊能幫多大忙，取決於第一輪學到了什麼
+## 先學過已知意圖，對齊才更有用
 
 在 CLINC 上，先用已知意圖做預訓練，再把每輪重置改成中心對齊，分群準確率從 **55.80% 升到 86.49%**。跳過預訓練，同一個改動只讓準確率從 **23.02% 升到 28.63%**。最初的分組已經有點道理時，穩定的組號才特別有用。
 
@@ -92,7 +88,7 @@ related_links:
 
 <div class="distill-widget" data-widget>
 <div class="widget-header">
-<div class="widget-title">訓練過程中，哪一步影響最大？</div>
+<div class="widget-title">分群準確率、中心對齊與組數估計</div>
 <div class="widget-controls">
 <button type="button" class="w-btn active" data-w-tab="clinc">CLINC</button>
 <button type="button" class="w-btn" data-w-tab="banking">BANKING</button>
@@ -114,7 +110,7 @@ related_links:
 <tr><th scope="row">BERT-MCL</th><td>75.68</td><td>47.43</td><td>61.14</td></tr>
 <tr class="highlight-row"><th scope="row">DeepAligned</th><td>79.56</td><td>53.64</td><td>64.90</td></tr>
 </tbody></table></div>
-<p>77 種銀行業務彼此接近，準確率比 BERT-MCL 高 3.76 個百分點。</p>
+<p>在 77 種彼此相近的銀行業務中，DeepAligned 的準確率比 BERT-MCL 高 3.76 個百分點。</p>
 </div>
 <div class="w-panel" data-w-panel="ablation">
 <div class="table-wrap"><table aria-label="對齊實驗"><thead><tr><th scope="col">訓練方式 · ACC</th><th scope="col">CLINC</th><th scope="col">BANKING</th></tr></thead><tbody>
@@ -123,7 +119,7 @@ related_links:
 <tr><th scope="row">預訓練後重新初始化</th><td>55.80</td><td>41.32</td></tr>
 <tr class="highlight-row"><th scope="row">預訓練後對齊</th><td>86.49</td><td>64.90</td></tr>
 </tbody></table></div>
-<p>先比較前兩行，再比較後兩行。模型先學過帶標籤的意圖之後，對齊才帶來更大的收益。</p>
+<p>在 BANKING 上，沒有預訓練時，對齊讓準確率提高 1.75 個百分點。加上預訓練後，對齊帶來的提升達到 23.58 個百分點。</p>
 </div>
 <div class="w-panel" data-w-panel="kpred">
 <div class="table-wrap"><table aria-label="估計組數"><thead><tr><th scope="col">已知比例</th><th scope="col">CLINC (150)</th><th scope="col">BANKING (77)</th></tr></thead><tbody>
@@ -131,16 +127,16 @@ related_links:
 <tr><th scope="row">50%</th><td>130</td><td>64</td></tr>
 <tr><th scope="row">75%</th><td>129</td><td>67</td></tr>
 </tbody></table></div>
-<p>這裡列的是估計出來的組數。主實驗計算準確率時，用的是括號裡的真實組數。</p>
+<p>括號裡是真實組數。無論已知類別占 25%、50% 還是 75%，兩個資料集的組數都被低估了。</p>
 </div>
 </div>
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/deepaligned/clinc_curve.png' | relative_url }}" alt="CLINC 中已知意圖佔比變化時的分群表現。">
-  <figcaption><strong>圖 3</strong> · 橫軸改變的是有多少種意圖能提供標籤。給同一類多標幾句話，是另一個實驗問題。</figcaption>
+  <figcaption><strong>圖 3</strong> · 隨著已知意圖占比提高，標註樣本涵蓋的意圖種類也越來越多。</figcaption>
 </figure>
 
-## 如果連要分幾組都不知道呢？
+## 組數能不能也讓模型來估？
 
 論文表 4 試了一個粗估辦法。先多分一些組，再算算有多少組的規模達到平均值。實驗中，初始組數取真實值的兩倍。已知類別佔 75% 時，CLINC 實際有 **150** 類，估出 **129** 類。BANKING 實際有 **77** 類，估出 **67** 類。
 

@@ -1,11 +1,11 @@
 ---
 layout: page
-last_modified_at: 2026-12-26 11:50:07 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 section: blog
 permalink: /zh/blog/
 lang: zh-Hans
 title: 研究博客
-description: 语言模型如何从经验中学习、处理偏好冲突，又如何与人自然对话？从具体例子出发，读懂论文里的方法、实验与开放问题。
+description: 林廷恩的研究博客，分享大模型自我改进、强化学习与对齐、推理与工具、模型编辑、语音视觉和对话理解背后的实验。
 translations:
 - label: English
   lang: en

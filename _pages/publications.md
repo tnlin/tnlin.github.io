@@ -1,11 +1,11 @@
 ---
 layout: page
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 section: publications
 permalink: /publications/
 lang: en
 title: Publications
-description: Ting-En Lin’s papers, code, datasets, and BibTeX on recursive self-improvement, reinforcement learning, alignment, and multimodal dialogue.
+description: Papers, preprints, a book and patents by Ting-En Lin, with links to code, data, research articles and BibTeX.
 translations:
 - label: English
   lang: en

@@ -22,8 +22,9 @@
   <h2 class="pub-year-heading">{{ yr }}</h2>
   {% for pub in site.data.publications.papers %}
     {% if pub.year == yr %}
-    {% assign area = site.data.research.topics | where: 'category', pub.category | first %}
-    <article class="pub-item" id="{{ pub.id }}" data-search="{{ area[lang].title | escape }} {{ area.en.title }} {{ pub.blog_slug }} {{ pub.tags | join: ' ' | escape }} {{ pub.tldr | escape }}">
+    {% assign area = site.data.blog_topics | where: 'category', pub.category | first %}
+    {% assign extra = site.data.blog_topics | where: 'category', pub.secondary_topic | first %}
+    <article class="pub-item" id="{{ pub.id }}" data-search="{{ area[lang].title | escape }} {{ area.en.title | escape }} {{ extra[lang].title | escape }} {{ extra.en.title | escape }} {{ pub.blog_slug }} {{ pub.search_terms | escape }} {{ pub.tags | join: ' ' | escape }} {{ pub.tldr | escape }}">
       <div class="pub-badges">
         <span class="badge badge-venue">{{ pub.venue }}</span>
         {% if pub.honor %}<span class="badge badge-honor">{{ pub.honor }}</span>{% endif %}
@@ -31,7 +32,7 @@
       </div>
       <h3 class="pub-title"><a href="{{ pub.paper_url }}" target="_blank" rel="noopener">{{ pub.title | escape_once }}</a></h3>
       <p class="pub-authors">{{ pub.authors }}</p>
-      <p class="pub-tldr">{% if lang == 'en' %}{{ pub.tldr }}{% elsif pub.blog_slug %}{{ site.data.descriptions[pub.blog_slug][lang] }}{% else %}{{ ui.book }}{% endif %}</p>
+      <p class="pub-tldr">{% case lang %}{% when 'zh-Hans' %}{{ pub.tldr_zh | default: pub.tldr | escape }}{% when 'zh-Hant' %}{{ pub.tldr_tw | default: pub.tldr | escape }}{% else %}{{ pub.tldr | escape }}{% endcase %}</p>
       <div class="pub-actions">
         {% include resources.html work=pub style="action-chip" %}
         {% if pub.blog_slug %}<a class="action-chip blog-cta" href="{{ '/blog/' | append: pub.blog_slug | append: ui.suffix | append: '/' | relative_url }}">{{ ui.blog }}</a>{% endif %}

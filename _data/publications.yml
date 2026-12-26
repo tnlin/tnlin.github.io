@@ -1,5 +1,5 @@
 # Structured Publications & Patents Database for Ting-En Lin
-# Article collections are defined in _data/research.yml. Use one of its category slugs per record.
+# Blog topics live in _data/blog_topics.yml. An optional secondary_topic adds another path to the same article.
 
 papers:
   - id: harnessrl-2027
@@ -7,13 +7,16 @@ papers:
     title: "HarnessRL: Co-Evolving Policies with a Just-in-Time Training Harness for Open-Ended RL"
     authors: "Xiaoqiang Wang, <strong>Ting-En Lin</strong>, Yuchuan Wu, Pinyi Zhang, Caixin Kang, Ling Li, Bingxue Qiu, Jieping Ye, Yongbin Li, Bang Liu"
     venue: "ICLR 2027"
-    category: recursive-self-improvement
+    category: self-improvement
+    secondary_topic: alignment
     tags: ["Open-Ended RL", "Rubric Rewards", "Training Harness", "GRPO"]
     paper_url: "https://arxiv.org/abs/2610.26426"
     code_url: "https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/HarnessRL"
     blog_url: "/blog/harnessrl/"
     blog_slug: "harnessrl"
-    tldr: "HarnessRL adapts task sampling, rollout guidance, and scoring rubrics to the current policy. A critic tests proposed changes before they enter training."
+    tldr: "HarnessRL adjusts which tasks the policy sees, what guidance it gets and how its answers are scored. A critic tests each proposed change before training uses it."
+    tldr_zh: "HarnessRL 根据当前模型的表现调整训练题目、解题提示和评分标准。每项改动都先做小规模实验，验证有效后才用于训练。"
+    tldr_tw: "HarnessRL 根據當前模型的表現調整訓練題目、解題提示和評分標準。每項改動都先做小規模實驗，驗證有效後才用於訓練。"
     bibtex: |
       @inproceedings{wang2027harnessrl,
         title={HarnessRL: Co-Evolving Policies with a Just-in-Time Training Harness for Open-Ended RL},
@@ -28,12 +31,14 @@ papers:
     title: "MuEdit: An Efficient Multi-Task Editing Method towards Inter-Domain Knowledge Conflicts"
     authors: "Songshi Liang, <strong>Ting-En Lin</strong>, Zixuan Huang, Yuchuan Wu, Yongbin Li, Zihe Wang, Rui Yan"
     venue: "NeurIPS 2026"
-    category: recursive-self-improvement
+    category: model-editing
     tags: ["Knowledge Editing", "Multi-Task", "LLM"]
     paper_url: "https://arxiv.org/abs/2611.14910"
     blog_url: "/blog/muedit/"
     blog_slug: "muedit"
     tldr: "MuEdit changes the order of edits and compresses preservation matrices to reduce interference when updating knowledge across domains."
+    tldr_zh: "MuEdit 调整不同领域知识的编辑顺序，并压缩用于保护已有知识的矩阵，减少后续编辑对先前修改的干扰。"
+    tldr_tw: "MuEdit 調整不同領域知識的編輯順序，並壓縮用於保護已有知識的矩陣，減少後續編輯對先前修改的干擾。"
     bibtex: |
       @inproceedings{liang2026muedit,
         title={MuEdit: An Efficient Multi-Task Editing Method towards Inter-Domain Knowledge Conflicts},
@@ -48,13 +53,16 @@ papers:
     title: "STRIDE: Learnable Stepwise Language Feedback for LLM Reasoning"
     authors: "Junjie Zhang, Guozheng Ma, Shunyu Liu, Zetian Hu, Yongcheng Jing, <strong>Ting-En Lin</strong>, Yongbin Li, Dacheng Tao"
     venue: "NeurIPS 2026"
-    category: recursive-self-improvement
+    category: reasoning-tools
+    secondary_topic: alignment
     tags: ["LLM Reasoning", "Stepwise Feedback", "RL"]
     paper_url: "https://arxiv.org/abs/2605.18851"
     code_url: "https://github.com/pipixiaqishi1/STRIDE"
     blog_url: "/blog/stride/"
     blog_slug: "stride"
     tldr: "STRIDE jointly trains a solver and a verifier that explains where a reasoning step went wrong and suggests how to proceed."
+    tldr_zh: "STRIDE 让解题模型和验证模型一起训练。验证模型指出推理中的问题，给出修改建议，让解题模型从中途重试。"
+    tldr_tw: "STRIDE 讓解題模型和驗證模型一起訓練。驗證模型指出推理中的問題，給出修改建議，讓解題模型從中途重試。"
     bibtex: |
       @inproceedings{zhang2026stride,
         title={STRIDE: Learnable Stepwise Language Feedback for LLM Reasoning},
@@ -70,7 +78,7 @@ papers:
     authors: "Pinyi Zhang, <strong>Ting-En Lin</strong>, Yuchuan Wu, Jingyang Chen, Zongqi Wang, Hua Yang, Ze Xu, Fei Huang, Kai Zhang, Yongbin Li"
     venue: "ICLR 2026"
     honor: "Oral Presentation · Top 1%"
-    category: collective-alignment
+    category: alignment
     tags: ["Generative Reward Model", "Personalization", "Test-Time Scaling", "RLHF"]
     paper_url: "https://arxiv.org/abs/2602.12116"
     openreview_url: "https://openreview.net/forum?id=hXNApWLBZG"
@@ -79,6 +87,8 @@ papers:
     blog_url: "/blog/p-genrm/"
     blog_slug: "p-genrm"
     tldr: "P-GenRM infers context-specific criteria from preference history and draws on similar users at test time to evaluate candidate responses."
+    tldr_zh: "P-GenRM 从用户过去的选择中提取适合当前问题的评价标准。判断哪个回答更好时，它还可以参考偏好相近的用户。"
+    tldr_tw: "P-GenRM 從使用者過去的選擇中歸納出適合眼前問題的評分標準。判斷哪個回答更好時，它還可以參考偏好相近的使用者。"
     bibtex: |
       @inproceedings{zhang2026pgenrm,
         title={P-GenRM: Personalized Generative Reward Model with Test-time User-based Scaling},
@@ -95,7 +105,7 @@ papers:
     authors: "Feiteng Fang, Dingwei Chen, Xiang Huang, <strong>Ting-En Lin</strong>, Yuchuan Wu, Xiong Liu, Jing Ye, Ziqiang Liu, Haonan Zhang, Liang Zhu, Hamid Alinejad-Rokny, Min Yang, Yongbin Li"
     venue: "ACL 2026"
     honor: "Oral Presentation · Top 3%"
-    category: collective-alignment
+    category: alignment
     tags: ["Reward Modeling", "Subjective Alignment", "Role-Play"]
     paper_url: "https://aclanthology.org/2026.acl-long.710/"
     arxiv_url: "https://arxiv.org/abs/2505.23923"
@@ -103,7 +113,9 @@ papers:
     blog_url: "/blog/aam/"
     blog_slug: "aam"
     doi: "10.18653/v1/2026.acl-long.710"
-    tldr: "Act-Adaptive Margin adjusts how far a reward model should separate two responses when the preference between them is ambiguous."
+    tldr: "Act-Adaptive Margin uses the strength of a preference to set the score gap a reward model should learn between two responses."
+    tldr_zh: "Act-Adaptive Margin 根据偏好的强弱，调整奖励模型在训练时应给两个回答的分差。"
+    tldr_tw: "Act-Adaptive Margin 根據偏好的強弱，調整獎勵模型在訓練時應給兩個回答的分數差距。"
     bibtex: |
       @inproceedings{fang2026aam,
         title={{Act-Adaptive Margin: Dynamically Calibrating Reward Models for Subjective Ambiguity}},
@@ -120,7 +132,7 @@ papers:
     title: "OpenOmni: Advancing Open-Source Omnimodal Large Language Models with Progressive Multimodal Alignment and Real-time Emotional Speech Synthesis"
     authors: "Run Luo, <strong>Ting-En Lin</strong>, Haonan Zhang, Yuchuan Wu, Xiong Liu, Yongbin Li, Longze Chen, Jiaming Li, Lei Zhang, Xiaobo Xia, Hamid Alinejad-Rokny, Fei Huang, Min Yang"
     venue: "NeurIPS 2025"
-    category: multimodal-dialogue
+    category: speech-vision
     tags: ["Omnimodal LLM", "Emotional Speech", "Zero-Shot Alignment"]
     paper_url: "https://papers.nips.cc/paper_files/paper/2025/hash/e92381dba235a8309f08ce46376189a9-Abstract-Conference.html"
     code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/OpenOmni"
@@ -130,6 +142,8 @@ papers:
     arxiv_url: "https://arxiv.org/abs/2501.04561"
     doi: "10.52202/085713-5309"
     tldr: "OpenOmni uses text to connect speech and vision. A streaming decoder generates spoken responses with context-appropriate emotion."
+    tldr_zh: "OpenOmni 分别学习语音与文本、图像与文本的对应关系，让模型能听懂针对图片的提问，再以符合语境的语气实时回答。"
+    tldr_tw: "OpenOmni 分別用語音和影像搭配文字，讓模型能聽懂針對圖片的提問，再以符合語境的語氣即時回答。"
     bibtex: |
       @inproceedings{luo2025openomni,
         title={{OpenOmni: Advancing Open-Source Omnimodal Large Language Models with Progressive Multimodal Alignment and Real-time Emotional Speech Synthesis}},
@@ -147,7 +161,8 @@ papers:
     title: "OmniCharacter: Towards Immersive Role-Playing Agents with Seamless Speech-Language Personality Interaction"
     authors: "Haonan Zhang, Run Luo, Xiong Liu, Yuchuan Wu, <strong>Ting-En Lin</strong>, Pengpeng Zeng, Qiang Qu, Feiteng Fang, Min Yang, Lianli Gao, Jingkuan Song, Fei Huang, Yongbin Li"
     venue: "ACL 2025"
-    category: multimodal-dialogue
+    category: speech-vision
+    secondary_topic: dialogue-intent
     tags: ["Role-Playing Agent", "Speech-Language", "Character AI"]
     paper_url: "https://aclanthology.org/2025.acl-long.1276/"
     hf_url: "https://huggingface.co/datasets/Tongyi-ConvAI/OmniCharacter"
@@ -157,6 +172,8 @@ papers:
     code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/OmniCharacter"
     doi: "10.18653/v1/2025.acl-long.1276"
     tldr: "OmniCharacter models a character’s personality through both language and speech and introduces a multi-turn dialogue dataset for evaluating role-playing agents."
+    tldr_zh: "OmniCharacter 让角色的性格同时体现在措辞和语气上。我们还构建了多轮语音对话数据集，用于评估模型的角色扮演能力。"
+    tldr_tw: "OmniCharacter 讓角色的性格同時體現在措辭和語氣上。我們還建立了多輪語音對話資料集，用於評估模型的角色扮演能力。"
     bibtex: |
       @inproceedings{zhang2025omnicharacter,
         title={{OmniCharacter: Towards Immersive Role-Playing Agents with Seamless Speech-Language Personality Interaction}},
@@ -173,7 +190,7 @@ papers:
     title: "Reverse Preference Optimization for Complex Instruction Following"
     authors: "Xiang Huang, <strong>Ting-En Lin</strong>, Feiteng Fang, Yuchuan Wu, Hangyu Li, Yuzhong Qu, Fei Huang, Yongbin Li"
     venue: "ACL 2025 Findings"
-    category: collective-alignment
+    category: alignment
     tags: ["Preference Optimization", "Instruction Following"]
     paper_url: "https://aclanthology.org/2025.findings-acl.1064/"
     blog_url: "/blog/rpo/"
@@ -182,6 +199,8 @@ papers:
     code_url: "https://github.com/cdhx/ACL-2025-RPO"
     doi: "10.18653/v1/2025.findings-acl.1064"
     tldr: "Reverse Preference Optimization rewrites constraints to resolve conflicting preference labels when responses follow different parts of a complex instruction."
+    tldr_zh: "两个回答各自只满足部分要求时，RPO 改写原指令中的约束，让同一对回答在不同指令下产生明确的偏好标签。"
+    tldr_tw: "兩個回答各自只滿足部分要求時，RPO 改寫原指令中的約束，讓同一對回答在不同指令下產生明確的偏好標籤。"
     bibtex: |
       @inproceedings{huang2025rpo,
         title={{Reverse Preference Optimization for Complex Instruction Following}},
@@ -198,7 +217,8 @@ papers:
     title: "MMEvol: Empowering Multimodal Large Language Models with Evol-Instruct"
     authors: "Run Luo*, Haonan Zhang*, Longze Chen*, <strong>Ting-En Lin*</strong>, Xiong Liu, Yuchuan Wu, Min Yang, Yongbin Li, Minzheng Wang, Pengpeng Zeng, Lianli Gao, Heng Tao Shen, Yunshui Li, Hamid Alinejad-Rokny, Xiaobo Xia, Jingkuan Song, Fei Huang"
     venue: "ACL 2025 Findings"
-    category: recursive-self-improvement
+    category: self-improvement
+    secondary_topic: speech-vision
     tags: ["Multimodal LLM", "Evol-Instruct", "Self-Evolution"]
     paper_url: "https://aclanthology.org/2025.findings-acl.1009/"
     hf_url: "https://huggingface.co/datasets/Tongyi-ConvAI/MMEvol"
@@ -207,7 +227,9 @@ papers:
     arxiv_url: "https://arxiv.org/abs/2409.05840"
     code_url: "https://github.com/RainBowLuoCS/MMEvol"
     doi: "10.18653/v1/2025.findings-acl.1009"
-    tldr: "MMEvol generates more demanding visual instructions and filters out questions that introduce details the image cannot support."
+    tldr: "MMEvol generates harder questions about the same images and filters out unsupported details. Three rounds expanded 163,000 examples into about 447,000 visual instructions."
+    tldr_zh: "MMEvol 从 16.3 万条样本出发，围绕同一张图生成更复杂的指令，再筛掉缺乏图像依据的问题。三轮后共得到约 44.7 万条样本。"
+    tldr_tw: "MMEvol 從 16.3 萬條樣本出發，圍繞同一張圖生成更複雜的指令，再篩掉缺乏影像依據的問題。三輪後共得到約 44.7 萬條樣本。"
     bibtex: |
       @inproceedings{luo2025mmevol,
         title={{MMEvol: Empowering Multimodal Large Language Models with Evol-Instruct}},
@@ -225,14 +247,17 @@ papers:
     authors: "Tianshu Yu, <strong>Ting-En Lin</strong>, Yuchuan Wu, Min Yang, Fei Huang, Yongbin Li"
     venue: "TACL 2025"
     honor: "Journal · SCI IF=10.9"
-    category: recursive-self-improvement
+    category: alignment
+    secondary_topic: self-improvement
     tags: ["RLAIF", "LLM Alignment", "Feedback Diversity"]
     paper_url: "https://aclanthology.org/2025.tacl-1.19/"
     arxiv_url: "https://arxiv.org/abs/2310.06450"
     blog_url: "/blog/daif/"
     blog_slug: "daif"
     doi: "10.1162/tacl_a_00746"
-    tldr: "DAIF chooses among critiques, revisions, and preference comparisons according to the model’s uncertainty about the task."
+    tldr: "DAIF uses the perplexity of a draft answer to choose among critiques, rewrites and pairwise comparisons."
+    tldr_zh: "DAIF 按模型初稿的困惑度将任务分组，为各组选择合适的反馈方式，包括点评、改写和比较两个回答。"
+    tldr_tw: "DAIF 按模型初稿的困惑度將任務分組，為各組選擇合適的回饋方式，包括點評、改寫和比較兩個回答。"
     bibtex: |
       @article{yu2025daif,
         title={{Diverse AI Feedback For Large Language Model Alignment}},
@@ -250,7 +275,7 @@ papers:
     title: "A Survey of Direct Preference Optimization"
     authors: "Shunyu Liu, Wenkai Fang, Zetian Hu, Junjie Zhang, Yang Zhou, Kongcheng Zhang, Rongcheng Tu, <strong>Ting-En Lin</strong>, Fei Huang, Mingli Song, Yongbin Li, Dacheng Tao"
     venue: "arXiv 2025"
-    category: collective-alignment
+    category: alignment
     tags: ["Direct Preference Optimization", "DPO", "RLHF", "Survey", "Preference Learning"]
     paper_url: "https://arxiv.org/abs/2503.11701"
     blog_url: "/blog/dpo-survey/"
@@ -258,6 +283,8 @@ papers:
     project_url: "https://github.com/liushunyu/awesome-direct-preference-optimization"
     doi: "10.48550/arXiv.2503.11701"
     tldr: "We compare DPO variants on shared benchmarks and trace their differences to the data, learning framework, constraints, and model properties."
+    tldr_zh: "我们在相同的基准上比较直接偏好优化（DPO）的多种变体，分析数据、学习框架、约束条件和模型本身如何影响结果。"
+    tldr_tw: "我們在相同的基準上比較直接偏好最佳化（DPO）的多種變體，分析資料、學習框架、約束條件和模型本身如何影響結果。"
     bibtex: |
       @article{liu2025survey,
         title={A Survey of Direct Preference Optimization},
@@ -274,14 +301,16 @@ papers:
     authors: "Zhengwei Tao, <strong>Ting-En Lin</strong>, Xiancai Chen, Hangyu Li, Yuchuan Wu, Yongbin Li, Zhi Jin, Fei Huang, Dacheng Tao, Jingren Zhou"
     venue: "arXiv 2024"
     honor: "Comprehensive Survey"
-    category: recursive-self-improvement
+    category: self-improvement
     tags: ["Self-Evolution", "Survey", "LLM"]
     paper_url: "https://arxiv.org/abs/2404.14387"
     blog_url: "/blog/self-evolution-survey/"
     blog_slug: "self-evolution-survey"
     project_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/Awesome-Self-Evolution-of-LLM"
     doi: "10.48550/arXiv.2404.14387"
-    tldr: "This survey organizes LLM self-evolution into experience acquisition, refinement, updating, and evaluation. It asks who sets the next objective and designs the learning procedure."
+    tldr: "We examine how LLMs acquire and refine experience, update their behavior and evaluate the result. At each stage, we ask which decisions the model can make on its own."
+    tldr_zh: "这篇综述将大语言模型的自我进化分为获取经验、提炼经验、更新和评估四个环节，逐一讨论模型能自主完成哪些步骤。"
+    tldr_tw: "這篇綜述將大型語言模型的自我演化分為獲取經驗、提煉經驗、更新和評估四個環節，逐一討論模型能自主完成哪些步驟。"
     bibtex: |
       @article{tao2024survey,
         title={A Survey on Self-Evolution of Large Language Models},
@@ -295,7 +324,7 @@ papers:
     title: "Masked Thought: Simply Masking Partial Reasoning Steps Can Improve Mathematical Reasoning Learning of Language Models"
     authors: "Changyu Chen, Xiting Wang, <strong>Ting-En Lin</strong>, Ang Lv, Yuchuan Wu, Xin Gao, Ji-Rong Wen, Rui Yan, Yongbin Li"
     venue: "ACL 2024"
-    category: recursive-self-improvement
+    category: reasoning-tools
     tags: ["Mathematical Reasoning", "Chain-of-Thought"]
     paper_url: "https://aclanthology.org/2024.acl-long.320/"
     blog_url: "/blog/masked-thought/"
@@ -304,6 +333,8 @@ papers:
     code_url: "https://github.com/ChangyuChen347/MaskedThought"
     doi: "10.18653/v1/2024.acl-long.320"
     tldr: "Masked Thought hides parts of worked solutions during training to help models use the original problem when reasoning through later steps."
+    tldr_zh: "Masked Thought 在训练时随机遮住部分解题步骤，让模型在后续推理时更多地利用原题信息。"
+    tldr_tw: "Masked Thought 在訓練時隨機遮住部分解題步驟，讓模型在後續推理時更多地利用原題資訊。"
     bibtex: |
       @inproceedings{chen2024masked,
         title={{Masked Thought: Simply Masking Partial Reasoning Steps Can Improve Mathematical Reasoning Learning of Language Models}},
@@ -320,7 +351,7 @@ papers:
     title: "Fortify the Shortest Stave in Attention: Enhancing Context Awareness of Large Language Models for Effective Tool Use"
     authors: "Yuhan Chen*, Ang Lv*, <strong>Ting-En Lin</strong>, Changyu Chen, Yuchuan Wu, Fei Huang, Yongbin Li, Rui Yan"
     venue: "ACL 2024"
-    category: multimodal-dialogue
+    category: reasoning-tools
     tags: ["Tool Use", "Long Context", "Attention"]
     paper_url: "https://aclanthology.org/2024.acl-long.601/"
     blog_url: "/blog/attention-bucket/"
@@ -329,6 +360,8 @@ papers:
     code_url: "https://github.com/Fiorina1212/Attention-buckets"
     doi: "10.18653/v1/2024.acl-long.601"
     tldr: "Attention Buckets combines predictions across rotary position encodings to reduce sensitivity to the position of tool descriptions in a long prompt."
+    tldr_zh: "Attention Buckets 综合多组旋转位置编码下的预测，减少工具说明在长提示词中的位置对工具调用的影响。"
+    tldr_tw: "Attention Buckets 綜合多組旋轉位置編碼下的預測，減少工具說明在長提示詞中的位置對工具呼叫的影響。"
     bibtex: |
       @inproceedings{chen2024fortify,
         title={{Fortify the Shortest Stave in Attention: Enhancing Context Awareness of Large Language Models for Effective Tool Use}},
@@ -345,13 +378,15 @@ papers:
     title: "Self-Explanation Prompting Improves Dialogue Understanding in Large Language Models"
     authors: "Haoyu Gao, <strong>Ting-En Lin</strong>, Hangyu Li, Min Yang, Yuchuan Wu, Wentao Ma, Fei Huang, Yongbin Li"
     venue: "LREC-COLING 2024"
-    category: multimodal-dialogue
+    category: dialogue-intent
     tags: ["Prompting", "Dialogue Understanding"]
     paper_url: "https://aclanthology.org/2024.lrec-main.1269/"
     blog_url: "/blog/self-explanation/"
     blog_slug: "self-explanation"
     arxiv_url: "https://arxiv.org/abs/2309.12940"
     tldr: "Self-explanation prompting asks a model to interpret individual utterances before using the conversation to answer questions or track dialogue state."
+    tldr_zh: "我们让模型先解释对话中每句话的含义，再根据这些解释回答问题或跟踪用户需求的变化。"
+    tldr_tw: "我們讓模型先解釋對話中每句話的含義，再根據這些解釋回答問題或追蹤使用者需求的變化。"
     bibtex: |
       @inproceedings{gao2024self,
         title={{Self-Explanation Prompting Improves Dialogue Understanding in Large Language Models}},
@@ -368,11 +403,13 @@ papers:
     authors: "Hua Xu, Hanlei Zhang, <strong>Ting-En Lin</strong>"
     venue: "Springer 2023"
     honor: "Academic Monograph"
-    category: multimodal-dialogue
+    category: dialogue-intent
     tags: ["Book", "Intent Recognition", "Dialogue Systems"]
     paper_url: "https://link.springer.com/book/10.1007/978-981-99-3885-8"
     doi: "10.1007/978-981-99-3885-8"
     tldr: "This book covers intent recognition in dialogue systems, including how to detect and discover previously unseen intents."
+    tldr_zh: "这本书介绍对话系统如何识别已知意图、检测陌生请求，以及从未标注的对话中发现新的意图类别。"
+    tldr_tw: "這本書介紹對話系統如何辨識已知意圖、偵測陌生請求，以及從未標註的對話中發現新的意圖類別。"
     bibtex: |
       @book{xu2023intent,
         title={Intent Recognition for Human-Machine Interactions},
@@ -388,7 +425,8 @@ papers:
     authors: "Shuzheng Si, Wentao Ma, Haoyu Gao, Yuchuan Wu, <strong>Ting-En Lin</strong>, Yinpei Dai, Hangyu Li, Rui Yan, Fei Huang, Yongbin Li"
     venue: "NeurIPS 2023"
     note: "Datasets & Benchmarks"
-    category: multimodal-dialogue
+    category: speech-vision
+    secondary_topic: dialogue-intent
     tags: ["Spoken Dialogue", "Speech-Text Benchmark", "Audio"]
     paper_url: "https://papers.nips.cc/paper/2023/hash/7b16688a2b053a1b01474ab5c78ce662-Abstract-Datasets_and_Benchmarks.html"
     blog_url: "/blog/spokenwoz/"
@@ -398,6 +436,8 @@ papers:
     project_url: "https://spokenwoz.github.io/"
     doi: "10.52202/075280-1699"
     tldr: "SpokenWOZ pairs natural conversations with text annotations to evaluate how dialogue agents track requests, spoken numbers, and corrections over multiple turns."
+    tldr_zh: "SpokenWOZ 为真实口语对话配上逐轮标注，用来评估模型能否跨轮跟踪用户需求、听清数字并处理临时改口。"
+    tldr_tw: "SpokenWOZ 為真實口語對話配上逐輪標註，用來評估模型能否跨輪追蹤使用者需求、聽清數字並處理臨時改口。"
     bibtex: |
       @inproceedings{si2023spokenwoz,
         title={{SpokenWOZ: A Large-Scale Speech-Text Benchmark for Spoken Task-Oriented Dialogue Agents}},
@@ -415,7 +455,7 @@ papers:
     title: "UniSA: Unified Generative Framework for Sentiment Analysis"
     authors: "Zaijing Li, <strong>Ting-En Lin</strong>, Yuchuan Wu, Meng Liu, Fengxiao Tang, Ming Zhao, Yongbin Li"
     venue: "ACM MM 2023"
-    category: multimodal-dialogue
+    category: speech-vision
     tags: ["Sentiment Analysis", "Multimodal", "Generative"]
     paper_url: "https://doi.org/10.1145/3581783.3612336"
     blog_url: "/blog/unisa/"
@@ -424,6 +464,8 @@ papers:
     code_url: "https://github.com/lizaijing/UniSA"
     doi: "10.1145/3581783.3612336"
     tldr: "UniSA casts sentiment analysis and emotion recognition tasks in a common generative format across text and multimodal inputs."
+    tldr_zh: "UniSA 把文本和多模态情感分析任务统一成生成任务，让模型用同一种方式预测情感倾向和情绪类别。"
+    tldr_tw: "UniSA 把文字和多模態情感分析任務統一成生成任務，讓模型用同一種方式預測情感傾向和情緒類別。"
     bibtex: |
       @inproceedings{li2023unisa,
         title={{UniSA: Unified Generative Framework for Sentiment Analysis}},
@@ -440,7 +482,8 @@ papers:
     title: "Speech-Text Pre-training for Spoken Dialog Understanding with Explicit Cross-Modal Alignment"
     authors: "Tianshu Yu*, Haoyu Gao*, <strong>Ting-En Lin</strong>, Min Yang, Yuchuan Wu, Wentao Ma, Chao Wang, Fei Huang, Yongbin Li"
     venue: "ACL 2023"
-    category: multimodal-dialogue
+    category: speech-vision
+    secondary_topic: dialogue-intent
     tags: ["Speech-Text Pre-training", "Spoken Dialogue", "Cross-Modal"]
     paper_url: "https://aclanthology.org/2023.acl-long.438/"
     blog_url: "/blog/spectra/"
@@ -449,6 +492,8 @@ papers:
     code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/spectra"
     doi: "10.18653/v1/2023.acl-long.438"
     tldr: "SPECTRA learns when words occur in speech and which responses fit a dialogue, explicitly aligning speech with text during pretraining."
+    tldr_zh: "SPECTRA 在预训练中学习每个词在语音里的起止时间，并判断回复是否符合上下文，从而将语音与对话文本对齐。"
+    tldr_tw: "SPECTRA 在預訓練中學習每個詞在語音裡的起止時間，並判斷回覆是否符合上下文，藉此將語音與對話文字對齊。"
     bibtex: |
       @inproceedings{yu2023spectra,
         title={{Speech-Text Pre-training for Spoken Dialog Understanding with Explicit Cross-Modal Alignment}},
@@ -466,7 +511,7 @@ papers:
     authors: "Haoyu Gao*, Rui Wang*, <strong>Ting-En Lin</strong>, Yuchuan Wu, Min Yang, Fei Huang, Yongbin Li"
     venue: "SIGIR 2023"
     note: "Short Paper"
-    category: multimodal-dialogue
+    category: dialogue-intent
     tags: ["Dialogue Segmentation", "Unsupervised"]
     paper_url: "https://doi.org/10.1145/3539618.3592081"
     blog_url: "/blog/dial-start/"
@@ -475,6 +520,8 @@ papers:
     code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/dial-start"
     doi: "10.1145/3539618.3592081"
     tldr: "Dial-START uses contrastive learning to identify changes of topic in a dialogue without manually annotated segment boundaries."
+    tldr_zh: "Dial-START 用对比学习识别一段对话中话题切换的位置，训练时无需人工标注话题边界。"
+    tldr_tw: "Dial-START 用對比學習辨識一段對話中話題切換的位置，訓練時無需人工標註話題邊界。"
     bibtex: |
       @inproceedings{gao2023dialstart,
         title={{Unsupervised Dialogue Topic Segmentation with Topic-aware Contrastive Learning}},
@@ -491,7 +538,7 @@ papers:
     title: "Empathetic Response Generation via Emotion Cause Transition Graph"
     authors: "Yushan Qian, Bo Wang, <strong>Ting-En Lin</strong>, Yinhe Zheng, Ying Zhu, Dongming Zhao, Yuexian Hou, Yuchuan Wu, Yongbin Li"
     venue: "ICASSP 2023"
-    category: multimodal-dialogue
+    category: dialogue-intent
     tags: ["Empathetic Dialogue", "Emotion Cause"]
     paper_url: "https://doi.org/10.1109/ICASSP49357.2023.10095652"
     blog_url: "/blog/ectg/"
@@ -499,6 +546,8 @@ papers:
     arxiv_url: "https://arxiv.org/abs/2302.11787"
     doi: "10.1109/ICASSP49357.2023.10095652"
     tldr: "An emotion cause transition graph helps a dialogue model connect a speaker’s feelings to the events behind them when generating an empathetic reply."
+    tldr_zh: "ECTG 用图结构连接说话者的情绪和引发情绪的事件，帮助对话模型针对具体原因生成共情回复。"
+    tldr_tw: "ECTG 用圖結構連結說話者的情緒和引發情緒的事件，幫助對話模型針對具體原因生成有同理心的回覆。"
     bibtex: |
       @inproceedings{qian2023ectg,
         title={{Empathetic Response Generation via Emotion Cause Transition Graph}},
@@ -515,7 +564,7 @@ papers:
     title: "UniMSE: Towards Unified Multimodal Sentiment Analysis and Emotion Recognition"
     authors: "Guimin Hu, <strong>Ting-En Lin</strong>, Yi Zhao, Guangming Lu, Yuchuan Wu, Yongbin Li"
     venue: "EMNLP 2022"
-    category: multimodal-dialogue
+    category: speech-vision
     tags: ["Multimodal Sentiment", "Emotion Recognition"]
     paper_url: "https://aclanthology.org/2022.emnlp-main.534/"
     arxiv_url: "https://arxiv.org/abs/2211.11256"
@@ -524,6 +573,8 @@ papers:
     blog_slug: "unimse"
     doi: "10.18653/v1/2022.emnlp-main.534"
     tldr: "UniMSE learns sentiment intensity and emotion categories together across multimodal datasets."
+    tldr_zh: "UniMSE 结合文本、语音和视觉信息，联合学习情感强度与情绪类别，让两类任务共享训练数据。"
+    tldr_tw: "UniMSE 結合文字、語音和視覺資訊，聯合學習情感強度與情緒類別，讓兩類任務共享訓練資料。"
     bibtex: |
       @inproceedings{hu2022unimse,
         title={{UniMSE: Towards Unified Multimodal Sentiment Analysis and Emotion Recognition}},
@@ -541,7 +592,8 @@ papers:
     authors: "<strong>Ting-En Lin</strong>, Yuchuan Wu, Fei Huang, Luo Si, Jian Sun, Yongbin Li"
     venue: "KDD 2022"
     note: "ADS Track"
-    category: multimodal-dialogue
+    category: speech-vision
+    secondary_topic: dialogue-intent
     tags: ["Full-Duplex Dialogue", "Turn-Taking", "Backchannel", "Barge-In"]
     paper_url: "https://doi.org/10.1145/3534678.3539209"
     blog_url: "/blog/duplex-conversation/"
@@ -549,6 +601,8 @@ papers:
     arxiv_url: "https://arxiv.org/abs/2205.15060"
     doi: "10.1145/3534678.3539209"
     tldr: "Duplex Conversation models when to speak, acknowledge a caller, or yield to an interruption in a deployed full-duplex dialogue system."
+    tldr_zh: "我们让全双工语音系统学习判断何时接话、何时简短回应，以及何时停下来听用户插话。"
+    tldr_tw: "我們讓全雙工語音系統學習判斷何時接話、何時簡短回應，以及何時該停下來聽使用者插話。"
     bibtex: |
       @inproceedings{lin2022duplex,
         title={{Duplex Conversation: Towards Human-like Interaction in Spoken Dialogue Systems}},
@@ -565,15 +619,18 @@ papers:
     title: "Discovering New Intents with Deep Aligned Clustering"
     authors: "Hanlei Zhang, Hua Xu, <strong>Ting-En Lin</strong>, Rui Lyu"
     venue: "AAAI 2021"
-    category: multimodal-dialogue
+    category: dialogue-intent
     tags: ["Open Intent Discovery", "Clustering"]
     paper_url: "https://doi.org/10.1609/aaai.v35i16.17689"
     code_url: "https://github.com/thuiar/DeepAligned-Clustering"
     blog_url: "/blog/deepaligned/"
     blog_slug: "deepaligned"
+    search_terms: "open-world"
     arxiv_url: "https://arxiv.org/abs/2012.08987"
     doi: "10.1609/aaai.v35i16.17689"
     tldr: "DeepAligned matches cluster centers across training rounds so the model can consistently label newly discovered intents."
+    tldr_zh: "DeepAligned 在相邻训练轮次间匹配聚类中心，避免同一组请求因编号变化而被当成不同的意图。"
+    tldr_tw: "DeepAligned 在相鄰訓練輪次間比對分群中心，避免同一組請求因編號變化而被當成不同的意圖。"
     bibtex: |
       @inproceedings{zhang2021discovering,
         title={{Discovering New Intents with Deep Aligned Clustering}},
@@ -592,15 +649,18 @@ papers:
     title: "Deep Open Intent Classification with Adaptive Decision Boundary"
     authors: "Hanlei Zhang, Hua Xu, <strong>Ting-En Lin</strong>"
     venue: "AAAI 2021"
-    category: multimodal-dialogue
+    category: dialogue-intent
     tags: ["Open Intent Classification", "OOD Detection"]
     paper_url: "https://doi.org/10.1609/aaai.v35i16.17690"
     code_url: "https://github.com/thuiar/Adaptive-Decision-Boundary"
     blog_url: "/blog/adb/"
     blog_slug: "adb"
+    search_terms: "open-world"
     arxiv_url: "https://arxiv.org/abs/2012.10209"
     doi: "10.1609/aaai.v35i16.17690"
     tldr: "Adaptive Decision Boundary learns a separate acceptance region for each known intent and rejects requests that fall outside those regions."
+    tldr_zh: "ADB 为每种已知意图学习独立的判定边界，将落在所有边界之外的请求识别为未知意图。"
+    tldr_tw: "ADB 為每種已知意圖學習獨立的判定邊界，若請求落在所有邊界之外，就將它歸為未知意圖。"
     bibtex: |
       @inproceedings{zhang2021deep,
         title={{Deep Open Intent Classification with Adaptive Decision Boundary}},
@@ -619,15 +679,18 @@ papers:
     title: "Discovering New Intents via Constrained Deep Adaptive Clustering with Cluster Refinement"
     authors: "<strong>Ting-En Lin</strong>, Hua Xu, Hanlei Zhang"
     venue: "AAAI 2020"
-    category: multimodal-dialogue
+    category: dialogue-intent
     tags: ["Open Intent Discovery", "Semi-Supervised Clustering"]
     paper_url: "https://doi.org/10.1609/aaai.v34i05.6353"
     code_url: "https://github.com/thuiar/CDAC-plus"
     blog_url: "/blog/cdac/"
     blog_slug: "cdac"
+    search_terms: "open-world"
     arxiv_url: "https://arxiv.org/abs/1911.08891"
     doi: "10.1609/aaai.v34i05.6353"
     tldr: "CDAC+ uses labeled examples to constrain the clustering of unlabeled requests and then refines the clusters to discover new intents."
+    tldr_zh: "CDAC+ 用少量已标注样本约束未标注请求的聚类过程，再逐步调整各组的划分，发现新的用户意图。"
+    tldr_tw: "CDAC+ 用少量已標註樣本約束未標註請求的分群過程，再逐步調整各組的劃分，發現新的使用者意圖。"
     bibtex: |
       @inproceedings{lin2020cdac,
         title={{Discovering New Intents via Constrained Deep Adaptive Clustering with Cluster Refinement}},
@@ -647,15 +710,18 @@ papers:
     authors: "<strong>Ting-En Lin</strong>, Hua Xu"
     venue: "Knowledge-Based Systems 2019"
     honor: "Journal · SCI IF=8.1"
-    category: multimodal-dialogue
+    category: dialogue-intent
     tags: ["Unknown Intent Detection", "Dialogue Systems"]
     paper_url: "https://doi.org/10.1016/j.knosys.2019.104979"
     arxiv_url: "https://arxiv.org/abs/2003.03504"
     code_url: "https://github.com/tnlin/SMDN"
     blog_url: "/blog/smdn/"
     blog_slug: "smdn"
+    search_terms: "open-world"
     doi: "10.1016/j.knosys.2019.104979"
     tldr: "SMDN combines calibrated classifier confidence with local feature density to flag unfamiliar intents without retraining the deployed classifier."
+    tldr_zh: "SMDN 结合校准后的分类置信度和样本在特征空间中的局部密度，无需重新训练现有分类器就能检测未知意图。"
+    tldr_tw: "SMDN 結合校準後的分類信心分數和樣本在特徵空間中的局部密度，無需重新訓練現有分類器就能偵測未知意圖。"
     bibtex: |
       @article{lin2019post,
         title={{A Post-processing Method for Detecting Unknown Intent of Dialogue System via Pre-trained Deep Neural Network Classifier}},
@@ -674,15 +740,18 @@ papers:
     authors: "<strong>Ting-En Lin</strong>, Hua Xu"
     venue: "ACL 2019"
     note: "Short Paper"
-    category: multimodal-dialogue
+    category: dialogue-intent
     tags: ["Unknown Intent Detection", "Margin Loss"]
     paper_url: "https://aclanthology.org/P19-1548/"
     code_url: "https://github.com/thuiar/DeepUnkID"
     blog_url: "/blog/deepunk/"
     blog_slug: "deepunk"
+    search_terms: "open-world"
     arxiv_url: "https://arxiv.org/abs/1906.00434"
     doi: "10.18653/v1/P19-1548"
-    tldr: "DeepUnk uses a margin loss to cluster examples of each known intent, then detects requests that lie outside those groups."
+    tldr: "DeepUnk uses a margin loss to group examples of each known intent, then uses local density to detect unfamiliar requests."
+    tldr_zh: "DeepUnk 用间隔损失将同一意图的样本聚在一起，再根据局部密度判断新请求是否偏离了已知意图。"
+    tldr_tw: "DeepUnk 用間隔損失將同一意圖的樣本聚在一起，再根據局部密度判斷新請求是否偏離了已知意圖。"
     bibtex: |
       @inproceedings{lin2019deepunk,
         title={{Deep Unknown Intent Detection with Margin Loss}},

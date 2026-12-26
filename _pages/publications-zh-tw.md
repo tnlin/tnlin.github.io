@@ -1,11 +1,11 @@
 ---
 layout: page
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 section: publications
 permalink: /zh-tw/publications/
 lang: zh-Hant
 title: 論文與專利
-description: 林廷恩的論文、預印本、專書與已核准專利。查找大型語言模型自我演化、強化學習、偏好對齊和多模態對話的論文解讀、程式碼、資料與 BibTeX 引用。
+description: 林廷恩的論文、預印本、專書與已核准專利，附程式碼、資料、研究文章與 BibTeX 引用。
 translations:
 - label: English
   lang: en

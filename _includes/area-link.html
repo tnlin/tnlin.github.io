@@ -1,1 +1,1 @@
-<a class="badge badge-category" href="{{ ui.prefix | append: '/blog/?topic=' | append: include.area.category | relative_url }}">{{ include.area[lang].title | escape }}</a>
+<a class="badge badge-category"{% if include.secondary %} hidden{% endif %} href="{{ ui.prefix | append: '/blog/?topic=' | append: include.area.category | relative_url }}">{{ include.area[lang].title | escape }}</a>

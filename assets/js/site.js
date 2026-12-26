@@ -32,8 +32,9 @@
     const intro = document.getElementById('blog-intro');
     const languageLinks = document.querySelectorAll('.site-lang-opt');
     const requested = new URL(location.href).searchParams.get('topic');
+    const crossListed = items.filter(item => item.dataset.also);
     const current = filters.find(btn => btn.dataset.blogCat === requested ||
-      btn.dataset.aliases?.split(' ').includes(requested));
+      (requested && btn.dataset.aliases?.split(' ').includes(requested)));
     let active = current?.dataset.blogCat || 'all';
     // Existing links to the open-intent archive should still show those papers.
     let legacySearch = current && requested === 'open-world';
@@ -48,8 +49,14 @@
       if (!filters.length) return;
       const selected = filters.find(btn => btn.dataset.blogCat === active);
       if (intro) intro.textContent = selected.dataset.intro;
+      // Show just one topic per card. A cross-listed post keeps the active filter.
+      crossListed.forEach(item => {
+        const [main, extra] = item.querySelectorAll('.badge-category');
+        main.hidden = item.dataset.also === active;
+        extra.hidden = !main.hidden;
+      });
       languageLinks.forEach(link => {
-        const url = setTopic(new URL(link.href), active);
+        const url = setTopic(new URL(link.href), legacySearch ? 'open-world' : active);
         link.href = url.pathname + url.search;
       });
     }
@@ -57,7 +64,7 @@
       const words = normalized(search.value).trim().split(/\s+/);
       let count = 0;
       items.forEach((item, i) => {
-        const match = active === 'all' || item.dataset.cardCat === active;
+        const match = active === 'all' || item.dataset.cardCat === active || item.dataset.also === active;
         item.hidden = !match || !words.every(word => index[i].includes(word));
         if (!item.hidden) count++;
       });

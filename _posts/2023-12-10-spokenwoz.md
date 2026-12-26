@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: false
-category_key: speech
-category_label: "Spoken & Multimodal"
 title: "SpokenWOZ and the trouble with taking a booking by phone"
 seo_title: "SpokenWOZ (NeurIPS 2023): Large-Scale Speech-Text Benchmark for Spoken Task-Oriented Dialogue"
-subtitle: "The caller says “five” twice. Sometimes it belongs in the booking twice. Sometimes the second “five” is just a confirmation."
-card_summary: "The caller says “five” twice. Sometimes it belongs in the booking twice. Sometimes the second “five” is just a confirmation."
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2023-12-10 09:00:00 +0800
 permalink: /blog/spokenwoz/
 lang: en
@@ -42,21 +38,21 @@ hreflangs:
     url: "/blog/spokenwoz/"
 faqs:
   - q: "Is 25.65% the share of successful calls?"
-    a: "It is the fraction of turns with the entire state correct. Task success is evaluated separately at the dialogue level."
-  - q: "Which fields span turns?"
-    a: "The profile domain tracks phone number, ID number, name, email address and license plate as cross-turn slots."
+    a: "No. We count turns where every field is correct. A separate measure, SUCCESS, checks whether the assistant fulfilled the request across the whole call."
+  - q: "What information can a caller give in several parts?"
+    a: "SpokenWOZ tracks five such profile fields, including names, ID numbers, phone numbers, email addresses and license plates."
 related_links:
 - title: SPECTRA
   url: /blog/spectra/
-  note: A line about traffic sounds like a complaint. Can a model tell when the speaker is announcing plans to leave?
+  note: "SPECTRA learns where a word begins and ends, a useful clue when matching a transcript to a recording."
 - title: Duplex Conversation
   url: /blog/duplex-conversation/
-  note: Two callers pause for 800 milliseconds. One wants an answer. The other is looking for a receipt. How should a voice assistant tell them apart?
+  note: "Knowing when to wait helps a phone assistant hear the second half of an order number."
 ---
 
 You are taking a booking over the phone. The caller gives the first four digits of an ID. You read them back. The caller confirms, gives four more, pauses, and gives the last four. Then comes a correction.
 
-Try keeping the record yourself. This is a shortened version of the example in Table 4 of **SpokenWOZ**.
+The booking record changes four times in this shortened example from Table 4 of **SpokenWOZ**.
 
 | What you hear | What the record should contain |
 |---|---|
@@ -68,7 +64,7 @@ Try keeping the record yourself. This is a shortened version of the example in T
 
 A tempting rule is to keep the latest number the caller mentioned. That would leave us with just the last block. Appending everything would duplicate the agent’s read-back. The right operation depends on what the speaker is doing with those digits.
 
-The speech recognizer missed the **8** in the first block. It was there in the recording. Even with a perfect transcript, the assistant would still need to decide when to append digits, when to leave the record alone, and when to overwrite one digit twelve places in.
+The speech recognizer also missed the **8** in the first block. The digit was audible in the recording. If the assistant only kept the transcript, how could it recover the missing digit?
 
 ## What a perfect transcript would hide
 
@@ -78,7 +74,7 @@ We asked people to carry out tasks together over the phone. The result was **5,7
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/spokenwoz/construction.png' | relative_url }}" alt="Two-stage construction and quality-control pipeline of SpokenWOZ covering audio phone call collection and dialogue annotation">
-  <figcaption><strong>Fig. 1</strong>　Follow the two sides of a call through annotation. A caller's noisy transcript is an input. The annotated booking record supplies a separate target.</figcaption>
+  <figcaption><strong>Fig. 1</strong>　Annotators preserve recognition errors in the caller’s transcript and separately record the intended booking details.</figcaption>
 </figure>
 
 The evolving booking record is called the *dialogue state*. Each field, such as a name or phone number, is a *slot*. We singled out five fields often supplied across turns. A different kind of field requires inference. Someone booking for themselves, both parents and both grandparents has given a party size of five without saying “five.”
@@ -89,7 +85,7 @@ We tried two ways of giving a text model called SPACE access to speech features 
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/spokenwoz/architecture.png' | relative_url }}" alt="Architecture of SPACE+WavLM align combining SPACE text embeddings with word-aligned WavLM speech embeddings">
-  <figcaption><strong>Fig. 2</strong>　Focus on the caller's side. Aligning the two streams tells the model where to look for acoustic evidence when a word is uncertain.</figcaption>
+  <figcaption><strong>Fig. 2</strong>　The aligned model adds audio features to the corresponding word representations. Each word can draw on its own portion of the recording.</figcaption>
 </figure>
 
 That gives the model a better chance to resolve a garbled word. A completely missing token is trickier. There may be no text position at which to attach its sound. The agent's read-back offers another clue, provided the model treats it as a confirmation.
@@ -101,7 +97,7 @@ Joint goal accuracy (JGA) counts a turn as correct only when **every tracked fie
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">Read the results</div>
+      <div class="widget-eyebrow">Results</div>
       <div class="widget-title">What happens when the state is supplied?</div>
     </div>
     <div class="widget-controls">
@@ -134,10 +130,10 @@ The aligned model reached **25.65%** JGA, up from 24.09% with simple concatenati
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/spokenwoz/acc.png' | relative_url }}" alt="MAMS Accuracy bar chart comparing SPACE, SPACE+WavLM, and SPACE+WavLM align across Normal, Reasoning, ASR Sensitive, and Cross Turn slots">
-  <figcaption><strong>Fig. 3</strong>　Compare the cross-turn fields with ordinary ones. This chart averages accuracy by field, excluding unmentioned values as defined in the paper. It asks a different question from all-or-nothing JGA.</figcaption>
+  <figcaption><strong>Fig. 3</strong>　MAMS scores each field separately, then averages within a category. It exposes errors in names and numbers that a single turn-level score cannot locate.</figcaption>
 </figure>
 
-There is a useful debugging trick here. Give a response generator the correct state and database results, then make it rely on its own predictions. In the paper's 2023 zero-shot ChatGPT experiment, the task success rate dropped from 39.5% to 13.8%. The model version matters, but the diagnostic still works. It separates the ability to speak fluently about a booking from the ability to keep it straight.
+A failed booking can have two causes. The assistant may have misunderstood the details, or it may have had the right details and still failed to act. In our 2023 zero-shot ChatGPT experiment, supplying the correct state and database results gave a task success rate of 39.5%. When the model had to track the state and use its own lookup results, success fell to 13.8%. That gap points to a problem upstream of the final reply.
 
 For a future system I'd keep an edit history next to each field. If the last digit changes, the assistant should be able to play back the exact correction that justified the change. That would also tell us whether to ask for the whole ID again or just confirm one digit.
 

@@ -1,14 +1,10 @@
 ---
 layout: post
 featured: false
-category_key: editing
-category_label: "演化与编辑"
 title: "哪一句开始换了话题？Dial-START 怎样给对话分段"
 seo_title: "哪一句开始换了话题？Dial-START 怎样给对话分段"
-subtitle: "「火车中午到。车站附近有酒店吗？」行程没变，话题已经从车次转到了住宿。"
-card_summary: "「火车中午到。车站附近有酒店吗？」行程没变，话题已经从车次转到了住宿。"
 date: 2023-07-23 08:55:00 +0800
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 permalink: /blog/dial-start-zh/
 lang: zh-Hans
 lang_label: "简体中文"
@@ -51,10 +47,10 @@ related_links:
     note: "话题没变，用户却改了主意，怎样追踪新的要求？"
   - title: "SpokenWOZ"
     url: "/blog/spokenwoz-zh/"
-    note: "看看真实口语里的停顿和修正给任务追踪带来什么困难。"
+    note: "口语里的停顿和修正，为什么会让系统更难跟上用户的要求？"
 ---
 
-试着给下面这通电话分个段。
+这通电话是从哪一句开始换话题的？
 
 > 「火车几点到剑桥？」<br>
 > 「快到中午的时候。」<br>
@@ -70,27 +66,27 @@ related_links:
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/dial-start/example.png' | relative_url }}" alt="一段旅行对话里先后提到了出租车、火车和剑桥的酒店。">
-  <figcaption><strong>图 1</strong> · 找找任务切换前后都出现的 Cambridge。同一个地名很容易把话题的分界藏起来。</figcaption>
+  <figcaption><strong>图 1</strong> · 旅客换了话题，前后却都提到了剑桥。同一个地名很容易把话题的分界藏起来。</figcaption>
 </figure>
 
 [Dial-START](https://arxiv.org/pdf/2305.02747) 给每两句之间的空隙打两个分。一个模型看下一句接得是否自然，另一个把空隙两侧邻近的句子向量分别取平均，再算余弦相似度，估计两边是否在聊同一个话题。把两个分数合起来后，TextTiling 算法会去找相关性明显低于周围的位置，作为分段候选。
 
-## 没人标过分段，怎么教？
+## 没人标过分段，模型从哪里学？
 
 最方便的办法是假设离得近的句子就在聊同一件事。问题是，话题刚刚切换的地方偏偏最容易出错。「快到中午的时候」和打听酒店的那句，恰好紧挨着。
 
-我们先对整段对话做一次初步切分。两句话既靠得近，又落在同一段里，才拿来当正例。既隔得远，又分属不同段落，才拿来当反例。两条线索意见不一致的配对，可以先跳过。
+我们先把整段对话大致分一次。两句话既靠得近，又落在同一段里，才拿来当正例。既隔得远，又分属不同段落，才拿来当反例。两条线索不一致时，这对句子就先不用。
 
-还有一道练习。给一段真实对话换个后半截，替换材料可以来自同一通电话的别处，也可以来自另一通电话。让模型给原来的接法打更高的分，就能练习分辨上下文是否合得来。
+另一项训练考查上下文是否连贯。我们把一段真实对话的后半截换掉，替换的内容可以来自同一通电话的别处，也可以来自另一通电话。模型得学会给原来的接法打更高的分。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/dial-start/architecture.png' | relative_url }}" alt="话题与连贯性编码器给句间空隙打分，再由 TextTiling 挑选边界。">
-  <figcaption><strong>图 2</strong> · 图左是所有可能的分段位置，图右展示模型怎样通过配对练习，学会给这些位置打分。</figcaption>
+  <figcaption><strong>图 2</strong> · 左图中，模型给每个可能的分段位置打分。右图中，初步分段的结果又用来筛选下一轮训练的句子对。</figcaption>
 </figure>
 
-## 练错了，可能比没练还糟
+## 选错了句子对，还不如不练
 
-DialSeg711 有 711 段英语对话。完全跳过邻句配对练习，错误率为 **20.64%**。保留练习，直接相信距离，错误率升到 **29.92%**。加上粗分段筛选后，才降至 **17.86%**。
+DialSeg711 有 711 段英语对话。跳过邻句配对训练，错误率为 **20.64%**。只按距离选句子对来训练，错误率反而升到 **29.92%**。用初步分段结果筛选后，错误率降至 **17.86%**。
 
 这里说的错误率叫 Pₖ。想象把一个小窗口沿着对话往下滑，每次都问，窗口两端还在聊同一件事吗？Pₖ 统计模型与人工判断不一致的比例。另一个指标 WindowDiff（WD）则比较窗口里切了几刀。
 
@@ -100,7 +96,7 @@ DialSeg711 有 711 段英语对话。完全跳过邻句配对练习，错误率�
 <div class="widget-controls">
 <button type="button" class="w-btn active" data-w-tab="ds711">DialSeg711</button>
 <button type="button" class="w-btn" data-w-tab="d2d">Doc2Dial</button>
-<button type="button" class="w-btn" data-w-tab="abl">少做一步会怎样？</button>
+<button type="button" class="w-btn" data-w-tab="abl">不同训练方式</button>
 </div>
 </div>
 <div class="w-panel active" data-w-panel="ds711">
@@ -122,14 +118,14 @@ DialSeg711 有 711 段英语对话。完全跳过邻句配对练习，错误率�
 <p>在 Doc2Dial 中，一个话题平均只持续 3.5 句话。即使用 Dial-START，Pₖ 依然超过 38%。</p>
 </div>
 <div class="w-panel" data-w-panel="abl">
-<div class="table-wrap"><table aria-label="少做一步会怎样？"><thead><tr><th scope="col">改动</th><th scope="col">DialSeg711 · Pₖ</th><th scope="col">Doc2Dial · Pₖ</th></tr></thead><tbody>
+<div class="table-wrap"><table aria-label="不同训练方式"><thead><tr><th scope="col">改动</th><th scope="col">DialSeg711 · Pₖ</th><th scope="col">Doc2Dial · Pₖ</th></tr></thead><tbody>
 <tr><th scope="row">去掉话题编码器</th><td>27.60</td><td>41.34</td></tr>
 <tr><th scope="row">去掉邻句训练</th><td>20.64</td><td>40.40</td></tr>
 <tr><th scope="row">邻句不筛选</th><td>29.92</td><td>44.10</td></tr>
 <tr class="highlight-row"><th scope="row">完整模型</th><td>17.86</td><td>38.11</td></tr>
 </tbody></table></div>
-<p>在两个数据集上，直接相信邻近句的关系，效果都比完全跳过邻句训练还差。</p>
+<p>在两个数据集上，只凭距离选择句子对来训练，比完全跳过这项训练更容易出错。</p>
 </div>
 </div>
 
-用没标过的对话训练模型，选对练习题很重要。两个数据集上，筛掉可疑配对都能降低错误率。即便如此，在需要参考文档作答、包含四千多段对话的 Doc2Dial 上，错误率仍有 **38.11%**。真要给客服做这份目录，我还会多测一步。搜「酒店」跳过来，能不能同时看到旅客的要求和客服推荐的那家店？
+筛掉可疑配对在两项测试中都有帮助。可在需要参考文档作答、收录四千多段对话的 Doc2Dial 上，Pₖ 仍有 **38.11%**。真要给客服做这份目录，我还会多测一步。搜「酒店」跳过来，能不能同时看到旅客的要求和客服推荐的那家酒店？

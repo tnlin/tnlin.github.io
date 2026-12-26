@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: false
-category_key: speech
-category_label: "Spoken & Multimodal"
 title: "Duplex Conversation and the timing of a good interruption"
 seo_title: "Duplex Conversation (KDD 2022): Human-Like Turn-Taking in Spoken Dialogue Systems"
-subtitle: "Two callers pause for 800 milliseconds. One wants an answer. The other is looking for a receipt. How should a voice assistant tell them apart?"
-card_summary: "Two callers pause for 800 milliseconds. One wants an answer. The other is looking for a receipt. How should a voice assistant tell them apart?"
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2022-08-14 09:00:00 +0800
 permalink: /blog/duplex-conversation/
 redirect_from:
@@ -45,18 +41,18 @@ hreflangs:
 faqs:
   - q: "What counts as a backchannel?"
     a: "A brief listener response that acknowledges the speaker without taking the turn, such as “mm-hmm.”"
-  - q: "Does the bot interrupt a speaking customer?"
-    a: "Our customer service policy let callers interrupt the bot. It did not initiate a takeover while the caller was speaking."
+  - q: "Can the assistant cut in while a caller is speaking?"
+    a: "The caller can interrupt at any time. We designed the assistant to wait for a pause before responding."
 related_links:
 - title: SPECTRA
   url: /blog/spectra/
-  note: A line about traffic sounds like a complaint. Can a model tell when the speaker is announcing plans to leave?
+  note: "How word timing helps a speech model distinguish similar-sounding intentions."
 - title: SpokenWOZ
   url: /blog/spokenwoz/
-  note: The caller says “five” twice. Sometimes it belongs in the booking twice. Sometimes the second “five” is just a confirmation.
+  note: "A booking call tests whether the assistant can distinguish a new digit from a correction."
 - title: OpenOmni
   url: /blog/openomni/
-  note: A model learns to read a departure board from written questions. Can it find the right gate when a traveler asks aloud?
+  note: "Once the assistant decides to speak, how quickly can it produce a clear, expressive reply?"
 ---
 
 “Can you check my refund?”
@@ -75,18 +71,16 @@ For a long time, a practical way to make a phone bot feel faster was to shorten 
     <img src="{{ '/images/blog/duplex/example_2.png' | relative_url }}" alt="Half-duplex walkie-talkie turn-taking">
     <img src="{{ '/images/blog/duplex/example_3.png' | relative_url }}" alt="Full-duplex simultaneous listening and speaking">
   </div>
-  <figcaption><strong>Fig. 1</strong>　Follow the direction of the arrows. In the last arrangement the system can continue to hear the caller while its own audio is playing.</figcaption>
+  <figcaption><strong>Fig. 1</strong>　A half-duplex system alternates between speaking and listening. In full duplex, the assistant can hear the caller throughout its reply.</figcaption>
 </figure>
 
-A full-duplex connection lets both sides send audio at once. That solves a technical problem. It leaves the social question unanswered. If both parties can talk at once, whose turn is it?
+Full duplex keeps both channels open. It still leaves us with a choice at every pause. Who should speak next?
 
 ## Two decisions hidden in a pause
 
 We separated acknowledging the caller from taking over the conversation. A short “mm-hmm” signals that the line is still open. A full answer commits the system to a particular interpretation of the request.
 
-In our deployment, the bot made its first decision after 200 ms of silence. At 800 ms, it might answer, keep listening, or offer reassurance. Which would you choose for each of our three callers?
-
-Switch between the first three cases below. Then try **Barge-In**. Now the bot is the one talking, and the meaning of “mm-hmm” has changed again.
+Our system first checks the caller’s state after 200 ms of silence. At 800 ms the same pause can lead to three different actions, depending on the words and tone just before it.
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
@@ -121,7 +115,7 @@ Switch between the first three cases below. Then try **Barge-In**. Now the bot i
   </div>
   <div class="w-panel" data-w-panel="bargein">
     <div class="w-grid-2">
-      <div class="w-box"><h4>On the line</h4><p>The bot is speaking. Compare “Uh-huh” with “Wait, wrong order.” Both break the silence. Only one asks for the floor.</p></div>
+      <div class="w-box"><h4>On the line</h4><p>The caller says “Uh-huh” or “Wait, wrong order” over the assistant’s voice. Only the second calls for the bot to stop.</p></div>
       <div class="w-box"><h4>Assistant</h4><p>Continue after a brief acknowledgment. If the caller corrects the order, stop playback and listen.</p></div>
     </div>
   </div>
@@ -135,7 +129,7 @@ These times describe the policy we tested in customer service. The three-second 
     <img src="{{ '/images/blog/duplex/ability_4.png' | relative_url }}" alt="Hesitation guidance without cutting off">
     <img src="{{ '/images/blog/duplex/ability_6.png' | relative_url }}" alt="Semantic barge-in rejecting noise">
   </div>
-  <figcaption><strong>Fig. 2</strong>　Look for the difference between a brief acknowledgment and the start of a full reply. Only the latter requires the caller to have finished.</figcaption>
+  <figcaption><strong>Fig. 2</strong>　The assistant can acknowledge a pause, wait through a hesitation, or yield to an interruption. Each action changes who speaks next.</figcaption>
 </figure>
 
 ## A second voice on the line
@@ -149,7 +143,7 @@ We treated this as a separate classification problem, revisiting the decision as
     <img src="{{ '/images/blog/duplex/barge-in-analysis.png' | relative_url }}" alt="Failure breakdown of heuristic barge-in rules under real telephone noise">
     <img src="{{ '/images/blog/duplex/model.png' | relative_url }}" alt="Multimodal semi-supervised architecture with Mixup augmentation">
   </div>
-  <figcaption><strong>Fig. 3</strong>　Compare what triggered false interruptions with the inputs available to the classifier. A transcript alone offers little evidence that a sound came from the background.</figcaption>
+  <figcaption><strong>Fig. 3</strong>　Background noise and short acknowledgments can both trigger false interruptions. The classifier weighs the sound, words, timing and previous reply.</figcaption>
 </figure>
 
 Choosing a short acknowledgment was different again. “Sure” and “okay” might both fit. We allowed multiple acceptable labels and used groups of similar requests to estimate how often each one fits.
@@ -157,7 +151,7 @@ Choosing a short acknowledgment was different again. “Sure” and “okay” m
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">Read the results</div>
+      <div class="widget-eyebrow">Results</div>
       <div class="widget-title">Which cues help the most?</div>
     </div>
     <div class="widget-controls">
@@ -189,7 +183,7 @@ Choosing a short acknowledgment was different again. “Sure” and “okay” m
   </div>
 </div>
 
-Notice how the ranking flips. Text alone beats audio alone for deciding whether a caller has finished. For recognizing an interruption, audio beats text by **28.59 F1 points**. The words “my order number is” are a strong clue that more is coming. To decide if a sound over the bot’s voice is an interruption, you may need to hear whether it even sounds like a person addressing the bot.
+The transcript alone was more useful than audio alone for telling whether a turn was over. “My order number is” already promises more words. For interruptions the ranking reversed. Audio beat text by **28.59 F1 points**, a gap that makes sense when even a television can trigger a false alarm.
 
 ## Where did the 700 milliseconds go?
 

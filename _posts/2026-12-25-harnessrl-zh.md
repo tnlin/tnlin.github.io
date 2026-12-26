@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: true
-category_key: rl
-category_label: "强化学习"
-title: "HarnessRL：模型明明答得更好，奖励怎么从 100 掉到了 32.8？"
+title: "HarnessRL 里，为什么回答变好了，奖励反而下降？"
 seo_title: "HarnessRL · 开放式强化学习中如何让训练规则跟着模型变"
-subtitle: "同一道科学题，训练到一半，评分标准变了。怎么判断模型学会了什么，又该让它接着练什么？"
-card_summary: "同一道科学题，训练到一半，评分标准变了。怎么判断模型学会了什么，又该让它接着练什么？"
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2026-12-25 10:05:00 +0800
 permalink: /blog/harnessrl-zh/
 lang: zh-Hans
@@ -16,7 +12,7 @@ venue: "ICLR 2027"
 read_time: "约 9 分钟"
 math: false
 cover: /images/blog/harnessrl/cover.jpg
-cover_alt: "HarnessRL 三接口协同演化训练框架示意图"
+cover_alt: "三组同心环围绕着一个发光的几何网络。"
 description: "从一道滤纸题追踪 HarnessRL 如何改变采样、提示和评分标准，并用独立评审和域外测试检验开放式强化学习的效果。"
 keywords: ["HarnessRL", "开放式强化学习", "Rubric RL", "GRPO", "Reward Hacking", "训练框架", "ICLR 2027", "林廷恩", "Qwen-Character"]
 tags: ["强化学习", "开放式 RL", "Rubric 奖励", "GRPO"]
@@ -50,13 +46,13 @@ faqs:
 related_links:
 - title: 大模型自进化综述
   url: /blog/self-evolution-survey-zh/
-  note: 学生说「我只想要个提示」，AI 家教改口了。用四个步骤追踪这次经验，看看它能否影响明天的回答。
+  note: "撤掉提示以后，怎样判断模型从反馈中学到了什么？"
 - title: DAIF
   url: /blog/daif-zh/
-  note: 同一份草稿，可以提建议、直接改写，也可以让人从两个版本中选一个。哪种反馈最能帮模型进步？
+  note: "在什么情况下，一条点评比直接改写更有用？"
 - title: STRIDE
   url: /blog/stride-zh/
-  note: 最后一行减法算错了。该让模型重算这一行，还是回到最开始，换个不用算平方的解法？
+  note: "验证器怎样帮模型判断从哪一步重新推理。"
 ---
 
 > 纤维素滤纸有哪些性质，使它适用于分析和临床检测？
@@ -71,7 +67,7 @@ related_links:
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/fig-case-trace.png' | relative_url }}" alt="单一科学任务 500 步采样权重、生成引导与评分准则协同演化轨迹">
-  <figcaption>先看图中间的两条曲线，再对照下方的修改记录。第 130 到 260 步之间，训练标准变了。独立评审始终使用同一组参照回答。这是单题记录，不能代表整个测试集。</figcaption>
+  <figcaption>第 130 步到第 260 步之间，这道科学题的评分标准变了。独立评审始终用同一组回答作参照。图中两条曲线都只反映这一道题的表现。</figcaption>
 </figure>
 
 ## 一道题拿满分以后，还能教会模型什么？
@@ -101,12 +97,12 @@ related_links:
     <img src="{{ '/images/blog/harnessrl/fig-cards.png' | relative_url }}" alt="三类失效信号：盲区、饱和、虚假">
     <img src="{{ '/images/blog/harnessrl/fig-curves.png' | relative_url }}" alt="失效占比与奖励/真实质量背离曲线">
   </div>
-  <figcaption>左图把打分与独立排序并排放在一起。右图里，模型继续拿到更高的训练奖励，独立评审却未必更喜欢它的回答。</figcaption>
+  <figcaption>同一组回答，训练评分表和独立评审给出的排序经常不同（左）。训练奖励还在上升时，独立评审给出的质量分已经开始下降（右）。</figcaption>
 </figure>
 
 ## 模型在学，谁来改下一轮练习？
 
-回到这张滤纸。沿着训练记录往下读，可以看到三个决定先后变得重要。
+从滤纸这道题的训练记录里，可以看出模型每进步一点，系统就得重新判断下一步该怎么教。
 
 1. **第 30 步，改评分标准。** 宽泛的化学描述难以区分好坏。系统把它拆成更具体的检查项，分别看羟基数量和偶联反应。
 2. **第 55 步，改作答时能看到的提示。** 新要求很明确，可这一组回答里没有一个说出反应名称。继续扣分也示范不了该怎么答。系统临时给出相关标准和参考材料。
@@ -116,10 +112,10 @@ related_links:
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/motivation.png' | relative_url }}" alt="HarnessRL 系统架构：内层 RL 循环与外层演化器">
-  <figcaption>顺着内层走一圈，能看到一次普通的策略更新。外层多问了一件事，下一轮还该用同样的方法出题和打分吗？</figcaption>
+  <figcaption>内层更新模型参数。外层根据最新一批回答，调整下一轮的选题、提示和评分标准。</figcaption>
 </figure>
 
-## 改错了评分表，比不改更麻烦
+## 怎么判断一条提示是否帮得太多？
 
 假设系统给出一条几乎把答案写完的提示，分数自然会涨。要是模型下一轮仍得靠它，训练就很难留下有用的能力。
 
@@ -127,7 +123,7 @@ related_links:
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/pipeline-elegant.png' | relative_url }}" alt="单步演化示例：JIT Critic 驳回第 1 轮粗糙提案并在第 2 轮校准放行">
-  <figcaption>换一道写作题看这个过程。第一轮的提示让分数一下涨了 31.7 分，超过设定的上限。系统退回修改，第二轮才采纳。这里的边界来自实验校准。</figcaption>
+  <figcaption>在这道写作题上，第一版提示让分数提高了 31.7 分，超过了实验校准时设定的上限。评判器退回了这条提示，第二版才通过。</figcaption>
 </figure>
 
 去掉这一步，4B 模型在域外测试上的平均分从 49.8 降到 45.9。另一个值得看的数字是最后 100 步里，系统有多常推翻自己刚做过的评分修改。保留评判器时是 **1.6%**，去掉后是 **14.1%**。
@@ -142,7 +138,7 @@ related_links:
 | AMARIS++ | 47.0 | 54.2 |
 | **HarnessRL** | **49.8** | **57.3** |
 
-AMARIS++ 也会修改这三项设置。因此，和它对比，比只看固定评分表更能说明额外的验证与记忆设计有没有用。下方可以切换模型规模，看看平均数后面究竟是哪些任务在变化。
+AMARIS++ 也会调整选题、提示和评分标准。与它比较，可以估计验证改动、记住以往实验结果这两项设计合起来有多大帮助。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
@@ -157,7 +153,7 @@ AMARIS++ 也会修改这三项设置。因此，和它对比，比只看固定�
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/fig-signal-classes.png' | relative_url }}" alt="500 步训练过程中盲区、饱和与虚假样本对比例变化">
-  <figcaption>再看最初的诊断。4B 模型的三类问题分别降至 10.5%、13.4% 和 27.2%。能与独立评审排序一致的配对从 38.4% 增至 48.9%，仍有过半配对没有给出一致信号。</figcaption>
+  <figcaption>4B 模型的三类问题分别降至 10.5%、13.4% 和 27.2%。与独立评审排序一致的配对从 38.4% 增至 48.9%，仍然不到一半。</figcaption>
 </figure>
 
 ## 如果只能训练 17.5 小时

@@ -1,14 +1,10 @@
 ---
 layout: post
 featured: false
-category_key: open-world
-category_label: "开放世界 NLP"
-title: "DeepAligned 怎么认出昨天的第 7 组？"
-seo_title: "DeepAligned 怎么认出昨天的第 7 组？"
-subtitle: "退款请求昨天是第 7 组，今天成了第 2 组。拿组号教模型，怎么避免昨天学的今天又得推翻？"
-card_summary: "退款请求昨天是第 7 组，今天成了第 2 组。拿组号教模型，怎么避免昨天学的今天又得推翻？"
+title: "DeepAligned 如何在多轮聚类中认出同一种意图？"
+seo_title: "DeepAligned 如何在多轮聚类中认出同一种意图？"
 date: 2021-02-05 08:55:00 +0800
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 permalink: /blog/deepaligned-zh/
 lang: zh-Hans
 lang_label: "简体中文"
@@ -43,15 +39,15 @@ hreflangs:
 faqs:
   - q: "对齐中心会把每组的成员也固定下来吗？"
     a: "不会。随着模型改进，单条消息可以改分到别组。对齐只决定新形成的每组沿用哪个旧编号。"
-  - q: "评测时也要对齐，做的是同一件事吗？"
+  - q: "评测时，算法又在匹配什么？"
     a: "两步都用到了匹配算法。训练时按距离把本轮中心与上轮中心配对。评测时把组号与真实类别配对，统计分对了多少条。"
 related_links:
   - title: "CDAC+"
     url: "/blog/cdac-zh/"
-    note: "用一对对例子教会模型怎样分组。"
+    note: "成对的问题如何教会模型分辨哪些差别最重要。"
   - title: "ADB"
     url: "/blog/adb-zh/"
-    note: "判断现有类别里有没有合适的去处。"
+    note: "怎样判断一条请求是否超出了所有已知类别的范围。"
 ---
 
 昨天，模型把「我的退款到哪儿了」和「商家说钱退回来了，我怎么没看到」放在同一组，编号 **7**。今天又跑了一遍，这两句话依然在一起，却成了第 **2** 组。现在第 7 组里说的都是丢卡。
@@ -75,16 +71,16 @@ related_links:
 
 [DeepAligned](https://arxiv.org/pdf/2012.08987) 会保存每一组的中心。下一轮，计算所有新旧中心之间的距离，再找出一种一对一的配对方式，让距离总和最小。这个匹配问题可以交给匈牙利算法来解。
 
-为什么要让**所有组一起配对**？可能有两个新组都觉得，离自己最近的是昨天的退款组。可编号 7 只能给其中一个。看看双方还有哪些候选，才能判断怎样分配更合适。
+两个新组的中心都可能离昨天的退款组中心最近。可编号 7 只能给其中一个。把**所有组一起配对**，才能同时考虑两个组各自还有哪些选择。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/deepaligned/architecture.png' | relative_url }}" alt="训练过程中，模型匹配相邻两轮的 k-means 中心，继续沿用分类器。">
-  <figcaption><strong>图 2</strong> · 沿着循环看各组中心传到了哪里。下一轮拿到一批新编号之后，就靠这些位置找到对应的旧编号。</figcaption>
+  <figcaption><strong>图 2</strong> · 上一轮的中心给新组提供了参照。即使 k-means 改变了分组顺序，分类器也能保留已经学到的规律。</figcaption>
 </figure>
 
 这样，即使成员稍有变化，今天的退款组也能拿回编号 7。分类器可以接着昨天的进度往下学。
 
-## 对齐能帮多大忙，取决于第一轮学到了什么
+## 先学过已知意图，对齐才更有用
 
 在 CLINC 上，先用已知意图做预训练，再把每轮重置改成中心对齐，聚类准确率从 **55.80% 升到 86.49%**。跳过预训练，同一个改动只让准确率从 **23.02% 升到 28.63%**。最初的分组已经有点道理时，稳定的组号才特别有用。
 
@@ -92,7 +88,7 @@ related_links:
 
 <div class="distill-widget" data-widget>
 <div class="widget-header">
-<div class="widget-title">训练过程中，哪一步影响最大？</div>
+<div class="widget-title">聚类准确率、中心对齐与组数估计</div>
 <div class="widget-controls">
 <button type="button" class="w-btn active" data-w-tab="clinc">CLINC</button>
 <button type="button" class="w-btn" data-w-tab="banking">BANKING</button>
@@ -114,7 +110,7 @@ related_links:
 <tr><th scope="row">BERT-MCL</th><td>75.68</td><td>47.43</td><td>61.14</td></tr>
 <tr class="highlight-row"><th scope="row">DeepAligned</th><td>79.56</td><td>53.64</td><td>64.90</td></tr>
 </tbody></table></div>
-<p>77 种银行业务彼此接近，准确率比 BERT-MCL 高 3.76 个百分点。</p>
+<p>在 77 种彼此相近的银行业务中，DeepAligned 的准确率比 BERT-MCL 高 3.76 个百分点。</p>
 </div>
 <div class="w-panel" data-w-panel="ablation">
 <div class="table-wrap"><table aria-label="对齐实验"><thead><tr><th scope="col">训练方式 · ACC</th><th scope="col">CLINC</th><th scope="col">BANKING</th></tr></thead><tbody>
@@ -123,7 +119,7 @@ related_links:
 <tr><th scope="row">预训练后重新初始化</th><td>55.80</td><td>41.32</td></tr>
 <tr class="highlight-row"><th scope="row">预训练后对齐</th><td>86.49</td><td>64.90</td></tr>
 </tbody></table></div>
-<p>先比较前两行，再比较后两行。模型先学过带标签的意图之后，对齐才带来更大的收益。</p>
+<p>在 BANKING 上，没有预训练时，对齐让准确率提高 1.75 个百分点。加上预训练后，对齐带来的提升达到 23.58 个百分点。</p>
 </div>
 <div class="w-panel" data-w-panel="kpred">
 <div class="table-wrap"><table aria-label="估计组数"><thead><tr><th scope="col">已知比例</th><th scope="col">CLINC (150)</th><th scope="col">BANKING (77)</th></tr></thead><tbody>
@@ -131,16 +127,16 @@ related_links:
 <tr><th scope="row">50%</th><td>130</td><td>64</td></tr>
 <tr><th scope="row">75%</th><td>129</td><td>67</td></tr>
 </tbody></table></div>
-<p>这里列的是估计出来的组数。主实验计算准确率时，用的是括号里的真实组数。</p>
+<p>括号里是真实组数。无论已知类别占 25%、50% 还是 75%，两个数据集的组数都被低估了。</p>
 </div>
 </div>
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/deepaligned/clinc_curve.png' | relative_url }}" alt="CLINC 中已知意图占比变化时的聚类表现。">
-  <figcaption><strong>图 3</strong> · 横轴改变的是有多少种意图能提供标签。给同一类多标几句话，是另一个实验问题。</figcaption>
+  <figcaption><strong>图 3</strong> · 随着已知意图占比提高，标注样本覆盖的意图种类也越来越多。</figcaption>
 </figure>
 
-## 如果连要分几组都不知道呢？
+## 组数能不能也让模型来估？
 
 论文表 4 试了一个粗估办法。先多分一些组，再数数有多少组的规模达到平均值。实验中，初始组数取真实值的两倍。已知类别占 75% 时，CLINC 实际有 **150** 类，估出 **129** 类。BANKING 实际有 **77** 类，估出 **67** 类。
 

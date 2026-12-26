@@ -1,14 +1,10 @@
 ---
 layout: post
 featured: false
-category_key: rl
-category_label: "強化學習"
 title: "Attention Buckets：工具說明換了位置，模型怎麼就用錯了？"
 seo_title: "Attention Buckets：工具說明換了位置，模型怎麼就用錯了？"
-subtitle: "工具要求填分鐘，模型卻照抄了小時數。先別急著改寫提示，試著把說明單位的那一行移個位置。"
-card_summary: "工具要求填分鐘，模型卻照抄了小時數。先別急著改寫提示，試著把說明單位的那一行移個位置。"
 date: 2024-08-12 08:50:00 +0800
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 permalink: /blog/attention-bucket-zh-tw/
 lang: zh-Hant
 lang_label: "繁體中文"
@@ -41,33 +37,33 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/attention-bucket/"
 faqs:
-  - q: "這種方法能把最大輸入長度變長嗎？"
-    a: "這些實驗關注模型能否用好已經放進輸入的線索。要驗證能否擴展上下文視窗，還需要另外設計測試。"
-  - q: "只挑一個好基數夠用嗎？"
+  - q: "Attention Buckets 能擴大上下文視窗嗎？"
+    a: "實驗測的是模型能不能善用上下文視窗內的資訊。現有結果無法說明模型能否處理更長的輸入。"
+  - q: "只用一個 RoPE 基數，效果能接近多個基數的組合嗎？"
     a: "有時可以。Natural Questions 的十篇文件實驗中，單獨用 20,000 這個基數就達到 50.28% 正確率，表 7 中表現最好的七基數組合為 50.31%。"
 related_links:
   - title: "STRIDE（NeurIPS 2026）"
     url: "/blog/stride-zh-tw/"
-    note: "讓驗證器指出解題時該從哪一步再試。"
+    note: "前兩步算對了，為什麼還要讓模型從頭再試？"
   - title: "HarnessRL（ICLR 2027）"
     url: "/blog/harnessrl-zh-tw/"
-    note: "當模型進步時，如何調整它接下來練習的題目？"
+    note: "怎麼根據模型最近犯的錯設計下一輪練習？"
   - title: "MuEdit（NeurIPS 2026）"
     url: "/blog/muedit-zh-tw/"
-    note: "調整模型編輯的順序，哪些知識能保留下來？"
+    note: "同樣兩次知識更新，順序不同，模型記住的內容會改變嗎？"
 ---
 
 「幫我訂兩小時的會議室。」助手選對了工具，在預約長度欄位填了 **2**。工具說明裡有一句「預約長度以分鐘為單位」。人還沒坐齊，預約就結束了。
 
-這是個假設的例子。單位寫在說明裡，小時換算成分鐘也不難。我會先把寫明單位的那行字挪幾個位置。如果模型一會兒填 2，一會兒填 120，就值得檢查它會不會因為資訊放的位置不同，漏掉關鍵條件。
+在這個假設的例子裡，工具說明寫清楚了單位，小時換算成分鐘也不難。我會把寫明單位的那行字移到提示詞裡的不同位置。如果模型有時填 2，有時填 120，就代表它能不能用上這條資訊，和資訊出現的位置有關。
 
 ## 題目不變，只移動線索
 
-在這篇 [ACL 論文](https://aclanthology.org/2024.acl-long.601/)裡，我們把問題簡化成查表。給模型一串隨機編號和對應的值，指定一個編號，讓它查出對應的值。隨機編號讓模型很難靠記憶答題。再用填充符把兩次輸入的總長度對齊，就能單獨改變目標所在的位置。
+在這篇 [ACL 論文](https://aclanthology.org/2024.acl-long.601/)裡，我們把任務簡化成查表。給模型一串隨機編號和對應的值，再指定一個編號讓它查。隨機編號讓模型很難靠記憶答題。用填充符號固定輸入總長度，就可以單獨改變目標的位置。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/attention-bucket/intro.png' | relative_url }}" alt="JSON UUID 鍵值檢索任務示意、Llama-2-7B 隨目標位置大幅起伏的準確率以及 RoPE 震盪注意力波形">
-  <figcaption>中圖是目標放在不同位置時的檢索正確率，右圖是簡化計算得到的 RoPE 曲線。先根據右圖選測試位置，再檢查模型實際能查到什麼。</figcaption>
+  <figcaption>中圖是移動目標後實測的檢索正確率。右圖是簡化計算得到的 RoPE 曲線，波峰和波谷指出哪些位置值得測試。</figcaption>
 </figure>
 
 為什麼相隔很近的兩個位置，效果會有差別？許多語言模型用**旋轉位置編碼（RoPE）**表示位置。在比較查詢向量和鍵向量之前，模型把座標兩兩配對，按不同速度旋轉。兩個詞元隔得越遠，各組座標就會積累不同的角度差。在某些距離上，各組的貢獻相互加強，換個距離卻可能部分抵消。
@@ -78,11 +74,11 @@ related_links:
 
 ## 同一段輸入，用幾種方式表示距離
 
-**Attention Buckets** 讓同一套權重同時讀幾遍相同的輸入。每一路使用不同的 RoPE 基數，改變座標旋轉的速度。各路看到的已生成內容完全一樣，對下一個詞元的預測卻可能不同。
+**Attention Buckets** 讓同一個模型平行處理幾份完全相同的輸入。模型權重維持不變，每一路採用不同的 RoPE 基數，改變座標旋轉的速度。各路看到的已生成內容完全相同，對下一個詞元的預測卻可能不同。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/attention-bucket/architecture.png' | relative_url }}" alt="標準單基數 Transformer 解碼與 Attention Buckets 多 RoPE 基數並行推論與信心度加權融合架構對照">
-  <figcaption>沿右側幾路箭頭找到預測合併的位置。每一步只選出一個詞元，再把它加到每一路的輸入最後。</figcaption>
+  <figcaption>每一步都先合併各路預測，再選出一個詞元，接在每份輸入的最後。</figcaption>
 </figure>
 
 為了方便計算，假設下一步只有兩個候選，2 和 120，各佔一個詞元。第一路給 2 的機率是 60%，給 120 的機率是 40%。第二路分別給了 10% 和 90%。
@@ -93,12 +89,12 @@ related_links:
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/attention-bucket/base_selection.png' | relative_url }}" alt="互補 RoPE 基數搜尋將候選波峰對齊現有波谷之示意圖與六組搜尋基數的堆疊注意力波形">
-  <figcaption>在多條曲線上選定同一個橫座標，從上往下看。某一行的波谷，可能靠近另一行的波峰。搜尋基數時就希望多找到這樣的組合。</figcaption>
+  <figcaption>每條曲線對應一個 RoPE 基數。在相同距離上，一條曲線的波峰可以彌補另一條曲線的波谷。</figcaption>
 </figure>
 
-## 真正辦成的事多了嗎？
+## 工具呼叫的成功率提高了嗎？
 
-在 ToolBench 上，固定 7B 的 ToolLlama 模型、搜尋方式和 API 檢索器，加入 Attention Buckets 後，**任務通過率從 67.3% 升到 71.3%**。通過率統計使用者要求有沒有完成。另一個指標「勝率」則請評審把解法和 ChatGPT-ReAct 的回答放在一起比較。這裡的 71.5% 勝率只針對這個比較對象。
+我們在 ToolBench 上固定了 7B 的 ToolLlama 模型、搜尋方式和 API 檢索器。加入 Attention Buckets 後，**任務通過率從 67.3% 提高到 71.3%**，也就是模型完成使用者要求的比例提高了。另一個指標「勝率」為 71.5%，代表評審在模型和 ChatGPT-ReAct 的回答之間，選擇模型回答的比例。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
@@ -118,7 +114,7 @@ related_links:
     <div class="bar-row"><div class="bar-meta"><span>ToolLlama · DFSDT + AB</span><strong>68.0%</strong></div><div class="bar-track"><div class="bar-val sage" style="width:68%"></div></div></div>
     <div class="bar-row"><div class="bar-meta"><span>ToolLlama · DFSDT-Retriever</span><strong>67.3%</strong></div><div class="bar-track"><div class="bar-val muted" style="width:67.3%"></div></div></div>
     <div class="bar-row"><div class="bar-meta"><span>ToolLlama · DFSDT-Retriever + AB</span><strong>71.3%</strong></div><div class="bar-track"><div class="bar-val warm" style="width:71.3%"></div></div></div>
-    <p>AB 指 Attention Buckets。帶檢索器時，另一個指標，即與 ChatGPT-ReAct 比較的勝率，從 63.1% 升到 71.5%。</p>
+    <p>AB 指 Attention Buckets。啟用檢索器時，和 ChatGPT-ReAct 比較的勝率從 63.1% 提高到 71.5%。</p>
   </div>
   <div class="w-panel" data-w-panel="inf">
     <div class="bar-row"><div class="bar-meta"><span>ToolLlama · DFSDT-Retriever</span><strong>67.3%</strong></div><div class="bar-track"><div class="bar-val muted" style="width:67.3%"></div></div></div>
@@ -140,14 +136,14 @@ related_links:
     <div class="bar-row"><div class="bar-meta"><span>Natural Questions · + AB</span><strong>50.3%</strong></div><div class="bar-track"><div class="bar-val warm" style="width:50.3%"></div></div></div>
     <div class="bar-row"><div class="bar-meta"><span>WebQA · Llama 2 7B</span><strong>51.7%</strong></div><div class="bar-track"><div class="bar-val muted" style="width:51.7%"></div></div></div>
     <div class="bar-row"><div class="bar-meta"><span>WebQA · + AB</span><strong>53.1%</strong></div><div class="bar-track"><div class="bar-val warm" style="width:53.1%"></div></div></div>
-    <p>每題提供十篇檢索到的文件，回答正確率分別提高了 1.8 和 1.4 個百分點。</p>
+    <p>每題提供十篇檢索到的文件，Natural Questions 的正確率提高了 1.8 個百分點，WebQA 提高了 1.4 個百分點。</p>
   </div>
 </div>
 
-[論文表 3](https://aclanthology.org/2024.acl-long.601.pdf#page=8) 有一組很有用的對照。先把位置曲線平均，再讓模型只跑一次，通過率降到了 56.0%。讓模型分別讀完，再合併預測，在這次實驗中差別很大。
+能不能先把位置曲線取平均，再讓模型只算一次，省下平行運算的成本？[論文表 3](https://aclanthology.org/2024.acl-long.601.pdf#page=8) 裡，這樣做的通過率降到了 56.0%。在這組實驗中，先讓模型用不同基數分別處理輸入，再合併預測，效果比較好。
 
 ## 什麼時候值得多算幾遍？
 
 模型權重維持不變，多路計算仍然要占用顯示卡記憶體和算力。模型也會很有把握地犯錯。假如每一路都認定工具要填小時，平均之後照樣會錯。
 
-回到會議室助手，我會先做位置測試，記錄實際預約了多久，統計單位出錯的頻率。然後給多路解碼找個便宜得多的對照組，直接把單位寫進參數名稱，比如 `duration_minutes`。如果換了許多工具，都反覆出現這種對位置敏感的問題，多付一筆推論成本才更有說服力。
+回到會議室預約，我會先移動單位說明的位置，記下每次實際預約了多久。還有個成本很低的做法值得一試，把單位直接寫進參數名稱，例如 `duration_minutes`。如果換了幾種工具，模型還是反覆漏掉位置不顯眼的條件，再考慮是否值得多花平行解碼的成本。

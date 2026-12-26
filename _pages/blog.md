@@ -1,11 +1,11 @@
 ---
 layout: page
-last_modified_at: 2026-12-26 11:50:07 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 section: blog
 permalink: /blog/
 lang: en
 title: Research Blog
-description: How do language models learn from experience, handle conflicting preferences, and hold a conversation? Explore the methods, evidence, and open questions behind our papers.
+description: Ting-En Lin writes about experiments in LLM self-improvement, reinforcement learning, model editing, reasoning, multimodal AI and dialogue.
 translations:
 - label: English
   lang: en

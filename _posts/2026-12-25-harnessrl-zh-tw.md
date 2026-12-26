@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: true
-category_key: rl
-category_label: "強化學習"
-title: "HarnessRL：模型明明答得更好，獎勵怎麼從 100 掉到了 32.8？"
+title: "在 HarnessRL 實驗中，為什麼回答變好了，獎勵反而下降？"
 seo_title: "HarnessRL · 開放式強化學習中如何讓訓練規則跟著模型變"
-subtitle: "同一道科學題，訓練到一半，評分標準變了。怎麼判斷模型學會了什麼，又該讓它接著練什麼？"
-card_summary: "同一道科學題，訓練到一半，評分標準變了。怎麼判斷模型學會了什麼，又該讓它接著練什麼？"
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2026-12-25 10:00:00 +0800
 permalink: /blog/harnessrl-zh-tw/
 lang: zh-Hant
@@ -16,7 +12,7 @@ venue: "ICLR 2027"
 read_time: "約 9 分鐘"
 math: false
 cover: /images/blog/harnessrl/cover.jpg
-cover_alt: "HarnessRL 三介面協同演化訓練框架示意圖"
+cover_alt: "三組同心圓環繞著發光的幾何網路。"
 description: "從一道濾紙題追蹤 HarnessRL 如何改變取樣、提示和評分標準，並用獨立評審和域外測試檢驗開放式強化學習的效果。"
 keywords: ["HarnessRL", "開放式強化學習", "Rubric RL", "GRPO", "Reward Hacking", "訓練框架", "ICLR 2027", "林廷恩", "Qwen-Character"]
 tags: ["強化學習", "開放式 RL", "Rubric 獎勵", "GRPO"]
@@ -50,13 +46,13 @@ faqs:
 related_links:
 - title: 大型語言模型自我演化綜述
   url: /blog/self-evolution-survey-zh-tw/
-  note: 學生說「我只想要個提示」，AI 家教改口了。用四個步驟追蹤這次經驗，看看它能否影響明天的回答。
+  note: "拿掉提示後，怎麼判斷模型從回饋中學到了什麼？"
 - title: DAIF
   url: /blog/daif-zh-tw/
-  note: 同一份草稿，可以給建議、直接改寫，也可以請人從兩個版本中選一個。哪一種回饋最能幫助模型進步？
+  note: "什麼情況下，給一則評語比直接改寫更有用？"
 - title: STRIDE
   url: /blog/stride-zh-tw/
-  note: 最後一行的減法算錯了。該讓模型重算這一步，還是回到開頭，換個不用算平方的方法？
+  note: "驗證模型怎麼幫解題模型判斷該從哪一步重新推理。"
 ---
 
 > 纖維素濾紙有哪些性質，使它適用於分析和臨床檢測？
@@ -71,7 +67,7 @@ related_links:
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/fig-case-trace.png' | relative_url }}" alt="單一科學任務 500 步取樣權重、生成引導與評分準則協同演化軌跡">
-  <figcaption>先看圖中間的兩條曲線，再對照下方的修改紀錄。第 130 到 260 步之間，訓練標準變了。獨立評審始終使用同一組參照回答。這是單題紀錄，不能代表整個測試集。</figcaption>
+  <figcaption>從第 130 步到第 260 步，這道科學題的評分標準變了。獨立評審始終用同一組回答作為參照。圖中兩條曲線都只反映這一道題的表現。</figcaption>
 </figure>
 
 ## 一道題拿滿分以後，還能教會模型什麼？
@@ -101,12 +97,12 @@ related_links:
     <img src="{{ '/images/blog/harnessrl/fig-cards.png' | relative_url }}" alt="三類失效訊號：盲區、飽和、虛假">
     <img src="{{ '/images/blog/harnessrl/fig-curves.png' | relative_url }}" alt="失效佔比與獎勵/真實品質背離曲線">
   </div>
-  <figcaption>左圖把打分與獨立排序並排放在一起。右圖裡，模型繼續拿到更高的訓練獎勵，獨立評審卻未必更喜歡它的回答。</figcaption>
+  <figcaption>同一組回答，訓練評分表和獨立評審給出的排序經常不同（左）。訓練獎勵還在上升時，獨立評審給出的品質分數已經開始下降（右）。</figcaption>
 </figure>
 
 ## 模型在學，誰來改下一輪練習？
 
-回到這張濾紙。沿著訓練紀錄往下讀，可以看到三個決定先後變得重要。
+從濾紙這道題的訓練紀錄裡，可以看出模型每進步一點，系統就得重新判斷下一步該怎麼教。
 
 1. **第 30 步，改評分標準。** 寬泛的化學描述難以區分好壞。系統把它拆成更具體的檢查項，分別看羥基數量和偶聯反應。
 2. **第 55 步，改作答時能看到的提示。** 新要求很明確，可這一組回答裡沒有一個說出反應名稱。繼續扣分也示範不了該怎麼答。系統臨時給出相關標準和參考材料。
@@ -116,10 +112,10 @@ related_links:
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/motivation.png' | relative_url }}" alt="HarnessRL 系統架構：內層 RL 迴圈與外層演化器">
-  <figcaption>順著內層走一圈，能看到一次普通的策略更新。外層多問了一件事，下一輪還該用同樣的方法出題和打分嗎？</figcaption>
+  <figcaption>內層更新模型參數。外層根據最新一批回答，調整下一輪的選題、提示和評分標準。</figcaption>
 </figure>
 
-## 改錯了評分表，比不改更麻煩
+## 怎麼判斷一則提示是否幫得太多？
 
 假設系統給出一條几乎把答案寫完的提示，分數自然會漲。要是模型下一輪仍得靠它，訓練就很難留下有用的能力。
 
@@ -127,7 +123,7 @@ related_links:
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/pipeline-elegant.png' | relative_url }}" alt="單步演化實錄：JIT Critic 駁回第 1 輪提案並於第 2 輪校準放行">
-  <figcaption>換一道寫作題看這個過程。第一輪的提示讓分數一下漲了 31.7 分，超過設定的上限。系統退回修改，第二輪才採納。這裡的邊界來自實驗校準。</figcaption>
+  <figcaption>在這道寫作題上，第一版提示讓分數提高了 31.7 分，超過實驗校準時設定的上限。評判器退回這則提示，第二版才通過。</figcaption>
 </figure>
 
 去掉這一步，4B 模型在域外測試上的平均分從 49.8 降到 45.9。另一個值得看的數字是最後 100 步裡，系統有多常推翻自己剛做過的評分修改。保留評判器時是 **1.6%**，去掉後是 **14.1%**。
@@ -142,7 +138,7 @@ related_links:
 | AMARIS++ | 47.0 | 54.2 |
 | **HarnessRL** | **49.8** | **57.3** |
 
-AMARIS++ 也會修改這三項設定。因此，和它對比，比只看固定評分表更能說明額外的驗證與記憶設計有沒有用。下方可以切換模型規模，看看平均數後面究竟是哪些任務在變化。
+AMARIS++ 也會調整選題、提示和評分標準。與它比較，可以估計驗證改動、記住過去實驗結果這兩項設計合起來有多大幫助。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
@@ -157,7 +153,7 @@ AMARIS++ 也會修改這三項設定。因此，和它對比，比只看固定�
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/fig-signal-classes.png' | relative_url }}" alt="500 步訓練過程中盲區、飽和與虛假樣本對比例變化">
-  <figcaption>再看最初的診斷。4B 模型的三類問題分別降至 10.5%、13.4% 和 27.2%。能與獨立評審排序一致的配對從 38.4% 增至 48.9%，仍有過半配對沒有給出一致訊號。</figcaption>
+  <figcaption>4B 模型的三類問題分別降至 10.5%、13.4% 和 27.2%。與獨立評審排序一致的配對從 38.4% 增至 48.9%，仍然不到一半。</figcaption>
 </figure>
 
 ## 如果只能訓練 17.5 小時

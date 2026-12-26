@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: false
-category_key: speech
-category_label: "語音與多模態"
 title: "全雙工對話中的停頓，什麼時候該接話？"
 seo_title: "Duplex Conversation（KDD 2022）：面向類人互動的全雙工口語對話系統"
-subtitle: "電話那頭安靜了 800 毫秒。一個人在等答覆，另一個人還在找訂單號，語音助理怎麼分辨？"
-card_summary: "電話那頭安靜了 800 毫秒。一個人在等答覆，另一個人還在找訂單號，語音助理怎麼分辨？"
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2022-08-14 08:50:00 +0800
 permalink: /blog/duplex-conversation-zh-tw/
 redirect_from:
@@ -45,18 +41,18 @@ hreflangs:
 faqs:
   - q: "什麼是附和語？"
     a: "指聽者用「嗯」「好的」等簡短回應表示自己在聽，同時讓對方繼續說下去。"
-  - q: "機器人會主動打斷客戶嗎？"
-    a: "當時的客服策略允許來電者打斷機器人。來電者還在講話時，機器人不會主動搶過話來。"
+  - q: "來電者還在說話，助理會搶話嗎？"
+    a: "來電者隨時可以打斷助理。按當時的客服規則，助理會等到對方停頓才回應。"
 related_links:
 - title: SPECTRA
   url: /blog/spectra-zh-tw/
-  note: 一句話裡提到塞車，聽起來像在抱怨。模型怎麼知道，說話的人其實是想說自己要走了？
+  note: "根據詞語在錄音中出現的時間，分辨意思相近的兩種說話意圖。"
 - title: SpokenWOZ
   url: /blog/spokenwoz-zh-tw/
-  note: 電話裡同一個「五」出現了兩次。什麼時候該記兩遍，什麼時候第二遍只是確認？
+  note: "一通預訂電話裡，助理得分清來電者是在接著報號碼，還是在糾正上一位數字。"
 - title: OpenOmni
   url: /blog/openomni-zh-tw/
-  note: 看圖問答的練習題都是文字。到了機場，旅客開口問登機門在哪，模型還能讀懂同一面看板嗎？
+  note: "決定開口以後，助理能多快把一句話說清楚、說得自然？"
 ---
 
 「能幫我查一下退款進度嗎？」
@@ -75,18 +71,16 @@ related_links:
     <img src="{{ '/images/blog/duplex/example_2.png' | relative_url }}" alt="半雙工對講機輪流發言">
     <img src="{{ '/images/blog/duplex/example_3.png' | relative_url }}" alt="全雙工同時聽與說">
   </div>
-  <figcaption><strong>圖 1</strong>　順著箭頭看。到了最後一種通話方式，系統即使還在播放自己的聲音，也能聽見來電者。</figcaption>
+  <figcaption><strong>圖 1</strong>　半雙工系統輪流收發聲音。全雙工系統在回答的同時，也能聽見來電者。</figcaption>
 </figure>
 
-全雙工讓電話兩端可以同時收發聲音。線路允許兩個人同時說話，可誰該先開口、誰該停下來聽，仍然得有人判斷。
+全雙工讓雙方隨時都能開口。可每遇到一次停頓，助理仍然得判斷，下一句該誰說？
 
 ## 停頓裡藏著兩個決定
 
 我們把「讓對方知道我在聽」和「接過話來」拆開了。一聲「嗯」能讓對方知道電話還通著。開始正式回答，就意味著系統已經認定自己聽懂了請求。
 
-當時上線的策略會在靜音 200 毫秒時做第一次判斷。到 800 毫秒，助理可以開始回答、繼續聽，或者先安撫對方。回想開頭那三通電話，換成你會怎麼選？
-
-在下方依次切換前三種情況，再試試最後的「打斷」。這次輪到機器人說話，同樣一聲「嗯」，又有了不同的作用。
+系統在靜音 200 毫秒時第一次判斷對方有沒有說完。到了 800 毫秒，停頓前的措辭和語調會讓它在三通電話裡做出不同選擇。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
@@ -121,7 +115,7 @@ related_links:
   </div>
   <div class="w-panel" data-w-panel="bargein">
     <div class="w-grid-2">
-      <div class="w-box"><h4>電話裡</h4><p>這次是機器人在說話。「嗯嗯」和「等一下，訂單弄錯了」都會打破安靜，但只有後一句是在要求接話。</p></div>
+      <div class="w-box"><h4>電話裡</h4><p>助理正在說話，來電者可能說「嗯嗯」，也可能說「等一下，訂單弄錯了」。只有後一句需要助理停下來。</p></div>
       <div class="w-box"><h4>助理</h4><p>聽到附和就繼續說。聽到對方要糾正訂單，就停下播報，聽他說完。</p></div>
     </div>
   </div>
@@ -135,21 +129,21 @@ related_links:
     <img src="{{ '/images/blog/duplex/ability_4.png' | relative_url }}" alt="猶豫停頓時的耐心引導">
     <img src="{{ '/images/blog/duplex/ability_6.png' | relative_url }}" alt="抗背景雜訊的語意打斷">
   </div>
-  <figcaption><strong>圖 2</strong>　看看短短應一聲和正式回答分別在什麼時候出現。只有後者需要確認對方說完了。</figcaption>
+  <figcaption><strong>圖 2</strong>　助理可以應一聲、等對方想好再說，也可以在對方插話時停下來聽。</figcaption>
 </figure>
 
 ## 電話裡又有了聲音
 
 機器人開始介紹退款流程，使用者突然說「等一下，訂單弄錯了」，這時應該停下來。可要是使用者只說了聲「嗯嗯」，或者旁邊的電視響了，機器人突然停下同樣讓人困惑。
 
-我們把判斷使用者是否想打斷單獨做成分類任務。每當實時轉寫結果變化，模型就結合來電聲音、目前文字、機器人上一句回答和打斷發生的時機，重新判斷。線上只有 CPU 可用，所以採用輕量編碼器。訓練時，把成對樣本的特徵和標籤按比例混合，還讓模型給未標注通話做預測，選出有把握的部分加入訓練。
+我們把判斷使用者是否想打斷單獨做成分類任務。每當即時轉寫結果變化，模型就結合來電聲音、目前文字、機器人上一句回答和打斷發生的時機，重新判斷。線上只有 CPU 可用，所以採用輕量編碼器。訓練時，把成對樣本的特徵和標籤按比例混合，還讓模型給未標註通話做預測，選出有把握的部分加入訓練。
 
 <figure class="blog-figure">
   <div class="figure-pair">
     <img src="{{ '/images/blog/duplex/barge-in-analysis.png' | relative_url }}" alt="規則打斷在真實電話中的誤觸發歸因">
     <img src="{{ '/images/blog/duplex/model.png' | relative_url }}" alt="多模態融合 + Mixup 資料增強 + 半監督學習架構">
   </div>
-  <figcaption><strong>圖 3</strong>　把引起誤打斷的原因和模型能看到的輸入對照起來。光看一行轉寫文字，很難判斷聲音是不是來自背景。</figcaption>
+  <figcaption><strong>圖 3</strong>　背景聲和簡短附和都可能被誤判成打斷。分類器結合聲音、文字、時機和上一句回答來判斷。</figcaption>
 </figure>
 
 選哪句簡短回應又是另一道題。「好的」和「明白」可能都合適。我們允許一個問題對應多個可用回應，再把相似請求歸為一組，估計各種回應在這類情境中出現的頻率。
@@ -157,7 +151,7 @@ related_links:
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">讀實驗結果</div>
+      <div class="widget-eyebrow">實驗結果</div>
       <div class="widget-title">哪種線索最有用？</div>
     </div>
     <div class="widget-controls">
@@ -189,11 +183,11 @@ related_links:
   </div>
 </div>
 
-注意前兩個任務裡排名的反轉。判斷對方有沒有說完，只看文字比只聽聲音好。判斷對方是不是想打斷，只聽聲音卻比只看文字高了 **28.59 個 F1 點**。看到「我的訂單號是」這幾個字，就很容易猜到後面還有話。可要判斷機器人說話時突然冒出來的聲音是不是有人想插話，得先聽聽那聲音像不像有人在對著電話說話。
+判斷一個人說完沒有，只看文字比只聽聲音更准。「我的訂單編號是」這幾個字就足以讓人期待下文。判斷對方想不想打斷，結果反過來了，單用聲音的 **F1 高出 28.59 分**。電話旁邊開著的電視也可能觸發誤報，光看轉寫文字就難分辨了。
 
 ## 省下的 700 毫秒從哪裡來？
 
-論文表 5 的線上 A/B 實驗中，**使用者聽到第一聲回應的時間從 1,400 毫秒降到了 700 毫秒**。其中 600 毫秒來自更早的停頓判斷，調用較小的決策模組省了 40 毫秒，合成短回應又省了 60 毫秒。
+論文表 5 的線上 A/B 實驗中，**使用者聽到第一聲回應的時間從 1,400 毫秒降到了 700 毫秒**。其中 600 毫秒來自更早的停頓判斷，呼叫較小的決策模組省了 40 毫秒，合成短回應又省了 60 毫秒。
 
 使用者更早聽到了「好的」。至於退款查得有多快，那是另一件事。
 

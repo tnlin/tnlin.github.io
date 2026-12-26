@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: false
-category_key: editing
-category_label: "演化与编辑"
 title: "大语言模型自进化综述"
 seo_title: "大语言模型自进化综述 · 模型怎样从经验中学习"
-subtitle: "模型收到反馈后改对了一道题。换一道新题，怎么检验它能不能用上这次经验？"
-card_summary: "模型收到反馈后改对了一道题。换一道新题，怎么检验它能不能用上这次经验？"
-last_modified_at: 2026-12-26 11:41:34 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2026-12-26 08:55:00 +0800
 permalink: /blog/self-evolution-survey-zh/
 lang: zh-Hans
@@ -50,13 +46,13 @@ faqs:
 related_links:
   - title: "HarnessRL (ICLR 2027)"
     url: "/blog/harnessrl-zh/"
-    note: "让任务采样、训练提示和评分标准随策略一起演化。"
+    note: "模型已经拿了满分，下一轮训练该改什么？"
   - title: "MMEvol (ACL 2025 Findings)"
     url: "/blog/mmevol-zh/"
-    note: "围绕图像生成更难的问题，筛掉凭空捏造的细节。"
+    note: "模型数对了灯的数量，怎么发现它编造了解释？"
   - title: "DAIF (TACL 2025)"
     url: "/blog/daif-zh/"
-    note: "根据任务的不确定性选择批评、修改或偏好反馈。"
+    note: "模型对自己的初稿有多大把握，会影响我们选择点评、改写还是比较两个回答。"
 wechat: "https://mp.weixin.qq.com/s/7uR_sz6vonBzzjpMjTI4SQ"
 ---
 
@@ -88,7 +84,7 @@ wechat: "https://mp.weixin.qq.com/s/7uR_sz6vonBzzjpMjTI4SQ"
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/self-evolution-survey/overview.png' | relative_url }}" width="1000" height="429" alt="模型获取经验、提炼经验、更新并评估进展，再根据评估结果选择下一轮的目标。">
-  <figcaption>原论文图 2，见<a href="https://arxiv.org/html/2404.14387v2#S2.SS2">第 2.2 节</a>。留意从评估出发的箭头，它指向下一轮的学习目标。</figcaption>
+  <figcaption><a href="https://arxiv.org/html/2404.14387v2#S2.SS2">综述图 2</a> 中，评估结果会影响下一轮学习目标的选择。</figcaption>
 </figure>
 
 1. **经验获取（Experience Acquisition）。** 把请求、解法和反馈放在一起看。一旦漏掉「给个提示」这几个字，第一条回答看上去就是一份不错的解答。
@@ -165,7 +161,7 @@ wechat: "https://mp.weixin.qq.com/s/7uR_sz6vonBzzjpMjTI4SQ"
 | 指令演化后 | 47.6 | 83.6 |
 | 再筛除有问题的指令 | **48.7** | **86.5** |
 
-单看均分，从 **44.0 升到 47.6**，似乎已经值得采用这批新数据。可 POPE 同时下降了 **1.2 分**。加上筛选之后，POPE 才超过原来的基线。回到综述的框架，经验获取和经验提炼各自起了什么作用，值得分开做实验。
+生成更难的问题后，平均分从 **44.0 升到 47.6**，POPE 却下降了 **1.2 分**。加上筛选后，POPE 才超过原来的基线。如果只比较最初和最终两份数据，我们就看不到生成难题带来的副作用，也无从判断筛选到底帮了什么忙。
 
 ## 谁来决定明天练什么？
 
@@ -181,4 +177,4 @@ wechat: "https://mp.weixin.qq.com/s/7uR_sz6vonBzzjpMjTI4SQ"
 
 如果把这个问题还给 AI 家教，我会再往前走一步。给两套系统看同样一批过去的对话。一套沿用原来的课程，另一套自己设计明天的练习。最终测试先保密，尤其是那些学生会中途改主意的对话。**哪套系统能自己发现，这才是下一节课值得练的题？**
 
-我们把相关研究整理成了[论文清单](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/Awesome-Self-Evolution-of-LLM)。读一篇新工作时，可以顺手记下它改进的是上面哪一步。
+我们把综述涉及的研究整理成了一份[论文清单](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/Awesome-Self-Evolution-of-LLM)。

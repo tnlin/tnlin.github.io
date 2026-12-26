@@ -5,34 +5,34 @@ timeline:
     date_zh: 2026年12月
     links:
       harnessrl: {name: HarnessRL, slug: harnessrl, url: "https://arxiv.org/abs/2610.26426"}
-    en: <strong>ICLR 2027</strong> accepted {harnessrl}. For open-ended reinforcement learning, we adapt task sampling, rollout guidance, and scoring rubrics as the model learns.
-    zh-Hans: <strong>ICLR 2027</strong> 录用了 {harnessrl}。在开放式强化学习中，我们根据模型的表现调整任务采样、生成提示和评分标准。
-    zh-Hant: <strong>ICLR 2027</strong> 收錄了 {harnessrl}。在開放式強化學習中，我們依照模型的表現調整任務抽樣、生成提示和評分標準。
+    en: "{harnessrl} was accepted at <strong>ICLR 2027</strong>. It adapts training tasks, hints and scoring criteria as a model learns."
+    zh-Hans: "{harnessrl} 获 <strong>ICLR 2027</strong> 录用。它根据模型的表现，调整下一轮训练的选题、提示和评分标准。"
+    zh-Hant: "{harnessrl} 獲 <strong>ICLR 2027</strong> 錄取。它依據模型的表現，調整下一輪訓練的選題、提示與評分標準。"
 
   - date: Sep 2026
     date_zh: 2026年9月
     links:
       muedit: {name: MuEdit, slug: muedit, url: "https://arxiv.org/abs/2611.14910"}
       stride: {name: STRIDE, slug: stride, url: "https://arxiv.org/abs/2605.18851"}
-    en: <strong>NeurIPS 2026</strong> accepted {muedit} and {stride}.
-    zh-Hans: "{muedit} 和 {stride} 两篇论文获 <strong>NeurIPS 2026</strong> 录用。"
-    zh-Hant: "{muedit} 和 {stride} 兩篇論文入選 <strong>NeurIPS 2026</strong>。"
+    en: "Two papers were accepted at <strong>NeurIPS 2026</strong>, {muedit} on updating model knowledge and {stride} on feedback for mathematical reasoning."
+    zh-Hans: "{muedit} 和 {stride} 获 <strong>NeurIPS 2026</strong> 录用，分别研究模型知识编辑和数学推理中的分步反馈。"
+    zh-Hant: "{muedit} 和 {stride} 獲 <strong>NeurIPS 2026</strong> 錄取，分別探討模型知識編輯與數學推理中的逐步回饋。"
 
   - date: May 2026
     date_zh: 2026年5月
     links:
       aam: {name: Act-Adaptive Margin (AAM), slug: aam, url: "https://aclanthology.org/2026.acl-long.710/"}
-    en: <strong>ACL 2026</strong> selected {aam} for an <strong>oral presentation (top 3%)</strong>. We study how to calibrate reward models when preferences are ambiguous.
-    zh-Hans: "{aam} 入选 <strong>ACL 2026 口头报告（前 3%）</strong>。我们研究如何在偏好不明确时校准奖励模型。"
-    zh-Hant: "{aam} 入選 <strong>ACL 2026 口頭發表（前 3%）</strong>。我們研究如何在偏好不明確時校準獎勵模型。"
+    en: "{aam} was selected for an <strong>oral presentation at ACL 2026 (top 3%)</strong>. We study how reward models can distinguish a clear preference from a close call."
+    zh-Hans: "{aam} 入选 <strong>ACL 2026 口头报告（前 3%）</strong>。我们研究如何让奖励模型区分明显偏好与微弱偏好。"
+    zh-Hant: "{aam} 入選 <strong>ACL 2026 口頭發表（前 3%）</strong>。我們研究如何讓獎勵模型區分強烈偏好與細微偏好。"
 
   - date: Jan 2026
     date_zh: 2026年1月
     links:
       p-genrm: {name: P-GenRM, slug: p-genrm, url: "https://arxiv.org/abs/2602.12116"}
-    en: <strong>ICLR 2026</strong> selected {p-genrm} for an <strong>oral presentation (top 1%)</strong>. Our generative reward model draws on similar users’ preferences at inference time to personalize its judgments.
-    zh-Hans: "{p-genrm} 入选 <strong>ICLR 2026 口头报告（前 1%）</strong>。我们的生成式奖励模型在推理时参考相似用户的偏好，给出个性化评价。"
-    zh-Hant: "{p-genrm} 入選 <strong>ICLR 2026 口頭發表（前 1%）</strong>。我們的生成式獎勵模型在推論時參考相似使用者的偏好，給出個人化評價。"
+    en: "{p-genrm} was selected for an <strong>oral presentation at ICLR 2026 (top 1%)</strong>. Our reward model infers what matters to a user from past choices and the current request."
+    zh-Hans: "{p-genrm} 入选 <strong>ICLR 2026 口头报告（前 1%）</strong>。奖励模型结合用户以往的选择和当前请求，判断这次回答应当满足哪些偏好。"
+    zh-Hant: "{p-genrm} 入選 <strong>ICLR 2026 口頭發表（前 1%）</strong>。獎勵模型根據使用者以往的選擇和這次的需求，判斷回答應該符合哪些偏好。"
 
   - date: Oct 2025
     date_zh: 2025年10月
@@ -46,9 +46,9 @@ timeline:
     date_zh: 2025年9月
     links:
       openomni: {name: OpenOmni, slug: openomni, url: "https://arxiv.org/abs/2501.04561"}
-    en: <strong>NeurIPS 2025</strong> accepted {openomni}, our work on zero-shot alignment across modalities and speech synthesis that adapts to the emotion of a conversation.
-    zh-Hans: "{openomni} 获 <strong>NeurIPS 2025</strong> 录用。我们研究全模态零样本对齐，以及如何让合成语音表达符合对话情境的情绪。"
-    zh-Hant: "{openomni} 入選 <strong>NeurIPS 2025</strong>。我們研究全模態零樣本對齊，也探討如何讓合成語音的情緒符合對話情境。"
+    en: "{openomni} was accepted at <strong>NeurIPS 2025</strong>. The model answers spoken questions about images and adapts its tone to the conversation."
+    zh-Hans: "{openomni} 获 <strong>NeurIPS 2025</strong> 录用。模型能听懂针对图片的口头提问，并根据对话情境调整回答的语气。"
+    zh-Hant: "{openomni} 獲 <strong>NeurIPS 2025</strong> 錄取。模型能聽懂針對圖片的口頭提問，並依對話情境調整回答的語氣。"
 
   - date: May 2025
     date_zh: 2025年5月
@@ -56,7 +56,7 @@ timeline:
       omnicharacter: {name: OmniCharacter, slug: omnicharacter, url: "https://arxiv.org/abs/2505.20277"}
       rpo: {name: RPO, slug: rpo, url: "https://arxiv.org/abs/2505.22172"}
       mmevol: {name: MMEvol, slug: mmevol, url: "https://arxiv.org/abs/2409.05840"}
-    en: <strong>ACL 2025</strong> accepted {omnicharacter} for the main conference and {rpo} and {mmevol} for Findings.
+    en: "<strong>ACL 2025</strong> accepted {omnicharacter} for the main conference. {rpo} and {mmevol} were accepted to Findings."
     zh-Hans: "{omnicharacter} 获 <strong>ACL 2025</strong> 主会录用，{rpo} 和 {mmevol} 获 <strong>Findings</strong> 录用。"
     zh-Hant: "{omnicharacter} 入選 <strong>ACL 2025</strong> 主會議，{rpo} 和 {mmevol} 則收錄於 <strong>Findings</strong>。"
 
@@ -64,9 +64,9 @@ timeline:
     date_zh: 2024年10月
     links:
       daif: {name: DAIF, slug: daif, url: "https://aclanthology.org/2025.tacl-1.19/"}
-    en: <strong>TACL</strong> accepted {daif}, our paper on matching AI feedback to task difficulty for LLM alignment. It appeared in the 2025 volume.
-    zh-Hans: "{daif} 获 <strong>TACL</strong> 录用，并于 2025 年发表。我们研究如何根据任务难度选择合适的 AI 反馈来对齐大语言模型。"
-    zh-Hant: "{daif} 獲 <strong>TACL</strong> 接受，並於 2025 年刊出。我們探討如何依照任務難度選擇適合的 AI 回饋，讓大型語言模型更符合人類偏好。"
+    en: "<strong>TACL</strong> accepted {daif}, our study of when to give a model a critique, a rewrite or a ranking. The paper appeared in 2025."
+    zh-Hans: "{daif} 获 <strong>TACL</strong> 录用，于 2025 年发表。我们比较了点评、改写和偏好排序三种反馈方式。"
+    zh-Hant: "{daif} 獲 <strong>TACL</strong> 接受，於 2025 年刊出。我們比較了評論、改寫與偏好排序三種回饋方式。"
 
   - date: Apr 2024
     date_zh: 2024年4月
@@ -85,7 +85,7 @@ timeline:
       dial: {name: Dial-START, slug: dial-start}
       ectg: {name: ECTG, slug: ectg}
       tingwu: {name: Tongyi Tingwu, zh-Hans: 通义听悟, zh-Hant: 通義聽悟, url: "https://tingwu.aliyun.com/"}
-    en: We published {spokenwoz} (NeurIPS), {unisa} (ACM MM), {spectra} (ACL), {dial} (SIGIR), and {ectg} (ICASSP). {tingwu} also opened to the public.
+    en: We published {spokenwoz} (NeurIPS), {unisa} (ACM MM), {spectra} (ACL), {dial} (SIGIR), and {ectg} (ICASSP). We also launched {tingwu}.
     zh-Hans: 我们发表了 {spokenwoz}（NeurIPS）、{unisa}（ACM MM）、{spectra}（ACL）、{dial}（SIGIR）和 {ectg}（ICASSP）。{tingwu}正式上线。
     zh-Hant: 我們發表了 {spokenwoz}（NeurIPS）、{unisa}（ACM MM）、{spectra}（ACL）、{dial}（SIGIR）和 {ectg}（ICASSP）。{tingwu}正式上線。
 

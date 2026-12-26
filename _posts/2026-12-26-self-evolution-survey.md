@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: false
-category_key: editing
-category_label: "Evolution & Editing"
 title: "A Survey of LLM Self-Evolution"
 seo_title: "LLM Self-Evolution Survey · How models learn from experience"
-subtitle: "A model can correct an answer after feedback. How do we test whether it has learned something it can use on a new task?"
-card_summary: "A model can correct an answer after feedback. How do we test whether it has learned something it can use on a new task?"
-last_modified_at: 2026-12-26 11:41:34 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2026-12-26 09:00:00 +0800
 permalink: /blog/self-evolution-survey/
 lang: en
@@ -50,13 +46,13 @@ faqs:
 related_links:
   - title: "HarnessRL (ICLR 2027)"
     url: "/blog/harnessrl/"
-    note: "How task sampling, guidance, and rubrics change as a policy learns."
+    note: "What should change in the next round of training when the model already scores 100?"
   - title: "MMEvol (ACL 2025 Findings)"
     url: "/blog/mmevol/"
-    note: "Generating harder questions about an image and filtering out invented details."
+    note: "How to catch an invented explanation even when the model counts the objects correctly."
   - title: "DAIF (TACL 2025)"
     url: "/blog/daif/"
-    note: "Choosing between critiques, revisions, and preferences based on task uncertainty."
+    note: "How a model’s uncertainty helps us choose between a critique, a rewrite and a pairwise comparison."
 wechat: "https://mp.weixin.qq.com/s/7uR_sz6vonBzzjpMjTI4SQ"
 ---
 
@@ -88,7 +84,7 @@ Think of the student’s complaint as raw material. Turning it into a useful les
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/self-evolution-survey/overview.png' | relative_url }}" width="1000" height="429" alt="The model acquires experience, refines it, updates, and evaluates its progress. The evaluation informs the next objective.">
-  <figcaption>Figure 2 from <a href="https://arxiv.org/html/2404.14387v2#S2.SS2">our survey</a>. Follow the arrow out of evaluation. Its destination is the objective for the next round.</figcaption>
+  <figcaption>In <a href="https://arxiv.org/html/2404.14387v2#S2.SS2">Figure 2 of the survey</a>, the results of one evaluation help determine the objective for the next round.</figcaption>
 </figure>
 
 1. **Experience acquisition.** Keep the request, the attempted solution, and the feedback together. Strip out the request for a hint and the first reply looks like a perfectly good worked solution.
@@ -165,7 +161,7 @@ Here are three rows from our [6K ablation, Table 1](https://arxiv.org/html/2409.
 | Evolved instructions | 47.6 | 83.6 |
 | Evolved instructions after filtering | **48.7** | **86.5** |
 
-If we had tracked only the average, the increase from **44.0 to 47.6** would have looked like a clear win. POPE fell by **1.2 points**. Filtering the evolved data brought POPE back above the baseline. In the language of the survey, acquisition and refinement deserve separate experiments.
+Generating harder questions raised the average from **44.0 to 47.6**, but POPE fell by **1.2 points**. Only after filtering did POPE rise above the baseline. If we had compared the starting data with the final dataset alone, we would have missed the mistakes that filtering had to catch.
 
 ## Who gets to choose the next lesson?
 
@@ -181,4 +177,4 @@ That third step remains a research question. In [HarnessRL](/blog/harnessrl/), a
 
 For the tutor I would go one step further. Give two systems the same set of past conversations. Hand one the original practice schedule and let the other design tomorrow’s lesson. Keep the final test hidden, including the conversations where students change their minds. **Which system discovers that those are the examples worth practicing?**
 
-The [survey reading list](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/Awesome-Self-Evolution-of-LLM) is organized around the steps that separate that question from a better second answer.
+We collected the papers discussed in the survey in a [reading list](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/Awesome-Self-Evolution-of-LLM).

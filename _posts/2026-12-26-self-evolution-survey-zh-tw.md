@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: false
-category_key: editing
-category_label: "演化與編輯"
 title: "大型語言模型自我演化綜述"
 seo_title: "大型語言模型自我演化綜述 · 模型怎樣從經驗中學習"
-subtitle: "模型收到回饋後答對了原本做錯的題目。換一道新題，怎麼驗證它能不能用上這次經驗？"
-card_summary: "模型收到回饋後答對了原本做錯的題目。換一道新題，怎麼驗證它能不能用上這次經驗？"
-last_modified_at: 2026-12-26 11:41:34 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2026-12-26 08:50:00 +0800
 permalink: /blog/self-evolution-survey-zh-tw/
 lang: zh-Hant
@@ -45,18 +41,18 @@ faqs:
     a: "可以。模型可以自己提出解法，再由使用者、測試程式或模擬器提供回饋。分析一個方法時，可以分開看誰產生了經驗、誰驗證了結果。"
   - q: "如何區分記憶的作用和模型參數的變化？"
     a: "讓更新前後的兩個模型分別在能讀取和不能讀取相關記憶的條件下完成同一批新任務。固定提示詞和取樣預算，就可以分別觀察記憶檢索、參數更新以及兩者共同帶來的影響。"
-  - q: "什麼證據能支援遞迴自我改進的說法？"
+  - q: "什麼證據能支持遞迴自我改進的說法？"
     a: "一種檢驗方式是從同一個初始模型出發，只改變學習流程的設計方式，再用相同預算和獨立任務比較訓練結果。連續做幾輪，還能看出新流程的優勢能否延續。"
 related_links:
   - title: "HarnessRL (ICLR 2027)"
     url: "/blog/harnessrl-zh-tw/"
-    note: "讓任務取樣、訓練提示和評分標準隨策略一起演化。"
+    note: "模型已經拿了滿分，下一輪訓練該改什麼？"
   - title: "MMEvol (ACL 2025 Findings)"
     url: "/blog/mmevol-zh-tw/"
-    note: "圍繞影象生成更難的問題，篩掉憑空捏造的細節。"
+    note: "模型數對了燈的數量，怎麼發現它編造了解釋？"
   - title: "DAIF (TACL 2025)"
     url: "/blog/daif-zh-tw/"
-    note: "根據任務的不確定性選擇批評、修改或偏好回饋。"
+    note: "模型對初稿有幾分把握，會影響我們選擇給評語、改寫或比較兩個回答。"
 wechat: "https://mp.weixin.qq.com/s/7uR_sz6vonBzzjpMjTI4SQ"
 ---
 
@@ -88,7 +84,7 @@ wechat: "https://mp.weixin.qq.com/s/7uR_sz6vonBzzjpMjTI4SQ"
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/self-evolution-survey/overview.png' | relative_url }}" width="1000" height="429" alt="模型累積經驗、提煉經驗、更新並評估進展，再根據評估結果選擇下一輪的目標。">
-  <figcaption>原論文圖 2，見<a href="https://arxiv.org/html/2404.14387v2#S2.SS2">第 2.2 節</a>。留意從評估出發的箭頭，它指向下一輪的學習目標。</figcaption>
+  <figcaption><a href="https://arxiv.org/html/2404.14387v2#S2.SS2">綜述圖 2</a> 中，這一輪的評估結果會影響下一輪學習目標的選擇。</figcaption>
 </figure>
 
 1. **經驗獲取（Experience Acquisition）。** 把請求、解法和回饋放在一起看。一旦漏掉「給個提示」這幾個字，第一則回答看起來就是一份不錯的解答。
@@ -165,7 +161,7 @@ wechat: "https://mp.weixin.qq.com/s/7uR_sz6vonBzzjpMjTI4SQ"
 | 指令演化後 | 47.6 | 83.6 |
 | 再篩除有問題的指令 | **48.7** | **86.5** |
 
-單看平均分數，從 **44.0 升到 47.6**，似乎已經值得採用這批新資料。但 POPE 同時下降了 **1.2 分**。加上篩選之後，POPE 才超過原來的基線。回到綜述的框架，經驗獲取和經驗提煉各自起了什麼作用，值得分開做實驗。
+產生更難的問題後，平均分數從 **44.0 升到 47.6**，POPE 卻下降了 **1.2 分**。加入篩選後，POPE 才超過原本的基準。如果只比較最初和最後兩份資料，我們就看不到提高難度帶來的副作用，也無從判斷篩選到底幫了什麼忙。
 
 ## 誰來決定明天練什麼？
 
@@ -181,4 +177,4 @@ wechat: "https://mp.weixin.qq.com/s/7uR_sz6vonBzzjpMjTI4SQ"
 
 如果把這個問題還給 AI 家教，我會再往前走一步。給兩套系統看同樣一批過去的對話。一套沿用原來的課程，另一套自己設計明天的練習。最終測試先保密，尤其是那些學生會中途改主意的對話。**哪套系統能自己發現，這才是下一節課值得練的題？**
 
-我們把相關研究整理成了[論文清單](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/Awesome-Self-Evolution-of-LLM)。讀一篇新工作時，可以順手記下它改進的是上面哪一步。
+我們把綜述提到的研究整理成一份[論文清單](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/Awesome-Self-Evolution-of-LLM)。

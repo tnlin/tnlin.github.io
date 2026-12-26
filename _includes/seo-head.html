@@ -16,7 +16,7 @@
 {% assign meta_desc = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines %}
 {% if page.layout == 'post' %}
   {% assign work = site.data.publications.papers | where: 'blog_slug', page.publication | first %}
-  {% assign article_area = site.data.research.topics | where: 'category', work.category | first %}
+  {% assign article_area = site.data.blog_topics | where: 'category', work.category | first %}
   {% if lang == 'en' and meta_desc.size > 240 and work.tldr %}
     {% assign meta_desc = work.tldr | strip_html | strip_newlines %}
   {% endif %}
@@ -97,7 +97,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 {% endif %}
 
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261226f">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261226g">
 
 {% if page.math %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">

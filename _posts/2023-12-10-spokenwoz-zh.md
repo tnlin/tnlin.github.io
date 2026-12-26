@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: false
-category_key: speech
-category_label: "语音与多模态"
 title: "SpokenWOZ 里的电话预订，难在听懂哪一句？"
 seo_title: "SpokenWOZ（NeurIPS 2023）：面向口语任务型对话的大规模语音-文本基准"
-subtitle: "电话里同一个「五」出现了两次。什么时候该记两遍，什么时候第二遍只是确认？"
-card_summary: "电话里同一个「五」出现了两次。什么时候该记两遍，什么时候第二遍只是确认？"
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2023-12-10 08:55:00 +0800
 permalink: /blog/spokenwoz-zh/
 lang: zh-Hans
@@ -42,21 +38,21 @@ hreflangs:
     url: "/blog/spokenwoz/"
 faqs:
   - q: "25.65% 是整通电话的成功率吗？"
-    a: "它表示对话状态完全正确的轮次比例。整段对话能否完成任务另有指标。"
-  - q: "哪些栏位会跨轮填写？"
-    a: "个人资料领域将电话、证件号码、姓名、电子邮箱和车牌号码列为跨轮栏位。"
+    a: "25.65% 指的是全部字段都正确的轮次比例。整通电话有没有完成用户的请求，另用 SUCCESS 衡量。"
+  - q: "哪些信息可能分几次才说完？"
+    a: "SpokenWOZ 在个人资料中标出五类可能跨轮填写的信息，包括姓名、证件号码、电话、电子邮箱和车牌号。"
 related_links:
 - title: SPECTRA
   url: /blog/spectra-zh/
-  note: 一句话里提到堵车，听起来像在抱怨。模型怎么知道，说话的人其实是想说自己要走了？
+  note: "SPECTRA 学习每个词的起止时间，让模型能把文字和对应的声音联系起来。"
 - title: Duplex Conversation
   url: /blog/duplex-conversation-zh/
-  note: 电话那头安静了 800 毫秒。一个人在等答复，另一个人还在找订单号，语音助手怎么分辨？
+  note: "用户还没报完订单号，语音助手怎样避免抢话？"
 ---
 
 你正在电话里帮人办理预订。对方先报了证件号码的前四位，你照着念了一遍。对方说「对」，又报了四位，停了一下，报完最后四位。这时他突然改口。
 
-试着自己记一遍。下面的例子根据 **SpokenWOZ** 论文表 4 简化而来。
+下面这段对话改编自 **SpokenWOZ** 论文表 4。短短几句话，记录就改了四次。
 
 | 电话里发生了什么 | 表格里应该留下什么 |
 |---|---|
@@ -68,7 +64,7 @@ related_links:
 
 只记最近听到的号码，表格里就只剩下最后一段。把听到的数字全接起来，又会把客服复述的部分多记一遍。要选对更新方式，得先弄清对方报这几位数字是为了什么。
 
-偏偏在这段真实录音里，第一段的 **8** 虽然听得见，语音识别却漏掉了它。就算每个数字都转写正确，助手也得知道什么时候该往后接，什么时候原样保留，什么时候只改第十二位。
+更麻烦的是，语音识别漏掉了第一段里的 **8**。录音里明明能听到这个数字，助手如果只读逐字稿，还有机会把它补回来吗？
 
 ## 干净的逐字稿会掩盖什么？
 
@@ -78,10 +74,10 @@ related_links:
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/spokenwoz/construction.png' | relative_url }}" alt="SpokenWOZ 双阶段构建与质量控制流程：电话音频采集与对话状态标注">
-  <figcaption><strong>图 1</strong>　沿着电话两端分别看标注流程。来电者带有错误的逐字稿是模型输入，人工标出的预订记录则是另一份用来核对的答案。</figcaption>
+  <figcaption><strong>图 1</strong>　来电者的逐字稿保留语音识别错误。标注人员另行记录正确的预订信息。</figcaption>
 </figure>
 
-随对话不断更新的记录叫作「对话状态」，姓名、电话这样的栏位称为「槽位」。我们单独列出五种经常跨轮提供的栏位。另一些栏位还得靠推理来填写。有人说要帮自己、爸妈和爷爷奶奶订位，一次「五」都没说，却已经给出了五人的答案。
+随对话不断更新的记录叫作「对话状态」，姓名、电话这样的字段称为「槽位」。我们单独列出五种经常跨轮提供的字段。另一些字段还得靠推理来填写。有人说要帮自己、爸妈和爷爷奶奶订位，一次「五」都没说，却已经给出了五人的答案。
 
 ## 把声音放在哪里？
 
@@ -89,19 +85,19 @@ related_links:
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/spokenwoz/architecture.png' | relative_url }}" alt="SPACE+WavLM align 双模态架构图：通过词级时间对齐融合 SPACE 文本嵌入与 WavLM 语音嵌入">
-  <figcaption><strong>图 2</strong>　重点看来电者这一侧。两条序列对齐之后，至少在一个词听不清时，模型知道该到哪里去找声音线索。</figcaption>
+  <figcaption><strong>图 2</strong>　模型把每个词的文字特征和对应录音片段的声音特征相加。这样，每个词都能用上自己那段录音。</figcaption>
 </figure>
 
 对付听错的词，这样做有帮助。整个词都漏掉就更难了，因为文字里可能根本没有合适的位置放那段声音。客服的复述又给了一次机会，前提是模型知道那是在确认号码。
 
 ## 错一位数字，整轮都没分
 
-联合目标准确率（JGA）的规则很严格。**所有需要追踪的栏位**都和标注相符，这一轮才算正确。日期、车次和目的地都对，最后一位号码错了，这轮还是零分。
+联合目标准确率（JGA）的规则很严格。**所有需要追踪的字段**都和标注相符，这一轮才算正确。日期、车次和目的地都对，最后一位号码错了，这轮还是零分。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">读实验结果</div>
+      <div class="widget-eyebrow">实验结果</div>
       <div class="widget-title">给出正确记录会怎样？</div>
     </div>
     <div class="widget-controls">
@@ -111,7 +107,7 @@ related_links:
     </div>
   </div>
   <div class="w-panel active" data-w-panel="dst">
-    <p>所有栏位都计入的联合目标准确率（表 7）。</p>
+    <p>所有字段都计入的联合目标准确率（表 7）。</p>
     <div class="bar-row"><div class="bar-meta"><span>SPACE + WavLM 逐词对齐</span><strong>25.65%</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:25.65%"></div></div></div>
     <div class="bar-row"><div class="bar-meta"><span>SPACE + WavLM 拼接</span><strong>24.09%</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:24.09%"></div></div></div>
     <div class="bar-row"><div class="bar-meta"><span>SPACE</span><strong>22.73%</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:22.73%"></div></div></div>
@@ -130,15 +126,15 @@ related_links:
   </div>
 </div>
 
-只看文字的 JGA 是 22.73%，把声音接在后面是 24.09%，逐词对齐后是 **25.65%**。如果评分时不计跨轮栏位，同一个对齐模型就达到 28.15%。最后这次提高完全来自评分范围的改变。
+只看文字的 JGA 是 22.73%，把声音接在后面是 24.09%，逐词对齐后是 **25.65%**。如果评分时不计跨轮字段，同一个对齐模型就达到 28.15%。最后这次提高完全来自评分范围的改变。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/spokenwoz/acc.png' | relative_url }}" alt="SPACE、SPACE+WavLM 与 SPACE+WavLM align 在四类槽位上的 MAMS Acc 对比柱状图">
-  <figcaption><strong>图 3</strong>　把跨轮栏位和普通栏位放在一起看。这张图按论文定义排除未提及的值，再对各栏位的准确率取平均。它能帮我们定位哪类内容容易错，和整轮全对才得分的 JGA 用途不同。</figcaption>
+  <figcaption><strong>图 3</strong>　MAMS 先分别计算各字段的准确率，再按类别取平均。这样就能看出哪些错误出在名称上，哪些出在跨轮填写的号码上。</figcaption>
 </figure>
 
-这里还藏着一个排查问题的办法。先把正确的对话状态和数据库结果交给回答生成器，再让它依靠自己的预测。论文中 2023 年的 ChatGPT 零样本实验里，任务成功率从 39.5% 降到 13.8%。模型版本会变，这种诊断依然有用。把预订讲得头头是道，和从头到尾把预订记对，得分开测。
+一次预订失败，可能是助手记错了信息，也可能是信息记对了却没办成事。论文里有一组 2023 年的 ChatGPT 零样本实验。给模型正确的对话状态和数据库查询结果，任务成功率为 39.5%。换成由模型自己跟踪状态、使用自己的查询结果，成功率降到 13.8%。这说明排查失败原因时，还得往前看，查一查信息是在哪一步记错的。
 
-我想给下一版助手的每个栏位配一份修改记录。最后一位数字变了，系统能不能回放促成这次修改的那句原话？这也能帮它决定，究竟该让对方把整串号码重报一次，还是只确认一位。
+我想给下一版助手的每个字段配一份修改记录。最后一位数字变了，系统能不能回放促成这次修改的那句原话？这也能帮它决定，究竟该让对方把整串号码重报一次，还是只确认一位。
 
 完整 NeurIPS 2023 论文请见 [arXiv:2305.13040](https://arxiv.org/abs/2305.13040)，数据集、代码与榜单发布于 [spokenwoz.github.io](https://spokenwoz.github.io/)。

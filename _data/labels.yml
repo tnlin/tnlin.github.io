@@ -11,13 +11,13 @@ en:
   allPosts: All posts →
   pillars: Research Areas
   allPubs: All publications →
-  news: Latest News
+  news: News
   awards: Selected Awards
   service: Academic Service
   archive: Research Blog
   all: All
   blogSearch: Search articles…
-  pubSearch: Search papers, authors, patents…
+  pubSearch: Search by title, author or topic…
   papers: Publications
   patents: Granted Patents
   granted: Granted
@@ -36,7 +36,7 @@ en:
   bib: Download BibTeX
   theme: Switch theme
   language: Switch language
-  topics: Research areas
+  topics: Blog topics
   details: Details
   contents: On this page
   wechat: Chinese article on WeChat
@@ -48,9 +48,9 @@ en:
   related: Related Research
   citeNote: Cite the original work
   what: What to watch for
-  blogIntro: How do language models learn from experience, handle conflicting preferences, and hold a conversation? Explore the methods, evidence, and open questions behind our papers.
-  pubIntro: Papers, preprints, a book, and granted patents. An asterisk marks equal contributions.
-  book: A book on recognizing new and previously unseen user intents in dialogue systems.
+  blogIntro: I write about the experiments behind our papers on how language models learn, reason, and respond to people.
+  pubIntro: Papers are listed by year. An asterisk marks authors who contributed equally.
+  book: How dialogue systems recognize familiar requests, detect unfamiliar ones and discover new intents.
 zh-Hans:
   prefix: /zh
   suffix: -zh
@@ -64,13 +64,13 @@ zh-Hans:
   allPosts: 全部文章 →
   pillars: 研究方向
   allPubs: 全部论文 →
-  news: 最新动态
+  news: 近期动态
   awards: 荣誉奖项
   service: 学术服务
   archive: 研究博客
   all: 全部
   blogSearch: 搜索文章或论文…
-  pubSearch: 搜索论文、作者或专利…
+  pubSearch: 搜索标题、作者或主题…
   papers: 学术成果
   patents: 授权专利
   granted: 已授权
@@ -89,7 +89,7 @@ zh-Hans:
   bib: 下载 BibTeX
   theme: 切换主题
   language: 切换语言
-  topics: 研究方向
+  topics: 文章主题
   details: 详情
   contents: 目录
   wechat: 微信原文
@@ -101,9 +101,9 @@ zh-Hans:
   related: 相关阅读
   citeNote: 引用原论文
   what: 解读结果时要注意什么
-  blogIntro: 语言模型如何从经验中学习、处理偏好冲突，又如何与人自然对话？从具体例子出发，读懂论文里的方法、实验与开放问题。
-  pubIntro: 论文、预印本、专著与授权专利。星号表示同等贡献。
-  book: 介绍对话系统如何识别和发现未知的用户意图。
+  blogIntro: 我在这里写论文背后的实验，聊聊语言模型如何学习、推理，以及理解对话中的人。
+  pubIntro: 论文按发表年份排列，作者姓名后的星号表示同等贡献。
+  book: 介绍对话系统如何识别已知意图、检测陌生请求，并从中发现新的意图类别。
 zh-Hant:
   prefix: /zh-tw
   suffix: -zh-tw
@@ -117,13 +117,13 @@ zh-Hant:
   allPosts: 全部文章 →
   pillars: 研究方向
   allPubs: 全部論文 →
-  news: 最新動態
+  news: 近期動態
   awards: 榮譽獎項
   service: 學術服務
   archive: 研究部落格
   all: 全部
   blogSearch: 搜尋文章或論文…
-  pubSearch: 搜尋論文、作者或專利…
+  pubSearch: 搜尋標題、作者或主題…
   papers: 學術成果
   patents: 已核准專利
   granted: 已核准
@@ -142,7 +142,7 @@ zh-Hant:
   bib: 下載 BibTeX
   theme: 切換主題
   language: 切換語言
-  topics: 研究方向
+  topics: 文章主題
   details: 詳細資料
   contents: 目錄
   wechat: 微信原文
@@ -154,6 +154,6 @@ zh-Hant:
   related: 延伸閱讀
   citeNote: 引用原始論文
   what: 解讀結果時要注意什麼
-  blogIntro: 語言模型如何從經驗中學習、處理偏好衝突，又如何與人自然對話？從具體例子出發，讀懂論文裡的方法、實驗與開放問題。
-  pubIntro: 論文、預印本、專書與已核准專利。星號代表同等貢獻。
-  book: 介紹對話系統如何辨識和發現未知的使用者意圖。
+  blogIntro: 我在這裡寫論文背後的實驗，聊聊語言模型如何學習、推理，以及理解對話中的人。
+  pubIntro: 論文依發表年份排列，作者姓名後的星號表示貢獻相同。
+  book: 介紹對話系統如何辨識已知意圖、偵測陌生請求，並從中找出新的意圖類別。

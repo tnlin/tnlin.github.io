@@ -1,13 +1,9 @@
 ---
 layout: post
 featured: false
-category_key: speech
-category_label: "Spoken & Multimodal"
-title: "OmniCharacter gives a voice actor the context behind a line"
+title: "How OmniCharacter brings the scene into speech synthesis"
 seo_title: "OmniCharacter (ACL 2025): Immersive Speech-Language Role-Playing Agents with 289ms Latency"
-subtitle: "A character can sound like the right person and still deliver a line all wrong. What information should reach the speech synthesizer?"
-card_summary: "A character can sound like the right person and still deliver a line all wrong. What information should reach the speech synthesizer?"
-last_modified_at: 2026-12-26 11:29:03 +0800
+last_modified_at: 2026-12-26 12:10:40 +0800
 date: 2025-07-28 09:00:00 +0800
 permalink: /blog/omnicharacter/
 lang: en
@@ -41,35 +37,35 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/omnicharacter/"
 faqs:
-  - q: "Does a high voice similarity score settle this question?"
-    a: "The same speaker can sound relieved or annoyed. Voice identity alone cannot distinguish those readings."
-  - q: "How fast was the model?"
+  - q: "Can voice similarity tell us whether a performance fits the scene?"
+    a: "A voice can be recognizable in both scenes. Listeners still have to judge whether they hear the stationmaster’s impatience or relief."
+  - q: "How long did a voice response take?"
     a: "Table 8 reports 289 ms for OmniCharacter and 226 ms for LLaMA-Omni under the paper’s test conditions."
 related_links:
 - title: OpenOmni
   url: /blog/openomni/
-  note: A model learns to read a departure board from written questions. Can it find the right gate when a traveler asks aloud?
+  note: "The speech and language models we used to initialize OmniCharacter."
 - title: Act-Adaptive Margin
   url: /blog/aam/
-  note: A line of dialogue can win by a hair or because the other reply breaks character entirely. Both comparisons leave the same label in a preference dataset.
+  note: "A reward model should distinguish a close call between two good lines from a reply that breaks character."
 - title: P-GenRM
   url: /blog/p-genrm/
-  note: You usually compare flights in detail. Your phone is about to die. Can a reward model tell which preference matters now?
+  note: "Two listeners can disagree about the best line. P-GenRM learns from each person’s previous choices."
 ---
 
 Try reading this line twice.
 
 > You're late.
 
-The first time, you're a stationmaster with a timetable in hand. The second time, you're that same stationmaster after a missing colleague has walked in alive.
+In the first scene, you’re a stationmaster. A colleague is late for the start of a shift, and you’re tapping the timetable. In the second, you’re the same stationmaster. The colleague who just walked in has been missing for days.
 
-The words can stay the same. The speaker's identity can stay the same. Almost everything you want to hear in the voice has changed.
+Same words. Same voice. Where would you pause the second time?
 
 That is a difficult case for an assistant that sends only the final sentence and a voice sample to a text-to-speech system. Both inputs are identical across the two scenes. **By the time the synthesizer got the line, it had lost the story.**
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/omnicharacter/intro.png' | relative_url }}" alt="Comparison between text-based role-playing agents and OmniCharacter showing distinct vocal personas for Zhongli, Kazuha, and Raiden Shogun">
-  <figcaption><strong>Fig. 1</strong>　Listen in your head to each character. What could a voice actor infer from the conversation that a synthesizer reading the last sentence would miss?</figcaption>
+  <figcaption><strong>Fig. 1</strong>　A transcript preserves the line. The spoken versions also carry the characters’ rhythm, emphasis and tone.</figcaption>
 </figure>
 
 ## What would you tell the actor?
@@ -86,7 +82,7 @@ These are possible readings of our example. They expose a design choice. A voice
 
 ## Pass the story along with the line
 
-In **OmniCharacter**, a dialogue model reads the role profile and conversation history, and can also listen to the user through a speech encoder. As it writes a reply, its internal representations contain information about how the reply came about. We give a smaller speech model access to those representations. In effect, the dialogue itself supplies the direction.
+In **OmniCharacter**, the dialogue model reads the character profile and earlier turns. A speech encoder lets it hear the user, too. As it writes the reply, its hidden states still carry clues about the scene. We pass those states to a smaller speech model along with the line.
 
 Why use two models? A speech unit is a short piece of sound represented as a token. When we asked the same language model to predict both words and speech units directly, it sometimes repeated sounds or produced speech that disagreed with the text. We separated the training objectives while keeping a connection between them.
 
@@ -94,7 +90,7 @@ First, we train a speech adapter and a 7B language model to write replies. Then 
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/omnicharacter/framework.png' | relative_url }}" alt="Architecture of OmniCharacter showing the Speech-Language Collaborative Model and the two-part Role Speech Decoder">
-  <figcaption><strong>Fig. 2</strong>　Trace the two routes into the speech synthesis module. One carries information about the scene. The speaker embedding carries information about whose voice to produce.</figcaption>
+  <figcaption><strong>Fig. 2</strong>　The dialogue states carry the context of the scene. A speaker embedding tells the synthesizer whose voice to use.</figcaption>
 </figure>
 
 Finally, a conditional flow matching model turns the speech units, context, and a speaker embedding into a **mel spectrogram**, a picture of how energy at different frequencies changes over time. A vocoder turns that picture into a waveform.
@@ -107,19 +103,19 @@ Relief might only make sense because of a promise made ten turns ago. To create 
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/omnicharacter/data.png' | relative_url }}" alt="OmniCharacter-10K four-step data construction pipeline and dataset statistics">
-  <figcaption><strong>Fig. 3</strong>　Read the stages from profile creation to quality checks. The dialogue and its performance are generated in separate steps, so both can introduce errors.</figcaption>
+  <figcaption><strong>Fig. 3</strong>　We generated conversations from character profiles, synthesized the voices and checked the resulting dialogue pairs.</figcaption>
 </figure>
 
 OmniCharacter-10K contains 9,672 training conversations and 400 test conversations, averaging 15 turns. The same 20 characters appear in both splits. That makes the test useful for measuring new interactions with familiar characters. A new character's voice is a different challenge.
 
 ## What did the listeners hear?
 
-Five experts scored generated speech on six dimensions from 1 to 10. Start with **Immersion**, then try **Fit**. Immersion asks whether the voice draws you into the role. Appropriateness asks whether the performance suits the moment. On the same test, the model scored 8.52 for immersion and 5.63 for appropriateness. A voice can draw a listener in while still landing awkwardly in a particular scene.
+Five experts rated the speech on six dimensions, each on a scale of 1 to 10. OmniCharacter averaged **8.52 for immersion** and **5.63 for appropriateness**. In the stationmaster example, you might believe the person speaking is in charge of the station and still miss the relief of seeing a friend return.
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">Read the results</div>
+      <div class="widget-eyebrow">Results</div>
       <div class="widget-title">One voice, several ways to judge it</div>
     </div>
     <div class="widget-controls">
@@ -162,9 +158,9 @@ Five experts scored generated speech on six dimensions from 1 to 10. Start with 
   </div>
 </div>
 
-The difference from LLaMA-Omni on immersion was 3.84 points. On appropriateness it was only 0.85. Those numbers come from a small expert panel. And the models differ in more ways than the information sent to the decoder.
+Compared with LLaMA-Omni, the gain was 3.84 points for immersion and 0.85 for appropriateness. The small panel and differences between the two systems make it hard to say how much of either gain came from the extra context.
 
-A separate comparison stripped audio out of training and evaluated **written** replies on CharacterEval, whose characters differ from the training set. The overall score moved from 3.206 without audio to 3.221 with it. The two tests use different characters and scoring scales. For someone building a voice assistant, the practical point is to include a listening test even when a text benchmark looks encouraging.
+We also trained a version without audio. On CharacterEval, a benchmark of **written** replies to characters outside the training set, the overall scores were 3.206 without audio and 3.221 with it. A text benchmark cannot tell us which performance a listener would choose.
 
 Here's the listening test I'd try next. Keep the actor, line, and volume fixed. Play both readings to listeners who know the two backstories, without telling them which is which. Can they match each recording to its scene? That would reveal whether the story survived the trip through the synthesizer.
 

@@ -4,26 +4,22 @@ languages:
   - {lang: zh-Hant, suffix: "-zh-tw", works: "代表工作", separator: "、"}
 
 topics:
-  - category: recursive-self-improvement
+  - category: self-improvement
     anchor: rl
-    aliases: rl editing
     en:
       label: Primary focus
       title: Recursive Self-Improvement
-      blog: How can a model decide what to practice next? These posts cover self-evolution, feedback and related work on reasoning and knowledge editing.
-      description: How can LLMs improve the way they learn? I study how models can generate harder tasks, refine feedback, and adapt their training as they improve.
+      description: I study how models can use their mistakes to change the tasks they train on, the feedback they receive, and the criteria used to evaluate their answers.
       ongoing: Two more papers in progress
     zh-Hans:
       label: 核心方向
       title: 递归自我改进
-      blog: 模型怎样决定下一轮该练什么？这里收录自进化、反馈学习，以及推理训练与知识编辑的相关工作。
-      description: 大模型能否改进自己的学习方法？我研究如何让模型根据自身的能力变化，生成更有挑战的任务、改进反馈，并调整下一轮训练。
+      description: 我研究如何让大模型从自己的错误中判断，下一轮该选哪些训练样本、提供什么反馈、怎样改进评分标准。
       ongoing: 另有两篇论文进行中
     zh-Hant:
       label: 核心方向
       title: 遞迴自我改進
-      blog: 模型如何決定下一輪該練什麼？這裡收錄自我演化、回饋學習，以及推理訓練與知識編輯的相關研究。
-      description: 大型語言模型能否改進自己的學習方法？我研究如何讓模型隨著自身能力的變化，設計更有挑戰性的任務、改善回饋，並調整下一輪訓練。
+      description: 我研究如何讓大型語言模型從自己的錯誤中判斷，下一輪該選哪些訓練樣本、提供什麼回饋、如何改進評分標準。
       ongoing: 另有兩篇論文進行中
     papers:
       - {slug: harnessrl, name: HarnessRL, venue: "ICLR’27"}
@@ -31,48 +27,40 @@ topics:
       - {slug: daif, name: DAIF, venue: "TACL’25"}
       - {slug: self-evolution-survey, name: Self-Evolution Survey, venue: "arXiv’24"}
 
-  - category: collective-alignment
+  - category: alignment
     anchor: rm
-    aliases: rm
     en:
       label: User preferences
       title: Collective Alignment
-      blog: What should a model learn when people disagree? Explore personalized rewards, preference optimization and open-ended reinforcement learning.
-      description: What should a model learn when people disagree? I use signals from many users to guide open-ended reinforcement learning while tailoring responses to individual preferences.
+      description: I use feedback from many users to train reward models for open-ended tasks. The challenge is to preserve individual preferences when those signals guide reinforcement learning.
     zh-Hans:
       label: 用户偏好
       title: 群体偏好对齐
-      blog: 用户偏爱的回答各不相同，模型该向谁学？这里讨论个性化奖励模型、偏好优化与开放式强化学习。
-      description: 同一个回答，有人喜欢，有人不喜欢，模型该向谁学？我研究如何把不同用户的反馈转化为开放式强化学习的奖励信号，同时保留个体偏好。
+      description: 我研究如何把不同用户的反馈转化为开放式任务中的强化学习信号。即使多数人更喜欢同一个答案，奖励模型也得识别出谁有不同的需求。
     zh-Hant:
       label: 使用者偏好
       title: 群體偏好對齊
-      blog: 使用者偏好的回答各不相同，模型該向誰學？這裡討論個人化獎勵模型、偏好最佳化與開放式強化學習。
-      description: 同一個回答，有人喜歡，有人不喜歡，模型該向誰學？我研究如何將不同使用者的回饋轉化為開放式強化學習的獎勵訊號，同時保留個人偏好。
+      description: 我研究如何把不同使用者的回饋轉化為開放式任務中的強化學習訊號。即使多數人偏好同一個回答，獎勵模型也得辨識出誰有不同的需求。
     papers:
       - {slug: p-genrm, name: P-GenRM, venue: "ICLR’26 Oral"}
       - {slug: aam, name: AAM, venue: "ACL’26 Oral"}
       - {slug: rpo, name: RPO, venue: "ACL’25 Findings"}
       - {slug: dpo-survey, name: DPO Survey, venue: "arXiv’25"}
 
-  - category: multimodal-dialogue
+  - category: speech-vision
     anchor: speech
-    aliases: speech open-world
     en:
       label: Speech & vision
       title: Multimodal Dialogue
-      blog: How do speech and vision shape a conversation? This collection also includes earlier work on dialogue, intent recognition and tool use.
-      description: In full-duplex dialogue, when should an AI speak, listen, or yield the floor? I study turn-taking, how speech and vision inform a reply, and how a voice can convey a character’s personality.
+      description: I study how dialogue systems combine speech and vision, decide when to speak or keep listening in full-duplex conversations, and convey a character’s personality through voice.
     zh-Hans:
       label: 语音与视觉
       title: 多模态对话
-      blog: 语音和视觉如何改变一段对话？这里也收录早期关于文本对话、意图识别与工具使用的基础工作。
-      description: 在全双工语音对话中，AI 何时该接话，何时该停下来听？我也研究模型如何结合语音和视觉线索理解语境，并用声音表达角色的个性。
+      description: 我研究对话系统如何结合语音和画面理解用户，在全双工对话中判断何时接话、何时继续听，以及怎样用声音演绎角色。
     zh-Hant:
       label: 語音與視覺
       title: 多模態對話
-      blog: 語音和視覺如何改變一段對話？這裡也收錄早期關於文字對話、意圖辨識與工具使用的基礎研究。
-      description: 在全雙工語音對話中，AI 何時該接話，何時該停下來聽？我也研究模型如何結合語音和視覺線索理解語境，並用聲音表現角色的個性。
+      description: 我研究對話系統如何結合語音和畫面理解使用者，在全雙工對話中判斷何時接話、何時繼續聽，以及如何用聲音詮釋角色。
     papers:
       - {slug: duplex-conversation, name: Duplex Conversation, venue: "KDD’22"}
       - {slug: spectra, name: SPECTRA, venue: "ACL’23"}

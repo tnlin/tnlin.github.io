@@ -5,14 +5,19 @@ layout: default
 {% assign ui = site.data.labels[lang] %}
 {% assign work = site.data.publications.papers | where: 'blog_slug', page.publication | first %}
 {% assign slug = work.blog_slug %}
-{% assign area = site.data.research.topics | where: 'category', work.category | first %}
-{% assign intro = site.data.descriptions[slug][lang] | default: page.subtitle %}
+{% assign area = site.data.blog_topics | where: 'category', work.category | first %}
+{% assign intro = site.data.descriptions[slug][lang] | default: page.description %}
 <div class="post-shell">
   <article class="post-article">
     <header class="post-header">
       <div class="post-meta-row">
         <a href="{{ ui.prefix | append: '/blog/' | relative_url }}">{{ ui.blog }}</a> /
         <a href="{{ ui.prefix | append: '/blog/?topic=' | append: area.category | relative_url }}">{{ area[lang].title | escape }}</a>
+        {% if work.secondary_topic %}
+          {% assign extra = site.data.blog_topics | where: 'category', work.secondary_topic | first %}
+          <span aria-hidden="true">·</span>
+          <a href="{{ ui.prefix | append: '/blog/?topic=' | append: extra.category | relative_url }}">{{ extra[lang].title | escape }}</a>
+        {% endif %}
         <span class="badge badge-venue">{{ page.venue }}</span>
         {% if page.honor %}<span class="badge badge-honor">{{ page.honor }}</span>{% endif %}
       </div>
