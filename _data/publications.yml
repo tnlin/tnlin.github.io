@@ -12,7 +12,7 @@ papers:
     paper_url: "https://arxiv.org/abs/2610.26426"
     code_url: "https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/HarnessRL"
     blog_url: "/blog/harnessrl/"
-    blog_zh_url: "/blog/harnessrl-zh/"
+    blog_slug: "harnessrl"
     tldr: "Diagnoses three rubric-reward failure modes (blind, saturated, spurious; 61.6% of pairs in static GRPO) and co-evolves task sampling, rollout guidance, and rubric criteria via a memory-backed attributor + just-in-time critic; +2.8 to +3.1 OOD gain and nearly 2× faster convergence across five open-ended domains."
     bibtex: |
       @inproceedings{wang2027harnessrl,
@@ -73,7 +73,7 @@ papers:
     code_url: "https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/Character-GenRM"
     hf_url: "https://huggingface.co/Tongyi-ConvAI/P-GenRM-8B-PRISM"
     blog_url: "/blog/p-genrm/"
-    blog_zh_url: "/blog/p-genrm-zh/"
+    blog_slug: "p-genrm"
     tldr: "The first personalized generative reward model converting hybrid user preference signals into scenario-adaptive personas and weighted evaluation chains, with dual-granularity (individual + user-prototype) test-time scaling; an 8B model outperforms 70B baselines and OpenAI o3."
     bibtex: |
       @inproceedings{zhang2026pgenrm,
@@ -410,12 +410,12 @@ papers:
     title: "Duplex Conversation: Towards Human-like Interaction in Spoken Dialogue Systems"
     authors: "<strong>Ting-En Lin</strong>, Yuchuan Wu, Fei Huang, Luo Si, Jian Sun, Yongbin Li"
     venue: "KDD 2022"
-    honor: "Early Full-Duplex Pioneer · Deployed at Scale"
+    note: "ADS Track"
     category: "speech-duplex"
     tags: ["Full-Duplex Dialogue", "Turn-Taking", "Backchannel", "Barge-In"]
     paper_url: "https://arxiv.org/abs/2205.15060"
-    blog_url: "/blog/full-duplex-spoken-dialogue/"
-    blog_zh_url: "/blog/full-duplex-spoken-dialogue-zh/"
+    blog_url: "/blog/duplex-conversation/"
+    blog_slug: "duplex-conversation"
     tldr: "One of the earliest industry-deployed full-duplex spoken dialogue frameworks (2022), formalizing full-duplex turn-taking into three core subtasks — User State Detection, Backchannel Selection, and Barge-in Detection — cutting production response latency by 50% in Alibaba customer service."
     bibtex: |
       @inproceedings{lin2022duplex,

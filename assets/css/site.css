@@ -1684,8 +1684,218 @@ body.lang-zh .post-title {
   text-decoration: none;
 }
 
+/* Site-wide Language Visibility Rules */
+[data-site-lang="en"] [data-lang-block]:not([data-lang-block="en"]),
+[data-site-lang="zh-Hans"] [data-lang-block]:not([data-lang-block="zh-Hans"]),
+[data-site-lang="zh-Hant"] [data-lang-block]:not([data-lang-block="zh-Hant"]),
+[data-site-lang="en"] [data-card-lang]:not([data-card-lang="en"]),
+[data-site-lang="zh-Hans"] [data-card-lang]:not([data-card-lang="zh-Hans"]),
+[data-site-lang="zh-Hant"] [data-card-lang]:not([data-card-lang="zh-Hant"]),
+.blog-card.cat-hidden {
+  display: none !important;
+}
+
+/* Global Header Language Switcher */
+.site-lang {
+  position: relative;
+}
+
+.site-lang > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.site-lang > summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-lang > summary:hover,
+.site-lang[open] > summary {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--surface-subtle);
+}
+
+.site-lang-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 132px;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 150;
+}
+
+.site-lang-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.site-lang-opt:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.site-lang-opt.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.site-lang-opt.active::after {
+  content: "✓";
+  font-size: 0.8rem;
+}
+
+/* Frontier-Lab Research Category Pill */
+.badge-category {
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+/* Frontier-Lab Key Takeaways Box */
+.takeaway-box {
+  margin: 28px 0;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.takeaway-title {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+
+.takeaway-box ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.takeaway-box li {
+  margin-bottom: 8px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+}
+
+.takeaway-box li:last-child {
+  margin-bottom: 0;
+}
+
+.takeaway-box strong {
+  color: var(--text);
+}
+
+/* Dedicated Granted Patents List (Zero Overlap) */
+.patent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.patent-item {
+  display: grid;
+  grid-template-columns: 152px 1fr;
+  gap: 20px;
+  align-items: start;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
 .patent-item.hidden {
   display: none;
+}
+
+.patent-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.patent-num {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.patent-year {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.patent-body {
+  min-width: 0;
+}
+
+.patent-title {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--text);
+  line-height: 1.45;
+  margin-bottom: 4px;
+}
+
+.patent-title:hover {
+  color: var(--accent);
+}
+
+.patent-inventors {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
 }
 
 .blog-grid--three {
@@ -1724,9 +1934,15 @@ body.lang-zh .post-title {
   .figure-triple {
     grid-template-columns: 1fr;
   }
-  .news-item {
+  .news-item,
+  .patent-item {
     grid-template-columns: 1fr;
-    gap: 4px;
+    gap: 6px;
+  }
+  .patent-meta {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
   }
   .site-brand-zh {
     display: none;
@@ -1738,20 +1954,40 @@ body.lang-zh .post-title {
 }
 
 @media (max-width: 560px) {
+  .container {
+    padding: 0 16px;
+  }
   .header-inner {
-    gap: 8px;
+    gap: 6px;
+  }
+  .nav-right {
+    gap: 5px;
   }
   .site-brand {
-    font-size: 1.04rem;
+    font-size: 0.96rem;
   }
   .site-brand-mid {
     display: none;
   }
   .site-nav {
-    gap: 2px;
+    gap: 1px;
   }
   .site-nav a {
-    padding: 5px 8px;
-    font-size: 0.85rem;
+    padding: 5px 6px;
+    font-size: 0.8rem;
+  }
+  .site-lang > summary {
+    height: 32px;
+    padding: 0 7px;
+    font-size: 0.76rem;
+    gap: 3px;
+  }
+  .site-lang > summary svg:first-child {
+    display: none;
+  }
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
   }
 }
+

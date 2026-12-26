@@ -1,9 +1,11 @@
 (function () {
-  // 1. Theme toggle (light default, respects saved preference)
   const root = document.documentElement;
-  const saved = localStorage.getItem('tnlin-theme');
-  if (saved) {
-    root.setAttribute('data-theme', saved);
+  const body = document.body;
+
+  // 1. Theme toggle (light default, respects saved preference)
+  const savedTheme = localStorage.getItem('tnlin-theme');
+  if (savedTheme) {
+    root.setAttribute('data-theme', savedTheme);
   }
   const toggleBtn = document.getElementById('theme-toggle');
   if (toggleBtn) {
@@ -23,7 +25,166 @@
     });
   }
 
-  // 2. Reading progress bar (blog posts)
+  // 2. Site-wide language switcher (EN / 简体中文 / 繁體中文)
+  const I18N = {
+    en: {
+      'nav.about': 'About',
+      'nav.blog': 'Blog',
+      'nav.publications': 'Publications',
+      'hero.eyebrow': 'Research Scientist · Qwen-Character, Alibaba Group',
+      'hero.more': 'More',
+      'home.featured': 'Featured Research',
+      'home.allPosts': 'All posts →',
+      'home.pillars': 'Research Pillars',
+      'home.allPubs': 'All publications →',
+      'home.news': 'Latest News',
+      'home.awards': 'Selected Awards',
+      'home.service': 'Academic Service',
+      'common.blog': 'Blog',
+      'blog.title': 'Research Blog',
+      'cat.all': 'All',
+      'cat.rl': 'Reinforcement Learning',
+      'cat.rm': 'Reward Modeling',
+      'cat.speech': 'Spoken Dialogue',
+      'pub.title': 'Publications',
+      'pub.papers': 'Papers',
+      'pub.patents': 'Granted Patents',
+      'pub.granted': 'Granted',
+      'pub.backTop': '↑ Back to Papers',
+      'pub.searchPlaceholder': 'Search title, venue, patent...'
+    },
+    'zh-Hans': {
+      'nav.about': '主页',
+      'nav.blog': '博客',
+      'nav.publications': '论文与专利',
+      'hero.eyebrow': '研究科学家 · 阿里巴巴 Qwen-Character',
+      'hero.more': '更多',
+      'home.featured': '代表研究博客',
+      'home.allPosts': '全部文章 →',
+      'home.pillars': '研究方向',
+      'home.allPubs': '全部论文 →',
+      'home.news': '最新动态',
+      'home.awards': '荣誉奖项',
+      'home.service': '学术服务',
+      'common.blog': '博客',
+      'blog.title': '研究博客',
+      'cat.all': '全部',
+      'cat.rl': '强化学习',
+      'cat.rm': '奖励模型',
+      'cat.speech': '口语对话',
+      'pub.title': '论文与专利',
+      'pub.papers': '学术论文',
+      'pub.patents': '授权专利',
+      'pub.granted': '已授权',
+      'pub.backTop': '↑ 返回论文',
+      'pub.searchPlaceholder': '搜索论文标题、会议或专利号...'
+    },
+    'zh-Hant': {
+      'nav.about': '主頁',
+      'nav.blog': '部落格',
+      'nav.publications': '論文與專利',
+      'hero.eyebrow': '研究科學家 · 阿里巴巴 Qwen-Character',
+      'hero.more': '更多',
+      'home.featured': '代表研究文章',
+      'home.allPosts': '全部文章 →',
+      'home.pillars': '研究方向',
+      'home.allPubs': '全部論文 →',
+      'home.news': '最新動態',
+      'home.awards': '榮譽獎項',
+      'home.service': '學術服務',
+      'common.blog': '部落格',
+      'blog.title': '研究部落格',
+      'cat.all': '全部',
+      'cat.rl': '強化學習',
+      'cat.rm': '獎勵模型',
+      'cat.speech': '口語對話',
+      'pub.title': '論文與專利',
+      'pub.papers': '學術論文',
+      'pub.patents': '授權專利',
+      'pub.granted': '已授權',
+      'pub.backTop': '↑ 返回論文',
+      'pub.searchPlaceholder': '搜尋論文標題、會議或專利號...'
+    }
+  };
+
+  const LANG_SHORT = { en: 'EN', 'zh-Hans': '简中', 'zh-Hant': '繁中' };
+  const langMenu = document.getElementById('site-lang-menu');
+  const langLabel = document.getElementById('site-lang-label');
+  const langOpts = document.querySelectorAll('[data-set-lang]');
+  const pageLang = body.dataset.pageLang || '';
+  let langUrls = null;
+  if (body.dataset.langUrls) {
+    try { langUrls = JSON.parse(body.dataset.langUrls); } catch (e) {}
+  }
+
+  let activeBlogCat = 'all';
+
+  const applyBlogCategoryFilter = () => {
+    const cards = document.querySelectorAll('[data-card-cat]');
+    if (!cards.length) return;
+    cards.forEach((card) => {
+      const catMatch = activeBlogCat === 'all' || card.dataset.cardCat === activeBlogCat;
+      card.classList.toggle('cat-hidden', !catMatch);
+    });
+  };
+
+  const blogHrefForLang = (slug, lang) => {
+    if (lang === 'zh-Hans') return '/blog/' + slug + '-zh/';
+    if (lang === 'zh-Hant') return '/blog/' + slug + '-zh-tw/';
+    return '/blog/' + slug + '/';
+  };
+
+  const applySiteLang = (lang) => {
+    const valid = (lang === 'zh-Hans' || lang === 'zh-Hant') ? lang : 'en';
+    root.setAttribute('data-site-lang', valid);
+    root.setAttribute('lang', valid);
+    body.classList.toggle('lang-zh', valid !== 'en');
+
+    if (langLabel) langLabel.textContent = LANG_SHORT[valid];
+    langOpts.forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-set-lang') === valid);
+    });
+
+    const dict = I18N[valid] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+
+    const searchInput = document.getElementById('pub-search');
+    if (searchInput && dict['pub.searchPlaceholder']) {
+      searchInput.setAttribute('placeholder', dict['pub.searchPlaceholder']);
+    }
+
+    document.querySelectorAll('[data-blog-slug]').forEach((a) => {
+      a.setAttribute('href', blogHrefForLang(a.getAttribute('data-blog-slug'), valid));
+    });
+
+    applyBlogCategoryFilter();
+  };
+
+  const initialLang = pageLang || root.getAttribute('data-site-lang') || 'en';
+  if (pageLang) {
+    localStorage.setItem('tnlin-lang', pageLang);
+  }
+  applySiteLang(initialLang);
+
+  langOpts.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-set-lang');
+      localStorage.setItem('tnlin-lang', target);
+      if (langMenu) langMenu.removeAttribute('open');
+      if (langUrls && langUrls[target]) {
+        if (target !== pageLang) {
+          window.location.href = langUrls[target];
+        }
+        return;
+      }
+      applySiteLang(target);
+    });
+  });
+
+  // 3. Reading progress bar (blog posts)
   const progressBar = document.getElementById('reading-progress');
   if (progressBar) {
     window.addEventListener('scroll', () => {
@@ -33,7 +194,7 @@
     }, { passive: true });
   }
 
-  // 3. Auto-generate Table of Contents + ScrollSpy on blog posts
+  // 4. Auto-generate Table of Contents + ScrollSpy on blog posts
   const tocList = document.getElementById('toc-list');
   const postContent = document.querySelector('.post-content');
   if (tocList && postContent) {
@@ -65,7 +226,7 @@
     }
   }
 
-  // 4. BibTeX drawer toggles + one-click Copy
+  // 5. BibTeX drawer toggles + one-click Copy
   document.querySelectorAll('[data-bib-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = document.getElementById(btn.getAttribute('data-bib-toggle'));
@@ -80,7 +241,7 @@
       try {
         await navigator.clipboard.writeText(target.textContent.trim());
         const orig = btn.textContent;
-        btn.textContent = 'Copied!';
+        btn.textContent = 'Copied';
         setTimeout(() => { btn.textContent = orig; }, 1600);
       } catch (e) {
         const range = document.createRange();
@@ -92,20 +253,17 @@
     });
   });
 
-  // 5. Publications & Patents live search
-  const pubFilterBtns = document.querySelectorAll('[data-pub-filter]');
+  // 6. Publications & Patents live search
   const pubSearch = document.getElementById('pub-search');
   const pubItems = document.querySelectorAll('.pub-item');
   const patentItems = document.querySelectorAll('.patent-item');
   const patentsSection = document.getElementById('patents');
-  if (pubItems.length > 0 || patentItems.length > 0) {
-    let activeCat = 'all';
+  if (pubSearch && (pubItems.length > 0 || patentItems.length > 0)) {
     const applyPubFilter = () => {
-      const q = (pubSearch ? pubSearch.value : '').trim().toLowerCase();
+      const q = pubSearch.value.trim().toLowerCase();
       pubItems.forEach((item) => {
-        const catMatch = activeCat === 'all' || item.dataset.category === activeCat;
         const textMatch = !q || item.textContent.toLowerCase().includes(q);
-        item.classList.toggle('hidden', !(catMatch && textMatch));
+        item.classList.toggle('hidden', !textMatch);
       });
       document.querySelectorAll('.pub-year-group').forEach((grp) => {
         const visible = grp.querySelectorAll('.pub-item:not(.hidden)').length;
@@ -123,34 +281,22 @@
         }
       }
     };
-    pubFilterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCat = btn.getAttribute('data-pub-filter');
-        pubFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
-        applyPubFilter();
-      });
-    });
-    if (pubSearch) {
-      pubSearch.addEventListener('input', applyPubFilter);
-    }
+    pubSearch.addEventListener('input', applyPubFilter);
   }
 
-  // 6. Blog language filter
-  const blogFilterBtns = document.querySelectorAll('[data-blog-lang]');
-  const blogCards = document.querySelectorAll('[data-card-lang]');
-  if (blogFilterBtns.length > 0 && blogCards.length > 0) {
-    blogFilterBtns.forEach((btn) => {
+  // 7. Blog research-category filter (Frontier-Lab topic labels)
+  const blogCatBtns = document.querySelectorAll('[data-blog-cat]');
+  if (blogCatBtns.length > 0) {
+    blogCatBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const lang = btn.getAttribute('data-blog-lang');
-        blogFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
-        blogCards.forEach((card) => {
-          card.style.display = (lang === 'all' || card.dataset.cardLang === lang) ? '' : 'none';
-        });
+        activeBlogCat = btn.getAttribute('data-blog-cat');
+        blogCatBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        applyBlogCategoryFilter();
       });
     });
   }
 
-  // 7. Interactive Distill / ICLR Blog Track widgets
+  // 8. Interactive Distill-style widgets
   document.querySelectorAll('[data-widget]').forEach((widget) => {
     const btns = widget.querySelectorAll('[data-w-tab]');
     const panels = widget.querySelectorAll('[data-w-panel]');
@@ -163,7 +309,7 @@
     });
   });
 
-  // 8. Wrap bare markdown tables in responsive .table-wrap
+  // 9. Wrap bare markdown tables in responsive .table-wrap
   document.querySelectorAll('.post-content > table').forEach((tbl) => {
     const wrap = document.createElement('div');
     wrap.className = 'table-wrap';
@@ -171,9 +317,9 @@
     wrap.appendChild(tbl);
   });
 
-  // 9. Close "More" dropdown when clicking outside
+  // 10. Close dropdown menus when clicking outside
   document.addEventListener('click', (e) => {
-    document.querySelectorAll('details.more-links[open]').forEach((d) => {
+    document.querySelectorAll('details.more-links[open], details.site-lang[open]').forEach((d) => {
       if (!d.contains(e.target)) d.removeAttribute('open');
     });
   });

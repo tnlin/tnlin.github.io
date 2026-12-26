@@ -6,16 +6,22 @@
     </a>
     <div class="nav-right">
       <nav class="site-nav" aria-label="Main navigation">
-        {% for item in site.data.navigation.main %}
-          {% assign is_active = false %}
-          {% if item.url == "/" and page.url == "/" %}
-            {% assign is_active = true %}
-          {% elsif item.url != "/" and page.url contains item.url %}
-            {% assign is_active = true %}
-          {% endif %}
-          <a href="{{ item.url | relative_url }}"{% if is_active %} class="active"{% endif %}>{{ item.title }}</a>
-        {% endfor %}
+        <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} class="active"{% endif %} data-i18n="nav.about">About</a>
+        <a href="{{ '/blog/' | relative_url }}"{% if page.url contains "/blog/" %} class="active"{% endif %} data-i18n="nav.blog">Blog</a>
+        <a href="{{ '/publications/' | relative_url }}"{% if page.url contains "/publications/" %} class="active"{% endif %} data-i18n="nav.publications">Publications</a>
       </nav>
+      <details class="site-lang" id="site-lang-menu">
+        <summary aria-label="Switch language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="site-lang-label">{% if page.lang == "zh-Hans" %}简中{% elsif page.lang == "zh-Hant" %}繁中{% else %}EN{% endif %}</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="site-lang-dropdown" role="menu">
+          <button type="button" class="site-lang-opt" data-set-lang="en" role="menuitem">English</button>
+          <button type="button" class="site-lang-opt" data-set-lang="zh-Hans" role="menuitem">简体中文</button>
+          <button type="button" class="site-lang-opt" data-set-lang="zh-Hant" role="menuitem">繁體中文</button>
+        </div>
+      </details>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
     </div>
   </div>

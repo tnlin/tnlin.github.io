@@ -1,30 +1,36 @@
 ---
 layout: page
 permalink: /blog/
-title: "Research Blog"
-seo_title: "Research Blog · Open-Ended RL, Reward Models & Conversational AI"
-description: "Accessible, illustrated deep-dives into our ICLR, NeurIPS, ACL, and KDD papers in English, Simplified Chinese (简体中文), and Traditional Chinese (繁體中文) — starting with HarnessRL (ICLR 2027) and P-GenRM (ICLR 2026 Oral)."
+title: "Blog"
+seo_title: "Research Blog · Open-Ended RL, Reward Modeling & Spoken Dialogue"
+description: "Research blog posts on open-ended reinforcement learning, personalized generative reward models, and full-duplex spoken dialogue by Ting-En (Tony) Lin."
 ---
 
 <header class="page-header">
-  <h1>Research Blog</h1>
-  <p>
-    Accessible, visual walkthroughs of our research on open-ended reinforcement learning, personalized generative reward models, and full-duplex conversational AI — written in <strong>English</strong> alongside <strong>简体中文</strong> and <strong>繁體中文</strong> editions.
+  <h1 data-i18n="blog.title">Research Blog</h1>
+  <p data-lang-block="en">
+    Research notes and technical walkthroughs on open-ended reinforcement learning, generative reward modeling, and full-duplex spoken dialogue.
+  </p>
+  <p data-lang-block="zh-Hans">
+    面向开放式强化学习、生成式奖励模型与全双工口语对话的研究博客与技术拆解。
+  </p>
+  <p data-lang-block="zh-Hant">
+    面向開放式強化學習、生成式獎勵模型與全雙工口語對話的研究部落格與技術解析。
   </p>
 </header>
 
 <div class="filter-toolbar">
-  <div class="filter-tabs" role="tablist" aria-label="Filter blog posts by language">
-    <button class="filter-btn active" type="button" data-blog-lang="all">All Editions</button>
-    <button class="filter-btn" type="button" data-blog-lang="en">English (Primary)</button>
-    <button class="filter-btn" type="button" data-blog-lang="zh-Hans">简体中文</button>
-    <button class="filter-btn" type="button" data-blog-lang="zh-Hant">繁體中文</button>
+  <div class="filter-tabs" role="tablist" aria-label="Filter posts by research topic">
+    <button class="filter-btn active" type="button" data-blog-cat="all" data-i18n="cat.all">All</button>
+    <button class="filter-btn" type="button" data-blog-cat="rl" data-i18n="cat.rl">Reinforcement Learning</button>
+    <button class="filter-btn" type="button" data-blog-cat="rm" data-i18n="cat.rm">Reward Modeling</button>
+    <button class="filter-btn" type="button" data-blog-cat="speech" data-i18n="cat.speech">Spoken Dialogue</button>
   </div>
 </div>
 
 <div class="blog-grid blog-grid--three">
   {% for post in site.posts %}
-  <article class="blog-card" data-card-lang="{{ post.lang | default: 'en' }}">
+  <article class="blog-card" data-card-lang="{{ post.lang | default: 'en' }}" data-card-cat="{{ post.category_key | default: 'rl' }}">
     {% if post.cover %}
     <a class="blog-card-cover" href="{{ post.url | relative_url }}">
       <img src="{{ post.cover | relative_url }}" alt="{{ post.cover_alt | default: post.title | escape }}">
@@ -32,17 +38,17 @@ description: "Accessible, illustrated deep-dives into our ICLR, NeurIPS, ACL, an
     {% endif %}
     <div class="blog-card-body">
       <div class="blog-card-meta">
+        {% if post.category_label %}<span class="badge badge-category">{{ post.category_label }}</span>{% endif %}
         {% if post.venue %}<span class="badge badge-venue">{{ post.venue }}</span>{% endif %}
         {% if post.honor %}<span class="badge badge-honor">{{ post.honor }}</span>{% endif %}
-        <span class="badge badge-lang">{{ post.lang_label | default: "English" }}</span>
       </div>
       <h2 class="blog-card-title">
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
       </h2>
-      <p class="blog-card-desc">{{ post.description }}</p>
+      <p class="blog-card-desc">{{ post.card_summary | default: post.subtitle }}</p>
       <div class="blog-card-langs">
         <a class="lang-chip active" href="{{ post.url | relative_url }}">
-          {% if post.lang == "zh-Hans" %}阅读全文 &rarr;{% elsif post.lang == "zh-Hant" %}閱讀全文 &rarr;{% else %}Read Deep-Dive &rarr;{% endif %}
+          {% if post.lang == "zh-Hans" %}阅读全文 &rarr;{% elsif post.lang == "zh-Hant" %}閱讀全文 &rarr;{% else %}Read &rarr;{% endif %}
         </a>
         {% if post.paper_url %}
         <a class="lang-chip" href="{{ post.paper_url }}" target="_blank" rel="noopener">arXiv</a>

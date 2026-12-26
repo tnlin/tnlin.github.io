@@ -10,9 +10,9 @@ baseurl                  : ""
 repository               : "tnlin/tnlin.github.io"
 og_image                 : "/images/blog/harnessrl/cover.jpg"
 
-# Search Engine Verification (fill in after adding site to Google Search Console & Bing Webmaster Tools)
-google_site_verification : ""
-bing_site_verification   : ""
+# Search Engine Verification
+google_site_verification : "pQ2YovHVhtqM5qNOfyrLiHdfVYhCskknR18du2fABU8"
+bing_site_verification   : "662CEF46D6D6D53EA6E39DF2186ABE18"
 
 # Social & Entity Graph (JSON-LD sameAs)
 twitter:

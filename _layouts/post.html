@@ -9,21 +9,12 @@ layout: default
 <div class="post-shell">
   <article class="post-article" itemscope itemtype="https://schema.org/TechArticle">
     <header class="post-header">
-      <div class="post-lang-bar">
-        <div class="post-meta-row">
-          {% if page.venue %}<span class="badge badge-venue">{{ page.venue }}</span>{% endif %}
-          {% if page.honor %}<span class="badge badge-honor">{{ page.honor }}</span>{% endif %}
-          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
-          {% if page.read_time %}<span>· {{ page.read_time }}</span>{% endif %}
-        </div>
-
-        {% if page.translations %}
-        <div class="post-langs" aria-label="Language versions">
-          {% for tr in page.translations %}
-            <a class="lang-chip{% if tr.url == page.url %} active{% endif %}" href="{{ tr.url | relative_url }}" hreflang="{{ tr.lang }}">{{ tr.label }}</a>
-          {% endfor %}
-        </div>
-        {% endif %}
+      <div class="post-meta-row">
+        {% if page.category_label %}<span class="badge badge-category">{{ page.category_label }}</span>{% endif %}
+        {% if page.venue %}<span class="badge badge-venue">{{ page.venue }}</span>{% endif %}
+        {% if page.honor %}<span class="badge badge-honor">{{ page.honor }}</span>{% endif %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+        {% if page.read_time %}<span>· {{ page.read_time }}</span>{% endif %}
       </div>
 
       <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
@@ -32,9 +23,9 @@ layout: default
       {% endif %}
 
       <div class="post-resources">
-        {% if page.paper_url %}<a class="link-pill primary" href="{{ page.paper_url }}" target="_blank" rel="noopener">arXiv Paper</a>{% endif %}
+        {% if page.paper_url %}<a class="link-pill primary" href="{{ page.paper_url }}" target="_blank" rel="noopener">{% if is_zh_cn %}论文 (arXiv){% elsif is_zh_tw %}論文 (arXiv){% else %}Paper (arXiv){% endif %}</a>{% endif %}
         {% if page.openreview_url %}<a class="link-pill" href="{{ page.openreview_url }}" target="_blank" rel="noopener">OpenReview</a>{% endif %}
-        {% if page.code_url %}<a class="link-pill" href="{{ page.code_url }}" target="_blank" rel="noopener">GitHub Code</a>{% endif %}
+        {% if page.code_url %}<a class="link-pill" href="{{ page.code_url }}" target="_blank" rel="noopener">{% if is_zh_cn %}开源代码{% elsif is_zh_tw %}開源程式碼{% else %}Code{% endif %}</a>{% endif %}
         {% if page.hf_url %}<a class="link-pill" href="{{ page.hf_url }}" target="_blank" rel="noopener">Hugging Face</a>{% endif %}
         {% if page.bibtex %}<a class="link-pill" href="#bibtex-citation">BibTeX</a>{% endif %}
       </div>
@@ -51,7 +42,7 @@ layout: default
 
       {% if page.faqs %}
       <section class="faq-section" id="faq">
-        <h2>{% if is_zh_cn %}常见问题与核心问答（FAQ）{% elsif is_zh_tw %}常見問題與核心問答（FAQ）{% else %}Frequently Asked Questions{% endif %}</h2>
+        <h2>{% if is_zh_cn %}常见问题{% elsif is_zh_tw %}常見問題{% else %}Frequently Asked Questions{% endif %}</h2>
         {% for faq in page.faqs %}
         <details class="faq-item"{% if forloop.first %} open{% endif %}>
           <summary>{{ faq.q }}</summary>
@@ -63,15 +54,15 @@ layout: default
 
       {% if page.bibtex %}
       <section class="citation-box" id="bibtex-citation">
-        <h3>{% if is_zh_cn %}引用本文（BibTeX）{% elsif is_zh_tw %}引用本文（BibTeX）{% else %}Citation (BibTeX){% endif %}</h3>
-        <button class="copy-btn" type="button" data-copy-target="post-bib-code">{% if is_zh_cn %}复制 BibTeX{% elsif is_zh_tw %}複製 BibTeX{% else %}Copy BibTeX{% endif %}</button>
+        <h3>{% if is_zh_cn %}引用本文（BibTeX）{% elsif is_zh_tw %}引用本文（BibTeX）{% else %}Citation{% endif %}</h3>
+        <button class="copy-btn" type="button" data-copy-target="post-bib-code">{% if is_zh_cn %}复制{% elsif is_zh_tw %}複製{% else %}Copy{% endif %}</button>
         <pre id="post-bib-code">{{ page.bibtex | strip }}</pre>
       </section>
       {% endif %}
 
       {% if page.related_links %}
       <section class="related-research">
-        <h3>{% if is_zh_cn %}延伸阅读 · 团队相关工作{% elsif is_zh_tw %}延伸閱讀 · 團隊相關工作{% else %}Related Research from Our Team{% endif %}</h3>
+        <h3>{% if is_zh_cn %}相关阅读{% elsif is_zh_tw %}相關閱讀{% else %}Related Research{% endif %}</h3>
         <ul>
           {% for item in page.related_links %}
           <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a> — {{ item.note }}</li>
@@ -83,7 +74,7 @@ layout: default
   </article>
 
   <aside class="post-toc" aria-label="Table of contents">
-    <p class="toc-title">{% if is_zh_cn %}目录导航{% elsif is_zh_tw %}目錄導覽{% else %}On This Page{% endif %}</p>
+    <p class="toc-title">{% if is_zh_cn %}目录{% elsif is_zh_tw %}目錄{% else %}On This Page{% endif %}</p>
     <ul id="toc-list" class="toc-list"></ul>
   </aside>
 </div>
