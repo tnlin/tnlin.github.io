@@ -22,7 +22,8 @@
   <h2 class="pub-year-heading">{{ yr }}</h2>
   {% for pub in site.data.publications.papers %}
     {% if pub.year == yr %}
-    <article class="pub-item" id="{{ pub.id }}" data-search="{{ pub.blog_slug }} {{ pub.tags | join: ' ' | escape }} {{ pub.tldr | escape }}">
+    {% assign area = site.data.research.topics | where: 'category', pub.category | first %}
+    <article class="pub-item" id="{{ pub.id }}" data-search="{{ area[lang].title | escape }} {{ area.en.title }} {{ pub.blog_slug }} {{ pub.tags | join: ' ' | escape }} {{ pub.tldr | escape }}">
       <div class="pub-badges">
         <span class="badge badge-venue">{{ pub.venue }}</span>
         {% if pub.honor %}<span class="badge badge-honor">{{ pub.honor }}</span>{% endif %}

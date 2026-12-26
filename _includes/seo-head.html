@@ -16,6 +16,7 @@
 {% assign meta_desc = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines %}
 {% if page.layout == 'post' %}
   {% assign work = site.data.publications.papers | where: 'blog_slug', page.publication | first %}
+  {% assign article_area = site.data.research.topics | where: 'category', work.category | first %}
   {% if lang == 'en' and meta_desc.size > 240 and work.tldr %}
     {% assign meta_desc = work.tldr | strip_html | strip_newlines %}
   {% endif %}
@@ -66,6 +67,7 @@
 <meta property="og:locale" content="{% if html_lang == 'zh-Hans' %}zh_CN{% elsif html_lang == 'zh-Hant' %}zh_TW{% else %}en_US{% endif %}">
 {% if page.layout == "post" %}
 <meta property="og:type" content="article">
+<meta property="article:section" content="{{ article_area[lang].title | escape }}">
 <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
 <meta property="article:modified_time" content="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">
 <meta property="article:author" content="https://tnlin.github.io/">
@@ -95,7 +97,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 {% endif %}
 
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261226e">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261226f">
 
 {% if page.math %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
@@ -179,6 +181,7 @@
       "mainEntityOfPage": {{ canonical_url | jsonify }},
       "@id": "{{ canonical_url }}#article",
       "headline": {{ page.title | jsonify }},
+      "articleSection": {{ article_area[lang].title | jsonify }},
       "description": {{ meta_desc | jsonify }},
       "inLanguage": {{ html_lang | jsonify }},
       "datePublished": "{{ page.date | date_to_xmlschema }}",

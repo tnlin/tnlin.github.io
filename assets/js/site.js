@@ -29,8 +29,30 @@
     const normalized = (s) => s.normalize('NFKC').toLowerCase().replace(/[‐‑–—-]/g, '');
     const index = items.map(el => normalized(el.textContent + ' ' + (el.dataset.search || '')));
     const empty = document.getElementById('empty-search');
-    const locationUrl = new URL(location.href);
-    let active = filters.find(btn => btn.dataset.blogCat === locationUrl.searchParams.get('topic'))?.dataset.blogCat || 'all';
+    const intro = document.getElementById('blog-intro');
+    const languageLinks = document.querySelectorAll('.site-lang-opt');
+    const requested = new URL(location.href).searchParams.get('topic');
+    const current = filters.find(btn => btn.dataset.blogCat === requested ||
+      btn.dataset.aliases?.split(' ').includes(requested));
+    let active = current?.dataset.blogCat || 'all';
+    // Existing links to the open-intent archive should still show those papers.
+    let legacySearch = current && requested === 'open-world';
+    if (legacySearch) search.value = 'open-world';
+
+    function setTopic(url, key) {
+      if (key === 'all') url.searchParams.delete('topic');
+      else url.searchParams.set('topic', key);
+      return url;
+    }
+    function syncTopic() {
+      if (!filters.length) return;
+      const selected = filters.find(btn => btn.dataset.blogCat === active);
+      if (intro) intro.textContent = selected.dataset.intro;
+      languageLinks.forEach(link => {
+        const url = setTopic(new URL(link.href), active);
+        link.href = url.pathname + url.search;
+      });
+    }
     function apply() {
       const words = normalized(search.value).trim().split(/\s+/);
       let count = 0;
@@ -50,20 +72,26 @@
       empty.hidden = count !== 0;
     }
     function chooseTopic(key) {
+      if (legacySearch) {
+        search.value = '';
+        legacySearch = false;
+      }
       active = key;
-      const url = new URL(location.href);
-      if (key === 'all') url.searchParams.delete('topic');
-      else url.searchParams.set('topic', key);
-      history.replaceState(null, '', url);
+      history.replaceState(null, '', setTopic(new URL(location.href), key));
+      syncTopic();
       apply();
     }
     filters.forEach(btn => btn.addEventListener('click', () => chooseTopic(btn.dataset.blogCat)));
-    search.addEventListener('input', apply);
+    search.addEventListener('input', () => {
+      legacySearch = false;
+      apply();
+    });
     document.getElementById('clear-search').addEventListener('click', () => {
       search.value = '';
       chooseTopic('all');
       search.focus();
     });
+    syncTopic();
     apply();
   }
 

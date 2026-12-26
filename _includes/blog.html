@@ -1,13 +1,12 @@
 <header class="page-header">
   <h1>{{ ui.archive }}</h1>
-  <p>{{ ui.blogIntro }}</p>
+  <p id="blog-intro" aria-live="polite">{{ ui.blogIntro }}</p>
 </header>
 <div class="filter-toolbar">
   <div class="filter-tabs" role="group" aria-label="{{ ui.topics }}">
-    {% assign categories = 'all,rl,rm,speech,editing,open-world' | split: ',' %}
-    {% for cat in categories %}
-      {% assign key = cat | remove: '-' %}
-      <button type="button" class="filter-btn{% if forloop.first %} active{% endif %}" data-blog-cat="{{ cat }}" aria-pressed="{{ forloop.first }}">{{ ui[key] }}</button>
+    <button type="button" class="filter-btn active" data-blog-cat="all" data-intro="{{ ui.blogIntro | escape }}" aria-pressed="true">{{ ui.all }}</button>
+    {% for area in site.data.research.topics %}
+      <button type="button" class="filter-btn" data-blog-cat="{{ area.category }}" data-aliases="{{ area.aliases | escape }}" data-intro="{{ area[lang].blog | escape }}" aria-pressed="false">{{ area[lang].title | escape }}</button>
     {% endfor %}
   </div>
   <input id="blog-search" class="search-input" type="search" placeholder="{{ ui.blogSearch }}" aria-label="{{ ui.blogSearch }}">
@@ -21,13 +20,14 @@
   {% assign slug = work.blog_slug %}
   {% assign post = posts | where: 'publication', slug | first %}
   {% unless post %}{% continue %}{% endunless %}
-  <article class="blog-card" data-card-cat="{{ post.category_key }}" data-search="{{ slug }} {{ post.keywords | join: ' ' | escape }} {{ post.tags | join: ' ' | escape }} {{ work.title | escape }} {{ work.authors | strip_html | escape }} {{ post.card_summary | escape }}">
+  {% assign area = site.data.research.topics | where: 'category', work.category | first %}
+  <article class="blog-card" data-card-cat="{{ area.category }}" data-search="{{ slug }} {{ area.en.title }} {{ post.category_key }} {{ post.category_label | escape }} {{ post.keywords | join: ' ' | escape }} {{ post.tags | join: ' ' | escape }} {{ work.title | escape }} {{ work.authors | strip_html | escape }} {{ post.card_summary | escape }}">
     <a class="blog-card-cover" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
       <img src="{{ post.cover | relative_url }}" width="1344" height="756" alt="{{ post.cover_alt | default: post.title | escape }}" {% if forloop.index > 3 %}loading="lazy" {% endif %}decoding="async">
     </a>
     <div class="blog-card-body">
       <div class="blog-card-meta">
-        <span class="badge badge-category">{{ post.category_label }}</span>
+        {% include area-link.html area=area %}
         <span class="badge badge-venue">{{ post.venue }}</span>
         {% if post.honor %}<span class="badge badge-honor">{{ post.honor }}</span>{% endif %}
       </div>

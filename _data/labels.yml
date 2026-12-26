@@ -16,11 +16,6 @@ en:
   service: Academic Service
   archive: Research Blog
   all: All
-  rl: Reinforcement Learning
-  rm: Preference Learning
-  speech: Speech & Vision
-  editing: Evolution & Editing
-  openworld: Open-World NLP
   blogSearch: Search articles…
   pubSearch: Search papers, authors, patents…
   papers: Publications
@@ -41,7 +36,7 @@ en:
   bib: Download BibTeX
   theme: Switch theme
   language: Switch language
-  topics: Research topics
+  topics: Research areas
   details: Details
   contents: On this page
   wechat: Chinese article on WeChat
@@ -74,11 +69,6 @@ zh-Hans:
   service: 学术服务
   archive: 研究博客
   all: 全部
-  rl: 强化学习
-  rm: 偏好学习
-  speech: 语音与视觉
-  editing: 演化与编辑
-  openworld: 开放世界 NLP
   blogSearch: 搜索文章或论文…
   pubSearch: 搜索论文、作者或专利…
   papers: 学术成果
@@ -99,7 +89,7 @@ zh-Hans:
   bib: 下载 BibTeX
   theme: 切换主题
   language: 切换语言
-  topics: 研究主题
+  topics: 研究方向
   details: 详情
   contents: 目录
   wechat: 微信原文
@@ -132,11 +122,6 @@ zh-Hant:
   service: 學術服務
   archive: 研究部落格
   all: 全部
-  rl: 強化學習
-  rm: 偏好學習
-  speech: 語音與視覺
-  editing: 演化與編輯
-  openworld: 開放世界 NLP
   blogSearch: 搜尋文章或論文…
   pubSearch: 搜尋論文、作者或專利…
   papers: 學術成果
@@ -157,7 +142,7 @@ zh-Hant:
   bib: 下載 BibTeX
   theme: 切換主題
   language: 切換語言
-  topics: 研究主題
+  topics: 研究方向
   details: 詳細資料
   contents: 目錄
   wechat: 微信原文

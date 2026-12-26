@@ -98,7 +98,8 @@
   {% assign localized = featured | where: 'lang', edition.lang %}
   <div class="blog-grid blog-grid--three">
     {% for topic in site.data.research.topics %}
-      {% assign post = localized | where: 'category_key', topic.category | first %}
+      {% assign slugs = site.data.publications.papers | where: 'category', topic.category | map: 'blog_slug' %}
+      {% assign post = localized | where_exp: 'candidate', 'slugs contains candidate.publication' | first %}
       {% if post %}
       <article class="blog-card">
         <a class="blog-card-cover" href="{{ post.url | relative_url }}">
@@ -106,7 +107,7 @@
         </a>
         <div class="blog-card-body">
           <div class="blog-card-meta">
-            <span class="badge badge-category">{{ topic[edition.lang].title }}</span>
+            {% include area-link.html area=topic %}
             <span class="badge badge-venue">{{ post.venue }}</span>
             {% if post.honor %}<span class="badge badge-honor">{{ post.honor }}</span>{% endif %}
           </div>
@@ -131,9 +132,9 @@
   <div class="pillars-grid">
     {% for topic in site.data.research.topics %}
     {% assign copy = topic[edition.lang] %}
-    <div class="pillar-card" id="{{ topic.category }}">
+    <div class="pillar-card" id="{{ topic.anchor }}">
       <span class="pillar-num">0{{ forloop.index }} · {{ copy.label }}</span>
-      <h3>{{ copy.title }}</h3>
+      <h3><a class="area-link" href="{{ ui.prefix | append: '/blog/?topic=' | append: topic.category | relative_url }}">{{ copy.title }}</a></h3>
       <p>{{ copy.description }}</p>
       <div class="pillar-papers">
         <strong>{{ edition.works }}</strong>

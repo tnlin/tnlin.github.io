@@ -5,13 +5,14 @@ layout: default
 {% assign ui = site.data.labels[lang] %}
 {% assign work = site.data.publications.papers | where: 'blog_slug', page.publication | first %}
 {% assign slug = work.blog_slug %}
+{% assign area = site.data.research.topics | where: 'category', work.category | first %}
 {% assign intro = site.data.descriptions[slug][lang] | default: page.subtitle %}
 <div class="post-shell">
   <article class="post-article">
     <header class="post-header">
       <div class="post-meta-row">
         <a href="{{ ui.prefix | append: '/blog/' | relative_url }}">{{ ui.blog }}</a> /
-        <a href="{{ ui.prefix | append: '/blog/?topic=' | append: page.category_key | relative_url }}">{{ page.category_label }}</a>
+        <a href="{{ ui.prefix | append: '/blog/?topic=' | append: area.category | relative_url }}">{{ area[lang].title | escape }}</a>
         <span class="badge badge-venue">{{ page.venue }}</span>
         {% if page.honor %}<span class="badge badge-honor">{{ page.honor }}</span>{% endif %}
       </div>
