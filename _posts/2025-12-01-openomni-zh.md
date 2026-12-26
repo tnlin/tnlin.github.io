@@ -1,12 +1,13 @@
 ---
 layout: post
-featured: false
+featured: true
 category_key: speech
 category_label: "语音与多模态"
 title: "OpenOmni：以文本为枢纽的零样本全模态对齐与实时情感语音合成"
 seo_title: "OpenOmni（NeurIPS 2025）：以文本为枢纽的零样本全模态对齐与实时情感语音合成"
 subtitle: "高质量图像-语音-文本三模态数据稀缺，自回归语音生成延迟高，开源全模态模型往往语调平淡。OpenOmni 以大语言模型的文本空间为枢纽实现近零样本全模态对齐，7B 模型在 OmniBench 上超越 7×8B 的 VITA 近 4 分，并以不到 1 秒延迟生成情感语音。"
 card_summary: "以文本为枢纽的两阶段全模态对齐，结合 MoE-CTC 流式语音解码器与情感 DPO，7B 规模在 OmniBench 上超越 VITA 4 分并实现亚秒级情感语音合成。"
+last_modified_at: 2026-12-26 10:00:00 +0800
 date: 2025-12-01 08:55:00 +0800
 permalink: /blog/openomni-zh/
 lang: zh-Hans
@@ -19,10 +20,7 @@ cover_alt: "半透明多面水晶棱镜将声波波形、光学镜头光圈与�
 description: "NeurIPS 2025 论文 OpenOmni 研究博客：以语言为枢纽的近零样本全模态对齐、MoE-CTC 实时流式语音解码器与面向自感知情感语音的 CTC-DPO。"
 keywords: ["OpenOmni", "全模态大模型", "零样本对齐", "情感语音合成", "CTC-DPO", "OmniBench", "NeurIPS 2025", "林廷恩"]
 tags: ["全模态大模型", "情感语音", "零样本对齐", "NeurIPS 2025"]
-paper_title: "OpenOmni: Large Language Models Pivot Zero-shot Omnimodal Alignment across Language with Real-time Self-Aware Emotional Speech Synthesis"
-paper_url: "https://arxiv.org/abs/2501.04561"
-code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/OpenOmni"
-hf_url: "https://huggingface.co/Tongyi-ConvAI/OpenOmni"
+publication: openomni
 translations:
   - label: "English"
     lang: "en"
@@ -51,14 +49,6 @@ faqs:
     a: "模型采用轻量级流式语音解码器（Qwen2.5-0.5B-Instruct），引入文本引导模块（TGM）与 4 专家 MoE 层进行非自回归 CTC 解码，可在 1 秒内生成长达 30 秒的语音（较自回归提速 5 倍以上）；随后在 EO2S-9K 上进行 CTC-DPO，将中英双语情绪准确率平均提升 7.7%（中文 +12.5%，英文 +2.8%）。"
   - q: "OpenOmni 开源了哪些数据与资源？"
     a: "团队开源了 O2S-300K（基于 MMEvol 与 UltraChat 合成的 8,000 小时中英双语语音生成数据）、EO2S-9K（覆盖九类情绪的多轮情感语音偏好数据集）以及完整训练代码与模型权重。"
-bibtex: |
-  @inproceedings{luo2025openomni,
-    title={OpenOmni: Large Language Models Pivot Zero-shot Omnimodal Alignment across Language with Real-time Self-Aware Emotional Speech Synthesis},
-    author={Luo, Run and Lin, Ting-En and Zhang, Haonan and Wu, Yuchuan and Liu, Xiong and Yang, Min and Li, Yongbin and Chen, Longze and Li, Jiaming and Zhang, Lei and Chen, Yangyi and Alinejad-Rokny, Hamid and Huang, Fei},
-    booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
-    year={2025},
-    url={https://arxiv.org/abs/2501.04561}
-  }
 related_links:
   - title: "OmniCharacter（ACL 2025）"
     url: "/blog/omnicharacter-zh/"
@@ -71,9 +61,11 @@ related_links:
     note: "面向自然口语交互的全双工话轮切换、反馈语与打断检测。"
 ---
 
-以 GPT-4o 为代表的闭源全模态系统展现了视觉、语言与情绪化语音无缝交融的体验，但开源全模态大语言模型（OLLM）一直受制于三道现实门槛：同时涵盖图像、语音与文本的高质量**三模态数据**稀缺且昂贵；**自回归语音解码**或外挂 TTS 带来明显延迟；缺乏韵律偏好对齐使得开源模型无论对话情境如何，输出语音往往**机械平淡**。
+把镜头对准机场里密密麻麻的航班信息屏，开口问一句：「我这班飞机换登机口了吗？」助手要听懂问题、看懂屏幕，再把回答说出来。要收集大量同时包含这三种信息的训练样本，成本很高。
 
-在 **OpenOmni**（NeurIPS 2025）中，我们在完全开源的 7B 框架下同时化解了这三个难题：不再依赖昂贵的三模态语料，而是把大语言模型内部的**文本空间作为语义枢纽**，实现从视觉到语音的近零样本迁移；再配合轻量级 **MoE-CTC 流式语音解码器**与**情感直接偏好优化（CTC-DPO）**，在亚秒级延迟下合成富有语境情绪的双语语音。
+我们有两类更容易收集的数据。语音转写把声音和文字配在一起，图片描述把画面和文字配在一起。**能不能靠共同的文字，让模型把听到的问题和看到的画面联系起来？**
+
+在 **OpenOmni** 中，我们从语音语言模型出发，加入图文任务训练，再用流式语音解码器把回答说出来，并训练它表达情绪。机场场景用来说明问题。下面的实验分别检验多模态理解和语音生成。
 
 ---
 
@@ -183,5 +175,9 @@ OpenOmni 验证了一条在有限算力与数据预算下构建高性能全模�
 - **解耦的双模态渐进对齐比硬凑三模态数据更高效。** 以语言为枢纽依次完成语音-文本与图像-文本对齐，7B 模型总计仅需 `664` GPU 小时（8 × A100-80G），即可在 OmniBench（`37.40` vs `33.45`）与 AV-Odyssey（`32.8` vs `26.4`）上全面超越 7×8B 的三模态基线 VITA。
 - **MoE 路由是稳定双语非自回归 CTC 语音解码的关键。** 单一 FFN 在中英混合长短句下难以收敛（WER/CER 均超过 `87`），扩展至 4 专家后即可稳定支撑亚秒级并行语音合成（LibriSpeech clean T2S WER `2.6`）。
 - **直接偏好优化同样适用于离散语音单元。** 仅在 `EO2S-9K` 上训练 8 GPU 小时的 CTC-DPO，就在不增加推理开销的前提下将情绪准确率平均拉升 `7.7%`（中文提升 `12.5%`，悲伤语调准确率从 `60.2%` 跃升至 `90.7%`）。
+
+### 如何解读这些结果
+
+这里的近零样本指的是经过语音和文本、图像和文本的配对训练之后，模型能跨模态迁移能力。训练时模型接触过语音和图像。另外，语音合成延迟只占用户等待回答时间的一部分。
 
 欢迎阅读 NeurIPS 2025 完整论文 [arXiv:2501.04561](https://arxiv.org/abs/2501.04561)，查看开源代码 [GitHub](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/OpenOmni)，或前往 [Hugging Face](https://huggingface.co/Tongyi-ConvAI/OpenOmni) 获取模型与数据。

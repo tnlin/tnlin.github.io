@@ -19,9 +19,7 @@ cover_alt: "費波那契鸚鵡螺螺旋從植物透鏡般的視覺晶格逐步�
 description: "ACL 2025 Findings 論文 MMEvol 研究文章：融合細粒度感知演化、認知推理演化、互動演化與指令淘汰的多模態 Evol-Instruct 框架，在 13 項視覺語言基準全面領先。"
 keywords: ["MMEvol", "多模態大模型", "Evol-Instruct", "視覺指令微調", "視覺幻覺", "SEED-163K", "ACL 2025 Findings", "林廷恩"]
 tags: ["多模態大模型", "Evol-Instruct", "自我演化", "ACL 2025 Findings"]
-paper_title: "MMEvol: Empowering Multimodal Large Language Models with Evol-Instruct"
-paper_url: "https://arxiv.org/abs/2409.05840"
-hf_url: "https://huggingface.co/datasets/Tongyi-ConvAI/MMEvol"
+publication: mmevol
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "在 6K 規模七基準消融中，疊加三條演化路徑但關閉淘汰時，平均分雖由 44.0 升至 47.6（+3.8），POPE 抗幻覺得分卻滑落 1.2 分（84.8→83.6）；啟用淘汰後 POPE 反升至 86.5（+1.7），均分進一步達 48.7（+4.7）。"
   - q: "以 MMEvol 訓練的模型與更龐大資料集的開源 MLLM 相比表現如何？"
     a: "在標準 LLaVA-NeXT 架構下僅使用 0.6M 預訓練與 1.6M 指令微調資料，MMEvol-8B 於 13 項基準均分達 60.0（較種子基線 56.9 提升 +3.1，勝過 7M 資料的 Cambrian-1-8B 57.1 與 570M 預訓練的 MiniCPM-V2.5-8B 59.6），MMEvol-Qwen2-7B 更達 62.4（+4.0）。"
-bibtex: |
-  @inproceedings{luo2025mmevol,
-    title={MMEvol: Empowering Multimodal Large Language Models with Evol-Instruct},
-    author={Luo, Run and Zhang, Haonan and Chen, Longze and Lin, Ting-En and Liu, Xiong and Wu, Yuchuan and Yang, Min and Wang, Minzheng and Zeng, Pengpeng and Gao, Lianli and Shen, Heng Tao and Li, Yunshui and Xia, Xiaobo and Huang, Fei and Song, Jingkuan and Li, Yongbin},
-    booktitle={Findings of the Association for Computational Linguistics: ACL 2025},
-    year={2025},
-    url={https://arxiv.org/abs/2409.05840}
-  }
 related_links:
   - title: "OpenOmni（NeurIPS 2025）"
     url: "/blog/openomni-zh-tw/"

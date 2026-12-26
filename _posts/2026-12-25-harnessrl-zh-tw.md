@@ -7,6 +7,7 @@ title: "HarnessRL：面向開放式強化學習的協同演化訓練框架"
 seo_title: "HarnessRL（ICLR 2027）：面向開放式強化學習的協同演化訓練框架"
 subtitle: "靜態 Rubric GRPO 中有 61.6% 的 rollout 樣本對攜帶失效訊號。HarnessRL 透過即時評判器協同演化任務取樣、生成引導與評分準則，以更低總算力取得更高域外泛化。"
 card_summary: "對靜態 Rubric GRPO 的系統審計發現 61.6% 的樣本對訊號失效。HarnessRL 協同演化取樣、引導與評分準則，以更低總算力顯著提升域外泛化。"
+last_modified_at: 2026-12-26 10:00:00 +0800
 date: 2026-12-25 10:00:00 +0800
 permalink: /blog/harnessrl-zh-tw/
 lang: zh-Hant
@@ -19,9 +20,7 @@ cover_alt: "HarnessRL 三介面協同演化訓練框架示意圖"
 description: "ICLR 2027 論文 HarnessRL 研究文章：揭示開放式 GRPO 中 61.6% 的失效樣本對（盲區、飽和、虛假），以及如何透過記憶庫與即時評判器協同演化訓練框架。"
 keywords: ["HarnessRL", "開放式強化學習", "Rubric RL", "GRPO", "Reward Hacking", "訓練框架", "ICLR 2027", "林廷恩", "Qwen-Character"]
 tags: ["強化學習", "開放式 RL", "Rubric 獎勵", "GRPO"]
-paper_title: "HarnessRL: Co-Evolving Policies with a Just-in-Time Training Harness for Open-Ended RL"
-paper_url: "https://arxiv.org/abs/2610.26426"
-code_url: "https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/HarnessRL"
+publication: harnessrl
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +49,6 @@ faqs:
     a: "每次候選更新提交前，JIT Critic 都會在當前凍結策略上實測效果，僅放行落在校準區間內的改動。移除 JIT Critic 會讓 Qwen3.5-4B 域外分數從 49.8 掉至 45.9，準則倒掛率由 1.6% 升至 14.1%。"
   - q: "引入外層演化器會增加總訓練算力嗎？"
     a: "不會。雖然單步耗時較高（6.7 vs 4.3 叢集小時 / 百步），但 HarnessRL 在第 250 步就達到域外峰值，總耗時 17.5 叢集小時，低於 GRPO（第 475 步，20.4 叢集小時）。"
-bibtex: |
-  @inproceedings{wang2027harnessrl,
-    title={HarnessRL: Co-Evolving Policies with a Just-in-Time Training Harness for Open-Ended RL},
-    author={Wang, Xiaoqiang and Lin, Ting-En and Wu, Yuchuan and Zhang, Pinyi and Kang, Caixin and Li, Ling and Qiu, Bingxue and Ye, Jieping and Li, Yongbin and Liu, Bang},
-    booktitle={International Conference on Learning Representations (ICLR)},
-    year={2027},
-    url={https://arxiv.org/abs/2610.26426}
-  }
 related_links:
   - title: "P-GenRM（ICLR 2026 Oral）"
     url: "/blog/p-genrm-zh-tw/"
@@ -67,11 +58,11 @@ related_links:
     note: "面向類人互動的全雙工口語對話系統。"
 ---
 
-在數學與程式任務中，單元測試和符號驗證器能提供明確的對錯訊號。但在醫療問答、科學解釋、創意寫作、角色扮演等開放式任務裡，後訓練高度仰賴由 LLM Judge 評分的**自然語言評分準則（Rubric）**。
+假設我們讓模型練習寫作，有一條評分標準是「開頭要有具體例子」。訓練初期，取樣八次，沒有一篇做到。後來，八篇全都做到了。得分從零到滿分，這兩批回答卻有一個共同點。**這條標準給每個回答的分數都一樣。** 對 GRPO 這類依賴組內相對差異的演算法來說，它都沒能告訴模型該偏向哪一個回答。
 
-實際訓練中，這類任務經常出現令人困擾的現象：訓練面板上的獎勵曲線一路上升，真實評測品質卻停滯甚至下滑。根源在於——**策略模型每一步都在演進，圍繞它的整個訓練配置（取樣哪些題、如何探索、按什麼準則打分）卻始終靜止**。在 **HarnessRL**（ICLR 2027）中，我們定量審計了靜態 Rubric RL 失效的原因，並提出讓**訓練框架與策略模型協同演化**，在顯著提升域外泛化的同時反而降低了總訓練算力。
+兩種情況需要的干預截然不同。第一次，可以給一點提示，讓模型有機會嘗試目標行為。第二次，或許該換一道更難的題。還有第三種可能，模型學會每次開頭都寫「舉個例子」，即使後面沒有例子，評審也照樣給分。
 
-  
+在 **HarnessRL** 中，我們根據這些差異調整任務取樣、生成時的提示和評分標準。每次調整生效前，都先在當前策略上驗證。這是我們探索[遞迴自我改進](/blog/self-evolution-survey-zh-tw/)的一個切入點。
 
 ---
 
@@ -236,5 +227,9 @@ related_links:
 2. **絕不放行未經實測驗證的環境修改。** 消融實驗中掉點最大的正是移除 JIT Critic（4B 域外 49.8 &rarr; 45.9，準則倒掛率 1.6% &rarr; 14.1%）。在當前凍結策略上做即時實測，是動態訓練框架穩定的關鍵。
 3. **訓練獎勵突然下降有時反而是更健康的訊號。** 如圖 6 所示，堵住虛假評分漏洞會讓表面分數驟降，卻換來真實能力的持續攀升；監控訊號健康度比追求單調上漲的 Judge 分數更有價值。
 4. **高訊號密度比廉價單步更划算。** 投入少量單步算力篩選與校準有效梯度，能把達到最優域外泛化的總步數與總叢集小時同步壓低。
+
+### 如何解讀這些結果
+
+開頭的八次取樣是為了舉例。實驗中，我們分別看留出任務上的表現和實際消耗的叢集機時。單憑訓練獎勵漲得更快，很難判斷這兩項是否改善。
 
 完整方法細節與消融實驗請參閱[論文原文（arXiv:2610.26426）](https://arxiv.org/abs/2610.26426)與[程式碼倉庫](https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/HarnessRL)。

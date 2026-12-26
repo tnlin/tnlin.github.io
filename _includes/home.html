@@ -1,0 +1,231 @@
+<section class="hero">
+  <img class="hero-avatar" width="168" height="168" fetchpriority="high" src="{{ '/images/profile-TonyLin-2019.jpg' | relative_url }}" alt="Ting-En Lin portrait">
+  <div>
+    <p class="hero-eyebrow">{{ ui.eyebrow }}</p>
+    <h1 class="hero-title">Ting-En Lin <span class="zh-sub">林廷恩</span></h1>
+
+    {% if lang == 'en' %}
+    <p class="hero-bio">
+      At <a href="https://qwen.ai/" target="_blank" rel="noopener">Qwen-Character</a>, I study <strong>Recursive Self-Improvement</strong> in large language models (LLMs). Can a model identify what it struggles with and design its own training to get better? I also work on collective alignment and multimodal dialogue.
+    </p>
+    {% endif %}
+    {% if lang == 'zh-Hans' %}
+    <p class="hero-bio">
+      我在阿里巴巴 <a href="https://qwen.ai/" target="_blank" rel="noopener">Qwen-Character</a> 团队研究大语言模型（LLM）的<strong>递归自我改进（RSI）</strong>。模型能否自己发现短板，进而设计下一轮训练？我也关注群体偏好对齐与多模态对话。
+    </p>
+    {% endif %}
+    {% if lang == 'zh-Hant' %}
+    <p class="hero-bio">
+      我在阿里巴巴 <a href="https://qwen.ai/" target="_blank" rel="noopener">Qwen-Character</a> 團隊研究大型語言模型（LLM）的<strong>遞迴自我改進（RSI）</strong>。模型能否自己找出弱點，進而設計下一輪訓練？我也關注群體偏好對齊與多模態對話。
+    </p>
+    {% endif %}
+
+    {% if lang == 'en' %}
+    <p class="hero-bio">
+      I earned my MPhil in Computer Science and Technology at <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener">Tsinghua University</a>, advised by Prof. <a href="https://thuiar.github.io/" target="_blank" rel="noopener">Hua Xu</a>, and my B.S. in Electrical and Computer Engineering at National Chiao Tung University (now NYCU).
+    </p>
+    {% endif %}
+    {% if lang == 'zh-Hans' %}
+    <p class="hero-bio">
+      我在<a href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener">清华大学</a>计算机科学与技术系获硕士学位，师从<a href="https://thuiar.github.io/" target="_blank" rel="noopener">徐华</a>教授，本科毕业于国立交通大学（现阳明交通大学）电机工程学系。
+    </p>
+    {% endif %}
+    {% if lang == 'zh-Hant' %}
+    <p class="hero-bio">
+      我在<a href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener">清華大學</a>計算機科學與技術系取得碩士學位，指導教授為<a href="https://thuiar.github.io/" target="_blank" rel="noopener">徐華</a>教授，大學畢業於國立交通大學（現陽明交通大學）電機工程學系。
+    </p>
+    {% endif %}
+
+    {% if lang == 'en' %}
+    <p class="hero-facts">Beyond research, I’m a 🌍 traveler (20+ countries, starting with a solo trip to India), a 🎧 raver, and a 🎭 theatergoer with a soft spot for musicals.</p>
+    {% endif %}
+    {% if lang == 'zh-Hans' %}
+    <p class="hero-facts">研究之外，我喜欢 🌍 旅行，第一次出国就独自去了印度，至今走过 20 多个国家。我也常去 🎧 电音节和 🎭 剧场，最爱看音乐剧。</p>
+    {% endif %}
+    {% if lang == 'zh-Hant' %}
+    <p class="hero-facts">研究之外，我喜歡 🌍 旅行，第一次出國就獨自去了印度，至今走過 20 多個國家。我也愛去 🎧 電音節、到 🎭 劇場看戲，尤其喜歡音樂劇。</p>
+    {% endif %}
+
+    <div class="hero-social-row" aria-label="Academic and contact links">
+      <a class="social-link" href="{{ site.author.googlescholar | escape }}" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span>Google Scholar</span>
+      </a>
+      <a class="social-link" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="social-link" href="https://twitter.com/{{ site.author.twitter }}" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+        <span>X / Twitter</span>
+      </a>
+      <a class="social-link" href="mailto:{{ site.author.email }}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span>Email</span>
+      </a>
+      <details class="more-links">
+        <summary>
+          <span>{{ ui.more }}</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="more-menu" role="menu">
+          <a href="{{ site.author.huggingface }}" target="_blank" rel="noopener">Hugging Face <span>&nearr;</span></a>
+          <a href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID <span>&nearr;</span></a>
+          <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener">LinkedIn <span>&nearr;</span></a>
+          <a href="{{ site.author.alphaxiv }}" target="_blank" rel="noopener">alphaXiv <span>&nearr;</span></a>
+          <a href="{{ site.author.openalex }}" target="_blank" rel="noopener">OpenAlex <span>&nearr;</span></a>
+          <a href="{{ '/feed.xml' | relative_url }}">RSS Feed</a>
+        </div>
+      </details>
+    </div>
+
+    <div class="affil-strip" aria-label="Affiliations">
+      <img class="affil-logo affil-logo--mark" src="{{ '/images/logos/tongyi.png' | relative_url }}" alt="Tongyi Lab / Qwen">
+      <img class="affil-logo" src="{{ '/images/logos/alibaba.png' | relative_url }}" alt="Alibaba Group">
+      <img class="affil-logo" src="{{ '/images/logos/thu.png' | relative_url }}" alt="Tsinghua University">
+      <img class="affil-logo" src="{{ '/images/logos/nctu.png' | relative_url }}" alt="National Chiao Tung University">
+    </div>
+  </div>
+</section>
+
+<section class="section-block" aria-labelledby="featured-blog-heading">
+  <div class="section-head">
+    <h2 id="featured-blog-heading" class="section-title">{{ ui.featured }}</h2>
+    <a class="section-more" href="{{ ui.prefix | append: '/blog/' | relative_url }}">{{ ui.allPosts }}</a>
+  </div>
+  {% assign featured = site.posts | where: 'featured', true %}
+  {% assign edition = site.data.research.languages | where: 'lang', lang | first %}
+  {% assign localized = featured | where: 'lang', edition.lang %}
+  <div class="blog-grid blog-grid--three">
+    {% for topic in site.data.research.topics %}
+      {% assign post = localized | where: 'category_key', topic.category | first %}
+      {% if post %}
+      <article class="blog-card">
+        <a class="blog-card-cover" href="{{ post.url | relative_url }}">
+          <img src="{{ post.cover | relative_url }}" width="1344" height="756" alt="{{ post.cover_alt | default: post.title | escape }}">
+        </a>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="badge badge-category">{{ topic[edition.lang].title }}</span>
+            <span class="badge badge-venue">{{ post.venue }}</span>
+            {% if post.honor %}<span class="badge badge-honor">{{ post.honor }}</span>{% endif %}
+          </div>
+          <h3 class="blog-card-title">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </h3>
+          {% assign slug = post.publication %}
+          <p class="blog-card-desc">{{ site.data.descriptions[slug][lang] | default: post.card_summary }}</p>
+        </div>
+      </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  {% assign readings = site.posts | where: 'featured_reading', true | where: 'lang', lang %}
+  {% for post in readings %}
+  <a class="featured-reading" href="{{ post.url | relative_url }}">
+    <img src="{{ post.cover | relative_url }}" alt="">
+    <span>
+      <span class="pillar-num">{{ post.category_label }} · {{ post.venue }}</span>
+      <span class="reading-title">{{ post.title }}</span>
+    </span>
+    <span class="reading-arrow" aria-hidden="true">&rarr;</span>
+  </a>
+  {% endfor %}
+</section>
+
+<section class="section-block" aria-labelledby="pillars-heading">
+  <div class="section-head">
+    <h2 id="pillars-heading" class="section-title">{{ ui.pillars }}</h2>
+    <a class="section-more" href="{{ ui.prefix | append: '/publications/' | relative_url }}">{{ ui.allPubs }}</a>
+  </div>
+
+    <div class="pillars-grid">
+    {% for topic in site.data.research.topics %}
+    {% assign copy = topic[edition.lang] %}
+    <div class="pillar-card" id="{{ topic.category }}">
+      <span class="pillar-num">0{{ forloop.index }} · {{ copy.label }}</span>
+      <h3>{{ copy.title }}</h3>
+      <p>{{ copy.description }}</p>
+      <div class="pillar-papers">
+        <strong>{{ edition.works }}</strong>
+        {% for paper in topic.papers %}<a href="{{ '/blog/' | append: paper.slug | append: edition.suffix | append: '/' | relative_url }}">{{ paper.name }}</a> ({{ paper.venue }}){% unless forloop.last %}{{ edition.separator }}{% endunless %}{% endfor %}
+        {% if copy.ongoing %}<span class="ongoing">{{ copy.ongoing }}</span>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-block" aria-labelledby="news-heading">
+  <div class="section-head">
+    <h2 id="news-heading" class="section-title">{{ ui.news }}</h2>
+  </div>
+  <ul class="news-list">
+    {% for event in site.data.news.timeline %}
+    {% assign announcement = event[lang] %}
+    {% for entry in event.links %}
+      {% assign token = '{' | append: entry[0] | append: '}' %}
+      {% assign work = entry[1] %}
+      {% assign work_title = work[lang] | default: work.name | escape %}
+      {% if work.slug %}
+        {% assign blog_url = '/blog/' | append: work.slug | append: ui.suffix | append: '/' | relative_url %}
+      {% endif %}
+      {% capture link -%}
+        {%- if work.url -%}
+          <strong><a href="{{ work.url | escape }}" target="_blank" rel="noopener">{{ work_title }}</a></strong>
+          {%- if work.slug -%}
+            {% if lang == 'en' %} ({% else %}（{% endif %}<a href="{{ blog_url }}" aria-label="{{ work_title }} · {{ ui.blog }}">{{ ui.blog }}</a>{% if lang == 'en' %}){% else %}）{% endif %}
+          {%- endif -%}
+        {%- else -%}
+          <strong><a href="{{ blog_url }}">{{ work_title }}</a></strong>
+        {%- endif -%}
+      {%- endcapture %}
+      {% assign announcement = announcement | replace: token, link %}
+    {% endfor %}
+    <li class="news-item">
+      <span class="news-date">{% if lang == 'en' %}{{ event.date }}{% else %}{{ event.date_zh | default: event.date }}{% endif %}</span>
+      <span class="news-text">{{ announcement }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section-block" aria-labelledby="honors-heading">
+  <div class="info-grid">
+    <div>
+      <h2 id="honors-heading" class="section-title" style="margin-bottom: 16px;">{{ ui.awards }}</h2>
+      <ul class="compact-list">
+        {% for item in site.data.news.awards %}
+        <li>{{ item[lang] }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 class="section-title" style="margin-bottom: 16px;">{{ ui.service }}</h2>
+      <ul class="compact-list">
+        {% for item in site.data.news.service %}
+        <li>{{ item[lang] }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  {% if site.show_hiring %}
+  {% if lang == 'en' %}
+    <div class="hiring-box">
+    <strong>We Are Hiring (Qwen-Character, Alibaba Group)</strong> — We are actively recruiting research scientists and research interns working on open-ended RL, generative reward modeling, social intelligence, and multimodal character AI. Feel free to reach out via <a href="mailto:{{ site.author.email }}">email</a>.
+  </div>
+    {% endif %}
+  {% if lang == 'zh-Hans' %}
+    <div class="hiring-box">
+    <strong>团队招聘（阿里巴巴 Qwen-Character）</strong> — 长期招聘全职研究科学家与研究实习生，方向覆盖开放式强化学习、生成式奖励模型、社交智能与多模态角色 AI，欢迎直接发<a href="mailto:{{ site.author.email }}">邮件</a>联系。
+  </div>
+    {% endif %}
+  {% if lang == 'zh-Hant' %}
+    <div class="hiring-box">
+    <strong>團隊招募（阿里巴巴 Qwen-Character）</strong> — 長期招募全職研究科學家與研究實習生，方向涵蓋開放式強化學習、生成式獎勵模型、社交智慧與多模態角色 AI，歡迎直接寄<a href="mailto:{{ site.author.email }}">電子郵件</a>聯繫。
+  </div>
+    {% endif %}
+  {% endif %}
+</section>

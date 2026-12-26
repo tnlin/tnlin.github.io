@@ -1,4 +1,4 @@
-# Structured Publications & Patents Database for Ting-En (Tony) Lin
+# Structured Publications & Patents Database for Ting-En Lin
 # Categories: rl-rm (RL & Reward Models), speech-duplex (Full-Duplex & Spoken AI), multimodal (Multimodal & Role-Play), evolution-nlp (Self-Evolution & Open-World NLP)
 
 papers:
@@ -13,7 +13,7 @@ papers:
     code_url: "https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/HarnessRL"
     blog_url: "/blog/harnessrl/"
     blog_slug: "harnessrl"
-    tldr: "Diagnoses three rubric-reward failure modes (blind, saturated, spurious; 61.6% of pairs in static GRPO) and co-evolves task sampling, rollout guidance, and rubric criteria via a memory-backed attributor + just-in-time critic; +2.8 to +3.1 OOD gain and nearly 2× faster convergence across five open-ended domains."
+    tldr: "HarnessRL adapts task sampling, rollout guidance, and scoring rubrics to the current policy. A critic tests proposed changes before they enter training."
     bibtex: |
       @inproceedings{wang2027harnessrl,
         title={HarnessRL: Co-Evolving Policies with a Just-in-Time Training Harness for Open-Ended RL},
@@ -33,7 +33,7 @@ papers:
     paper_url: "https://arxiv.org/abs/2611.14910"
     blog_url: "/blog/muedit/"
     blog_slug: "muedit"
-    tldr: "Resolves inter-domain knowledge conflicts in sequential multi-task LLM editing via Conflict-Index-guided task ordering and compressed preservation matrices."
+    tldr: "MuEdit changes the order of edits and compresses preservation matrices to reduce interference when updating knowledge across domains."
     bibtex: |
       @inproceedings{liang2026muedit,
         title={MuEdit: An Efficient Multi-Task Editing Method towards Inter-Domain Knowledge Conflicts},
@@ -54,7 +54,7 @@ papers:
     code_url: "https://github.com/pipixiaqishi1/STRIDE"
     blog_url: "/blog/stride/"
     blog_slug: "stride"
-    tldr: "Learns fine-grained, step-by-step natural language feedback to guide and improve multi-step reasoning in large language models."
+    tldr: "STRIDE jointly trains a solver and a verifier that explains where a reasoning step went wrong and suggests how to proceed."
     bibtex: |
       @inproceedings{zhang2026stride,
         title={STRIDE: Learnable Stepwise Language Feedback for LLM Reasoning},
@@ -78,7 +78,7 @@ papers:
     hf_url: "https://huggingface.co/Tongyi-ConvAI/P-GenRM-8B-PRISM"
     blog_url: "/blog/p-genrm/"
     blog_slug: "p-genrm"
-    tldr: "The first personalized generative reward model converting hybrid user preference signals into scenario-adaptive personas and weighted evaluation chains, with dual-granularity (individual + user-prototype) test-time scaling; an 8B model outperforms 70B baselines and OpenAI o3."
+    tldr: "P-GenRM infers context-specific criteria from preference history and draws on similar users at test time to evaluate candidate responses."
     bibtex: |
       @inproceedings{zhang2026pgenrm,
         title={P-GenRM: Personalized Generative Reward Model with Test-time User-based Scaling},
@@ -102,38 +102,44 @@ papers:
     code_url: "https://github.com/calubkk/AAM"
     blog_url: "/blog/aam/"
     blog_slug: "aam"
-    tldr: "Annotation-free dynamic margin calibration for Bradley-Terry reward models under subjective ambiguity; +2.95% on general benchmarks and +4.85% on role-playing alignment."
+    doi: "10.18653/v1/2026.acl-long.710"
+    tldr: "Act-Adaptive Margin adjusts how far a reward model should separate two responses when the preference between them is ambiguous."
     bibtex: |
       @inproceedings{fang2026aam,
-        title={Act-Adaptive Margin: Dynamically Calibrating Reward Models for Subjective Ambiguity},
+        title={{Act-Adaptive Margin: Dynamically Calibrating Reward Models for Subjective Ambiguity}},
         author={Fang, Feiteng and Chen, Dingwei and Huang, Xiang and Lin, Ting-En and Wu, Yuchuan and Liu, Xiong and Ye, Jing and Liu, Ziqiang and Zhang, Haonan and Zhu, Liang and Alinejad-Rokny, Hamid and Yang, Min and Li, Yongbin},
-        booktitle={Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (ACL)},
+        booktitle={Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
         pages={15603--15618},
         year={2026},
+        doi={10.18653/v1/2026.acl-long.710},
         url={https://aclanthology.org/2026.acl-long.710/}
       }
 
   - id: openomni-2025
     year: 2025
-    title: "OpenOmni: Large Language Models Pivot Zero-shot Omnimodal Alignment across Language with Real-time Self-Aware Emotional Speech Synthesis"
-    authors: "Run Luo, <strong>Ting-En Lin</strong>, Haonan Zhang, Yuchuan Wu, Xiong Liu, Min Yang, Yongbin Li, Longze Chen, Jiaming Li, Lei Zhang, Yangyi Chen, Hamid Alinejad-Rokny, Fei Huang"
+    title: "OpenOmni: Advancing Open-Source Omnimodal Large Language Models with Progressive Multimodal Alignment and Real-time Emotional Speech Synthesis"
+    authors: "Run Luo, <strong>Ting-En Lin</strong>, Haonan Zhang, Yuchuan Wu, Xiong Liu, Yongbin Li, Longze Chen, Jiaming Li, Lei Zhang, Xiaobo Xia, Hamid Alinejad-Rokny, Fei Huang, Min Yang"
     venue: "NeurIPS 2025"
-    note: "Acceptance rate: 24.5%"
     category: "speech-duplex"
     tags: ["Omnimodal LLM", "Emotional Speech", "Zero-Shot Alignment"]
-    paper_url: "https://arxiv.org/abs/2501.04561"
+    paper_url: "https://papers.nips.cc/paper_files/paper/2025/hash/e92381dba235a8309f08ce46376189a9-Abstract-Conference.html"
     code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/OpenOmni"
     hf_url: "https://huggingface.co/Tongyi-ConvAI/OpenOmni"
     blog_url: "/blog/openomni/"
     blog_slug: "openomni"
-    tldr: "Open-source omnimodal LLM achieving zero-shot cross-lingual speech-vision-text alignment with real-time self-aware emotional speech synthesis."
+    arxiv_url: "https://arxiv.org/abs/2501.04561"
+    doi: "10.52202/085713-5309"
+    tldr: "OpenOmni uses text to connect speech and vision. A streaming decoder generates spoken responses with context-appropriate emotion."
     bibtex: |
       @inproceedings{luo2025openomni,
-        title={OpenOmni: Large Language Models Pivot Zero-shot Omnimodal Alignment across Language with Real-time Self-Aware Emotional Speech Synthesis},
-        author={Luo, Run and Lin, Ting-En and Zhang, Haonan and Wu, Yuchuan and Liu, Xiong and Yang, Min and Li, Yongbin and Chen, Longze and Li, Jiaming and Zhang, Lei and Chen, Yangyi and Alinejad-Rokny, Hamid and Huang, Fei},
-        booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+        title={{OpenOmni: Advancing Open-Source Omnimodal Large Language Models with Progressive Multimodal Alignment and Real-time Emotional Speech Synthesis}},
+        author={Luo, Run and Lin, Ting-En and Zhang, Haonan and Wu, Yuchuan and Liu, Xiong and Li, Yongbin and Chen, Longze and Li, Jiaming and Zhang, Lei and Xia, Xiaobo and Alinejad-Rokny, Hamid and Huang, Fei and Yang, Min},
+        booktitle={Advances in Neural Information Processing Systems},
+        volume={38},
+        pages={176413--176441},
         year={2025},
-        url={https://arxiv.org/abs/2501.04561}
+        doi={10.52202/085713-5309},
+        url={https://papers.nips.cc/paper_files/paper/2025/hash/e92381dba235a8309f08ce46376189a9-Abstract-Conference.html}
       }
 
   - id: omnicharacter-2025
@@ -141,21 +147,25 @@ papers:
     title: "OmniCharacter: Towards Immersive Role-Playing Agents with Seamless Speech-Language Personality Interaction"
     authors: "Haonan Zhang, Run Luo, Xiong Liu, Yuchuan Wu, <strong>Ting-En Lin</strong>, Pengpeng Zeng, Qiang Qu, Feiteng Fang, Min Yang, Lianli Gao, Jingkuan Song, Fei Huang, Yongbin Li"
     venue: "ACL 2025"
-    note: "Acceptance rate: 20.3%"
     category: "multimodal"
     tags: ["Role-Playing Agent", "Speech-Language", "Character AI"]
-    paper_url: "https://arxiv.org/abs/2505.20277"
+    paper_url: "https://aclanthology.org/2025.acl-long.1276/"
     hf_url: "https://huggingface.co/datasets/Tongyi-ConvAI/OmniCharacter"
     blog_url: "/blog/omnicharacter/"
     blog_slug: "omnicharacter"
-    tldr: "Seamless speech-language personality interaction for immersive multimodal role-playing agents."
+    arxiv_url: "https://arxiv.org/abs/2505.20277"
+    code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/OmniCharacter"
+    doi: "10.18653/v1/2025.acl-long.1276"
+    tldr: "OmniCharacter models a character’s personality through both language and speech and introduces a multi-turn dialogue dataset for evaluating role-playing agents."
     bibtex: |
       @inproceedings{zhang2025omnicharacter,
-        title={OmniCharacter: Towards Immersive Role-Playing Agents with Seamless Speech-Language Personality Interaction},
+        title={{OmniCharacter: Towards Immersive Role-Playing Agents with Seamless Speech-Language Personality Interaction}},
         author={Zhang, Haonan and Luo, Run and Liu, Xiong and Wu, Yuchuan and Lin, Ting-En and Zeng, Pengpeng and Qu, Qiang and Fang, Feiteng and Yang, Min and Gao, Lianli and Song, Jingkuan and Huang, Fei and Li, Yongbin},
-        booktitle={Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL)},
+        booktitle={Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+        pages={26318--26331},
         year={2025},
-        url={https://arxiv.org/abs/2505.20277}
+        doi={10.18653/v1/2025.acl-long.1276},
+        url={https://aclanthology.org/2025.acl-long.1276/}
       }
 
   - id: rpo-2025
@@ -163,40 +173,50 @@ papers:
     title: "Reverse Preference Optimization for Complex Instruction Following"
     authors: "Xiang Huang, <strong>Ting-En Lin</strong>, Feiteng Fang, Yuchuan Wu, Hangyu Li, Yuzhong Qu, Fei Huang, Yongbin Li"
     venue: "ACL 2025 Findings"
-    note: "Acceptance rate: 37%"
     category: "rl-rm"
     tags: ["Preference Optimization", "Instruction Following"]
-    paper_url: "https://arxiv.org/abs/2505.22172"
+    paper_url: "https://aclanthology.org/2025.findings-acl.1064/"
     blog_url: "/blog/rpo/"
     blog_slug: "rpo"
+    arxiv_url: "https://arxiv.org/abs/2505.22172"
+    code_url: "https://github.com/cdhx/ACL-2025-RPO"
+    doi: "10.18653/v1/2025.findings-acl.1064"
+    tldr: "Reverse Preference Optimization rewrites constraints to resolve conflicting preference labels when responses follow different parts of a complex instruction."
     bibtex: |
       @inproceedings{huang2025rpo,
-        title={Reverse Preference Optimization for Complex Instruction Following},
+        title={{Reverse Preference Optimization for Complex Instruction Following}},
         author={Huang, Xiang and Lin, Ting-En and Fang, Feiteng and Wu, Yuchuan and Li, Hangyu and Qu, Yuzhong and Huang, Fei and Li, Yongbin},
         booktitle={Findings of the Association for Computational Linguistics: ACL 2025},
+        pages={20700--20723},
         year={2025},
-        url={https://arxiv.org/abs/2505.22172}
+        doi={10.18653/v1/2025.findings-acl.1064},
+        url={https://aclanthology.org/2025.findings-acl.1064/}
       }
 
   - id: mmevol-2025
     year: 2025
     title: "MMEvol: Empowering Multimodal Large Language Models with Evol-Instruct"
-    authors: "Run Luo*, Haonan Zhang*, Longze Chen*, <strong>Ting-En Lin*</strong>, Xiong Liu, Yuchuan Wu, Min Yang, Minzheng Wang, Pengpeng Zeng, Lianli Gao, Heng Tao Shen, Yunshui Li, Xiaobo Xia, Fei Huang, Jingkuan Song, Yongbin Li"
+    authors: "Run Luo*, Haonan Zhang*, Longze Chen*, <strong>Ting-En Lin*</strong>, Xiong Liu, Yuchuan Wu, Min Yang, Yongbin Li, Minzheng Wang, Pengpeng Zeng, Lianli Gao, Heng Tao Shen, Yunshui Li, Hamid Alinejad-Rokny, Xiaobo Xia, Jingkuan Song, Fei Huang"
     venue: "ACL 2025 Findings"
-    note: "Acceptance rate: 37%"
     category: "multimodal"
     tags: ["Multimodal LLM", "Evol-Instruct", "Self-Evolution"]
-    paper_url: "https://arxiv.org/abs/2409.05840"
+    paper_url: "https://aclanthology.org/2025.findings-acl.1009/"
     hf_url: "https://huggingface.co/datasets/Tongyi-ConvAI/MMEvol"
     blog_url: "/blog/mmevol/"
     blog_slug: "mmevol"
+    arxiv_url: "https://arxiv.org/abs/2409.05840"
+    code_url: "https://github.com/RainBowLuoCS/MMEvol"
+    doi: "10.18653/v1/2025.findings-acl.1009"
+    tldr: "MMEvol generates more demanding visual instructions and filters out questions that introduce details the image cannot support."
     bibtex: |
       @inproceedings{luo2025mmevol,
-        title={MMEvol: Empowering Multimodal Large Language Models with Evol-Instruct},
-        author={Luo, Run and Zhang, Haonan and Chen, Longze and Lin, Ting-En and Liu, Xiong and Wu, Yuchuan and Yang, Min and Wang, Minzheng and Zeng, Pengpeng and Gao, Lianli and Shen, Heng Tao and Li, Yunshui and Xia, Xiaobo and Huang, Fei and Song, Jingkuan and Li, Yongbin},
+        title={{MMEvol: Empowering Multimodal Large Language Models with Evol-Instruct}},
+        author={Luo, Run and Zhang, Haonan and Chen, Longze and Lin, Ting-En and Liu, Xiong and Wu, Yuchuan and Yang, Min and Li, Yongbin and Wang, Minzheng and Zeng, Pengpeng and Gao, Lianli and Shen, Heng Tao and Li, Yunshui and Alinejad-Rokny, Hamid and Xia, Xiaobo and Song, Jingkuan and Huang, Fei},
         booktitle={Findings of the Association for Computational Linguistics: ACL 2025},
+        pages={19655--19682},
         year={2025},
-        url={https://arxiv.org/abs/2409.05840}
+        doi={10.18653/v1/2025.findings-acl.1009},
+        url={https://aclanthology.org/2025.findings-acl.1009/}
       }
 
   - id: daif-2025
@@ -207,17 +227,22 @@ papers:
     honor: "Journal · SCI IF=10.9"
     category: "rl-rm"
     tags: ["RLAIF", "LLM Alignment", "Feedback Diversity"]
-    paper_url: "https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00746/128938"
+    paper_url: "https://aclanthology.org/2025.tacl-1.19/"
     arxiv_url: "https://arxiv.org/abs/2310.06450"
     blog_url: "/blog/daif/"
     blog_slug: "daif"
+    doi: "10.1162/tacl_a_00746"
+    tldr: "DAIF chooses among critiques, revisions, and preference comparisons according to the model’s uncertainty about the task."
     bibtex: |
       @article{yu2025daif,
-        title={Diverse AI Feedback for Large Language Model Alignment},
+        title={{Diverse AI Feedback For Large Language Model Alignment}},
         author={Yu, Tianshu and Lin, Ting-En and Wu, Yuchuan and Yang, Min and Huang, Fei and Li, Yongbin},
-        journal={Transactions of the Association for Computational Linguistics (TACL)},
+        journal={Transactions of the Association for Computational Linguistics},
+        volume={13},
+        pages={392--407},
         year={2025},
-        doi={10.1162/tacl_a_00746}
+        doi={10.1162/tacl_a_00746},
+        url={https://aclanthology.org/2025.tacl-1.19/}
       }
 
   - id: self-evolution-survey-2024
@@ -229,7 +254,11 @@ papers:
     category: "evolution-nlp"
     tags: ["Self-Evolution", "Survey", "LLM"]
     paper_url: "https://arxiv.org/abs/2404.14387"
-    tldr: "Conceptual framework unifying LLM self-evolution across experience acquisition, refinement, updating, and evaluation."
+    blog_url: "/blog/self-evolution-survey/"
+    blog_slug: "self-evolution-survey"
+    project_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/Awesome-Self-Evolution-of-LLM"
+    doi: "10.48550/arXiv.2404.14387"
+    tldr: "This survey organizes LLM self-evolution into experience acquisition, refinement, updating, and evaluation. It asks who sets the next objective and designs the learning procedure."
     bibtex: |
       @article{tao2024survey,
         title={A Survey on Self-Evolution of Large Language Models},
@@ -243,19 +272,24 @@ papers:
     title: "Masked Thought: Simply Masking Partial Reasoning Steps Can Improve Mathematical Reasoning Learning of Language Models"
     authors: "Changyu Chen, Xiting Wang, <strong>Ting-En Lin</strong>, Ang Lv, Yuchuan Wu, Xin Gao, Ji-Rong Wen, Rui Yan, Yongbin Li"
     venue: "ACL 2024"
-    note: "Acceptance rate: 21.3%"
     category: "evolution-nlp"
     tags: ["Mathematical Reasoning", "Chain-of-Thought"]
-    paper_url: "https://arxiv.org/abs/2403.02178"
+    paper_url: "https://aclanthology.org/2024.acl-long.320/"
     blog_url: "/blog/masked-thought/"
     blog_slug: "masked-thought"
+    arxiv_url: "https://arxiv.org/abs/2403.02178"
+    code_url: "https://github.com/ChangyuChen347/MaskedThought"
+    doi: "10.18653/v1/2024.acl-long.320"
+    tldr: "Masked Thought hides parts of worked solutions during training to help models use the original problem when reasoning through later steps."
     bibtex: |
       @inproceedings{chen2024masked,
-        title={Masked Thought: Simply Masking Partial Reasoning Steps Can Improve Mathematical Reasoning Learning of Language Models},
+        title={{Masked Thought: Simply Masking Partial Reasoning Steps Can Improve Mathematical Reasoning Learning of Language Models}},
         author={Chen, Changyu and Wang, Xiting and Lin, Ting-En and Lv, Ang and Wu, Yuchuan and Gao, Xin and Wen, Ji-Rong and Yan, Rui and Li, Yongbin},
-        booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
+        booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+        pages={5872--5900},
         year={2024},
-        url={https://arxiv.org/abs/2403.02178}
+        doi={10.18653/v1/2024.acl-long.320},
+        url={https://aclanthology.org/2024.acl-long.320/}
       }
 
   - id: attention-bucket-2024
@@ -263,39 +297,46 @@ papers:
     title: "Fortify the Shortest Stave in Attention: Enhancing Context Awareness of Large Language Models for Effective Tool Use"
     authors: "Yuhan Chen*, Ang Lv*, <strong>Ting-En Lin</strong>, Changyu Chen, Yuchuan Wu, Fei Huang, Yongbin Li, Rui Yan"
     venue: "ACL 2024"
-    note: "Acceptance rate: 21.3%"
     category: "evolution-nlp"
     tags: ["Tool Use", "Long Context", "Attention"]
-    paper_url: "https://arxiv.org/abs/2312.04455"
+    paper_url: "https://aclanthology.org/2024.acl-long.601/"
     blog_url: "/blog/attention-bucket/"
     blog_slug: "attention-bucket"
+    arxiv_url: "https://arxiv.org/abs/2312.04455"
+    code_url: "https://github.com/Fiorina1212/Attention-buckets"
+    doi: "10.18653/v1/2024.acl-long.601"
+    tldr: "Attention Buckets combines predictions across rotary position encodings to reduce sensitivity to the position of tool descriptions in a long prompt."
     bibtex: |
       @inproceedings{chen2024fortify,
-        title={Fortify the Shortest Stave in Attention: Enhancing Context Awareness of Large Language Models for Effective Tool Use},
+        title={{Fortify the Shortest Stave in Attention: Enhancing Context Awareness of Large Language Models for Effective Tool Use}},
         author={Chen, Yuhan and Lv, Ang and Lin, Ting-En and Chen, Changyu and Wu, Yuchuan and Huang, Fei and Li, Yongbin and Yan, Rui},
-        booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
+        booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+        pages={11160--11174},
         year={2024},
-        url={https://arxiv.org/abs/2312.04455}
+        doi={10.18653/v1/2024.acl-long.601},
+        url={https://aclanthology.org/2024.acl-long.601/}
       }
 
   - id: self-explanation-2024
     year: 2024
     title: "Self-Explanation Prompting Improves Dialogue Understanding in Large Language Models"
-    authors: "Haoyu Gao, <strong>Ting-En Lin</strong>, Hangyu Li, Min Yang, Yuchuan Wu, Wentao Ma, Yongbin Li"
+    authors: "Haoyu Gao, <strong>Ting-En Lin</strong>, Hangyu Li, Min Yang, Yuchuan Wu, Wentao Ma, Fei Huang, Yongbin Li"
     venue: "LREC-COLING 2024"
-    note: "Acceptance rate: 52.6%"
     category: "evolution-nlp"
     tags: ["Prompting", "Dialogue Understanding"]
-    paper_url: "https://arxiv.org/abs/2309.12940"
+    paper_url: "https://aclanthology.org/2024.lrec-main.1269/"
     blog_url: "/blog/self-explanation/"
     blog_slug: "self-explanation"
+    arxiv_url: "https://arxiv.org/abs/2309.12940"
+    tldr: "Self-explanation prompting asks a model to interpret individual utterances before using the conversation to answer questions or track dialogue state."
     bibtex: |
       @inproceedings{gao2024self,
-        title={Self-Explanation Prompting Improves Dialogue Understanding in Large Language Models},
-        author={Gao, Haoyu and Lin, Ting-En and Li, Hangyu and Yang, Min and Wu, Yuchuan and Ma, Wentao and Li, Yongbin},
-        booktitle={Proceedings of LREC-COLING 2024},
+        title={{Self-Explanation Prompting Improves Dialogue Understanding in Large Language Models}},
+        author={Gao, Haoyu and Lin, Ting-En and Li, Hangyu and Yang, Min and Wu, Yuchuan and Ma, Wentao and Huang, Fei and Li, Yongbin},
+        booktitle={Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024)},
+        pages={14567--14578},
         year={2024},
-        url={https://arxiv.org/abs/2309.12940}
+        url={https://aclanthology.org/2024.lrec-main.1269/}
       }
 
   - id: intent-book-2023
@@ -307,6 +348,8 @@ papers:
     category: "evolution-nlp"
     tags: ["Book", "Intent Recognition", "Dialogue Systems"]
     paper_url: "https://link.springer.com/book/10.1007/978-981-99-3885-8"
+    doi: "10.1007/978-981-99-3885-8"
+    tldr: "This book covers intent recognition in dialogue systems, including how to detect and discover previously unseen intents."
     bibtex: |
       @book{xu2023intent,
         title={Intent Recognition for Human-Machine Interactions},
@@ -321,20 +364,27 @@ papers:
     title: "SpokenWOZ: A Large-Scale Speech-Text Benchmark for Spoken Task-Oriented Dialogue Agents"
     authors: "Shuzheng Si, Wentao Ma, Haoyu Gao, Yuchuan Wu, <strong>Ting-En Lin</strong>, Yinpei Dai, Hangyu Li, Rui Yan, Fei Huang, Yongbin Li"
     venue: "NeurIPS 2023"
-    note: "Datasets & Benchmarks · 32.7%"
+    note: "Datasets & Benchmarks"
     category: "speech-duplex"
     tags: ["Spoken Dialogue", "Speech-Text Benchmark", "Audio"]
-    paper_url: "https://arxiv.org/abs/2305.13040"
+    paper_url: "https://papers.nips.cc/paper/2023/hash/7b16688a2b053a1b01474ab5c78ce662-Abstract-Datasets_and_Benchmarks.html"
     blog_url: "/blog/spokenwoz/"
     blog_slug: "spokenwoz"
-    tldr: "Large-scale real-world speech-text benchmark (249 hours, 5.7k dialogues) for spoken task-oriented dialogue systems."
+    arxiv_url: "https://arxiv.org/abs/2305.13040"
+    code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/spokenwoz"
+    project_url: "https://spokenwoz.github.io/"
+    doi: "10.52202/075280-1699"
+    tldr: "SpokenWOZ pairs natural conversations with text annotations to evaluate how dialogue agents track requests, spoken numbers, and corrections over multiple turns."
     bibtex: |
       @inproceedings{si2023spokenwoz,
-        title={SpokenWOZ: A Large-Scale Speech-Text Benchmark for Spoken Task-Oriented Dialogue Agents},
+        title={{SpokenWOZ: A Large-Scale Speech-Text Benchmark for Spoken Task-Oriented Dialogue Agents}},
         author={Si, Shuzheng and Ma, Wentao and Gao, Haoyu and Wu, Yuchuan and Lin, Ting-En and Dai, Yinpei and Li, Hangyu and Yan, Rui and Huang, Fei and Li, Yongbin},
-        booktitle={Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks},
+        booktitle={Advances in Neural Information Processing Systems},
+        volume={36},
+        pages={39088--39118},
         year={2023},
-        url={https://arxiv.org/abs/2305.13040}
+        doi={10.52202/075280-1699},
+        url={https://papers.nips.cc/paper/2023/hash/7b16688a2b053a1b01474ab5c78ce662-Abstract-Datasets_and_Benchmarks.html}
       }
 
   - id: unisa-2023
@@ -342,60 +392,75 @@ papers:
     title: "UniSA: Unified Generative Framework for Sentiment Analysis"
     authors: "Zaijing Li, <strong>Ting-En Lin</strong>, Yuchuan Wu, Meng Liu, Fengxiao Tang, Ming Zhao, Yongbin Li"
     venue: "ACM MM 2023"
-    note: "Acceptance rate: 29.3%"
     category: "multimodal"
     tags: ["Sentiment Analysis", "Multimodal", "Generative"]
-    paper_url: "https://arxiv.org/abs/2309.01339"
+    paper_url: "https://doi.org/10.1145/3581783.3612336"
     blog_url: "/blog/unisa/"
     blog_slug: "unisa"
+    arxiv_url: "https://arxiv.org/abs/2309.01339"
+    code_url: "https://github.com/lizaijing/UniSA"
+    doi: "10.1145/3581783.3612336"
+    tldr: "UniSA casts sentiment analysis and emotion recognition tasks in a common generative format across text and multimodal inputs."
     bibtex: |
       @inproceedings{li2023unisa,
-        title={UniSA: Unified Generative Framework for Sentiment Analysis},
+        title={{UniSA: Unified Generative Framework for Sentiment Analysis}},
         author={Li, Zaijing and Lin, Ting-En and Wu, Yuchuan and Liu, Meng and Tang, Fengxiao and Zhao, Ming and Li, Yongbin},
         booktitle={Proceedings of the 31st ACM International Conference on Multimedia (ACM MM)},
+        pages={6132--6142},
         year={2023},
-        url={https://arxiv.org/abs/2309.01339}
+        doi={10.1145/3581783.3612336},
+        url={https://doi.org/10.1145/3581783.3612336}
       }
 
   - id: spectra-2023
     year: 2023
-    title: "SPECTRA: Speech-Text Dialog Pre-training for Spoken Dialog Understanding with Explicit Cross-Modal Alignment"
+    title: "Speech-Text Pre-training for Spoken Dialog Understanding with Explicit Cross-Modal Alignment"
     authors: "Tianshu Yu*, Haoyu Gao*, <strong>Ting-En Lin</strong>, Min Yang, Yuchuan Wu, Wentao Ma, Chao Wang, Fei Huang, Yongbin Li"
     venue: "ACL 2023"
-    note: "Acceptance rate: 23.5%"
     category: "speech-duplex"
     tags: ["Speech-Text Pre-training", "Spoken Dialogue", "Cross-Modal"]
-    paper_url: "https://arxiv.org/abs/2305.11579"
+    paper_url: "https://aclanthology.org/2023.acl-long.438/"
     blog_url: "/blog/spectra/"
     blog_slug: "spectra"
-    tldr: "The first speech-text dialogue pre-training model with explicit temporal cross-modal alignment for spoken dialogue understanding."
+    arxiv_url: "https://arxiv.org/abs/2305.11579"
+    code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/spectra"
+    doi: "10.18653/v1/2023.acl-long.438"
+    tldr: "SPECTRA learns when words occur in speech and which responses fit a dialogue, explicitly aligning speech with text during pretraining."
     bibtex: |
       @inproceedings{yu2023spectra,
-        title={Speech-Text Dialog Pre-training for Spoken Dialog Understanding with Explicit Cross-Modal Alignment},
+        title={{Speech-Text Pre-training for Spoken Dialog Understanding with Explicit Cross-Modal Alignment}},
         author={Yu, Tianshu and Gao, Haoyu and Lin, Ting-En and Yang, Min and Wu, Yuchuan and Ma, Wentao and Wang, Chao and Huang, Fei and Li, Yongbin},
-        booktitle={Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (ACL)},
+        booktitle={Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+        pages={7900--7913},
         year={2023},
-        url={https://arxiv.org/abs/2305.11579}
+        doi={10.18653/v1/2023.acl-long.438},
+        url={https://aclanthology.org/2023.acl-long.438/}
       }
 
   - id: dial-start-2023
     year: 2023
-    title: "Unsupervised Dialogue Topic Segmentation with Topic-aware Utterance Representation"
+    title: "Unsupervised Dialogue Topic Segmentation with Topic-aware Contrastive Learning"
     authors: "Haoyu Gao*, Rui Wang*, <strong>Ting-En Lin</strong>, Yuchuan Wu, Min Yang, Fei Huang, Yongbin Li"
     venue: "SIGIR 2023"
-    note: "Short Paper · 25.1%"
+    note: "Short Paper"
     category: "evolution-nlp"
     tags: ["Dialogue Segmentation", "Unsupervised"]
-    paper_url: "https://arxiv.org/abs/2305.02747"
+    paper_url: "https://doi.org/10.1145/3539618.3592081"
     blog_url: "/blog/dial-start/"
     blog_slug: "dial-start"
+    arxiv_url: "https://arxiv.org/abs/2305.02747"
+    code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/dial-start"
+    doi: "10.1145/3539618.3592081"
+    tldr: "Dial-START uses contrastive learning to identify changes of topic in a dialogue without manually annotated segment boundaries."
     bibtex: |
       @inproceedings{gao2023dialstart,
-        title={Unsupervised Dialogue Topic Segmentation with Topic-aware Utterance Representation},
+        title={{Unsupervised Dialogue Topic Segmentation with Topic-aware Contrastive Learning}},
         author={Gao, Haoyu and Wang, Rui and Lin, Ting-En and Wu, Yuchuan and Yang, Min and Huang, Fei and Li, Yongbin},
         booktitle={Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+        pages={2481--2485},
         year={2023},
-        url={https://arxiv.org/abs/2305.02747}
+        doi={10.1145/3539618.3592081},
+        url={https://doi.org/10.1145/3539618.3592081}
       }
 
   - id: ectg-2023
@@ -405,16 +470,21 @@ papers:
     venue: "ICASSP 2023"
     category: "multimodal"
     tags: ["Empathetic Dialogue", "Emotion Cause"]
-    paper_url: "https://arxiv.org/abs/2302.11787"
+    paper_url: "https://doi.org/10.1109/ICASSP49357.2023.10095652"
     blog_url: "/blog/ectg/"
     blog_slug: "ectg"
+    arxiv_url: "https://arxiv.org/abs/2302.11787"
+    doi: "10.1109/ICASSP49357.2023.10095652"
+    tldr: "An emotion cause transition graph helps a dialogue model connect a speaker’s feelings to the events behind them when generating an empathetic reply."
     bibtex: |
       @inproceedings{qian2023ectg,
-        title={Empathetic Response Generation via Emotion Cause Transition Graph},
+        title={{Empathetic Response Generation via Emotion Cause Transition Graph}},
         author={Qian, Yushan and Wang, Bo and Lin, Ting-En and Zheng, Yinhe and Zhu, Ying and Zhao, Dongming and Hou, Yuexian and Wu, Yuchuan and Li, Yongbin},
-        booktitle={IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+        booktitle={ICASSP 2023 - 2023 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+        pages={1--5},
         year={2023},
-        url={https://arxiv.org/abs/2302.11787}
+        doi={10.1109/ICASSP49357.2023.10095652},
+        url={https://doi.org/10.1109/ICASSP49357.2023.10095652}
       }
 
   - id: unimse-2022
@@ -422,7 +492,6 @@ papers:
     title: "UniMSE: Towards Unified Multimodal Sentiment Analysis and Emotion Recognition"
     authors: "Guimin Hu, <strong>Ting-En Lin</strong>, Yi Zhao, Guangming Lu, Yuchuan Wu, Yongbin Li"
     venue: "EMNLP 2022"
-    note: "Acceptance rate: 22.1%"
     category: "multimodal"
     tags: ["Multimodal Sentiment", "Emotion Recognition"]
     paper_url: "https://aclanthology.org/2022.emnlp-main.534/"
@@ -430,12 +499,16 @@ papers:
     code_url: "https://github.com/lemei/unimse"
     blog_url: "/blog/unimse/"
     blog_slug: "unimse"
+    doi: "10.18653/v1/2022.emnlp-main.534"
+    tldr: "UniMSE learns sentiment intensity and emotion categories together across multimodal datasets."
     bibtex: |
       @inproceedings{hu2022unimse,
-        title={UniMSE: Towards Unified Multimodal Sentiment Analysis and Emotion Recognition},
+        title={{UniMSE: Towards Unified Multimodal Sentiment Analysis and Emotion Recognition}},
         author={Hu, Guimin and Lin, Ting-En and Zhao, Yi and Lu, Guangming and Wu, Yuchuan and Li, Yongbin},
-        booktitle={Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+        booktitle={Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing},
+        pages={7837--7851},
         year={2022},
+        doi={10.18653/v1/2022.emnlp-main.534},
         url={https://aclanthology.org/2022.emnlp-main.534/}
       }
 
@@ -447,19 +520,21 @@ papers:
     note: "ADS Track"
     category: "speech-duplex"
     tags: ["Full-Duplex Dialogue", "Turn-Taking", "Backchannel", "Barge-In"]
-    paper_url: "https://arxiv.org/abs/2205.15060"
+    paper_url: "https://doi.org/10.1145/3534678.3539209"
     blog_url: "/blog/duplex-conversation/"
     blog_slug: "duplex-conversation"
-    tldr: "One of the earliest industry-deployed full-duplex spoken dialogue frameworks (2022), formalizing full-duplex turn-taking into three core subtasks — User State Detection, Backchannel Selection, and Barge-in Detection — cutting production response latency by 50% in Alibaba customer service."
+    arxiv_url: "https://arxiv.org/abs/2205.15060"
+    doi: "10.1145/3534678.3539209"
+    tldr: "Duplex Conversation models when to speak, acknowledge a caller, or yield to an interruption in a deployed full-duplex dialogue system."
     bibtex: |
       @inproceedings{lin2022duplex,
-        title={Duplex Conversation: Towards Human-like Interaction in Spoken Dialogue Systems},
+        title={{Duplex Conversation: Towards Human-like Interaction in Spoken Dialogue Systems}},
         author={Lin, Ting-En and Wu, Yuchuan and Huang, Fei and Si, Luo and Sun, Jian and Li, Yongbin},
         booktitle={Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)},
         pages={3299--3308},
         year={2022},
         doi={10.1145/3534678.3539209},
-        url={https://arxiv.org/abs/2205.15060}
+        url={https://doi.org/10.1145/3534678.3539209}
       }
 
   - id: deepaligned-2021
@@ -467,19 +542,26 @@ papers:
     title: "Discovering New Intents with Deep Aligned Clustering"
     authors: "Hanlei Zhang, Hua Xu, <strong>Ting-En Lin</strong>, Rui Lyu"
     venue: "AAAI 2021"
-    note: "Acceptance rate: 21.4%"
     category: "evolution-nlp"
     tags: ["Open Intent Discovery", "Clustering"]
-    paper_url: "https://ojs.aaai.org/index.php/AAAI/article/view/17689/17496"
-    code_url: "https://github.com/thuiar/TEXTOIR"
+    paper_url: "https://doi.org/10.1609/aaai.v35i16.17689"
+    code_url: "https://github.com/thuiar/DeepAligned-Clustering"
     blog_url: "/blog/deepaligned/"
     blog_slug: "deepaligned"
+    arxiv_url: "https://arxiv.org/abs/2012.08987"
+    doi: "10.1609/aaai.v35i16.17689"
+    tldr: "DeepAligned matches cluster centers across training rounds so the model can consistently label newly discovered intents."
     bibtex: |
       @inproceedings{zhang2021discovering,
-        title={Discovering New Intents with Deep Aligned Clustering},
+        title={{Discovering New Intents with Deep Aligned Clustering}},
         author={Zhang, Hanlei and Xu, Hua and Lin, Ting-En and Lyu, Rui},
         booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-        year={2021}
+        volume={35},
+        number={16},
+        pages={14365--14373},
+        year={2021},
+        doi={10.1609/aaai.v35i16.17689},
+        url={https://doi.org/10.1609/aaai.v35i16.17689}
       }
 
   - id: adb-2021
@@ -487,19 +569,26 @@ papers:
     title: "Deep Open Intent Classification with Adaptive Decision Boundary"
     authors: "Hanlei Zhang, Hua Xu, <strong>Ting-En Lin</strong>"
     venue: "AAAI 2021"
-    note: "Acceptance rate: 21.4%"
     category: "evolution-nlp"
     tags: ["Open Intent Classification", "OOD Detection"]
-    paper_url: "https://www.aaai.org/AAAI21Papers/AAAI-9723.ZhangH.pdf"
-    code_url: "https://github.com/thuiar/TEXTOIR"
+    paper_url: "https://doi.org/10.1609/aaai.v35i16.17690"
+    code_url: "https://github.com/thuiar/Adaptive-Decision-Boundary"
     blog_url: "/blog/adb/"
     blog_slug: "adb"
+    arxiv_url: "https://arxiv.org/abs/2012.10209"
+    doi: "10.1609/aaai.v35i16.17690"
+    tldr: "Adaptive Decision Boundary learns a separate acceptance region for each known intent and rejects requests that fall outside those regions."
     bibtex: |
       @inproceedings{zhang2021deep,
-        title={Deep Open Intent Classification with Adaptive Decision Boundary},
+        title={{Deep Open Intent Classification with Adaptive Decision Boundary}},
         author={Zhang, Hanlei and Xu, Hua and Lin, Ting-En},
         booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-        year={2021}
+        volume={35},
+        number={16},
+        pages={14374--14382},
+        year={2021},
+        doi={10.1609/aaai.v35i16.17690},
+        url={https://doi.org/10.1609/aaai.v35i16.17690}
       }
 
   - id: cdac-2020
@@ -507,19 +596,26 @@ papers:
     title: "Discovering New Intents via Constrained Deep Adaptive Clustering with Cluster Refinement"
     authors: "<strong>Ting-En Lin</strong>, Hua Xu, Hanlei Zhang"
     venue: "AAAI 2020"
-    note: "Acceptance rate: 20.6%"
     category: "evolution-nlp"
     tags: ["Open Intent Discovery", "Semi-Supervised Clustering"]
-    paper_url: "https://ojs.aaai.org/index.php/AAAI/article/download/6353/6209"
-    code_url: "https://github.com/thuiar/CDAC-plus/"
+    paper_url: "https://doi.org/10.1609/aaai.v34i05.6353"
+    code_url: "https://github.com/thuiar/CDAC-plus"
     blog_url: "/blog/cdac/"
     blog_slug: "cdac"
+    arxiv_url: "https://arxiv.org/abs/1911.08891"
+    doi: "10.1609/aaai.v34i05.6353"
+    tldr: "CDAC+ uses labeled examples to constrain the clustering of unlabeled requests and then refines the clusters to discover new intents."
     bibtex: |
       @inproceedings{lin2020cdac,
-        title={Discovering New Intents via Constrained Deep Adaptive Clustering with Cluster Refinement},
+        title={{Discovering New Intents via Constrained Deep Adaptive Clustering with Cluster Refinement}},
         author={Lin, Ting-En and Xu, Hua and Zhang, Hanlei},
         booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-        year={2020}
+        volume={34},
+        number={05},
+        pages={8360--8367},
+        year={2020},
+        doi={10.1609/aaai.v34i05.6353},
+        url={https://doi.org/10.1609/aaai.v34i05.6353}
       }
 
   - id: smdn-2019
@@ -530,19 +626,23 @@ papers:
     honor: "Journal · SCI IF=8.1"
     category: "evolution-nlp"
     tags: ["Unknown Intent Detection", "Dialogue Systems"]
-    paper_url: "https://www.sciencedirect.com/science/article/abs/pii/S0950705119304034"
+    paper_url: "https://doi.org/10.1016/j.knosys.2019.104979"
     arxiv_url: "https://arxiv.org/abs/2003.03504"
     code_url: "https://github.com/tnlin/SMDN"
     blog_url: "/blog/smdn/"
     blog_slug: "smdn"
+    doi: "10.1016/j.knosys.2019.104979"
+    tldr: "SMDN combines calibrated classifier confidence with local feature density to flag unfamiliar intents without retraining the deployed classifier."
     bibtex: |
       @article{lin2019post,
-        title={A Post-processing Method for Detecting Unknown Intent of Dialogue System via Pre-trained Deep Neural Network Classifier},
+        title={{A Post-processing Method for Detecting Unknown Intent of Dialogue System via Pre-trained Deep Neural Network Classifier}},
         author={Lin, Ting-En and Xu, Hua},
         journal={Knowledge-Based Systems},
         volume={186},
         pages={104979},
-        year={2019}
+        year={2019},
+        doi={10.1016/j.knosys.2019.104979},
+        url={https://doi.org/10.1016/j.knosys.2019.104979}
       }
 
   - id: deepunk-2019
@@ -550,20 +650,24 @@ papers:
     title: "Deep Unknown Intent Detection with Margin Loss"
     authors: "<strong>Ting-En Lin</strong>, Hua Xu"
     venue: "ACL 2019"
-    note: "Short Paper · 18.2%"
+    note: "Short Paper"
     category: "evolution-nlp"
     tags: ["Unknown Intent Detection", "Margin Loss"]
-    paper_url: "https://aclanthology.org/P19-1548.pdf"
+    paper_url: "https://aclanthology.org/P19-1548/"
     code_url: "https://github.com/thuiar/DeepUnkID"
     blog_url: "/blog/deepunk/"
     blog_slug: "deepunk"
+    arxiv_url: "https://arxiv.org/abs/1906.00434"
+    doi: "10.18653/v1/P19-1548"
+    tldr: "DeepUnk uses a margin loss to cluster examples of each known intent, then detects requests that lie outside those groups."
     bibtex: |
       @inproceedings{lin2019deepunk,
-        title={Deep Unknown Intent Detection with Margin Loss},
+        title={{Deep Unknown Intent Detection with Margin Loss}},
         author={Lin, Ting-En and Xu, Hua},
-        booktitle={Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (ACL)},
+        booktitle={Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics},
         pages={5491--5496},
         year={2019},
+        doi={10.18653/v1/P19-1548},
         url={https://aclanthology.org/P19-1548/}
       }
 

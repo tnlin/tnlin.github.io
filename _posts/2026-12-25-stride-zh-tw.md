@@ -19,9 +19,7 @@ cover_alt: "半透明推理節點在幾何圓弧引導下逐步修正回到最�
 description: "NeurIPS 2026 論文 STRIDE 研究文章：以 9:3:1 交替週期協同訓練策略模型與生成式驗證器，以分步語言回饋取代標量過程獎勵實現軌跡糾偏。"
 keywords: ["STRIDE", "大模型推理", "分步語言回饋", "RLVR", "GRPO", "過程監督", "生成式驗證器", "NeurIPS 2026", "林廷恩"]
 tags: ["強化學習", "大模型推理", "過程監督", "NeurIPS 2026"]
-paper_title: "STRIDE: Learnable Stepwise Language Feedback for LLM Reasoning"
-paper_url: "https://arxiv.org/abs/2605.18851"
-code_url: "https://github.com/pipixiaqishi1/STRIDE"
+publication: stride
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "不是。在嚴格對齊的 40 GPU 小時（8×H20）預算下，增加 GRPO 步數（74.4）或擴大批次（75.2）在 MATH-500 上幾乎無增益，標量協同訓練 TANGO 達 81.4，而 STRIDE 達 84.6。"
   - q: "STRIDE 能否與推論時擴展（Best-of-N + PRM）疊加？"
     a: "可以。STRIDE 單次取樣 pass@1（84.6）即超越 GRPO + 16 路 BoN + PRM（79.6）；疊加 8 路 BoN + PRM 後 MATH-500 進一步升至 88.2。"
-bibtex: |
-  @inproceedings{zhang2026stride,
-    title={STRIDE: Learnable Stepwise Language Feedback for LLM Reasoning},
-    author={Zhang, Junjie and Ma, Guozheng and Liu, Shunyu and Hu, Zetian and Jing, Yongcheng and Lin, Ting-En and Li, Yongbin and Tao, Dacheng},
-    booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
-    year={2026},
-    url={https://arxiv.org/abs/2605.18851}
-  }
 related_links:
   - title: "HarnessRL（ICLR 2027）"
     url: "/blog/harnessrl-zh-tw/"

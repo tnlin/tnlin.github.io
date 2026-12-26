@@ -19,8 +19,7 @@ cover_alt: "幾何層疊結構將交錯的知識路徑梳理為平行的無衝�
 description: "NeurIPS 2026 論文 MuEdit 研究文章：剖析連續多任務大模型編輯中的跨領域零空間錯位，以及如何運用衝突指數排序與低秩保護矩陣壓縮化解知識衝突。"
 keywords: ["MuEdit", "模型編輯", "知識編輯", "多任務編輯", "零空間投影", "AlphaEdit", "NeurIPS 2026", "林廷恩"]
 tags: ["模型編輯", "知識編輯", "多任務", "NeurIPS 2026"]
-paper_title: "MuEdit: An Efficient Multi-Task Editing Method towards Inter-Domain Knowledge Conflicts"
-paper_url: "https://arxiv.org/abs/2611.14910"
+publication: muedit
 translations:
   - label: "English"
     lang: "en"
@@ -49,14 +48,6 @@ faqs:
     a: "MuEdit 提出貪心排序（Greedy Order, GO），新任務到來時僅需 O(N) 次計算找到相鄰衝突最小的插入位置，並保護相鄰 k=3 個任務。10 任務下排序僅需 22.9 秒（窮舉最優排序需 5,502.7 分鐘），精度卻幾乎持平。"
   - q: "MuEdit 在五個領域上的提升有多大？"
     a: "在 Llama3-8B 連續編輯 ZsRE、CKnowEdit、SafeEdit、SQuAD 與 SST-2 後，MuEdit 於 ZsRE 達 0.8845 Specificity / 0.8452 Generalization，大幅領先 AlphaEdit（0.5506 / 0.5101）與 AnyEdit（0.7098 / 0.6799）。"
-bibtex: |
-  @inproceedings{liang2026muedit,
-    title={MuEdit: An Efficient Multi-Task Editing Method towards Inter-Domain Knowledge Conflicts},
-    author={Liang, Songshi and Lin, Ting-En and Huang, Zixuan and Wu, Yuchuan and Li, Yongbin and Wang, Zihe and Yan, Rui},
-    booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
-    year={2026},
-    url={https://arxiv.org/abs/2611.14910}
-  }
 related_links:
   - title: "HarnessRL（ICLR 2027）"
     url: "/blog/harnessrl-zh-tw/"

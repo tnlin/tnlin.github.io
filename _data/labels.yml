@@ -1,0 +1,159 @@
+en:
+  prefix: ''
+  suffix: ''
+  short: EN
+  about: About
+  blog: Blog
+  pub: Publications
+  eyebrow: Research Scientist · Qwen-Character, Alibaba Group
+  more: More
+  featured: Featured Research
+  allPosts: All posts →
+  pillars: Research Areas
+  allPubs: All publications →
+  news: Latest News
+  awards: Selected Awards
+  service: Academic Service
+  archive: Research Blog
+  all: All
+  rl: Reinforcement Learning
+  rm: Reward Modeling
+  speech: Speech & Vision
+  editing: Evolution & Editing
+  openworld: Open-World NLP
+  blogSearch: Search articles…
+  pubSearch: Search papers, authors, patents…
+  papers: Publications
+  patents: Granted Patents
+  granted: Granted
+  backTop: ↑ Publications
+  read: Read article →
+  paper: Paper
+  project: Project
+  code: Code
+  copy: Copy
+  copied: Copied
+  cite: Cite the paper
+  research: Original paper
+  index: Back to the blog
+  noresults: No matches. Try another title, topic, or author.
+  reset: Clear filters
+  bib: Download BibTeX
+  theme: Switch theme
+  language: Switch language
+  topics: Research topics
+  details: Details
+  contents: On this page
+  faq: Frequently Asked Questions
+  related: Related Research
+  citeNote: Cite the original work
+  what: What to watch for
+  blogIntro: How do language models learn from experience, handle conflicting preferences, and hold a conversation? Explore the methods, evidence, and open questions behind our papers.
+  pubIntro: Papers, preprints, a book, and granted patents. An asterisk marks equal contributions.
+  book: A book on recognizing new and previously unseen user intents in dialogue systems.
+zh-Hans:
+  prefix: /zh
+  suffix: -zh
+  short: 简中
+  about: 主页
+  blog: 博客
+  pub: 论文与专利
+  eyebrow: 研究科学家 · 阿里巴巴 Qwen-Character
+  more: 更多
+  featured: 精选研究
+  allPosts: 全部文章 →
+  pillars: 研究方向
+  allPubs: 全部论文 →
+  news: 最新动态
+  awards: 荣誉奖项
+  service: 学术服务
+  archive: 研究博客
+  all: 全部
+  rl: 强化学习
+  rm: 奖励模型
+  speech: 语音与视觉
+  editing: 演化与编辑
+  openworld: 开放世界 NLP
+  blogSearch: 搜索文章或论文…
+  pubSearch: 搜索论文、作者或专利…
+  papers: 学术成果
+  patents: 授权专利
+  granted: 已授权
+  backTop: ↑ 返回论文
+  read: 阅读全文 →
+  paper: 论文
+  project: 项目主页
+  code: 代码
+  copy: 复制
+  copied: 已复制
+  cite: 引用论文
+  research: 原论文
+  index: 返回博客
+  noresults: 没有找到结果，试试其他标题、主题或作者。
+  reset: 清除筛选
+  bib: 下载 BibTeX
+  theme: 切换主题
+  language: 切换语言
+  topics: 研究主题
+  details: 详情
+  contents: 目录
+  faq: 常见问题
+  related: 相关阅读
+  citeNote: 引用原论文
+  what: 解读结果时要注意什么
+  blogIntro: 语言模型如何从经验中学习、处理偏好冲突，又如何与人自然对话？从具体例子出发，读懂论文里的方法、实验与开放问题。
+  pubIntro: 论文、预印本、专著与授权专利。星号表示同等贡献。
+  book: 介绍对话系统如何识别和发现未知的用户意图。
+zh-Hant:
+  prefix: /zh-tw
+  suffix: -zh-tw
+  short: 繁中
+  about: 首頁
+  blog: 部落格
+  pub: 論文與專利
+  eyebrow: 研究科學家 · 阿里巴巴 Qwen-Character
+  more: 更多
+  featured: 精選研究
+  allPosts: 全部文章 →
+  pillars: 研究方向
+  allPubs: 全部論文 →
+  news: 最新動態
+  awards: 榮譽獎項
+  service: 學術服務
+  archive: 研究部落格
+  all: 全部
+  rl: 強化學習
+  rm: 獎勵模型
+  speech: 語音與視覺
+  editing: 演化與編輯
+  openworld: 開放世界 NLP
+  blogSearch: 搜尋文章或論文…
+  pubSearch: 搜尋論文、作者或專利…
+  papers: 學術成果
+  patents: 已核准專利
+  granted: 已核准
+  backTop: ↑ 返回論文
+  read: 閱讀全文 →
+  paper: 論文
+  project: 專案首頁
+  code: 程式碼
+  copy: 複製
+  copied: 已複製
+  cite: 引用論文
+  research: 原始論文
+  index: 回到部落格
+  noresults: 找不到結果，請試試其他標題、主題或作者。
+  reset: 清除篩選
+  bib: 下載 BibTeX
+  theme: 切換主題
+  language: 切換語言
+  topics: 研究主題
+  details: 詳細資料
+  contents: 目錄
+  faq: 常見問題
+  related: 延伸閱讀
+  citeNote: 引用原始論文
+  what: 解讀結果時要注意什麼
+  blogIntro: 語言模型如何從經驗中學習、處理偏好衝突，又如何與人自然對話？從具體例子出發，讀懂論文裡的方法、實驗與開放問題。
+  pubIntro: 論文、預印本、專書與已核准專利。星號代表同等貢獻。
+  book: 介紹對話系統如何辨識和發現未知的使用者意圖。

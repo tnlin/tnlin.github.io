@@ -1,0 +1,137 @@
+# Each {key} in the copy below renders the matching link in the current language.
+# A slug alone links to the blog. Add a URL to link the paper and the blog together.
+timeline:
+  - date: Dec 2026
+    date_zh: 2026年12月
+    links:
+      harnessrl: {name: HarnessRL, slug: harnessrl, url: "https://arxiv.org/abs/2610.26426"}
+    en: <strong>ICLR 2027</strong> accepted {harnessrl}. For open-ended reinforcement learning, we adapt task sampling, rollout guidance, and scoring rubrics as the model learns.
+    zh-Hans: <strong>ICLR 2027</strong> 录用了 {harnessrl}。在开放式强化学习中，我们根据模型的表现调整任务采样、生成提示和评分标准。
+    zh-Hant: <strong>ICLR 2027</strong> 收錄了 {harnessrl}。在開放式強化學習中，我們依照模型的表現調整任務抽樣、生成提示和評分標準。
+
+  - date: Sep 2026
+    date_zh: 2026年9月
+    links:
+      muedit: {name: MuEdit, slug: muedit, url: "https://arxiv.org/abs/2611.14910"}
+      stride: {name: STRIDE, slug: stride, url: "https://arxiv.org/abs/2605.18851"}
+    en: <strong>NeurIPS 2026</strong> accepted {muedit} and {stride}.
+    zh-Hans: "{muedit} 和 {stride} 两篇论文获 <strong>NeurIPS 2026</strong> 录用。"
+    zh-Hant: "{muedit} 和 {stride} 兩篇論文入選 <strong>NeurIPS 2026</strong>。"
+
+  - date: May 2026
+    date_zh: 2026年5月
+    links:
+      aam: {name: Act-Adaptive Margin (AAM), slug: aam, url: "https://aclanthology.org/2026.acl-long.710/"}
+    en: <strong>ACL 2026</strong> selected {aam} for an <strong>oral presentation (top 3%)</strong>. We study how to calibrate reward models when preferences are ambiguous.
+    zh-Hans: "{aam} 入选 <strong>ACL 2026 口头报告（前 3%）</strong>。我们研究如何在偏好不明确时校准奖励模型。"
+    zh-Hant: "{aam} 入選 <strong>ACL 2026 口頭發表（前 3%）</strong>。我們研究如何在偏好不明確時校準獎勵模型。"
+
+  - date: Jan 2026
+    date_zh: 2026年1月
+    links:
+      p-genrm: {name: P-GenRM, slug: p-genrm, url: "https://arxiv.org/abs/2602.12116"}
+    en: <strong>ICLR 2026</strong> selected {p-genrm} for an <strong>oral presentation (top 1%)</strong>. Our generative reward model draws on similar users’ preferences at inference time to personalize its judgments.
+    zh-Hans: "{p-genrm} 入选 <strong>ICLR 2026 口头报告（前 1%）</strong>。我们的生成式奖励模型在推理时参考相似用户的偏好，给出个性化评价。"
+    zh-Hant: "{p-genrm} 入選 <strong>ICLR 2026 口頭發表（前 1%）</strong>。我們的生成式獎勵模型在推論時參考相似使用者的偏好，給出個人化評價。"
+
+  - date: Oct 2025
+    date_zh: 2025年10月
+    links:
+      qwen: {name: Qwen-Character, url: "https://help.aliyun.com/zh/model-studio/role-play"}
+    en: We launched {qwen} on Alibaba Cloud for immersive role-play, emotional support, and interactive storytelling.
+    zh-Hans: "{qwen} 在阿里云正式上线，支持沉浸式角色扮演、情感陪伴和剧情推进。"
+    zh-Hant: "{qwen} 在阿里雲正式上線，支援沉浸式角色扮演、情感陪伴與劇情推進。"
+
+  - date: Sep 2025
+    date_zh: 2025年9月
+    links:
+      openomni: {name: OpenOmni, slug: openomni, url: "https://arxiv.org/abs/2501.04561"}
+    en: <strong>NeurIPS 2025</strong> accepted {openomni}, our work on zero-shot alignment across modalities and speech synthesis that adapts to the emotion of a conversation.
+    zh-Hans: "{openomni} 获 <strong>NeurIPS 2025</strong> 录用。我们研究全模态零样本对齐，以及如何让合成语音表达符合对话情境的情绪。"
+    zh-Hant: "{openomni} 入選 <strong>NeurIPS 2025</strong>。我們研究全模態零樣本對齊，也探討如何讓合成語音的情緒符合對話情境。"
+
+  - date: May 2025
+    date_zh: 2025年5月
+    links:
+      omnicharacter: {name: OmniCharacter, slug: omnicharacter, url: "https://arxiv.org/abs/2505.20277"}
+      rpo: {name: RPO, slug: rpo, url: "https://arxiv.org/abs/2505.22172"}
+      mmevol: {name: MMEvol, slug: mmevol, url: "https://arxiv.org/abs/2409.05840"}
+    en: <strong>ACL 2025</strong> accepted {omnicharacter} for the main conference and {rpo} and {mmevol} for Findings.
+    zh-Hans: "{omnicharacter} 获 <strong>ACL 2025</strong> 主会录用，{rpo} 和 {mmevol} 获 <strong>Findings</strong> 录用。"
+    zh-Hant: "{omnicharacter} 入選 <strong>ACL 2025</strong> 主會議，{rpo} 和 {mmevol} 則收錄於 <strong>Findings</strong>。"
+
+  - date: Oct 2024
+    date_zh: 2024年10月
+    links:
+      daif: {name: DAIF, slug: daif, url: "https://aclanthology.org/2025.tacl-1.19/"}
+    en: <strong>TACL</strong> accepted {daif}, our paper on matching AI feedback to task difficulty for LLM alignment. It appeared in the 2025 volume.
+    zh-Hans: "{daif} 获 <strong>TACL</strong> 录用，并于 2025 年发表。我们研究如何根据任务难度选择合适的 AI 反馈来对齐大语言模型。"
+    zh-Hant: "{daif} 獲 <strong>TACL</strong> 接受，並於 2025 年刊出。我們探討如何依照任務難度選擇適合的 AI 回饋，讓大型語言模型更符合人類偏好。"
+
+  - date: Apr 2024
+    date_zh: 2024年4月
+    links:
+      survey:
+        name: A Survey on Self-Evolution of Large Language Models
+        zh-Hans: 大语言模型自我演化综述
+        zh-Hant: 大型語言模型自我演化綜述
+        slug: self-evolution-survey
+        url: https://arxiv.org/abs/2404.14387
+      attention: {name: Attention Buckets, slug: attention-bucket}
+      masked: {name: Masked Thought, slug: masked-thought}
+    en: We released {survey}. <strong>ACL 2024</strong> accepted {attention} and {masked}.
+    zh-Hans: 我们发布了{survey}。{attention} 和 {masked} 获 <strong>ACL 2024</strong> 录用。
+    zh-Hant: 我們發表了{survey}。{attention} 和 {masked} 入選 <strong>ACL 2024</strong>。
+
+  - date: "2023"
+    links:
+      spokenwoz: {name: SpokenWOZ, slug: spokenwoz}
+      unisa: {name: UniSA, slug: unisa}
+      spectra: {name: SPECTRA, slug: spectra}
+      dial: {name: Dial-START, slug: dial-start}
+      ectg: {name: ECTG, slug: ectg}
+      tingwu: {name: Tongyi Tingwu, zh-Hans: 通义听悟, zh-Hant: 通義聽悟, url: "https://tingwu.aliyun.com/"}
+    en: We published {spokenwoz} (NeurIPS), {unisa} (ACM MM), {spectra} (ACL), {dial} (SIGIR), and {ectg} (ICASSP). {tingwu} also opened to the public.
+    zh-Hans: 我们发表了 {spokenwoz}（NeurIPS）、{unisa}（ACM MM）、{spectra}（ACL）、{dial}（SIGIR）和 {ectg}（ICASSP）。{tingwu}正式上线。
+    zh-Hant: 我們發表了 {spokenwoz}（NeurIPS）、{unisa}（ACM MM）、{spectra}（ACL）、{dial}（SIGIR）和 {ectg}（ICASSP）。{tingwu}正式上線。
+
+  - date: "2019–2022"
+    links:
+      unimse: {name: UniMSE, slug: unimse}
+      duplex: {name: Duplex Conversation, slug: duplex-conversation}
+      deepaligned: {name: DeepAligned, slug: deepaligned}
+      adb: {name: ADB, slug: adb}
+      cdac: {name: CDAC+, slug: cdac}
+      smdn: {name: SMDN, slug: smdn}
+      deepunk: {name: DeepUnk, slug: deepunk}
+    en: We published {unimse} (EMNLP 2022), {duplex} (KDD 2022), {deepaligned} and {adb} (AAAI 2021), {cdac} (AAAI 2020), {smdn} (KBS 2019), and {deepunk} (ACL 2019).
+    zh-Hans: 我们发表了 {unimse}（EMNLP 2022）、{duplex}（KDD 2022）、{deepaligned} 和 {adb}（AAAI 2021）、{cdac}（AAAI 2020）、{smdn}（KBS 2019）和 {deepunk}（ACL 2019）。
+    zh-Hant: 我們發表了 {unimse}（EMNLP 2022）、{duplex}（KDD 2022）、{deepaligned} 和 {adb}（AAAI 2021）、{cdac}（AAAI 2020）、{smdn}（KBS 2019）和 {deepunk}（ACL 2019）。
+
+awards:
+  - en: <strong>Outstanding Dissertation and Graduate Award (top 5%)</strong>, Tsinghua University, 2020
+    zh-Hans: 清华大学<strong>优秀学位论文及优秀毕业生（前 5%）</strong>，2020 年
+    zh-Hant: 清華大學<strong>優秀學位論文及優秀畢業生（前 5%）</strong>，2020 年
+  - en: <strong>Special Prize Scholarship for Overseas Students (top 2%)</strong>, Ministry of Education, 2018 and 2019
+    zh-Hans: 教育部<strong>海外学生特等奖学金（前 2%）</strong>，2018、2019 年
+    zh-Hant: 教育部<strong>海外學生特等獎學金（前 2%）</strong>，2018、2019 年
+  - en: <strong>Winner</strong>, Booking.com Hackathon, Taipei, 2017
+    zh-Hans: 台北 Booking.com 黑客松<strong>冠军</strong>，2017 年
+    zh-Hant: 台北 Booking.com 黑客松<strong>冠軍</strong>，2017 年
+  - en: <strong>Outstanding Contribution Award (top 1%)</strong>, National Chiao Tung University, 2016
+    zh-Hans: 国立交通大学<strong>杰出贡献奖（前 1%）</strong>，2016 年
+    zh-Hant: 國立交通大學<strong>傑出貢獻獎（前 1%）</strong>，2016 年
+
+service:
+  - en: <strong>NLP</strong> · Area reviewing and peer review for ACL, EMNLP, NAACL, and ARR since 2021
+    zh-Hans: <strong>自然语言处理</strong> · 2021 年起参与 ACL、EMNLP、NAACL 和 ARR 的领域评审与论文审稿
+    zh-Hant: <strong>自然語言處理</strong> · 自 2021 年起參與 ACL、EMNLP、NAACL 及 ARR 的領域評審與論文審查
+  - en: <strong>AI and machine learning</strong> · Reviewer for NeurIPS, ICLR, ICML, AAAI, and COLM since 2021
+    zh-Hans: <strong>人工智能与机器学习</strong> · 2021 年起为 NeurIPS、ICLR、ICML、AAAI 和 COLM 审稿
+    zh-Hant: <strong>人工智慧與機器學習</strong> · 自 2021 年起為 NeurIPS、ICLR、ICML、AAAI 及 COLM 審稿
+  - en: <strong>Data mining</strong> · Reviewer for KDD and WSDM since 2022
+    zh-Hans: <strong>数据挖掘</strong> · 2022 年起为 KDD 和 WSDM 审稿
+    zh-Hant: <strong>資料探勘</strong> · 自 2022 年起為 KDD 及 WSDM 審稿
+  - en: <strong>Other reviewing</strong> · TKDE, TMM, Neural Networks, ICASSP, and IJCAI
+    zh-Hans: <strong>其他期刊与会议审稿</strong> · TKDE、TMM、Neural Networks、ICASSP 和 IJCAI
+    zh-Hant: <strong>其他期刊與研討會審稿</strong> · TKDE、TMM、Neural Networks、ICASSP 及 IJCAI

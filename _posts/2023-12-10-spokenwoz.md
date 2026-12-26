@@ -19,9 +19,7 @@ cover_alt: "Dual-channel watercolor speech waveforms aligned across a precision 
 description: "Research blog on SpokenWOZ (NeurIPS 2023 Datasets & Benchmarks): 249 hours of human-to-human phone calls, 5,700 dialogues, and 203k turns across 8 domains introducing cross-turn and reasoning slots plus dual-modal speech-text baselines."
 keywords: ["SpokenWOZ", "Spoken Task-Oriented Dialogue", "Speech-Text Benchmark", "Dialogue State Tracking", "Cross-Turn Slot", "WavLM", "NeurIPS 2023", "Ting-En Lin"]
 tags: ["Spoken Dialogue", "Speech-Text Benchmark", "Dialogue State Tracking", "NeurIPS 2023"]
-paper_title: "SpokenWOZ: A Large-Scale Speech-Text Benchmark for Spoken Task-Oriented Dialogue Agents"
-paper_url: "https://arxiv.org/abs/2305.13040"
-code_url: "https://spokenwoz.github.io/"
+publication: spokenwoz
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "On written MultiWOZ, SPACE achieves 57.5% JGA and 110.95 Combined Score, but drops to 22.73% JGA and 79.84 end-to-end Combined Score on SpokenWOZ due to authentic ASR noise, incremental disfluencies, and cross-turn/reasoning slots. Zero-shot InstructGPT-003 reaches 78.20 INFORM given oracle states, yet falls to 25.30 INFORM end-to-end because DST hallucinations and noisy transcripts derail downstream tracking."
   - q: "Does aligning speech and text improve spoken dialogue state tracking?"
     a: "Yes. Adding WavLM speech features with word-level temporal alignment (SPACE+WavLM align) raises JGA from 22.73% to 25.65% (+2.92), lifts end-to-end Success from 50.60% to 52.10% (Combined Score 79.84 to 82.32), and improves accuracy across normal, reasoning, ASR-sensitive, and cross-turn slots."
-bibtex: |
-  @inproceedings{si2023spokenwoz,
-    title={SpokenWOZ: A Large-Scale Speech-Text Benchmark for Spoken Task-Oriented Dialogue Agents},
-    author={Si, Shuzheng and Ma, Wentao and Gao, Haoyu and Wu, Yuchuan and Lin, Ting-En and Dai, Yinpei and Li, Hangyu and Yan, Rui and Huang, Fei and Li, Yongbin},
-    booktitle={Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks},
-    year={2023},
-    url={https://arxiv.org/abs/2305.13040}
-  }
 related_links:
   - title: "SPECTRA (ACL 2023)"
     url: "/blog/spectra/"

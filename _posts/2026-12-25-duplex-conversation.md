@@ -21,8 +21,7 @@ cover_alt: "Dual-channel overlapping speech waveforms representing full-duplex s
 description: "Research blog on Duplex Conversation (KDD 2022): formalizing full-duplex spoken dialogue into User State Detection, Backchannel Selection, and Barge-in Detection with multimodal Mixup and semi-supervised learning, cutting online response latency by 50%."
 keywords: ["Duplex Conversation", "Full-Duplex Spoken Dialogue", "Turn-Taking", "Barge-In Detection", "Backchannel Selection", "User State Detection", "KDD 2022", "Ting-En Lin"]
 tags: ["Spoken Dialogue", "Full-Duplex", "Turn-Taking", "Barge-In"]
-paper_title: "Duplex Conversation: Towards Human-like Interaction in Spoken Dialogue Systems"
-paper_url: "https://arxiv.org/abs/2205.15060"
+publication: duplex-conversation
 translations:
   - label: "English"
     lang: "en"
@@ -51,16 +50,6 @@ faqs:
     a: "In production A/B tests on Alibaba intelligent customer service, triggering fast backchannels at a 200ms IPU silence threshold (with a 10ms Duplex model and cached 40ms TTS) reduces perceived response latency from 1,400ms down to 700ms."
   - q: "Why are both audio and text modalities essential for turn-taking and barge-in?"
     a: "Neither modality is enough alone: on User State Detection, text-only achieves 62.31 F1 and audio-only 58.14 F1, whereas combining both jumps to 77.06 F1 (and 85.08 F1 with dialogue context, multimodal data augmentation, and semi-supervised learning). On Barge-in Detection, multimodal fusion + SSL lifts F1 from 47.73 (text) / 76.32 (audio) to 88.67."
-bibtex: |
-  @inproceedings{lin2022duplex,
-    title={Duplex Conversation: Towards Human-Like Interaction in Spoken Dialogue Systems},
-    author={Lin, Ting-En and Wu, Yuchuan and Huang, Fei and Si, Luo and Sun, Jian and Li, Yongbin},
-    booktitle={Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)},
-    pages={3299--3308},
-    year={2022},
-    doi={10.1145/3534678.3539095},
-    url={https://arxiv.org/abs/2205.15060}
-  }
 related_links:
   - title: "HarnessRL (ICLR 2027)"
     url: "/blog/harnessrl/"
@@ -242,4 +231,4 @@ Deploying full-duplex interaction to millions of live phone calls surfaced pract
 3. **Full-duplex is a middleware problem as much as a modeling problem.** Fast 10ms models only pay off if streaming audio routing, TTS playback cancellation, and ASR segment concatenation are tightly coordinated in the serving layer.
 4. **Explicit turn-taking primitives outlast specific model architectures.** Even as speech systems have evolved from cascaded ASR/TTS pipelines to native end-to-end speech LLMs, the same three interaction primitives — *user state detection*, *backchanneling*, and *noise-robust barge-in* — remain the core determinants of whether a voice agent feels natural.
 
-Read the full paper on [arXiv (2205.15060)](https://arxiv.org/abs/2205.15060) or in the [ACM KDD 2022 Proceedings](https://doi.org/10.1145/3534678.3539095).
+Read the full paper on [arXiv (2205.15060)](https://arxiv.org/abs/2205.15060) or in the [ACM KDD 2022 Proceedings](https://doi.org/10.1145/3534678.3539209).

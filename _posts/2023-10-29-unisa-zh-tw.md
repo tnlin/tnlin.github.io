@@ -19,9 +19,7 @@ cover_alt: "由鼠尾草綠、赭黃與陶土紅水彩象限構成的精密幾�
 description: "ACM MM 2023 論文 UniSA 研究文章：以任務特定提示、模態遮罩訓練與兩階段情感預訓練統一 ABSA、MSA、ERC 與評論分析，以及 12 個資料集構成的 SAEval 評測基準。"
 keywords: ["UniSA", "SAEval", "多模態情感分析", "對話情緒辨識", "屬性級情感分析", "統一生成式框架", "ACM MM 2023", "林廷恩"]
 tags: ["多模態情感分析", "統一生成式模型", "情緒辨識", "ACM MM 2023"]
-paper_title: "UniSA: Unified Generative Framework for Sentiment Analysis"
-paper_url: "https://arxiv.org/abs/2309.01339"
-code_url: "https://github.com/dawn0815/UniSA"
+publication: unisa
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "導入兩階段預訓練（階段一粗粒度極性與對比學習、階段二跨任務情緒預測）後，MOSI 的 ACC-7 自 38.92% 躍升至 48.54%（ACC-2 自 77.11% 升至 84.11%，MAE 自 0.9989 降至 0.7422），SemEval-14 自 73.61% 升至 82.61%（+9.00），EmoWOZ 達 90.52% WF1（勝過 ContextBert +10.82）。"
   - q: "統一情感模型在少樣本下游任務上的遷移表現如何？"
     a: "在每類 150 筆樣本的少樣本設定下，UniSA 於 Twitter Emotion 達 65.98 MF1（高於 T5-base 的 59.56），Twitter Emoji 近乎翻倍（14.82 vs 7.58），Hateval（49.61 vs 47.94）與 Sarcasmania（99.78 vs 99.31）亦全面領先。"
-bibtex: |
-  @inproceedings{li2023unisa,
-    title={UniSA: Unified Generative Framework for Sentiment Analysis},
-    author={Li, Zaijing and Lin, Ting-En and Wu, Yuchuan and Liu, Meng and Tang, Fengxiao and Zhao, Ming and Li, Yongbin},
-    booktitle={Proceedings of the 31st ACM International Conference on Multimedia (ACM MM)},
-    year={2023},
-    url={https://arxiv.org/abs/2309.01339}
-  }
 related_links:
   - title: "UniMSE（EMNLP 2022）"
     url: "/blog/unimse-zh-tw/"
@@ -175,4 +165,4 @@ UniSA 以單一 141M 模型涵蓋 11 個評測資料集，於 EmoWOZ 大勝 `Con
 - **提示設計、模態遮罩與兩階段預訓練環環相扣。** 在 MOSI 上，加入任務特定提示即將 ACC-2 自 `44.75%` 推升至 `69.67%`；模態遮罩讓 MELD WF1 達 `64.19%`、MOSI ACC-2 達 `74.63%`；完整兩階段預訓練更將 MOSI ACC-7 由 `38.92%` 拉升至 `48.54%`（逼近專用模型 `UniMSE` 的 `48.68%`），並帶動 SemEval-14 成長 `+9.00` WA。
 - **跨資料集的主觀標註偏差才是統一建模的核心限制。** 論文表 6 將同一批測試語句置於不同資料集的標註規範下交叉驗證：IEMOCAP 在自身體系下準確率為 `64.30%`，切換至 MELD 體系驟降至 `37.36%`，切換至 EmoryNLP 更僅剩 `20.34%`；MELD 切換至 EmoryNLP 後亦從 `62.29%` 跌至 `37.31%`。比起單純擴增模型規模，如何調和跨語料的主觀標註分歧，才是通往通用情感智慧的關鍵。
 
-完整 ACM MM 2023 論文請見 [arXiv:2309.01339](https://arxiv.org/abs/2309.01339)，模型程式碼與 SAEval 基準分別開源於 [github.com/dawn0815/UniSA](https://github.com/dawn0815/UniSA) 與 [github.com/dawn0815/SAEval-Benchmark](https://github.com/dawn0815/SAEval-Benchmark)。
+完整 ACM MM 2023 論文請見 [arXiv:2309.01339](https://arxiv.org/abs/2309.01339)，模型程式碼與 SAEval 基準分別開源於 [github.com/lizaijing/UniSA](https://github.com/lizaijing/UniSA) 與 [github.com/lizaijing/SAEval-Benchmark](https://github.com/lizaijing/SAEval-Benchmark)。

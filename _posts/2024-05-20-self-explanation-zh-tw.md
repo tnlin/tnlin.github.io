@@ -19,8 +19,7 @@ cover_alt: "蜿蜒藍色緞帶穿過兩枚半透明玻璃稜鏡，在藍圖網�
 description: "LREC-COLING 2024 論文 Self-Explanation Prompting 研究文章：剖析思維鏈在長多輪對話上失靈的結構原因，以零樣本逐句自解釋顯著強化 MultiWOZ 2.1、STARv2、SGD、SpokenWOZ、MELD 與 MuTual 表現。"
 keywords: ["Self-Explanation Prompting", "自解釋提示", "對話理解", "任務型對話", "MultiWOZ", "STARv2", "零樣本提示", "思維鏈", "LREC-COLING 2024", "林廷恩"]
 tags: ["提示工程", "對話理解", "任務型對話", "LREC-COLING 2024"]
-paper_title: "Self-Explanation Prompting Improves Dialogue Understanding in Large Language Models"
-paper_url: "https://arxiv.org/abs/2309.12940"
+publication: self-explanation
 translations:
   - label: "English"
     lang: "en"
@@ -49,14 +48,6 @@ faqs:
     a: "在 GPT-3.5-Turbo 上，Self-Explanation 於全數六個基準拿下零樣本最高分，並在其中五項超越 4-shot 上下文學習：MultiWOZ 2.1 達 44.44（較 Vanilla +8.51、較 4-shot +2.84）、STARv2 達 63.66（較 Vanilla +11.78、較 4-shot +10.73）、SGD 21.81、SpokenWOZ 14.89、MELD 61.71、MuTual 71.58；結合 GPT-4 更推進至 50.97、70.27、25.75、25.94、63.51 與 91.87。"
   - q: "此方法在哪些任務收益最顯著，限制又在何處？"
     a: "高度依賴結構化狀態與流程規範的任務型對話（STARv2 下一步動作預測與 MultiWOZ 2.1 對話狀態追蹤）增幅最為顯著；而在情緒辨識（MELD）與回覆選擇（MuTual）上進步相對溫和，因為語意層面的逐句解釋仍不足以涵蓋所有細膩的情感線索。"
-bibtex: |
-  @inproceedings{gao2024self,
-    title={Self-Explanation Prompting Improves Dialogue Understanding in Large Language Models},
-    author={Gao, Haoyu and Lin, Ting-En and Li, Hangyu and Yang, Min and Wu, Yuchuan and Ma, Wentao and Li, Yongbin},
-    booktitle={Proceedings of LREC-COLING 2024},
-    year={2024},
-    url={https://arxiv.org/abs/2309.12940}
-  }
 related_links:
   - title: "Duplex Conversation（KDD 2022）"
     url: "/blog/duplex-conversation-zh-tw/"

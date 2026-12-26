@@ -19,9 +19,7 @@ cover_alt: "Four flowing watercolor strata separated by crisp vertical brass axi
 description: "Research blog on Dial-START (SIGIR 2023): unsupervised dialogue topic segmentation combining NSP-BERT dialogue coherence and SimCSE topic-aware representations trained via Neighboring Utterance Matching and pseudo-segmentation."
 keywords: ["Dial-START", "Dialogue Topic Segmentation", "Unsupervised Segmentation", "Topic-Aware Representation", "SimCSE", "TextTiling", "SIGIR 2023", "Ting-En Lin"]
 tags: ["Dialogue Segmentation", "Unsupervised Learning", "Topic Representation", "SIGIR 2023"]
-paper_title: "Unsupervised Dialogue Topic Segmentation with Topic-aware Utterance Representation"
-paper_url: "https://arxiv.org/abs/2305.02747"
-code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/dial-start"
+publication: dial-start
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "On DialSeg711, Dial-START lowers Pk error to 17.86 and WinDiff (WD) to 19.80 — an ~9-point improvement over CSM (26.80 / 28.24) and ~6.5 points over CSM (unsup) (24.30 / 26.35). On the larger Doc2Dial benchmark, it improves SOTA by ~7 points to 38.11 Pk and 40.72 WD."
   - q: "Why is pseudo-segmentation critical for Neighboring Utterance Matching?"
     a: "Ablation experiments show that removing pseudo-segmentation degrades DialSeg711 Pk from 17.86 to 29.92 (and Doc2Dial from 38.11 to 44.10) — worse than removing the topic encoder altogether (27.60 / 41.34) — because unfiltered neighbor windows frequently pair utterances across true topic shifts."
-bibtex: |
-  @inproceedings{gao2023dialstart,
-    title={Unsupervised Dialogue Topic Segmentation with Topic-aware Utterance Representation},
-    author={Gao, Haoyu and Wang, Rui and Lin, Ting-En and Wu, Yuchuan and Yang, Min and Huang, Fei and Li, Yongbin},
-    booktitle={Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval},
-    year={2023},
-    url={https://arxiv.org/abs/2305.02747}
-  }
 related_links:
   - title: "SPECTRA (ACL 2023)"
     url: "/blog/spectra/"

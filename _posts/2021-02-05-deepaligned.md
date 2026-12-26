@@ -19,9 +19,7 @@ cover_alt: "Interconnected geometric clusters with golden centroids linked by su
 description: "Research blog on DeepAligned (AAAI 2021): Discovering New Intents with Deep Aligned Clustering — BERT pre-training on limited known intents, density-threshold cluster count estimation, and Hungarian centroid alignment for stable self-supervised pseudo-labeling."
 keywords: ["DeepAligned", "Deep Aligned Clustering", "New Intent Discovery", "Open Intent Discovery", "Semi-Supervised Clustering", "Hungarian Algorithm", "Dialogue Systems", "AAAI 2021", "Ting-En Lin"]
 tags: ["Open Intent Discovery", "Semi-Supervised Clustering", "Dialogue Systems", "AAAI 2021"]
-paper_title: "Discovering New Intents with Deep Aligned Clustering"
-paper_url: "https://ojs.aaai.org/index.php/AAAI/article/view/17689/17496"
-code_url: "https://github.com/thuiar/TEXTOIR"
+publication: deepaligned
 translations:
   - label: "English"
     lang: "en"
@@ -50,13 +48,6 @@ faqs:
     a: "After pre-training BERT on the limited labeled known intents, DeepAligned runs k-means with an intentionally large cluster budget K' (e.g., twice the ground truth) and drops sparse low-confidence clusters smaller than the expected average size N / K'. Across 25%, 50%, and 75% known-class ratios, this yields 13.33%–18.67% error on CLINC and 12.99%–16.88% on BANKING."
   - q: "How much does DeepAligned improve over prior state-of-the-art intent discovery methods?"
     a: "With 75% known intents and 10% labeled training samples, DeepAligned achieves 93.89 NMI / 79.75 ARI / 86.49 ACC on CLINC (outperforming BERT-DTC by +12.34 ACC and CDAC+ by +16.60 ACC) and 79.56 NMI / 53.64 ARI / 64.90 ACC on BANKING (outperforming BERT-MCL by +3.76 ACC and BERT-DTC by +8.39 ACC)."
-bibtex: |
-  @inproceedings{zhang2021discovering,
-    title={Discovering New Intents with Deep Aligned Clustering},
-    author={Zhang, Hanlei and Xu, Hua and Lin, Ting-En and Lyu, Rui},
-    booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-    year={2021}
-  }
 related_links:
   - title: "CDAC+ (AAAI 2020)"
     url: "/blog/cdac/"

@@ -19,9 +19,7 @@ cover_alt: "Architectural stepping stones bridging a chasm where alternating mas
 description: "Research blog on Masked Thought (ACL 2024): Masked thought Fine-Tuning (MFT) randomly masks partial reasoning tokens during SFT to break distance bias, strengthen long-range question dependencies, and boost mathematical reasoning across GSM8K, MATH, GSM-IC, and OOD science benchmarks."
 keywords: ["Masked Thought", "MFT", "Mathematical Reasoning", "Chain-of-Thought", "Exposure Bias", "Distance Bias", "SFT Regularization", "GSM8K", "ACL 2024", "Ting-En Lin"]
 tags: ["Mathematical Reasoning", "Chain-of-Thought", "Regularization", "ACL 2024"]
-paper_title: "Masked Thought: Simply Masking Partial Reasoning Steps Can Improve Mathematical Reasoning Learning of Language Models"
-paper_url: "https://arxiv.org/abs/2403.02178"
-code_url: "https://github.com/ChangyuChen347/MaskedThought"
+publication: masked-thought
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "Controlled ablations across Dropout, NEFTune, Scheduled Sampling, and MaskedLM establish two necessary principles: (1) corrupt only a partial subset of target reasoning tokens while leaving the question completely clean (perturbing all tokens or masking the question drops accuracy to 30.6–41.3); and (2) remove as much semantic information as possible at corrupted positions (full masking, random vocabulary tokens, or extreme noise reach 46.5–47.2 vs. 41.6 SFT)."
   - q: "How should practitioners schedule the mask ratio when training with MFT?"
     a: "A moderate mask ratio such as p = 0.4 works well out of the box, and adding a linear warm-up from 0 makes MFT stable even at high mask ratios up to 0.8 (whereas fixed masking without warm-up collapses near 0.8). MFT also benefits from slightly longer training (10 epochs for datasets under 10K examples and 5 epochs for larger corpora)."
-bibtex: |
-  @inproceedings{chen2024masked,
-    title={Masked Thought: Simply Masking Partial Reasoning Steps Can Improve Mathematical Reasoning Learning of Language Models},
-    author={Chen, Changyu and Wang, Xiting and Lin, Ting-En and Lv, Ang and Wu, Yuchuan and Gao, Xin and Wen, Ji-Rong and Yan, Rui and Li, Yongbin},
-    booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
-    year={2024},
-    url={https://arxiv.org/abs/2403.02178}
-  }
 related_links:
   - title: "STRIDE (NeurIPS 2026)"
     url: "/blog/stride/"

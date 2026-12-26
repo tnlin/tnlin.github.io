@@ -19,9 +19,7 @@ cover_alt: "Concentric brass and blue-steel optical rings focusing wavy incoming
 description: "Research blog on Attention Buckets (ACL 2024): diagnosing RoPE attention waveform troughs behind position-sensitive LLM tool-use failures and interleaving complementary RoPE bases in parallel inference to beat GPT-4 with a 7B model on ToolBench."
 keywords: ["Attention Buckets", "RoPE", "Rotary Position Embedding", "Tool Use", "ToolBench", "Context Awareness", "RAG", "LLM Inference", "ACL 2024", "Ting-En Lin"]
 tags: ["Tool Use", "Long Context", "Attention", "ACL 2024"]
-paper_title: "Fortify the Shortest Stave in Attention: Enhancing Context Awareness of Large Language Models for Effective Tool Use"
-paper_url: "https://arxiv.org/abs/2312.04455"
-code_url: "https://github.com/Fiorina1212/Attention-buckets"
+publication: attention-bucket
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "On ToolBench, Attention Buckets lifts ToolLlama-7B (DFSDT-Retriever) from 67.3% pass / 63.1% win to 71.3% pass / 71.5% win — surpassing GPT-4 + DFSDT (71.1% pass / 70.4% win). It also boosts ToolAlpaca-7B (+5.0 overall to 65.0) and ToolAlpaca-13B (+4.0 to 74.0), and lifts Llama-2-7B on 10-document RAG to 50.3 on NQ (+1.8) and 53.1 on WebQA (+1.4), outperforming dedicated QA model FiD-XL."
   - q: "Can we just average the RoPE attention waveforms into a single pass to save memory?"
     a: "No. Testing single-pass waveform averaging (AB_once) on ToolBench causes ToolLlama-7B to collapse from 67.3% pass / 63.1% win down to 56.0% pass / 45.3% win. Preserving distinct parallel passes — which all fit on a single NVIDIA A100-80G GPU without sacrificing inference latency when memory permits — is essential."
-bibtex: |
-  @inproceedings{chen2024fortify,
-    title={Fortify the Shortest Stave in Attention: Enhancing Context Awareness of Large Language Models for Effective Tool Use},
-    author={Chen, Yuhan and Lv, Ang and Lin, Ting-En and Chen, Changyu and Wu, Yuchuan and Huang, Fei and Li, Yongbin and Yan, Rui},
-    booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
-    year={2024},
-    url={https://arxiv.org/abs/2312.04455}
-  }
 related_links:
   - title: "STRIDE (NeurIPS 2026)"
     url: "/blog/stride/"

@@ -1,0 +1,104 @@
+self-evolution-survey:
+  en: "An AI tutor learns to give a better hint. What will it do tomorrow with a different student and a new problem?"
+  zh-Hans: "学生说「我只想要个提示」，AI 家教改口了。明天换个学生、换道题，它还会直接报答案吗？"
+  zh-Hant: "學生說「我只想要個提示」，AI 家教改口了。明天換個學生、換道題，它還會直接報答案嗎？"
+harnessrl:
+  en: "As a model improves, how should we change the tasks it practices, the hints it gets, and the rules we use to grade it?"
+  zh-Hans: "模型进步了，训练时该怎么调整选题、提示和评分标准？"
+  zh-Hant: "模型進步了，訓練時該怎麼調整選題、提示和評分標準？"
+p-genrm:
+  en: "You usually like a detailed answer. What can a reward model learn from your past choices about when to keep it short?"
+  zh-Hans: "你平时喜欢详细的回答。奖励模型能从你过去的选择中看出，什么时候该长话短说吗？"
+  zh-Hant: "你平常喜歡詳細的回答。獎勵模型能從你過去的選擇中看出，什麼時候該長話短說嗎？"
+aam:
+  en: "When you barely prefer one reply over another, how far apart should a reward model score them?"
+  zh-Hans: "两条回复都不错，你只稍微偏爱其中一条。奖励模型该让它们相差几分？"
+  zh-Hant: "兩則回覆都不錯，你只稍微偏愛其中一則。獎勵模型該讓它們相差幾分？"
+stride:
+  en: "We train a critic to spot where a proof goes wrong and suggest what the solver should try next."
+  zh-Hans: "我们训练模型找出证明中出错的那一步，再提示解题者接下来可以怎么做。"
+  zh-Hant: "我們訓練模型找出證明中出錯的那一步，再提示解題者接下來可以怎麼做。"
+muedit:
+  en: "If a model needs updates in several domains, can changing the order of edits keep them from interfering with each other?"
+  zh-Hans: "同一个模型要更新多个领域的知识。调整修改顺序，能减少彼此干扰吗？"
+  zh-Hant: "同一個模型要更新多個領域的知識。調整修改順序，能減少彼此干擾嗎？"
+duplex-conversation:
+  en: "When a caller pauses, should a voice assistant wait, say “mm-hmm,” or take its turn?"
+  zh-Hans: "电话那头的人停顿了一下，语音助手该继续听、应一声「嗯」，还是接过话来？"
+  zh-Hant: "電話那頭的人停頓了一下，語音助理該繼續聽、應一聲「嗯」，還是接著說話？"
+openomni:
+  en: "We use text as a link between images and speech, then train the model to match its tone of voice to the conversation."
+  zh-Hans: "我们用文字把图像和语音联系起来，让模型看图回答问题时，语气也能传达情绪。"
+  zh-Hant: "我們用文字把影像和語音連結起來，讓模型看圖回答問題時，語氣也能傳達情緒。"
+omnicharacter:
+  en: "How can a character’s pauses, rhythm, and tone of voice convey the same personality as their words?"
+  zh-Hans: "聊了好几轮，怎样让角色连停顿和语气的变化都符合自己的个性？"
+  zh-Hant: "聊了好幾輪，怎麼讓角色連停頓和語氣的變化都符合自己的個性？"
+rpo:
+  en: "When replies follow different parts of an instruction, can we rewrite the prompt to make the better answer clear?"
+  zh-Hans: "一条回复符合字数要求，另一条格式正确。能否改写指令，让哪条更好变得一目了然？"
+  zh-Hant: "一則回覆符合字數要求，另一則格式正確。能否改寫指令，讓哪一則更好變得一目了然？"
+mmevol:
+  en: "How do we ask harder questions about the same image without inventing details that aren’t there?"
+  zh-Hans: "围绕同一张图，怎样让问题越问越难，又不凭空编造画面中的细节？"
+  zh-Hant: "圍繞同一張圖，怎麼讓問題越問越難，又不憑空編造畫面中的細節？"
+daif:
+  en: "We use task difficulty to decide when to offer a critique, rewrite an answer, or rank competing replies."
+  zh-Hans: "题目难度不同，什么时候该指出问题、直接改写答案，或告诉模型哪条回复更好？"
+  zh-Hant: "題目難度不同，什麼時候該指出問題、直接改寫答案，或告訴模型哪則回覆更好？"
+masked-thought:
+  en: "Can hiding parts of a worked solution during training teach a model to look back at the original problem?"
+  zh-Hans: "训练时遮住部分解题过程，能让模型学会回头看题目给了哪些条件吗？"
+  zh-Hant: "訓練時遮住部分解題過程，能讓模型學會回頭看題目給了哪些條件嗎？"
+attention-bucket:
+  en: "Why can a model suddenly find the right tool when we move its description a few lines up in the prompt?"
+  zh-Hans: "只把工具说明在提示词里往前挪几行，模型怎么突然就能选对工具了？"
+  zh-Hant: "只把工具說明在提示詞裡往前挪幾行，模型怎麼突然就能選對工具了？"
+self-explanation:
+  en: "We ask the model to explain each turn in a conversation before answering questions about it."
+  zh-Hans: "先让模型逐句解释对话，再回答问题，看看它能否跟上用户不断变化的需求。"
+  zh-Hant: "先讓模型逐句解釋對話，再回答問題，看看它能否跟上使用者不斷變化的需求。"
+spokenwoz:
+  en: "A caller reads out a number in chunks and corrects a digit later. Can a voice assistant piece it back together?"
+  zh-Hans: "来电者分几次报完号码，过了一会儿又改了一位。语音助手能记对完整号码吗？"
+  zh-Hant: "來電者分幾次報完號碼，過了一會兒又改了一碼。語音助理能記對完整號碼嗎？"
+unisa:
+  en: "Can the same model read the tone of a review, spot what the writer liked, and recognize emotion in a video?"
+  zh-Hans: "同一个模型能读懂评论的语气、找出作者喜欢的地方，还能识别视频里人物的情绪吗？"
+  zh-Hant: "同一個模型能讀懂評論的語氣、找出作者喜歡的地方，還能辨識影片裡人物的情緒嗎？"
+dial-start:
+  en: "A call drifts from taxis to trains to hotels. How can a model spot topic changes when nobody has marked them?"
+  zh-Hans: "一通电话从打车聊到火车，又聊到订酒店。没人标注话题分界，模型怎么判断哪里换了话题？"
+  zh-Hant: "一通電話從叫車聊到火車，又聊到訂房。沒人標註話題分界，模型怎麼判斷哪裡換了話題？"
+spectra:
+  en: "We train a model on podcasts to predict when each word is spoken and which reply fits the conversation."
+  zh-Hans: "我们用播客对话训练模型，预测每个词的起止时间，再根据上下文选出合适的回应。"
+  zh-Hant: "我們用 Podcast 對話訓練模型，預測每個詞的起訖時間，再根據上下文選出合適的回應。"
+ectg:
+  en: "After “I just went through a breakup,” what makes a reply feel more personal than “I’m sorry to hear that”?"
+  zh-Hans: "听到「我刚分手，很难过」，怎么接话才会让对方觉得你真的听懂了？"
+  zh-Hant: "聽到「我剛分手，很難過」，怎麼接話才會讓對方覺得你真的聽懂了？"
+unimse:
+  en: "Can learning to recognize anger or joy in a video help a model tell how strongly a speaker feels?"
+  zh-Hans: "学会从视频中分辨说话者是生气还是高兴，能帮助模型判断情感有多强烈吗？"
+  zh-Hant: "學會從影片中分辨說話者是生氣還是高興，能幫助模型判斷情感有多強烈嗎？"
+deepaligned:
+  en: "We match groups of requests by their centers so a newly discovered intent can keep its label across training rounds."
+  zh-Hans: "每轮训练都会重新聚类。怎么让同一类用户需求在下一轮保留原来的标签？"
+  zh-Hant: "每輪訓練都會重新分群。怎麼讓同一類使用者需求在下一輪保留原來的標籤？"
+adb:
+  en: "People can phrase the same request in many ways. How far can the wording change before the intent changes too?"
+  zh-Hans: "有些需求的说法特别多。判断一句话是否属于某个意图时，能否为每类意图单独划界？"
+  zh-Hant: "有些需求的說法特別多。判斷一句話是否屬於某個意圖時，能否為每類意圖單獨劃界？"
+cdac:
+  en: "Can examples of requests an assistant already handles help us discover what else people are asking for?"
+  zh-Hans: "能否用已知意图的例子引导模型，从对话记录里发现用户还有哪些新需求？"
+  zh-Hant: "能否用已知意圖的例子引導模型，從對話紀錄裡發現使用者還有哪些新需求？"
+smdn:
+  en: "Can an existing intent classifier flag unfamiliar requests without retraining on examples of what to reject?"
+  zh-Hans: "已经上线的意图分类器，能否在不重新训练的情况下识别超出服务范围的请求？"
+  zh-Hant: "已經上線的意圖分類器，能否在不重新訓練的情況下辨識超出服務範圍的請求？"
+deepunk:
+  en: "Training a model to group similar requests tightly makes unusual requests easier to spot."
+  zh-Hans: "训练时让同一意图的不同说法聚得更紧，陌生的请求就更容易被发现。"
+  zh-Hant: "訓練時讓同一意圖的不同說法聚得更緊，陌生的請求就更容易被發現。"

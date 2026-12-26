@@ -21,8 +21,7 @@ cover_alt: "双通道重叠语音波形，示意全双工同时听与说"
 description: "KDD 2022 论文 Duplex Conversation 研究博客：将全双工口语对话拆解为用户状态检测、反馈语选择与打断检测，并结合多模态数据增强与半监督学习将线上响应延迟降低 50%。"
 keywords: ["Duplex Conversation", "全双工口语对话", "轮次控制", "打断检测", "Barge-in", "Backchannel", "KDD 2022", "林廷恩"]
 tags: ["口语对话", "全双工", "轮次控制", "打断检测"]
-paper_title: "Duplex Conversation: Towards Human-like Interaction in Spoken Dialogue Systems"
-paper_url: "https://arxiv.org/abs/2205.15060"
+publication: duplex-conversation
 translations:
   - label: "English"
     lang: "en"
@@ -51,16 +50,6 @@ faqs:
     a: "在阿里智能客服线上 A/B 实验中，通过在 200ms 短停顿（IPU）节点运行 10ms 级 Duplex 模型并触发 40ms 缓存反馈语 TTS，端到端感知延迟由 1,400ms 降至 700ms。"
   - q: "为什么声学与文本双模态融合如此关键？"
     a: "单模态在真实通话中都存在明显盲区：用户状态检测中纯文本 F1 为 62.31、纯声学为 58.14，融合后跃升至 77.06（加上下文、多模态增强与半监督后达 85.08）；打断检测 F1 则由纯文本 47.73 / 纯声学 76.32 提升至 88.67。"
-bibtex: |
-  @inproceedings{lin2022duplex,
-    title={Duplex Conversation: Towards Human-Like Interaction in Spoken Dialogue Systems},
-    author={Lin, Ting-En and Wu, Yuchuan and Huang, Fei and Si, Luo and Sun, Jian and Li, Yongbin},
-    booktitle={Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)},
-    pages={3299--3308},
-    year={2022},
-    doi={10.1145/3534678.3539095},
-    url={https://arxiv.org/abs/2205.15060}
-  }
 related_links:
   - title: "HarnessRL（ICLR 2027）"
     url: "/blog/harnessrl-zh/"
@@ -242,4 +231,4 @@ related_links:
 3. **全双工既是模型问题，也是流式中间件问题。** 10ms 级别的轻模型必须配合音频流调度、TTS 毫秒级打断清空与 ASR 片段拼接，才能真正兑现低延迟。
 4. **核心交互原语的生命力远超单一模型架构。** 即使语音交互已从级联管线演进到端到端全双工语音大模型，我们在 2022 年形式化的三项原语——*用户状态判断*、*实时反馈语*与*抗噪语义打断*——依然是决定语音智能体是否自然的关键。
 
-完整实验与工程细节请查阅[论文原文（arXiv:2205.15060）](https://arxiv.org/abs/2205.15060)或 [ACM KDD 2022 论文集](https://doi.org/10.1145/3534678.3539095)。
+完整实验与工程细节请查阅[论文原文（arXiv:2205.15060）](https://arxiv.org/abs/2205.15060)或 [ACM KDD 2022 论文集](https://doi.org/10.1145/3534678.3539209)。

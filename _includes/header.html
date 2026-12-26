@@ -1,28 +1,27 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a class="site-brand" href="{{ '/' | relative_url }}">
-      <span>Ting-En <span class="site-brand-mid">(Tony) </span>Lin</span>
-      <span class="site-brand-zh">林廷恩</span>
-    </a>
+    <a class="site-brand" href="{{ ui.prefix | append: '/' | relative_url }}">Ting-En Lin</a>
     <div class="nav-right">
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} class="active"{% endif %} data-i18n="nav.about">About</a>
-        <a href="{{ '/blog/' | relative_url }}"{% if page.url contains "/blog/" %} class="active"{% endif %} data-i18n="nav.blog">Blog</a>
-        <a href="{{ '/publications/' | relative_url }}"{% if page.url contains "/publications/" %} class="active"{% endif %} data-i18n="nav.publications">Publications</a>
+        <a href="{{ ui.prefix | append: '/' | relative_url }}"{% if page.section == "home" %} class="active" aria-current="page"{% endif %}>{{ ui.about }}</a>
+        <a href="{{ ui.prefix | append: '/blog/' | relative_url }}"{% if page.url contains "/blog/" %} class="active" aria-current="page"{% endif %}>{{ ui.blog }}</a>
+        <a href="{{ ui.prefix | append: '/publications/' | relative_url }}"{% if page.url contains "/publications/" %} class="active" aria-current="page"{% endif %}>{{ ui.pub }}</a>
       </nav>
+      {% if page.translations %}
       <details class="site-lang" id="site-lang-menu">
-        <summary aria-label="Switch language">
+        <summary aria-label="{{ ui.language }}">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span id="site-lang-label">{% if page.lang == "zh-Hans" %}简中{% elsif page.lang == "zh-Hant" %}繁中{% else %}EN{% endif %}</span>
+          <span id="site-lang-label">{{ ui.short }}</span>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </summary>
-        <div class="site-lang-dropdown" role="menu">
-          <button type="button" class="site-lang-opt" data-set-lang="en" role="menuitem">English</button>
-          <button type="button" class="site-lang-opt" data-set-lang="zh-Hans" role="menuitem">简体中文</button>
-          <button type="button" class="site-lang-opt" data-set-lang="zh-Hant" role="menuitem">繁體中文</button>
+        <div class="site-lang-dropdown">
+          {% for variant in page.translations %}
+          <a class="site-lang-opt{% if variant.lang == lang %} active{% endif %}" lang="{{ variant.lang }}" hreflang="{{ variant.lang }}" href="{{ variant.url | relative_url }}"{% if variant.lang == lang %} aria-current="page"{% endif %}>{{ variant.label }}</a>
+          {% endfor %}
         </div>
       </details>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+      {% endif %}
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="{{ ui.theme }}"></button>
     </div>
   </div>
 </header>

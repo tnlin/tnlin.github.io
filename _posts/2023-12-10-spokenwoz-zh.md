@@ -19,9 +19,7 @@ cover_alt: "精密声学时间网格上对齐的双通道水彩语音波形，�
 description: "NeurIPS 2023 Datasets & Benchmarks 论文 SpokenWOZ 研究博客：249 小时人人电话录音、5,700 段多领域对话、跨轮槽位与推理槽位挑战，以及语音-文本双模态对齐基线分析。"
 keywords: ["SpokenWOZ", "口语任务型对话", "语音文本基准", "对话状态追踪", "跨轮槽位", "WavLM", "NeurIPS 2023", "林廷恩"]
 tags: ["口语对话", "语音文本基准", "对话状态追踪", "NeurIPS 2023"]
-paper_title: "SpokenWOZ: A Large-Scale Speech-Text Benchmark for Spoken Task-Oriented Dialogue Agents"
-paper_url: "https://arxiv.org/abs/2305.13040"
-code_url: "https://spokenwoz.github.io/"
+publication: spokenwoz
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "SPACE 在书面 MultiWOZ 上可达 57.5% JGA 和 110.95 综合分，但在 SpokenWOZ 上骤降至 22.73% JGA 与 79.84 端到端综合分。零样本 InstructGPT-003 在给定标准状态时策略优化 INFORM 达 78.20，端到端却跌至 25.30，主要受限于状态幻觉与 ASR 噪声直抄。"
   - q: "引入语音-文本词级对齐能带来多大提升？"
     a: "在 SPACE 基础上融入词级时间对齐的 WavLM 语音特征（SPACE+WavLM align），将 JGA 从 22.73% 提升至 25.65%（+2.92），端到端成功率从 50.60% 提升至 52.10%（综合分 79.84 → 82.32），并在普通、推理、ASR 敏感与跨轮四类槽位上全面增益。"
-bibtex: |
-  @inproceedings{si2023spokenwoz,
-    title={SpokenWOZ: A Large-Scale Speech-Text Benchmark for Spoken Task-Oriented Dialogue Agents},
-    author={Si, Shuzheng and Ma, Wentao and Gao, Haoyu and Wu, Yuchuan and Lin, Ting-En and Dai, Yinpei and Li, Hangyu and Yan, Rui and Huang, Fei and Li, Yongbin},
-    booktitle={Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks},
-    year={2023},
-    url={https://arxiv.org/abs/2305.13040}
-  }
 related_links:
   - title: "SPECTRA（ACL 2023）"
     url: "/blog/spectra-zh/"

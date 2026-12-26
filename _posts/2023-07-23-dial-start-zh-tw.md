@@ -19,9 +19,7 @@ cover_alt: "四段柔和流動的水彩地層被清晰垂直的黃銅軸線精�
 description: "SIGIR 2023 論文 Dial-START 研究文章：結合 NSP-BERT 對話連貫性與 SimCSE 話題感知表示，透過鄰近話語匹配與偽分割自監督任務實現無監督對話主題分割。"
 keywords: ["Dial-START", "對話主題分割", "無監督分割", "話題感知表示", "SimCSE", "TextTiling", "SIGIR 2023", "林廷恩"]
 tags: ["對話主題分割", "無監督學習", "話題表示", "SIGIR 2023"]
-paper_title: "Unsupervised Dialogue Topic Segmentation with Topic-aware Utterance Representation"
-paper_url: "https://arxiv.org/abs/2305.02747"
-code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/dial-start"
+publication: dial-start
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "於 DialSeg711 上，Dial-START 將 Pk 與 WinDiff（WD）壓低至 17.86 與 19.80，較 CSM（26.80 / 28.24）絕對改善約 9 個百分點；於規模更大的 Doc2Dial 推進至 38.11 Pk 與 40.72 WD，較前 SOTA 絕對改善約 7 個百分點。"
   - q: "為何偽分割（Pseudo-segmentation）在鄰近話語匹配中至關重要？"
     a: "消融實驗顯示，移除偽分割後 DialSeg711 的 Pk 自 17.86 惡化至 29.92（Doc2Dial 自 38.11 惡化至 44.10），甚至不如完全移除話題編碼器（27.60 / 41.34）——因為未過濾的鄰近視窗會頻繁將跨主題邊界的話語誤配為正對。"
-bibtex: |
-  @inproceedings{gao2023dialstart,
-    title={Unsupervised Dialogue Topic Segmentation with Topic-aware Utterance Representation},
-    author={Gao, Haoyu and Wang, Rui and Lin, Ting-En and Wu, Yuchuan and Yang, Min and Huang, Fei and Li, Yongbin},
-    booktitle={Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval},
-    year={2023},
-    url={https://arxiv.org/abs/2305.02747}
-  }
 related_links:
   - title: "SPECTRA（ACL 2023）"
     url: "/blog/spectra-zh-tw/"

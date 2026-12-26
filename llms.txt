@@ -1,54 +1,25 @@
-# Ting-En (Tony) Lin (林廷恩)
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+# Ting-En Lin (林廷恩)
 
-> Research Scientist at Qwen-Character, Alibaba Group. Core research areas: Open-Ended Reinforcement Learning (RL) & Rubric-Based RL, Personalized & Subjective Generative Reward Models, Full-Duplex Spoken Dialogue Systems, Multimodal Character AI, Self-Evolving LLMs, and Open-World NLP.
+> Research Scientist at Qwen-Character, Alibaba Group. I study how large language models can improve the way they learn, how human preferences guide open-ended reinforcement learning, and how models converse through speech and vision.
 
-- Homepage: https://tnlin.github.io/
-- Research Blog: https://tnlin.github.io/blog/
-- Publications: https://tnlin.github.io/publications/
-- Google Scholar: https://scholar.google.com/citations?user=XNdFVMAAAAAJ&hl=en
-- ORCID: https://orcid.org/0000-0003-0650-7286
-- GitHub: https://github.com/tnlin
-- Team Open-Source Hub: https://github.com/Tongyi-ConvAI/Qwen-Character
-- Hugging Face Org: https://huggingface.co/Tongyi-ConvAI
-- Full machine-readable research index: https://tnlin.github.io/llms-full.txt
+- [English]({{ site.url }}/) · [简体中文]({{ site.url }}/zh/) · [繁體中文]({{ site.url }}/zh-tw/)
+- [Publications]({{ site.url }}/publications/) · [Research blog]({{ site.url }}/blog/) · [Complete index]({{ site.url }}/llms-full.txt) · [BibTeX]({{ site.url }}/publications.bib)
+- [Google Scholar]({{ site.author.googlescholar }}) · [ORCID]({{ site.author.orcid }}) · [GitHub](https://github.com/{{ site.author.github }})
 
-## All 25 Peer-Reviewed Research Blog Posts (EN / 简体中文 / 繁體中文)
+## Research areas
+{% for topic in site.data.research.topics %}
+### {{ topic.en.title }}
 
-### Reinforcement Learning & Alignment (6)
-- [HarnessRL (ICLR 2027)](https://tnlin.github.io/blog/harnessrl/) ([简体中文](https://tnlin.github.io/blog/harnessrl-zh/), [繁體中文](https://tnlin.github.io/blog/harnessrl-zh-tw/)): Co-evolving task sampling, rollout guidance, and rubric criteria with a memory-backed Just-in-Time Critic for open-ended RL (+2.8 to +3.1 OOD in fewer cluster hours).
-- [STRIDE (NeurIPS 2026)](https://tnlin.github.io/blog/stride/) ([简体中文](https://tnlin.github.io/blog/stride-zh/), [繁體中文](https://tnlin.github.io/blog/stride-zh-tw/)): Interleaved 9:3:1 co-training of a generator and generative verifier for learnable stepwise language feedback (+14.1 math avg over GRPO on Qwen2.5-7B).
-- [RPO (ACL 2025 Findings)](https://tnlin.github.io/blog/rpo/) ([简体中文](https://tnlin.github.io/blog/rpo-zh/), [繁體中文](https://tnlin.github.io/blog/rpo-zh-tw/)): Reverse Preference Optimization dynamically reverses violated constraints to eliminate multi-constraint noise in complex instruction following (+4.6 on SysBench for 8B; 70B surpasses GPT-4o).
-- [DAIF (TACL 2025)](https://tnlin.github.io/blog/daif/) ([简体中文](https://tnlin.github.io/blog/daif-zh/), [繁體中文](https://tnlin.github.io/blog/daif-zh-tw/)): Diverse AI Feedback matches critique, refinement, and preference feedback to prompt perplexity tiers (+35.0% human win-rate gap over single-feedback DPO).
-- [Masked Thought (ACL 2024)](https://tnlin.github.io/blog/masked-thought/) ([简体中文](https://tnlin.github.io/blog/masked-thought-zh/), [繁體中文](https://tnlin.github.io/blog/masked-thought-zh-tw/)): Randomly masking partial chain-of-thought tokens during SFT breaks short-range distance bias, matching 46K RFT self-sampling with zero extra data (+5.5 GSM8K, +11.2 GSM-IC).
-- [Attention Buckets (ACL 2024)](https://tnlin.github.io/blog/attention-bucket/) ([简体中文](https://tnlin.github.io/blog/attention-bucket-zh/), [繁體中文](https://tnlin.github.io/blog/attention-bucket-zh-tw/)): Training-free parallel inference across complementary RoPE bases removes middle-context blind troughs, lifting ToolLlama-7B past GPT-4 on ToolBench (71.3% pass / 71.5% win).
-
-### Reward Modeling (2)
-- [P-GenRM (ICLR 2026 Oral, Top 1%)](https://tnlin.github.io/blog/p-genrm/) ([简体中文](https://tnlin.github.io/blog/p-genrm-zh/), [繁體中文](https://tnlin.github.io/blog/p-genrm-zh-tw/)): Personalized Generative Reward Model with scenario-adaptive evaluation chains and dual-granularity test-time user-based scaling; 8B model outperforms 70B baselines, OpenAI o3, and Qwen3-235B on cold-start users.
-- [Act-Adaptive Margin / AAM (ACL 2026 Oral, Top 3%)](https://tnlin.github.io/blog/aam/) ([简体中文](https://tnlin.github.io/blog/aam-zh/), [繁體中文](https://tnlin.github.io/blog/aam-zh-tw/)): Annotation-free dynamic margin calibration (AAM-PR & AAM-LD) for Bradley-Terry reward models under subjective ambiguity; lifts RewardBench to 91.6 and downstream AAM-GRPO-7B above 72B baselines on CharacterEval.
-
-### Spoken & Multimodal Dialogue (8)
-- [OpenOmni (NeurIPS 2025)](https://tnlin.github.io/blog/openomni/) ([简体中文](https://tnlin.github.io/blog/openomni-zh/), [繁體中文](https://tnlin.github.io/blog/openomni-zh-tw/)): Text-pivoted two-stage omnimodal alignment paired with a MoE-CTC streaming speech decoder and emotional DPO (+4.0 OmniBench over VITA at 7B with sub-second emotional speech).
-- [OmniCharacter (ACL 2025)](https://tnlin.github.io/blog/omnicharacter/) ([简体中文](https://tnlin.github.io/blog/omnicharacter-zh/), [繁體中文](https://tnlin.github.io/blog/omnicharacter-zh-tw/)): Speech-language collaborative role-playing agents trained on OmniCharacter-10K (20 roles, 10,072 dialogues, 375h audio), topping CharacterEval at 3.221 with 289ms voice latency.
-- [SpokenWOZ (NeurIPS 2023 Datasets & Benchmarks)](https://tnlin.github.io/blog/spokenwoz/) ([简体中文](https://tnlin.github.io/blog/spokenwoz-zh/), [繁體中文](https://tnlin.github.io/blog/spokenwoz-zh-tw/)): Large-scale 249-hour, 5,700-dialogue human-to-human speech-text benchmark introducing cross-turn and reasoning slot tracking challenges.
-- [UniSA (ACM MM 2023)](https://tnlin.github.io/blog/unisa/) ([简体中文](https://tnlin.github.io/blog/unisa-zh/), [繁體中文](https://tnlin.github.io/blog/unisa-zh-tw/)): Unified 141M-parameter multimodal generative model spanning ABSA, MSA, ERC, and Comment Analysis via Task-Specific Prompts and Modal Mask Training on SAEval.
-- [SPECTRA (ACL 2023)](https://tnlin.github.io/blog/spectra/) ([简体中文](https://tnlin.github.io/blog/spectra-zh/), [繁體中文](https://tnlin.github.io/blog/spectra-zh-tw/)): First speech-text dialogue pre-training model with explicit Temporal Position Prediction and Cross-Modal Response Selection on 960h of Spotify100K podcasts.
-- [ECTG (ICASSP 2023)](https://tnlin.github.io/blog/ectg/) ([简体中文](https://tnlin.github.io/blog/ectg-zh/), [繁體中文](https://tnlin.github.io/blog/ectg-zh-tw/)): Empathetic response generation via Emotion Cause Transition Graphs, dynamic graph attention, and Insertion Transformer concept refinement (51.43 CIDEr on EmpatheticDialogues).
-- [UniMSE (EMNLP 2022)](https://tnlin.github.io/blog/unimse/) ([简体中文](https://tnlin.github.io/blog/unimse-zh/), [繁體中文](https://tnlin.github.io/blog/unimse-zh-tw/)): Unifies Multimodal Sentiment Analysis and Emotion Recognition in Conversation via SimCSE Universal Labels, T5 Pre-trained Modality Fusion, and inter-modality contrastive learning.
-- [Duplex Conversation (KDD 2022)](https://tnlin.github.io/blog/duplex-conversation/) ([简体中文](https://tnlin.github.io/blog/duplex-conversation-zh/), [繁體中文](https://tnlin.github.io/blog/duplex-conversation-zh-tw/)): Pioneering industrial full-duplex spoken dialogue framework decomposing turn-taking into User State Detection, Backchannel Selection, and Barge-in Detection (−50% online latency).
-
-### Evolution & Editing (4)
-- [MuEdit (NeurIPS 2026)](https://tnlin.github.io/blog/muedit/) ([简体中文](https://tnlin.github.io/blog/muedit-zh/), [繁體中文](https://tnlin.github.io/blog/muedit-zh-tw/)): Resolves inter-domain null-space misalignment in sequential multi-task LLM editing via Conflict-Index task ordering and adaptive low-rank preservation matrices (0.885 ZsRE Specificity across five domains).
-- [MMEvol (ACL 2025 Findings)](https://tnlin.github.io/blog/mmevol/) ([简体中文](https://tnlin.github.io/blog/mmevol-zh/), [繁體中文](https://tnlin.github.io/blog/mmevol-zh-tw/)): 3-round multimodal instruction evolution (perception, visual reasoning, interaction formats) paired with hallucination elimination, lifting 13-benchmark MLLM accuracy up to 62.4 with 1.6M samples.
-- [Self-Explanation Prompting (LREC-COLING 2024)](https://tnlin.github.io/blog/self-explanation/) ([简体中文](https://tnlin.github.io/blog/self-explanation-zh/), [繁體中文](https://tnlin.github.io/blog/self-explanation-zh-tw/)): Zero-shot utterance-by-utterance self-explanation prompting lifts GPT-3.5-Turbo by +8.51 on MultiWOZ 2.1 (44.44 JGA) and +11.78 on STARv2 (63.66 F1), beating 4-shot ICL on 5 of 6 benchmarks.
-- [Dial-START (SIGIR 2023)](https://tnlin.github.io/blog/dial-start/) ([简体中文](https://tnlin.github.io/blog/dial-start-zh/), [繁體中文](https://tnlin.github.io/blog/dial-start-zh-tw/)): Unsupervised dialogue topic segmentation combining dialogue coherence with self-supervised topic-aware utterance representations (17.86 Pk on DialSeg711, 38.11 Pk on Doc2Dial).
-
-### Open-World NLP (5)
-- [DeepAligned (AAAI 2021)](https://tnlin.github.io/blog/deepaligned/) ([简体中文](https://tnlin.github.io/blog/deepaligned-zh/), [繁體中文](https://tnlin.github.io/blog/deepaligned-zh-tw/)): New intent discovery with BERT knowledge transfer, unknown cluster-count estimation, and centroid-aligned k-means pseudo-labeling (86.49% ACC on CLINC, +12.34 over BERT-DTC).
-- [ADB (AAAI 2021)](https://tnlin.github.io/blog/adb/) ([简体中文](https://tnlin.github.io/blog/adb-zh/), [繁體中文](https://tnlin.github.io/blog/adb-zh-tw/)): Post-processing adaptive per-class spherical decision boundaries on BERT embeddings with zero OOD training samples (87.59% on OOS and 86.72% on StackOverflow at 25% known classes).
-- [CDAC+ (AAAI 2020)](https://tnlin.github.io/blog/cdac/) ([简体中文](https://tnlin.github.io/blog/cdac-zh/), [繁體中文](https://tnlin.github.io/blog/cdac-zh-tw/)): End-to-end constrained deep adaptive clustering with curriculum similarity thresholds and KL cluster refinement (93.63% ACC on SNIPS, 91.66% on DBPedia, 73.48% on StackOverflow).
-- [SMDN (Knowledge-Based Systems 2019)](https://tnlin.github.io/blog/smdn/) ([简体中文](https://tnlin.github.io/blog/smdn-zh/), [繁體中文](https://tnlin.github.io/blog/smdn-zh-tw/)): Zero-architecture-change post-processing fusing temperature-calibrated SofterMax confidence bounds with penultimate-layer LOF via Platt scaling across SNIPS, ATIS, and SwDA.
-- [DeepUnk (ACL 2019)](https://tnlin.github.io/blog/deepunk/) ([简体中文](https://tnlin.github.io/blog/deepunk-zh/), [繁體中文](https://tnlin.github.io/blog/deepunk-zh-tw/)): Foundational two-stage unknown intent detector combining BiLSTM with Large Margin Cosine Loss (LMCL) and Local Outlier Factor (84.1 Macro-F1 on SNIPS at 50% known).
-
-## Additional Survey & Monograph
-- **A Survey on Self-Evolution of Large Language Models (arXiv 2024)**: https://arxiv.org/abs/2404.14387
-- **Intent Recognition for Human-Machine Interactions (Springer Monograph, 2023)**: https://link.springer.com/book/10.1007/978-981-99-3885-8
+{{ topic.en.description }}
+{% for item in topic.papers %}
+{% assign pub = site.data.publications.papers | where: "blog_slug", item.slug | first -%}
+- [{{ item.name }}]({{ pub.paper_url }}) ({{ pub.venue }}) · [English]({{ site.url }}{{ pub.blog_url }}) · [简中]({{ site.url }}/blog/{{ item.slug }}-zh/) · [繁中]({{ site.url }}/blog/{{ item.slug }}-zh-tw/)
+{% endfor %}{% endfor %}
+## Publication index
+{% for pub in site.data.publications.papers %}
+- [{{ pub.title }}]({{ pub.paper_url }}) ({{ pub.venue }}){% if pub.blog_slug %} · [Blog]({{ site.url }}{{ pub.blog_url }}){% endif %}{% endfor %}

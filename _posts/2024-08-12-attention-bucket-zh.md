@@ -19,9 +19,7 @@ cover_alt: "同心黄铜与蓝钢光学环带将波浪状入射光束汇聚为�
 description: "ACL 2024 论文 Attention Buckets 研究博客：揭示 RoPE 注意力波形波谷导致的工具调用位置盲区，通过搜索互补 RoPE 基数并在推理期并行融合，让 7B 模型在 ToolBench 上超越 GPT-4。"
 keywords: ["Attention Buckets", "RoPE", "旋转位置编码", "工具调用", "ToolBench", "上下文感知", "RAG", "大模型推理", "ACL 2024", "林廷恩"]
 tags: ["工具调用", "长上下文", "注意力机制", "ACL 2024"]
-paper_title: "Fortify the Shortest Stave in Attention: Enhancing Context Awareness of Large Language Models for Effective Tool Use"
-paper_url: "https://arxiv.org/abs/2312.04455"
-code_url: "https://github.com/Fiorina1212/Attention-buckets"
+publication: attention-bucket
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "在 ToolBench 上，Attention Buckets 将 ToolLlama-7B（DFSDT-Retriever）从 67.3% 通过率 / 63.1% 胜率提升至 71.3% / 71.5%，超越 GPT-4 + DFSDT（71.1% / 70.4%）；在 ToolAlpaca 上分别将 7B 与 13B 综合分提升 +5.0（至 65.0）与 +4.0（至 74.0）；在 10 文档 RAG 上将 Llama-2-7B 推至 NQ 50.3（+1.8）与 WebQA 53.1（+1.4），超过专用问答模型 FiD-XL。"
   - q: "能否把多组 RoPE 波形直接平均成单次前向推理来节省显存？"
     a: "不行。在 ToolBench 上实测单路径平均波形变体（AB_once）时，ToolLlama-7B 会从 67.3% 通过率 / 63.1% 胜率急剧跌落至 56.0% / 45.3%。保持各并行路径独立计算注意力再做分布级融合至关重要，且本文全部实验均可在单张 A100-80G 上并行完成而不损失推理速度。"
-bibtex: |
-  @inproceedings{chen2024fortify,
-    title={Fortify the Shortest Stave in Attention: Enhancing Context Awareness of Large Language Models for Effective Tool Use},
-    author={Chen, Yuhan and Lv, Ang and Lin, Ting-En and Chen, Changyu and Wu, Yuchuan and Huang, Fei and Li, Yongbin and Yan, Rui},
-    booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
-    year={2024},
-    url={https://arxiv.org/abs/2312.04455}
-  }
 related_links:
   - title: "STRIDE（NeurIPS 2026）"
     url: "/blog/stride-zh/"

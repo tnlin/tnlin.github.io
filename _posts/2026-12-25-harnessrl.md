@@ -7,6 +7,7 @@ title: "HarnessRL: Co-Evolving the Training Harness for Open-Ended RL"
 seo_title: "HarnessRL (ICLR 2027): Co-Evolving the Training Harness for Open-Ended RL"
 subtitle: "In rubric-based GRPO, 61.6% of rollout pairs carry broken learning signals. HarnessRL co-evolves task sampling, rollout guidance, and rubrics behind a Just-in-Time Critic — improving OOD accuracy while reducing total training compute."
 card_summary: "Auditing rubric-based GRPO reveals 61.6% of rollout pairs fail. Co-evolving sampling, guidance, and rubrics with a Just-in-Time Critic improves OOD generalization in fewer cluster hours."
+last_modified_at: 2026-12-26 10:00:00 +0800
 date: 2026-12-25 10:10:00 +0800
 permalink: /blog/harnessrl/
 lang: en
@@ -19,9 +20,7 @@ cover_alt: "Illustration of HarnessRL's three co-evolving training harness inter
 description: "Research blog on HarnessRL (ICLR 2027): diagnosing blind, saturated, and spurious rubric rewards in open-ended GRPO (61.6% of rollout pairs) and co-evolving task sampling, rollout guidance, and rubrics with a Just-in-Time Critic."
 keywords: ["HarnessRL", "Open-Ended RL", "Rubric-Based RL", "GRPO", "Reward Hacking", "Training Harness", "ICLR 2027", "Ting-En Lin", "Qwen-Character"]
 tags: ["Reinforcement Learning", "Open-Ended RL", "Rubric Rewards", "GRPO"]
-paper_title: "HarnessRL: Co-Evolving Policies with a Just-in-Time Training Harness for Open-Ended RL"
-paper_url: "https://arxiv.org/abs/2610.26426"
-code_url: "https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/HarnessRL"
+publication: harnessrl
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +49,6 @@ faqs:
     a: "Before any proposed harness edit is committed, the JIT Critic evaluates its effect on the current frozen policy and accepts edits only within calibrated acceptance bands. Removing the JIT Critic lowers Qwen3.5-4B OOD performance from 49.8 to 45.9 and increases rubric reversals from 1.6% to 14.1%."
   - q: "Does the harness evolver increase total training cost?"
     a: "No. Although HarnessRL uses 1.6× more compute per step than vanilla GRPO (6.7 vs. 4.3 cluster hours per 100 steps), it reaches its peak OOD checkpoint at step 250 in 17.5 cluster hours — fewer total hours than GRPO (step 475, 20.4 cluster hours)."
-bibtex: |
-  @inproceedings{wang2027harnessrl,
-    title={HarnessRL: Co-Evolving Policies with a Just-in-Time Training Harness for Open-Ended RL},
-    author={Wang, Xiaoqiang and Lin, Ting-En and Wu, Yuchuan and Zhang, Pinyi and Kang, Caixin and Li, Ling and Qiu, Bingxue and Ye, Jieping and Li, Yongbin and Liu, Bang},
-    booktitle={International Conference on Learning Representations (ICLR)},
-    year={2027},
-    url={https://arxiv.org/abs/2610.26426}
-  }
 related_links:
   - title: "P-GenRM (ICLR 2026 Oral)"
     url: "/blog/p-genrm/"
@@ -67,11 +58,11 @@ related_links:
     note: "Multimodal turn-taking, backchanneling, and barge-in detection for spoken dialogue."
 ---
 
-Reinforcement learning has made rapid progress in math and coding because unit tests and symbolic verifiers give crisp pass/fail signals. Outside verifiable domains — clinical QA, scientific explanation, writing, role-play, and open-ended instruction following — post-training relies on **natural-language rubrics** scored by an LLM judge.
+Imagine a writing exercise scored on whether the answer opens with a concrete example. At the start of training, none of the model’s eight attempts does. Later, all eight do. The score has gone from zero to perfect. In both batches, **that criterion gives exactly the same score to every response**. For a group-relative method like GRPO, it contributes no information about which response to favor.
 
-In practice, rubric-based RL often looks healthy on the training dashboard while degrading on real evaluations. As the policy improves, the training setup around it — which tasks it samples, how it explores, and how rubrics score responses — stays frozen. In **HarnessRL** (ICLR 2027), we audit why static rubric RL stalls and show that **co-evolving the entire training harness alongside the policy** improves both out-of-distribution generalization and total cluster efficiency.
+The two batches call for different decisions. In the first, a hint might help the model discover the behavior. In the second, the model could spend its time on a harder exercise. There is a third possibility, too. The model learns to start every response with “For example” and the judge rewards it even if no example follows.
 
-  
+**HarnessRL** lets the training procedure adapt to those differences. We change the mix of tasks, the guidance available during generation, and the grading criteria. Before adopting a change, we test it on the current policy. This is one concrete part of the [recursive self-improvement problem](/blog/self-evolution-survey/).
 
 ---
 
@@ -238,5 +229,9 @@ Tracing a single science prompt (*"Which properties of cellulose filter paper su
 2. **Never commit an unverified environment update.** The largest ablation drop in HarnessRL comes from removing the JIT Critic (49.8 &rarr; 45.9 OOD on 4B; rubric reversals jump 1.6% &rarr; 14.1%). Measuring a proposed edit against the current frozen policy turns unstable self-modification into disciplined optimization.
 3. **Training-reward drops can signal healthier learning.** As Figure 6 shows, when a spurious rubric is tightened mid-run, apparent training reward drops abruptly while true out-of-distribution quality keeps rising. Monitoring signal health matters more than monotonically increasing judge scores.
 4. **Better gradient density beats cheaper steps.** Spending extra compute per step to verify and curate learning signals pays for itself by cutting the steps to peak OOD nearly in half.
+
+### How to read the results
+
+The eight responses above are a teaching example. In the experiments, we track evaluation on held-out tasks and total cluster hours separately. A faster rise in the training reward alone would tell us very little about either one.
 
 Full experimental details and ablations are available in the [paper (arXiv:2610.26426)](https://arxiv.org/abs/2610.26426) and [code repository](https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/HarnessRL).

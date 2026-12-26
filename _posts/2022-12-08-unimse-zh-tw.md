@@ -19,9 +19,7 @@ cover_alt: "灰藍、鼠尾草綠與陶土紅三道水彩模態波流穿過金�
 description: "EMNLP 2022 論文 UniMSE 研究文章：以通用標籤、嵌入 T5 的預訓練模態融合（PMF）與跨模態對比學習統一多模態情感分析（MSA）與對話情緒辨識（ERC）。"
 keywords: ["UniMSE", "多模態情感分析", "對話情緒辨識", "通用標籤", "預訓練模態融合", "對比學習", "EMNLP 2022", "林廷恩"]
 tags: ["多模態情感分析", "情緒辨識", "知識共享", "EMNLP 2022"]
-paper_title: "UniMSE: Towards Unified Multimodal Sentiment Analysis and Emotion Recognition"
-paper_url: "https://aclanthology.org/2022.emnlp-main.534/"
-code_url: "https://github.com/lemei/unimse"
+publication: unimse
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "不同於僅在文字編碼器末端做簡單拼接，PMF 將輕量級轉接器式模態融合層直接嵌入 T5-Base 最後三層 Transformer 的前饋層之後，使聲學與視覺訊號能與多層級句法及語意表徵深度互動。"
   - q: "UniMSE 在 MOSI、MOSEI、MELD 與 IEMOCAP 四大基準上表現如何？"
     a: "UniMSE 於四個基準的所有指標全面刷新 SOTA：MOSI 0.691 MAE / 48.68% ACC-7 / 85.85/86.9% ACC-2；MOSEI 0.523 MAE / 54.39% ACC-7 / 85.86/87.50% ACC-2；MELD 65.09% ACC / 65.51% WF1；IEMOCAP 70.56% ACC / 70.66% WF1（領先 MM-DFN +2.48 WF1）。"
-bibtex: |
-  @inproceedings{hu2022unimse,
-    title={UniMSE: Towards Unified Multimodal Sentiment Analysis and Emotion Recognition},
-    author={Hu, Guimin and Lin, Ting-En and Zhao, Yi and Lu, Guangming and Wu, Yuchuan and Li, Yongbin},
-    booktitle={Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
-    year={2022},
-    url={https://aclanthology.org/2022.emnlp-main.534/}
-  }
 related_links:
   - title: "UniSA（ACM MM 2023）"
     url: "/blog/unisa-zh-tw/"

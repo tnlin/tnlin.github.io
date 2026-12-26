@@ -1,0 +1,21 @@
+{% assign record = include.record %}
+{% assign authors = record.authors | strip_html | remove: '*' | split: ', ' %}
+{
+  "@type": "{% if record.blog_slug %}ScholarlyArticle{% else %}Book{% endif %}",
+  "@id": "{{ site.url }}/publications/#{{ record.id }}",
+  "name": {{ record.title | jsonify }},
+  "url": {{ record.paper_url | jsonify }},
+  "datePublished": "{{ record.year }}",
+  "author": [
+    {% for person in authors %}
+    { "@type": "Person", "name": {{ person | jsonify }}{% if person == 'Ting-En Lin' %}, "@id": "{{ site.url }}/#person"{% endif %} }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+  {% if record.doi %}, "identifier": "https://doi.org/{{ record.doi }}"{% endif %}
+  {% if record.arxiv_url %}, "sameAs": {{ record.arxiv_url | jsonify }}{% endif %}
+  {% if record.blog_slug %}, "subjectOf": [
+    {% for edition in site.data.research.languages %}
+    {"@id":"{{ site.url }}/blog/{{ record.blog_slug }}{{ edition.suffix }}/#article"}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]{% endif %}
+}

@@ -19,9 +19,7 @@ cover_alt: "跨越峡谷的石阶与半透明虚线掩码块，金色与陶红�
 description: "ACL 2024 论文 Masked Thought 研究博客：通过在 SFT 阶段随机掩码部分思维链步骤打破距离偏置，强化长距离与题干前提依赖，在 GSM8K、MATH、GSM-IC 及跨领域科学推理上取得稳定收益。"
 keywords: ["Masked Thought", "MFT", "数学推理", "思维链", "暴露偏置", "距离偏置", "SFT 正则化", "GSM8K", "ACL 2024", "林廷恩"]
 tags: ["数学推理", "思维链", "正则化", "ACL 2024"]
-paper_title: "Masked Thought: Simply Masking Partial Reasoning Steps Can Improve Mathematical Reasoning Learning of Language Models"
-paper_url: "https://arxiv.org/abs/2403.02178"
-code_url: "https://github.com/ChangyuChen347/MaskedThought"
+publication: masked-thought
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "对比 Dropout、NEFTune、Scheduled Sampling 与 MaskedLM 后我们发现两条缺一不可的原则：（1）仅对目标思维链中的部分 token 加噪，绝不扰动全部 token 或题干本身（全 token 加噪或掩码题干会跌至 30.6–41.3）；（2）被加噪位置应尽量抹除语义残留（使用 [mask]、随机词表替换、全零 Dropout 或极大噪声均能达到 46.5–47.2）。"
   - q: "实践中应如何设置 MFT 的掩码比例与训练调度？"
     a: "默认 p = 0.4 已表现稳健；若使用更高掩码率（最高至 0.8），从 0 开始线性预热（linear warm-up）可避免固定高掩码率导致的崩塌。由于去噪学习需要稍多步数，10K 以下小数据集建议训练 10 个 epoch，更大语料训练 5 个 epoch。"
-bibtex: |
-  @inproceedings{chen2024masked,
-    title={Masked Thought: Simply Masking Partial Reasoning Steps Can Improve Mathematical Reasoning Learning of Language Models},
-    author={Chen, Changyu and Wang, Xiting and Lin, Ting-En and Lv, Ang and Wu, Yuchuan and Gao, Xin and Wen, Ji-Rong and Yan, Rui and Li, Yongbin},
-    booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
-    year={2024},
-    url={https://arxiv.org/abs/2403.02178}
-  }
 related_links:
   - title: "STRIDE（NeurIPS 2026）"
     url: "/blog/stride-zh/"

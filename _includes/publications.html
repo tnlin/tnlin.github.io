@@ -1,0 +1,70 @@
+<header class="page-header">
+  <h1>{{ ui.pub }}</h1>
+  <p>{{ ui.pubIntro }}</p>
+  <div class="publication-links">
+    <a href="{{ site.author.googlescholar | escape }}" target="_blank" rel="noopener">Google Scholar ↗</a>
+    <a href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID ↗</a>
+    <a href="{{ '/publications.bib' | relative_url }}" download="Ting-En-Lin.bib">{{ ui.bib }} ↓</a>
+  </div>
+</header>
+<div class="pub-jump-row">
+  <div class="pub-jump-links">
+    <a class="active" href="#papers">{{ ui.papers }} ({{ site.data.publications.papers | size }})</a>
+    <a href="#patents">{{ ui.patents }} ({{ site.data.publications.patents | size }})</a>
+  </div>
+  <input id="pub-search" class="search-input" type="search" placeholder="{{ ui.pubSearch }}" aria-label="{{ ui.pubSearch }}">
+</div>
+{% include filter-status.html %}
+<div id="papers">
+{% assign years = site.data.publications.papers | map: "year" | uniq %}
+{% for yr in years %}
+<section class="pub-year-group">
+  <h2 class="pub-year-heading">{{ yr }}</h2>
+  {% for pub in site.data.publications.papers %}
+    {% if pub.year == yr %}
+    <article class="pub-item" id="{{ pub.id }}" data-search="{{ pub.blog_slug }} {{ pub.tags | join: ' ' | escape }} {{ pub.tldr | escape }}">
+      <div class="pub-badges">
+        <span class="badge badge-venue">{{ pub.venue }}</span>
+        {% if pub.honor %}<span class="badge badge-honor">{{ pub.honor }}</span>{% endif %}
+        {% if pub.note %}<span class="badge badge-lang">{{ pub.note }}</span>{% endif %}
+      </div>
+      <h3 class="pub-title"><a href="{{ pub.paper_url }}" target="_blank" rel="noopener">{{ pub.title | escape_once }}</a></h3>
+      <p class="pub-authors">{{ pub.authors }}</p>
+      <p class="pub-tldr">{% if lang == 'en' %}{{ pub.tldr }}{% elsif pub.blog_slug %}{{ site.data.descriptions[pub.blog_slug][lang] }}{% else %}{{ ui.book }}{% endif %}</p>
+      <div class="pub-actions">
+        {% include resources.html work=pub style="action-chip" %}
+        {% if pub.blog_slug %}<a class="action-chip blog-cta" href="{{ '/blog/' | append: pub.blog_slug | append: ui.suffix | append: '/' | relative_url }}">{{ ui.blog }}</a>{% endif %}
+        {% if pub.bibtex %}<button class="action-chip" type="button" data-bib-toggle="bib-{{ pub.id }}" aria-controls="bib-{{ pub.id }}" aria-expanded="false">BibTeX</button>{% endif %}
+      </div>
+      {% if pub.bibtex %}
+      <div id="bib-{{ pub.id }}" class="bibtex-drawer">
+        <button class="copy-btn" type="button" data-copy-target="code-{{ pub.id }}" data-copied="{{ ui.copied }}">{{ ui.copy }}</button>
+        <pre id="code-{{ pub.id }}">{{ pub.bibtex | strip | escape }}</pre>
+      </div>
+      {% endif %}
+    </article>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endfor %}
+</div>
+<section id="patents" class="section-block" aria-labelledby="patents-heading">
+  <div class="section-head">
+    <h2 id="patents-heading" class="section-title">{{ ui.patents }} ({{ site.data.publications.patents | size }})</h2>
+    <a class="section-more" href="#papers">{{ ui.backTop }}</a>
+  </div>
+  <ul class="patent-list">
+    {% for pat in site.data.publications.patents %}
+    <li class="patent-item">
+      <div class="patent-meta">
+        <a class="patent-num" href="{{ pat.url }}" target="_blank" rel="noopener">{{ pat.number }}</a>
+        <span class="patent-year">{{ pat.year }} · {{ ui.granted }}</span>
+      </div>
+      <div class="patent-body">
+        <a class="patent-title" href="{{ pat.url }}" target="_blank" rel="noopener">{{ pat.title }}</a>
+        <div class="patent-inventors">{{ pat.inventors }}</div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

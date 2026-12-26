@@ -19,9 +19,7 @@ cover_alt: "网格背景上多个相互连接的几何簇与金色质心，通�
 description: "AAAI 2021 论文 DeepAligned（Discovering New Intents with Deep Aligned Clustering）研究博客：少量已知意图预训练、稀疏簇剪枝估计未知类别数 K，以及基于匈牙利算法的跨轮次质心对齐自监督聚类。"
 keywords: ["DeepAligned", "深度对齐聚类", "新意图发现", "开放意图发现", "半监督聚类", "匈牙利算法", "对话系统", "AAAI 2021", "林廷恩"]
 tags: ["开放意图发现", "半监督聚类", "对话系统", "AAAI 2021"]
-paper_title: "Discovering New Intents with Deep Aligned Clustering"
-paper_url: "https://ojs.aaai.org/index.php/AAAI/article/view/17689/17496"
-code_url: "https://github.com/thuiar/TEXTOIR"
+publication: deepaligned
 translations:
   - label: "English"
     lang: "en"
@@ -50,13 +48,6 @@ faqs:
     a: "在用少量已知意图预训练 BERT 后，DeepAligned 先以较大的预设簇数 K'（例如真实类数的两倍）运行 k-means，再剔除样本数低于期望均值 N / K' 的低置信稀疏簇。在 25%、50%、75% 已知类比例下，CLINC 与 BANKING 上的估计误差分别稳定在 13.33%–18.67% 与 12.99%–16.88%。"
   - q: "DeepAligned 相比此前的 SOTA 新意图发现方法提升有多大？"
     a: "在 75% 已知意图、仅 10% 已知样本有标注的设定下，DeepAligned 在 CLINC 上达到 93.89 NMI / 79.75 ARI / 86.49 ACC（准确率领先 BERT-DTC 12.34 个点、领先 CDAC+ 16.60 个点），在 BANKING 上达到 79.56 NMI / 53.64 ARI / 64.90 ACC。"
-bibtex: |
-  @inproceedings{zhang2021discovering,
-    title={Discovering New Intents with Deep Aligned Clustering},
-    author={Zhang, Hanlei and Xu, Hua and Lin, Ting-En and Lyu, Rui},
-    booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-    year={2021}
-  }
 related_links:
   - title: "CDAC+（AAAI 2020）"
     url: "/blog/cdac-zh/"

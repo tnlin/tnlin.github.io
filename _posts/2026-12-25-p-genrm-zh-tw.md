@@ -7,6 +7,7 @@ title: "P-GenRM：支援測試時用戶擴展的個人化生成式獎勵模型"
 seo_title: "P-GenRM（ICLR 2026 Oral）：支援測試時用戶擴展的個人化生成式獎勵模型"
 subtitle: "動態推導情境化用戶畫像與加權評估鏈，並於推論期結合個體與相似用戶原型做雙粒度擴展——讓 8B 模型以快 3.9 倍的速度超越 70B 基線與 OpenAI o3。"
 card_summary: "動態情境畫像、顯式加權評估鏈與雙粒度測試時用戶擴展，讓 8B 獎勵模型全面超越 70B 基線、OpenAI o3 與冷啟動下的 Qwen3-235B。"
+last_modified_at: 2026-12-26 10:00:00 +0800
 date: 2026-12-25 09:00:00 +0800
 permalink: /blog/p-genrm-zh-tw/
 lang: zh-Hant
@@ -20,11 +21,7 @@ cover_alt: "P-GenRM 動態評估鏈與用戶原型擴展示意圖"
 description: "ICLR 2026 Oral（Top 1%）論文 P-GenRM 研究文章：透過情境自適應評估鏈與協同過濾式雙粒度測試時擴展，讓 8B 模型超越 70B 基線、OpenAI o3 與 Qwen3-235B。"
 keywords: ["P-GenRM", "個人化獎勵模型", "生成式獎勵模型", "GenRM", "Test-Time Scaling", "測試時擴展", "RLHF", "ICLR 2026 Oral", "林廷恩", "Qwen-Character"]
 tags: ["獎勵模型", "個人化對齊", "測試時擴展", "RLHF"]
-paper_title: "P-GenRM: Personalized Generative Reward Model with Test-time User-based Scaling"
-paper_url: "https://arxiv.org/abs/2602.12116"
-openreview_url: "https://openreview.net/forum?id=hXNApWLBZG"
-code_url: "https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/Character-GenRM"
-hf_url: "https://huggingface.co/Tongyi-ConvAI/P-GenRM-8B-PRISM"
+publication: p-genrm
 translations:
   - label: "English"
     lang: "en"
@@ -53,15 +50,6 @@ faqs:
     a: "藉由原型遷移，P-GenRM-8B + (Ind-8, Pro-4) 於域外冷啟動基準 LaMP-QA 取得 0.638 Spearman 相關性，超越 Qwen3-235B-A22B（0.619）。"
   - q: "測試時擴展是否會造成嚴重延遲？"
     a: "不會。同一用戶的長歷史前綴於 vLLM 中共享 KV Cache 僅需編碼一次，全量 Chatbot Arena 評測僅耗時 23 分 05 秒，較 70B 個人化 SOTA（89 分 59 秒）快 3.9 倍。"
-bibtex: |
-  @inproceedings{zhang2026pgenrm,
-    title={P-GenRM: Personalized Generative Reward Model with Test-time User-based Scaling},
-    author={Zhang, Pinyi and Lin, Ting-En and Wu, Yuchuan and Chen, Jingyang and Wang, Zongqi and Yang, Hua and Xu, Ze and Huang, Fei and Zhang, Kai and Li, Yongbin},
-    booktitle={International Conference on Learning Representations (ICLR)},
-    year={2026},
-    note={Oral Presentation (Top 1\%)},
-    url={https://arxiv.org/abs/2602.12116}
-  }
 related_links:
   - title: "HarnessRL（ICLR 2027）"
     url: "/blog/harnessrl-zh-tw/"
@@ -71,11 +59,11 @@ related_links:
     note: "面向類人互動的全雙工口語對話系統。"
 ---
 
-標準 RLHF 預設用同一個獎勵模型去對齊所有用戶。但在真實互動中，人類偏好既不統一也不靜止：有人重視精簡結論，有人偏好嚴謹思辨；即使是**同一個用戶**，通勤途中想看 3 點摘要，週末閒聊卻偏好深入展開。
+請助手比較兩個航班。一則回覆用表格，逐項對比票價、轉機時間和到達時間。另一則只說：「選第二班，只有它能讓你趕上晚飯。」你會給哪則回覆更高的分數？
 
-既有的個人化獎勵模型多半把用戶壓成靜態人設或固定評估維度。這在兩種日常場景下都會受限：一是用戶偏好隨當下情境流動，二是新用戶歷史紀錄稀少且夾雜雜訊。在 **P-GenRM**（ICLR 2026 Oral）中，我們將個人化獎勵建模重構為**情境自適應評估鏈生成 + 協同過濾式測試時用戶擴展**。
+剛開始規劃行程時，你可能喜歡表格。離登機截止只剩十分鐘時，你可能更想直接聽結論。過去問過許多詳細的旅行問題，的確能說明你的偏好。可在眼前這一輪對話裡，它應該佔多大權重？
 
-  
+在 **P-GenRM** 中，獎勵模型先判斷當前請求最在意什麼，再生成帶權重的評分標準，逐項比較候選回答。如果一個人的歷史記錄太少，還可以參考偏好相近的其他使用者。
 
 ---
 
@@ -219,5 +207,9 @@ $$s_t^i = \frac{1}{m}\sum_{x=1}^{m}\mathrm{Extract}(S_{t,x}^i) + \frac{1}{n}\sum
 2. **把顯式偏好標準放在 RL 訓練期監督，而非當成推論期前提。** 透過過程獎勵將顯式偏好內化進模型參數，讓 8B 模型面對僅有隱式歷史的新用戶也能寫出精準評分鏈。
 3. **緊湊模型 + 結構化擴展在速度與精度上雙勝超大裁判模型。** 藉由 vLLM 前綴 KV Cache 共用，8B 模型做 24 次擴展的端對端速度仍較 70B 個人化 RM 單次推論快近 4 倍。
 4. **獎勵模型的提升能直接轉化為下游策略模型的躍升。** 將 P-GenRM 接入 GRPO 後，8B 策略模型在個人化對話品質上可直接超越 70B / 72B 通用指令模型。
+
+### 如何解讀這些結果
+
+預測一個人更喜歡哪個回答，和用這些判斷訓練出更好的對話模型，需要分別驗證。偏好預測基準回答第一個問題，下游對齊實驗才檢驗第二個問題。
 
 論文與開源 8B 權重已支援 vLLM 直接部署：[arXiv:2602.12116](https://arxiv.org/abs/2602.12116) · [GitHub](https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/Character-GenRM) · [P-GenRM-8B-PRISM](https://huggingface.co/Tongyi-ConvAI/P-GenRM-8B-PRISM) · [P-GenRM-8B-ChatbotArena](https://huggingface.co/Tongyi-ConvAI/P-GenRM-8B-ChatbotArena)。

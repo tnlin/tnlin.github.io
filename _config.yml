@@ -1,14 +1,16 @@
 # Site Settings — Optimized for Google SEO & AI Engine GEO
 locale                   : "en-US"
-title                    : "Ting-En (Tony) Lin"
+title                    : "Ting-En Lin"
 title_separator          : "·"
-name                     : "Ting-En (Tony) Lin"
+name                     : "Ting-En Lin"
 chinese_name             : "林廷恩"
-description              : "Ting-En (Tony) Lin (林廷恩) — Research Scientist at Qwen-Character, Alibaba Group. Research on Open-Ended RL (HarnessRL, ICLR 2027), Personalized Generative Reward Models (P-GenRM, ICLR 2026 Oral), Subjective Reward Modeling (AAM, ACL 2026 Oral), and Full-Duplex Spoken Dialogue (Duplex Conversation, KDD 2022; OpenOmni, NeurIPS 2025)."
+description              : "Ting-En Lin (林廷恩), Research Scientist at Qwen-Character, Alibaba Group. I study recursive self-improvement in large language models (LLMs), collective alignment, and multimodal dialogue."
 url                      : "https://tnlin.github.io"
 baseurl                  : ""
 repository               : "tnlin/tnlin.github.io"
 og_image                 : "/images/blog/harnessrl/cover.jpg"
+
+show_hiring              : false
 
 # Search Engine Verification
 google_site_verification : "pQ2YovHVhtqM5qNOfyrLiHdfVYhCskknR18du2fABU8"
@@ -19,13 +21,13 @@ twitter:
   username               : "tnlin_tw"
 
 author:
-  name                   : "Ting-En (Tony) Lin"
+  name                   : "Ting-En Lin"
   chinese_name           : "林廷恩"
   role                   : "Research Scientist"
   affiliation            : "Qwen-Character Team, Alibaba Group"
   affiliation_url        : "https://qwen.ai/"
   avatar                 : "/images/profile-TonyLin-2019.jpg"
-  bio                    : "Open-Ended RL, Generative Reward Models, Full-Duplex Spoken Dialogue, and Multimodal Character AI."
+  bio                    : "Recursive Self-Improvement in LLMs, Collective Alignment, and Multimodal Dialogue."
   email                  : "sss950123@gmail.com"
   github                 : "tnlin"
   twitter                : "tnlin_tw"
@@ -111,7 +113,7 @@ defaults:
       type               : posts
     values:
       layout             : post
-      author             : "Ting-En (Tony) Lin"
+      author             : "Ting-En Lin"
   - scope:
       path               : ""
       type               : pages

@@ -1,0 +1,41 @@
+<header class="page-header">
+  <h1>{{ ui.archive }}</h1>
+  <p>{{ ui.blogIntro }}</p>
+</header>
+<div class="filter-toolbar">
+  <div class="filter-tabs" role="group" aria-label="{{ ui.topics }}">
+    {% assign categories = 'all,rl,rm,speech,editing,open-world' | split: ',' %}
+    {% for cat in categories %}
+      {% assign key = cat | remove: '-' %}
+      <button type="button" class="filter-btn{% if forloop.first %} active{% endif %}" data-blog-cat="{{ cat }}" aria-pressed="{{ forloop.first }}">{{ ui[key] }}</button>
+    {% endfor %}
+  </div>
+  <input id="blog-search" class="search-input" type="search" placeholder="{{ ui.blogSearch }}" aria-label="{{ ui.blogSearch }}">
+</div>
+{% include filter-status.html %}
+<div class="blog-grid blog-grid--three archive-grid">
+  {% assign posts = site.posts | where: 'lang', lang %}
+  {% for post in posts %}
+  {% assign slug = post.publication %}
+  {% assign work = site.data.publications.papers | where: 'blog_slug', slug | first %}
+  <article class="blog-card" data-card-cat="{{ post.category_key }}" data-search="{{ slug }} {{ post.keywords | join: ' ' | escape }} {{ post.tags | join: ' ' | escape }} {{ work.title | escape }} {{ work.authors | strip_html | escape }} {{ post.card_summary | escape }}">
+    <a class="blog-card-cover" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ post.cover | relative_url }}" width="1344" height="756" alt="{{ post.cover_alt | default: post.title | escape }}" {% if forloop.index > 3 %}loading="lazy" {% endif %}decoding="async">
+    </a>
+    <div class="blog-card-body">
+      <div class="blog-card-meta">
+        <span class="badge badge-category">{{ post.category_label }}</span>
+        <span class="badge badge-venue">{{ post.venue }}</span>
+        {% if post.honor %}<span class="badge badge-honor">{{ post.honor }}</span>{% endif %}
+      </div>
+      <h2 class="blog-card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <p class="blog-card-desc">{{ site.data.descriptions[slug][lang] | default: post.card_summary }}</p>
+      <div class="blog-card-langs">
+        <a class="lang-chip active" href="{{ post.url | relative_url }}">{{ ui.read }}</a>
+        <a class="lang-chip" href="{{ work.paper_url }}" target="_blank" rel="noopener">{{ ui.paper }}</a>
+        <a class="lang-chip" href="{{ post.url | relative_url }}#bibtex-citation">BibTeX</a>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>

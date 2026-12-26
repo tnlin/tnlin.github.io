@@ -1,12 +1,13 @@
 ---
 layout: post
-featured: false
+featured: true
 category_key: speech
 category_label: "語音與多模態"
 title: "OpenOmni：以文字為樞紐的零樣本全模態對齊與即時情感語音合成"
 seo_title: "OpenOmni（NeurIPS 2025）：以文字為樞紐的零樣本全模態對齊與即時情感語音合成"
 subtitle: "高品質圖像-語音-文字三模態資料稀缺、自回歸語音合成延遲高，開源全模態模型語調也多半生硬平淡。OpenOmni 以大語言模型的文字空間為樞紐實現近零樣本全模態對齊，7B 模型在 OmniBench 超越 7×8B 的 VITA 近 4 分，並於不到 1 秒內合成情感語音。"
 card_summary: "以文字為樞紐的兩階段全模態對齊，結合 MoE-CTC 串流語音解碼器與情感 DPO，7B 規模在 OmniBench 超越 VITA 4 分並實現亞秒級情感語音合成。"
+last_modified_at: 2026-12-26 10:00:00 +0800
 date: 2025-12-01 08:50:00 +0800
 permalink: /blog/openomni-zh-tw/
 lang: zh-Hant
@@ -19,10 +20,7 @@ cover_alt: "半透明多面水晶稜鏡將聲波波形、光學鏡頭光圈與�
 description: "NeurIPS 2025 論文 OpenOmni 研究文章：以語言為樞紐的近零樣本全模態對齊、MoE-CTC 即時串流語音解碼器與面向自感知情感語音的 CTC-DPO。"
 keywords: ["OpenOmni", "全模態大模型", "零樣本對齊", "情感語音合成", "CTC-DPO", "OmniBench", "NeurIPS 2025", "林廷恩"]
 tags: ["全模態大模型", "情感語音", "零樣本對齊", "NeurIPS 2025"]
-paper_title: "OpenOmni: Large Language Models Pivot Zero-shot Omnimodal Alignment across Language with Real-time Self-Aware Emotional Speech Synthesis"
-paper_url: "https://arxiv.org/abs/2501.04561"
-code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/OpenOmni"
-hf_url: "https://huggingface.co/Tongyi-ConvAI/OpenOmni"
+publication: openomni
 translations:
   - label: "English"
     lang: "en"
@@ -51,14 +49,6 @@ faqs:
     a: "模型採用輕量級串流語音解碼器（Qwen2.5-0.5B-Instruct），搭配文字引導模組（TGM）與 4 專家 MoE 層進行非自回歸 CTC 解碼，不到 1 秒即可生成長達 30 秒語音（較自回歸快 5 倍以上）；再於 EO2S-9K 進行 CTC-DPO，將中英雙語情緒分類準確率平均提升 7.7%（中文 +12.5%，英文 +2.8%）。"
   - q: "OpenOmni 開源了哪些資料集與資源？"
     a: "團隊開源 O2S-300K（基於 MMEvol 與 UltraChat 合成的 8,000 小時中英雙語語音生成資料集）、EO2S-9K（涵蓋九類情緒的多輪情感語音偏好資料集）以及完整訓練程式碼與模型權重。"
-bibtex: |
-  @inproceedings{luo2025openomni,
-    title={OpenOmni: Large Language Models Pivot Zero-shot Omnimodal Alignment across Language with Real-time Self-Aware Emotional Speech Synthesis},
-    author={Luo, Run and Lin, Ting-En and Zhang, Haonan and Wu, Yuchuan and Liu, Xiong and Yang, Min and Li, Yongbin and Chen, Longze and Li, Jiaming and Zhang, Lei and Chen, Yangyi and Alinejad-Rokny, Hamid and Huang, Fei},
-    booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
-    year={2025},
-    url={https://arxiv.org/abs/2501.04561}
-  }
 related_links:
   - title: "OmniCharacter（ACL 2025）"
     url: "/blog/omnicharacter-zh-tw/"
@@ -71,9 +61,11 @@ related_links:
     note: "面向自然口語互動的全雙工話輪切換、回饋語與打斷偵測。"
 ---
 
-以 GPT-4o 為代表的閉源全模態系統展現了視覺、語言與情緒化語音無縫交融的體驗，但開源全模態大語言模型（OLLM）長期受限於三道現實高牆：同時涵蓋圖像、語音與文字的高品質**三模態資料集**稀缺且昂貴；**自回歸語音解碼**或外掛 TTS 造成明顯推論延遲；缺乏韻律偏好對齊則讓開源模型不論情境為何，說出的聲音都**平淡生硬**。
+把鏡頭對準機場裡密密麻麻的航班資訊看板，開口問一句：「我這班飛機換登機口了嗎？」助手要聽懂問題、看懂螢幕，再把回答說出來。要收集大量同時包含這三種資訊的訓練樣本，成本很高。
 
-在 **OpenOmni**（NeurIPS 2025）中，我們於完全開源的 7B 架構裡同步突破這三個瓶頸：不再硬湊昂貴的三模態語料，而是將大語言模型內部的**文字空間作為語意樞紐**，讓視覺推理近零樣本遷移到語音互動；再接上輕量級 **MoE-CTC 串流語音解碼器**與**情感直接偏好最佳化（CTC-DPO）**，在不到 1 秒的延遲下合成具備情境情緒的雙語語音。
+我們有兩類更容易收集的資料。語音逐字稿把聲音和文字配在一起，圖片描述把畫面和文字配在一起。**能不能靠共同的文字，讓模型把聽到的問題和看到的畫面關聯起來？**
+
+在 **OpenOmni** 中，我們從語音語言模型出發，加入圖文任務訓練，再用串流語音解碼器把回答說出來，並訓練它表達情緒。機場場景用來說明問題。下面的實驗分別檢驗多模態理解和語音生成。
 
 ---
 
@@ -183,5 +175,9 @@ OpenOmni 驗證了一條在有限算力與資料預算下打造高效能全模�
 - **解耦的雙模態漸進對齊比硬湊三模態資料更有效率。** 以語言為樞紐依序完成語音-文字與圖像-文字對齊，7B 模型全程僅需 `664` GPU 小時（8 × A100-80G），就能在 OmniBench（`37.40` vs `33.45`）與 AV-Odyssey（`32.8` vs `26.4`）全面超越 7×8B 的三模態基線 VITA。
 - **MoE 路由是穩定雙語非自回歸 CTC 語音解碼的關鍵。** 單一 FFN 在中英混合長短句下難以收斂（WER/CER 均超過 `87`），擴展至 4 專家後便能穩定支撐亞秒級平行語音合成（LibriSpeech clean T2S WER `2.6`）。
 - **直接偏好最佳化同樣適用於離散語音單元。** 僅於 `EO2S-9K` 訓練 8 GPU 小時的 CTC-DPO，便能在不增加推論成本的前提下將情緒準確率平均拉升 `7.7%`（中文提升 `12.5%`，悲傷語調準確率由 `60.2%` 躍升至 `90.7%`）。
+
+### 如何解讀這些結果
+
+這裡的近零樣本指的是經過語音和文字、影像和文字的配對訓練之後，模型能跨模態遷移能力。訓練時模型接觸過語音和影像。另外，語音合成延遲只佔使用者等待回答時間的一部分。
 
 歡迎閱讀 NeurIPS 2025 完整論文 [arXiv:2501.04561](https://arxiv.org/abs/2501.04561)，瀏覽開源程式碼 [GitHub](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/OpenOmni)，或至 [Hugging Face](https://huggingface.co/Tongyi-ConvAI/OpenOmni) 下載模型權重與資料集。

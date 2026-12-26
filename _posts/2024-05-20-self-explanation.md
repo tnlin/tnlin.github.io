@@ -19,8 +19,7 @@ cover_alt: "A coiled blue ribbon passing through twin translucent glass prisms o
 description: "Research blog on Self-Explanation Prompting (LREC-COLING 2024): why Chain-of-Thought underperforms on long multi-turn dialogues, and how utterance-by-utterance zero-shot self-explanation boosts MultiWOZ 2.1, STARv2, SGD, SpokenWOZ, MELD, and MuTual."
 keywords: ["Self-Explanation Prompting", "Dialogue Understanding", "Task-Oriented Dialogue", "MultiWOZ", "STARv2", "Zero-Shot Prompting", "Chain-of-Thought", "LREC-COLING 2024", "Ting-En Lin"]
 tags: ["Prompting", "Dialogue Understanding", "Task-Oriented Dialogue", "LREC-COLING 2024"]
-paper_title: "Self-Explanation Prompting Improves Dialogue Understanding in Large Language Models"
-paper_url: "https://arxiv.org/abs/2309.12940"
+publication: self-explanation
 translations:
   - label: "English"
     lang: "en"
@@ -49,14 +48,6 @@ faqs:
     a: "On GPT-3.5-Turbo, Self-Explanation wins all six benchmarks in the zero-shot setting and outperforms 4-shot in-context learning on five of six: MultiWOZ 2.1 reaches 44.44 (+8.51 over Vanilla, +2.84 over 4-shot), STARv2 reaches 63.66 (+11.78 over Vanilla, +10.73 over 4-shot), SGD reaches 21.81, SpokenWOZ 14.89, MELD 61.71, and MuTual 71.58 (paired with GPT-4, scores climb to 50.97, 70.27, 25.75, 25.94, 63.51, and 91.87)."
   - q: "Where does Self-Explanation deliver the largest gains, and where are its limits?"
     a: "Gains are largest on schema-driven task-oriented dialogue (STARv2 next-action prediction and MultiWOZ 2.1 dialogue state tracking), where tracking slot updates, temporal constraints, and speaker roles is crucial. On emotion recognition (MELD) and response selection (MuTual), gains are more modest because semantic utterance explanations do not capture all subtle affective cues."
-bibtex: |
-  @inproceedings{gao2024self,
-    title={Self-Explanation Prompting Improves Dialogue Understanding in Large Language Models},
-    author={Gao, Haoyu and Lin, Ting-En and Li, Hangyu and Yang, Min and Wu, Yuchuan and Ma, Wentao and Li, Yongbin},
-    booktitle={Proceedings of LREC-COLING 2024},
-    year={2024},
-    url={https://arxiv.org/abs/2309.12940}
-  }
 related_links:
   - title: "Duplex Conversation (KDD 2022)"
     url: "/blog/duplex-conversation/"

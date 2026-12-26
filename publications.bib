@@ -1,0 +1,8 @@
+---
+layout: null
+permalink: /publications.bib
+sitemap: false
+---
+{% for pub in site.data.publications.papers %}{{ pub.bibtex | strip }}
+
+{% endfor %}

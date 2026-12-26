@@ -19,9 +19,7 @@ cover_alt: "跨越峽谷的石階與半透明虛線遮罩方塊，金色與陶�
 description: "ACL 2024 論文 Masked Thought 研究文章：於 SFT 階段隨機遮罩部分思維鏈步驟以打破距離偏置，強化長距離與題幹前提相依性，於 GSM8K、MATH、GSM-IC 及跨領域科學推理皆取得穩定增益。"
 keywords: ["Masked Thought", "MFT", "數學推理", "思維鏈", "暴露偏置", "距離偏置", "SFT 正則化", "GSM8K", "ACL 2024", "林廷恩"]
 tags: ["數學推理", "思維鏈", "正則化", "ACL 2024"]
-paper_title: "Masked Thought: Simply Masking Partial Reasoning Steps Can Improve Mathematical Reasoning Learning of Language Models"
-paper_url: "https://arxiv.org/abs/2403.02178"
-code_url: "https://github.com/ChangyuChen347/MaskedThought"
+publication: masked-thought
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "在系統比較 Dropout、NEFTune、Scheduled Sampling 與 MaskedLM 後，我們歸納出兩項關鍵條件：（1）只對目標思維鏈中的部分 token 注入雜訊，切勿擾動全部 token 或題幹本身（全 token 加噪或遮罩題幹會跌落至 30.6–41.3）；（2）被加噪位置須盡量抹除語意殘留（[mask]、隨機詞表替換、全零 Dropout 或高強度雜訊均穩定落在 46.5–47.2）。"
   - q: "實務訓練 MFT 時應如何設定遮罩比例與排程？"
     a: "預設 p = 0.4 即可穩健運作；若欲嘗試較高遮罩率（最高至 0.8），從 0 開始線性預熱（linear warm-up）可避免固定高遮罩造成的崩盤。由於去噪學習需要略多步數，10K 以下資料集建議訓練 10 個 epoch，較大語料則採 5 個 epoch。"
-bibtex: |
-  @inproceedings{chen2024masked,
-    title={Masked Thought: Simply Masking Partial Reasoning Steps Can Improve Mathematical Reasoning Learning of Language Models},
-    author={Chen, Changyu and Wang, Xiting and Lin, Ting-En and Lv, Ang and Wu, Yuchuan and Gao, Xin and Wen, Ji-Rong and Yan, Rui and Li, Yongbin},
-    booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
-    year={2024},
-    url={https://arxiv.org/abs/2403.02178}
-  }
 related_links:
   - title: "STRIDE（NeurIPS 2026）"
     url: "/blog/stride-zh-tw/"

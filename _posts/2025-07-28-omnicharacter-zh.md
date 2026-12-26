@@ -19,9 +19,7 @@ cover_alt: "两具雕刻感戏剧面具展现悲喜神态，由交织的声波�
 description: "ACL 2025 论文 OmniCharacter 研究博客：面向沉浸式角色扮演的语音-语言协同模型、角色语音解码器（SpeechLLM + OT-CFM + HiFi-GAN）以及 OmniCharacter-10K 数据集。"
 keywords: ["OmniCharacter", "角色扮演智能体", "语音语言模型", "角色声线", "CharacterEval", "ACL 2025", "林廷恩"]
 tags: ["角色扮演智能体", "语音语言模型", "Character AI", "ACL 2025"]
-paper_title: "OmniCharacter: Towards Immersive Role-Playing Agents with Seamless Speech-Language Personality Interaction"
-paper_url: "https://arxiv.org/abs/2505.20277"
-hf_url: "https://huggingface.co/datasets/Tongyi-ConvAI/OmniCharacter"
+publication: omnicharacter
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "OmniCharacter 的语音响应延迟低至 289ms，快于 GPT-4o（320ms）且支持 20 位特色角色音色；在 OmniCharacter-10K 的五位专家人工评测中，沉浸感达 8.52/10、情感表现达 6.23/10，远超 LLaMA-Omni（4.68 / 3.44）。"
   - q: "引入语音模态联合训练会对纯文本角色扮演能力造成拖累吗？"
     a: "恰恰相反，语音训练带来了正向增益。在涵盖未见角色的纯文本基准 CharacterEval 上，OmniCharacter 综合得分 3.221（人工评测 3.26），优于去除音频的消融版本（3.206 / 3.11），并超越 GPT-4（3.006）、MiniMax（3.134）与 BC-NPC-Turbo（3.169）。"
-bibtex: |
-  @inproceedings{zhang2025omnicharacter,
-    title={OmniCharacter: Towards Immersive Role-Playing Agents with Seamless Speech-Language Personality Interaction},
-    author={Zhang, Haonan and Luo, Run and Liu, Xiong and Wu, Yuchuan and Lin, Ting-En and Zeng, Pengpeng and Qu, Qiang and Fang, Feiteng and Yang, Min and Gao, Lianli and Song, Jingkuan and Huang, Fei and Li, Yongbin},
-    booktitle={Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL)},
-    year={2025},
-    url={https://arxiv.org/abs/2505.20277}
-  }
 related_links:
   - title: "OpenOmni（NeurIPS 2025）"
     url: "/blog/openomni-zh/"

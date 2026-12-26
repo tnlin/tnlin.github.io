@@ -19,9 +19,7 @@ cover_alt: "層疊的灰藍色語音波形透過垂直金色虛線精準錨定�
 description: "ACL 2023 論文 SPECTRA 研究文章：透過詞級時間位置預測（TPP）與跨模態回覆選擇（CRS）實現語音-文本對話預訓練，於 MOSI、MOSEI、IEMOCAP、MIntRec 與 SpokenWOZ 全面達成 SOTA。"
 keywords: ["SPECTRA", "語音文本預訓練", "口語對話理解", "時間位置預測", "跨模態對齊", "WavLM", "ACL 2023", "林廷恩"]
 tags: ["語音文本預訓練", "口語對話", "跨模態對齊", "ACL 2023"]
-paper_title: "SPECTRA: Speech-Text Dialog Pre-training for Spoken Dialog Understanding with Explicit Cross-Modal Alignment"
-paper_url: "https://arxiv.org/abs/2305.11579"
-code_url: "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/SPECTRA"
+publication: spectra
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "於 960 小時 Spotify100K 播客語料預訓練後，SPECTRA 於全部五項基準超越專用 SOTA：MOSI 87.50%（+3.10）、MOSEI 87.34%（+1.14）、IEMOCAP 67.94%（+1.42）、MIntRec 73.48%（+1.32）以及 SpokenWOZ 21.96% JGA（+1.06）。"
   - q: "消融實驗如何驗證 TPP、CRS 與多輪對話歷史的各自貢獻？"
     a: "移除 TPP 會令五項基準全面下滑（MOSI -1.98、MIntRec -1.79、SpokenWOZ -1.09）；移除 CRS 或將文字歷史自 7 輪縮減為 1 輪對多輪對話任務衝擊最大——IEMOCAP 下降 2.00 至 2.96 點，SpokenWOZ JGA 下降 1.51 至 2.18 點。"
-bibtex: |
-  @inproceedings{yu2023spectra,
-    title={Speech-Text Dialog Pre-training for Spoken Dialog Understanding with Explicit Cross-Modal Alignment},
-    author={Yu, Tianshu and Gao, Haoyu and Lin, Ting-En and Yang, Min and Wu, Yuchuan and Ma, Wentao and Wang, Chao and Huang, Fei and Li, Yongbin},
-    booktitle={Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (ACL)},
-    year={2023},
-    url={https://arxiv.org/abs/2305.11579}
-  }
 related_links:
   - title: "SpokenWOZ（NeurIPS 2023）"
     url: "/blog/spokenwoz-zh-tw/"
@@ -174,4 +164,4 @@ SPECTRA 的系統消融為多模態語音-語言模型提煉出三條清晰原�
 - **詞級時間對齊是喚醒跨模態注意力的關鍵。** 移除 `TPP` 會造成五項基準全面退步（MOSI `-1.98`、MIntRec `-1.79`、SpokenWOZ `-1.09`），且融合層注意力明顯退化為雙模態各自封閉。
 - **多輪預訓練目標精準補強真實對話場景。** 移除 `CRS` 或把歷史輪數從 7 輪壓縮為 1 輪，對單句為主的 MOSI/MOSEI 影響有限，卻對多輪基準 IEMOCAP（`-2.00` / `-2.96`）與 SpokenWOZ（`-1.51` / `-2.18`）造成顯著損失。
 
-完整 ACL 2023 論文請見 [arXiv:2305.11579](https://arxiv.org/abs/2305.11579)，預訓練權重與程式碼開源於 [github.com/AlibabaResearch/DAMO-ConvAI/tree/main/SPECTRA](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/SPECTRA)。
+完整 ACL 2023 論文請見 [arXiv:2305.11579](https://arxiv.org/abs/2305.11579)，預訓練權重與程式碼開源於 [github.com/AlibabaResearch/DAMO-ConvAI/tree/main/spectra](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/spectra)。

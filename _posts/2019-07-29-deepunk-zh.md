@@ -19,9 +19,7 @@ cover_alt: "超球面上由清晰余弦间隔分隔的彩色扇区紧致包裹�
 description: "ACL 2019 论文 DeepUnk（Deep Unknown Intent Detection with Margin Loss）研究博客：以大间隔余弦损失（LMCL）优化 BiLSTM 意图特征几何结构，并结合局部离群因子（LOF）实现无 OOD 样本的未知意图检测。"
 keywords: ["DeepUnk", "未知意图检测", "大间隔余弦损失", "LMCL", "局部离群因子", "开放世界分类", "对话系统", "ACL 2019", "林廷恩"]
 tags: ["未知意图检测", "间隔损失", "对话系统", "ACL 2019"]
-paper_title: "Deep Unknown Intent Detection with Margin Loss"
-paper_url: "https://aclanthology.org/P19-1548.pdf"
-code_url: "https://github.com/thuiar/DeepUnkID"
+publication: deepunk
 translations:
   - label: "English"
     lang: "en"
@@ -50,15 +48,6 @@ faqs:
     a: "在仅用已知意图和 LMCL 训练好 128 维 BiLSTM 特征提取器后，DeepUnk 将深层句向量送入基于密度的局部离群因子（LOF）。若一条测试查询的局部可达密度明显低于其 k 个已知近邻，即判定为未知意图。"
   - q: "相比 Softmax 与 DOC，DeepUnk 带来了多大幅度的提升？"
     a: "在 SNIPS 的 25% / 50% / 75% 已知类设定下，DeepUnk——即 LOF (LMCL)——分别取得 79.2 / 84.1 / 78.8 的未知意图 Macro-F1，领先 DOC 达 +6.7 / +16.2 / +14.9 个点，也比 LOF (Softmax) 高出 +3.2 / +14.7 / +13.0 个点；在单领域不均衡的 ATIS 上同样全面领先（69.6 / 63.4 / 39.6）。"
-bibtex: |
-  @inproceedings{lin2019deepunk,
-    title={Deep Unknown Intent Detection with Margin Loss},
-    author={Lin, Ting-En and Xu, Hua},
-    booktitle={Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (ACL)},
-    pages={5491--5496},
-    year={2019},
-    url={https://aclanthology.org/P19-1548/}
-  }
 related_links:
   - title: "SMDN（KBS 2019）"
     url: "/blog/smdn-zh/"

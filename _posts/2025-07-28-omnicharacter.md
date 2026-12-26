@@ -19,9 +19,7 @@ cover_alt: "Twin sculpted theatrical masks expressing contrasting emotions conne
 description: "Research blog on OmniCharacter (ACL 2025): speech-language collaborative role-playing agents with a Role Speech Decoder (SpeechLLM + OT-CFM + HiFi-GAN) and the OmniCharacter-10K dataset at 289ms latency."
 keywords: ["OmniCharacter", "Role-Playing Agents", "Speech-Language Model", "Character AI", "Voice Persona", "CharacterEval", "ACL 2025", "Ting-En Lin"]
 tags: ["Role-Playing Agent", "Speech-Language", "Character AI", "ACL 2025"]
-paper_title: "OmniCharacter: Towards Immersive Role-Playing Agents with Seamless Speech-Language Personality Interaction"
-paper_url: "https://arxiv.org/abs/2505.20277"
-hf_url: "https://huggingface.co/datasets/Tongyi-ConvAI/OmniCharacter"
+publication: omnicharacter
 translations:
   - label: "English"
     lang: "en"
@@ -50,14 +48,6 @@ faqs:
     a: "OmniCharacter responds in 289ms — faster than GPT-4o (320ms) while synthesizing 20 distinct character voices. In five-expert human evaluation on OmniCharacter-10K, it achieves 8.52/10 in immersion and 6.23/10 in emotional expression versus LLaMA-Omni's 4.68 and 3.44."
   - q: "Does training jointly with speech hurt or help text-based role-playing?"
     a: "It helps. On CharacterEval (evaluating unseen characters in text), OmniCharacter reaches 3.221 overall (and 3.26 in human evaluation), outperforming both its text-only ablation (3.206 / 3.11), GPT-4 (3.006), MiniMax (3.134), and BC-NPC-Turbo (3.169)."
-bibtex: |
-  @inproceedings{zhang2025omnicharacter,
-    title={OmniCharacter: Towards Immersive Role-Playing Agents with Seamless Speech-Language Personality Interaction},
-    author={Zhang, Haonan and Luo, Run and Liu, Xiong and Wu, Yuchuan and Lin, Ting-En and Zeng, Pengpeng and Qu, Qiang and Fang, Feiteng and Yang, Min and Gao, Lianli and Song, Jingkuan and Huang, Fei and Li, Yongbin},
-    booktitle={Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL)},
-    year={2025},
-    url={https://arxiv.org/abs/2505.20277}
-  }
 related_links:
   - title: "OpenOmni (NeurIPS 2025)"
     url: "/blog/openomni/"
