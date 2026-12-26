@@ -2085,12 +2085,21 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   .post-shell { grid-template-columns: minmax(0, var(--prose-width)); }
   .hero + .section-block .blog-card {
     display: grid;
-    grid-template-columns: 40% 1fr;
+    grid-template-columns: 40% minmax(0, 1fr);
     align-items: center;
   }
+  /* Let the text set the row height. Keep the cover inside its own column. */
   .hero + .section-block .blog-card-cover {
-    height: 100%;
+    position: relative;
+    align-self: stretch;
+    min-width: 0;
+    aspect-ratio: auto;
     border-bottom: none;
+    border-right: 1px solid var(--border);
+  }
+  .hero + .section-block .blog-card-cover img {
+    position: absolute;
+    inset: 0;
   }
 }
 @media (max-width: 760px) {
