@@ -113,7 +113,7 @@ redirect_from:
       <h3>Open-Ended RL &amp; Generative Reward Models</h3>
       <p>Moving post-training beyond static verifiers: co-evolving RL training harnesses, personalized generative reward models with test-time user scaling, and dynamic margin calibration for subjective alignment.</p>
       <div class="pillar-papers">
-        <strong>Key works:</strong> <a href="{{ '/blog/harnessrl/' | relative_url }}" data-blog-slug="harnessrl">HarnessRL</a> (ICLR'27), <a href="{{ '/blog/p-genrm/' | relative_url }}" data-blog-slug="p-genrm">P-GenRM</a> (ICLR'26 Oral), AAM (ACL'26 Oral), STRIDE (NeurIPS'26), DAIF (TACL'25).
+        <strong>Key works:</strong> <a href="{{ '/blog/harnessrl/' | relative_url }}" data-blog-slug="harnessrl">HarnessRL</a> (ICLR'27), <a href="{{ '/blog/p-genrm/' | relative_url }}" data-blog-slug="p-genrm">P-GenRM</a> (ICLR'26 Oral), <a href="{{ '/blog/aam/' | relative_url }}" data-blog-slug="aam">AAM</a> (ACL'26 Oral), <a href="{{ '/blog/stride/' | relative_url }}" data-blog-slug="stride">STRIDE</a> (NeurIPS'26), DAIF (TACL'25).
       </div>
     </div>
 
@@ -131,7 +131,7 @@ redirect_from:
       <h3>LLM Self-Evolution &amp; Knowledge Editing</h3>
       <p>Enabling models to autonomously evolve data and capabilities, resolve inter-domain knowledge conflicts during multi-task editing, and detect or discover unknown intents in open-world dialogue.</p>
       <div class="pillar-papers">
-        <strong>Key works:</strong> Self-Evolution Survey (2024), MuEdit (NeurIPS'26), MMEvol (ACL'25), Masked Thought (ACL'24), DeepUnk / CDAC+ / ADB (ACL'19, AAAI'20–21).
+        <strong>Key works:</strong> Self-Evolution Survey (2024), <a href="{{ '/blog/muedit/' | relative_url }}" data-blog-slug="muedit">MuEdit</a> (NeurIPS'26), MMEvol (ACL'25), Masked Thought (ACL'24), DeepUnk / CDAC+ / ADB (ACL'19, AAAI'20–21).
       </div>
     </div>
   </div>
@@ -142,7 +142,7 @@ redirect_from:
       <h3>开放式强化学习与生成式奖励模型</h3>
       <p>推动后训练突破静态校验器的局限：研究策略与训练框架的协同演化、支持测试时用户扩展的个性化生成式奖励模型，以及面向主观偏好歧义的动态边界校准。</p>
       <div class="pillar-papers">
-        <strong>代表工作：</strong><a href="{{ '/blog/harnessrl-zh/' | relative_url }}" data-blog-slug="harnessrl">HarnessRL</a> (ICLR'27)、<a href="{{ '/blog/p-genrm-zh/' | relative_url }}" data-blog-slug="p-genrm">P-GenRM</a> (ICLR'26 Oral)、AAM (ACL'26 Oral)、STRIDE (NeurIPS'26)、DAIF (TACL'25)。
+        <strong>代表工作：</strong><a href="{{ '/blog/harnessrl-zh/' | relative_url }}" data-blog-slug="harnessrl">HarnessRL</a> (ICLR'27)、<a href="{{ '/blog/p-genrm-zh/' | relative_url }}" data-blog-slug="p-genrm">P-GenRM</a> (ICLR'26 Oral)、<a href="{{ '/blog/aam-zh/' | relative_url }}" data-blog-slug="aam">AAM</a> (ACL'26 Oral)、<a href="{{ '/blog/stride-zh/' | relative_url }}" data-blog-slug="stride">STRIDE</a> (NeurIPS'26)、DAIF (TACL'25)。
       </div>
     </div>
 
@@ -160,7 +160,7 @@ redirect_from:
       <h3>大模型自我演化与知识编辑</h3>
       <p>探索模型自主演化数据与能力、解决多任务连续编辑中的跨领域知识冲突，以及开放世界对话中的未知意图检测与发现。</p>
       <div class="pillar-papers">
-        <strong>代表工作：</strong>Self-Evolution Survey (2024)、MuEdit (NeurIPS'26)、MMEvol (ACL'25)、Masked Thought (ACL'24)、DeepUnk / CDAC+ / ADB (ACL'19, AAAI'20–21)。
+        <strong>代表工作：</strong>Self-Evolution Survey (2024)、<a href="{{ '/blog/muedit/' | relative_url }}" data-blog-slug="muedit">MuEdit</a> (NeurIPS'26)、MMEvol (ACL'25)、Masked Thought (ACL'24)、DeepUnk / CDAC+ / ADB (ACL'19, AAAI'20–21)。
       </div>
     </div>
   </div>
@@ -171,7 +171,7 @@ redirect_from:
       <h3>開放式強化學習與生成式獎勵模型</h3>
       <p>推動後訓練突破靜態驗證器的侷限：研究策略與訓練框架的協同演化、支援測試時用戶擴展的個人化生成式獎勵模型，以及面向主觀偏好歧義的動態邊界校準。</p>
       <div class="pillar-papers">
-        <strong>代表工作：</strong><a href="{{ '/blog/harnessrl-zh-tw/' | relative_url }}" data-blog-slug="harnessrl">HarnessRL</a> (ICLR'27)、<a href="{{ '/blog/p-genrm-zh-tw/' | relative_url }}" data-blog-slug="p-genrm">P-GenRM</a> (ICLR'26 Oral)、AAM (ACL'26 Oral)、STRIDE (NeurIPS'26)、DAIF (TACL'25)。
+        <strong>代表工作：</strong><a href="{{ '/blog/harnessrl-zh-tw/' | relative_url }}" data-blog-slug="harnessrl">HarnessRL</a> (ICLR'27)、<a href="{{ '/blog/p-genrm-zh-tw/' | relative_url }}" data-blog-slug="p-genrm">P-GenRM</a> (ICLR'26 Oral)、<a href="{{ '/blog/aam-zh/' | relative_url }}" data-blog-slug="aam">AAM</a> (ACL'26 Oral)、<a href="{{ '/blog/stride-zh/' | relative_url }}" data-blog-slug="stride">STRIDE</a> (NeurIPS'26)、DAIF (TACL'25)。
       </div>
     </div>
 
@@ -189,7 +189,7 @@ redirect_from:
       <h3>大模型自我演化與知識編輯</h3>
       <p>探索模型自主演化資料與能力、解決多任務連續編輯中的跨領域知識衝突，以及開放世界對話中的未知意圖偵測與發現。</p>
       <div class="pillar-papers">
-        <strong>代表工作：</strong>Self-Evolution Survey (2024)、MuEdit (NeurIPS'26)、MMEvol (ACL'25)、Masked Thought (ACL'24)、DeepUnk / CDAC+ / ADB (ACL'19, AAAI'20–21)。
+        <strong>代表工作：</strong>Self-Evolution Survey (2024)、<a href="{{ '/blog/muedit/' | relative_url }}" data-blog-slug="muedit">MuEdit</a> (NeurIPS'26)、MMEvol (ACL'25)、Masked Thought (ACL'24)、DeepUnk / CDAC+ / ADB (ACL'19, AAAI'20–21)。
       </div>
     </div>
   </div>
@@ -206,11 +206,11 @@ redirect_from:
     </li>
     <li class="news-item">
       <span class="news-date">Sep 2026</span>
-      <span class="news-text">Two papers — <strong><a href="https://arxiv.org/abs/2611.14910" target="_blank" rel="noopener">MuEdit</a></strong> (multi-task knowledge editing) and <strong><a href="https://arxiv.org/abs/2605.18851" target="_blank" rel="noopener">STRIDE</a></strong> (learnable stepwise feedback for LLM reasoning) — are accepted at <strong>NeurIPS 2026</strong>.</span>
+      <span class="news-text">Two papers — <strong><a href="https://arxiv.org/abs/2611.14910" target="_blank" rel="noopener">MuEdit</a></strong> ([<a href="{{ '/blog/muedit/' | relative_url }}" data-blog-slug="muedit" data-i18n="common.blog">Blog</a>]) and <strong><a href="https://arxiv.org/abs/2605.18851" target="_blank" rel="noopener">STRIDE</a></strong> ([<a href="{{ '/blog/stride/' | relative_url }}" data-blog-slug="stride" data-i18n="common.blog">Blog</a>]) — are accepted at <strong>NeurIPS 2026</strong>.</span>
     </li>
     <li class="news-item">
       <span class="news-date">May 2026</span>
-      <span class="news-text"><strong><a href="https://aclanthology.org/2026.acl-long.710/" target="_blank" rel="noopener">Act-Adaptive Margin (AAM)</a></strong> on dynamically calibrating reward models for subjective ambiguity is accepted as an <strong>Oral (Top 3%)</strong> at <strong>ACL 2026</strong>.</span>
+      <span class="news-text"><strong><a href="https://aclanthology.org/2026.acl-long.710/" target="_blank" rel="noopener">Act-Adaptive Margin (AAM)</a></strong> on dynamically calibrating reward models for subjective ambiguity is accepted as an <strong>Oral (Top 3%)</strong> at <strong>ACL 2026</strong>. [<a href="{{ '/blog/aam/' | relative_url }}" data-blog-slug="aam" data-i18n="common.blog">Blog</a>]</span>
     </li>
     <li class="news-item">
       <span class="news-date">Jan 2026</span>

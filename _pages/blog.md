@@ -24,6 +24,7 @@ description: "Research blog posts on open-ended reinforcement learning, personal
     <button class="filter-btn active" type="button" data-blog-cat="all" data-i18n="cat.all">All</button>
     <button class="filter-btn" type="button" data-blog-cat="rl" data-i18n="cat.rl">Reinforcement Learning</button>
     <button class="filter-btn" type="button" data-blog-cat="rm" data-i18n="cat.rm">Reward Modeling</button>
+    <button class="filter-btn" type="button" data-blog-cat="editing" data-i18n="cat.editing">Model Editing</button>
     <button class="filter-btn" type="button" data-blog-cat="speech" data-i18n="cat.speech">Spoken Dialogue</button>
   </div>
 </div>

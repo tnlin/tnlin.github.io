@@ -71,18 +71,11 @@ related_links:
 
 實際訓練中，這類任務經常出現令人困擾的現象：訓練面板上的獎勵曲線一路上升，真實評測品質卻停滯甚至下滑。根源在於——**策略模型每一步都在演進，圍繞它的整個訓練配置（取樣哪些題、如何探索、按什麼準則打分）卻始終靜止**。在 **HarnessRL**（ICLR 2027）中，我們定量審計了靜態 Rubric RL 失效的原因，並提出讓**訓練框架與策略模型協同演化**，在顯著提升域外泛化的同時反而降低了總訓練算力。
 
-<div class="takeaway-box">
-  <div class="takeaway-title">核心摘要</div>
-  <ul>
-    <li><strong>問題診斷：</strong>對 500 步標準 GRPO 的實證審計發現，<strong>61.6% 的 rollout 樣本對</strong>攜帶失效訊號——盲區（12.0%）、飽和（15.6%）與虛假準則（34.0%）。</li>
-    <li><strong>核心方案：</strong>將任務取樣（$p_t$）、臨時生成引導（$g_t$）與評分準則（$c_t$）統一為可演化訓練框架，由雙索引記憶庫驅動，並於提交前經<strong>即時評判器（JIT Critic）</strong>在當前策略上實測驗證。</li>
-    <li><strong>實驗成果：</strong>在 Qwen3.5-4B 與 9B 上，HarnessRL 較最強自適應基線於域外評測提升 <strong>+2.8 ~ +3.1 分</strong>（較 GRPO 提升 +5.9 分），達到峰值所需的<strong>總叢集算力反而更低</strong>（17.5 vs 20.4 叢集小時）。</li>
-  </ul>
-</div>
+  
 
 ---
 
-## 一、問題與挑戰：為何靜態 Rubric 會在訓練中途失效？
+## 為何靜態 Rubric 會在訓練中途失效
 
 為了釐清訓練獎勵與真實品質背離的根因，我們對 Qwen3.5-4B 的 500 步 Rubric GRPO 進行全量審計，引入不看 Rubric 的強評審模型（Claude Sonnet 5，與人類標註一致性 Kendall's $\tau = 0.82$）作為 Oracle 品質參照。
 
@@ -133,9 +126,9 @@ related_links:
 
 ---
 
-## 二、思考與方案：記憶驅動 + 即時評判的三介面協同演化
+## 讓訓練框架與策略協同演化
 
-既然三類失效彼此耦合，HarnessRL 將訓練環境抽象為包含三個介面的**訓練框架（Training Harness）** $\mathcal{H}_t = (p_t, g_t, c_t)$，由外層**框架演化器（$\mathcal{E}$）**與**雙索引記憶庫（$\mathcal{M}$）**共同維護。
+既然三類失效彼此耦合，HarnessRL 將訓練環境抽象為包含三個介面的**訓練框架（Training Harness）** $$\mathcal{H}_t = (p_t, g_t, c_t)$$，由外層**框架演化器（$\mathcal{E}$）**與**雙索引記憶庫（$\mathcal{M}$）**共同維護。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/motivation.png' | relative_url }}" alt="HarnessRL 系統架構：內層 RL 迴圈與外層演化器">
@@ -145,7 +138,7 @@ related_links:
 讓訓練環境動態演進最大的風險是震盪與雜訊放大。我們在演算法與工程上引入兩項關鍵約束：
 
 1. **雙索引記憶庫（$\mathcal{M}$）：** *時間索引*追蹤單題跨步歷史，避免被單步隨機取樣誤導；*語意索引*（`bge-base-en-v1.5`，餘弦相似度 $\ge 0.82$）檢索語意相近任務的成功軌跡作為跨任務參考——貢獻了 **58%** 的有效 `<reference>` 引導，並將評判器採納率由 **44% 提升至 71%**。
-2. **即時評判器（JIT Critic）：** 嚴格分離「提出修改」與「採納修改」。任何引導或準則改寫在生效前都必須在**當前凍結策略**上實測驗證（最多 $B=3$ 輪修訂）。過強的引導（$\Delta_g > 28.0$）或未能堵住刷分漏洞的準則修改（$\Delta_c < 3.1$）會直接駁回。
+2. **即時評判器（JIT Critic）：** 嚴格分離「提出修改」與「採納修改」。任何引導或準則改寫在生效前都必須在**當前凍結策略**上實測驗證（最多 $B=3$ 輪修訂）。過強的引導（$$\Delta_g > 28.0$$）或未能堵住刷分漏洞的準則修改（$$\Delta_c < 3.1$$）會直接駁回。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/pipeline-elegant.png' | relative_url }}" alt="單步演化實錄：JIT Critic 駁回第 1 輪提案並於第 2 輪校準放行">
@@ -154,7 +147,7 @@ related_links:
 
 ---
 
-## 三、實驗成果：更高的域外泛化，更低的總訓練算力
+## 更高的域外泛化，更低的總訓練算力
 
 我們在五個開放領域（醫療、科學、創意寫作、角色扮演、指令遵循）上訓練 **Qwen3.5-4B** 與 **Qwen3.5-9B**，並於域內保留集與五個獨立域外基準（**MedQA**、**GPQA-Diamond**、**WritingBench**、**RoleBench**、**IFBench**）進行系統評測。
 
@@ -237,7 +230,7 @@ related_links:
 
 ---
 
-## 四、核心啟發（Takeaways）
+## 對開放式強化學習的啟示
 
 1. **開放式 RL 的 Reward Hacking 不是單純的打分器問題，而是系統耦合問題。** 單獨改 Rubric 會製造盲區，單獨加引導會加速飽和；取樣分佈、探索引導與評分標準必須聯動演化。
 2. **絕不放行未經實測驗證的環境修改。** 消融實驗中掉點最大的正是移除 JIT Critic（4B 域外 49.8 &rarr; 45.9，準則倒掛率 1.6% &rarr; 14.1%）。在當前凍結策略上做即時實測，是動態訓練框架穩定的關鍵。

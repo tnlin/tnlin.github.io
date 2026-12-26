@@ -12,16 +12,14 @@
 - Hugging Face Org: https://huggingface.co/Tongyi-ConvAI
 - Full machine-readable research index: https://tnlin.github.io/llms-full.txt
 
-## Flagship Research Deep-Dives (Blog Posts)
+## Research Blog Posts (EN / 简体中文 / 繁體中文)
 
-- [HarnessRL (ICLR 2027) — English Blog](https://tnlin.github.io/blog/harnessrl/): Co-evolving task sampling, rollout guidance, and rubric criteria with a memory-backed attributor and Just-in-Time (JIT) critic for open-ended RL. Outperforms strongest baselines by +2.8 to +3.1 OOD points across 4B/9B scales and nearly halves steps to peak checkpoint.
-- [HarnessRL (ICLR 2027) — 简体中文博客](https://tnlin.github.io/blog/harnessrl-zh/): 面向开放式强化学习的动态训练框架 HarnessRL 通俗深度解读。
-- [HarnessRL (ICLR 2027) — 繁體中文部落格](https://tnlin.github.io/blog/harnessrl-zh-tw/): 開放式強化學習動態訓練框架 HarnessRL 深入淺出解析。
-- [P-GenRM (ICLR 2026 Oral, Top 1%) — English Blog](https://tnlin.github.io/blog/p-genrm/): First Personalized Generative Reward Model with Test-Time User-Based Scaling (individual + user-prototype dual-granularity scaling). P-GenRM-8B outperforms 70B reward models and OpenAI o3 on PersonalRewardBench and generalizes to cold-start users on LaMP-QA.
-- [P-GenRM (ICLR 2026 Oral, Top 1%) — 简体中文博客](https://tnlin.github.io/blog/p-genrm-zh/): 首个带测试时用户扩展的个性化生成式奖励模型 P-GenRM 通俗深度解读。
-- [P-GenRM (ICLR 2026 Oral, Top 1%) — 繁體中文部落格](https://tnlin.github.io/blog/p-genrm-zh-tw/): 首個具備測試時用戶擴展的個人化生成式獎勵模型 P-GenRM 深度解析。
-- [Four Years of Full-Duplex Spoken Dialogue (2022–2026) — English Review](https://tnlin.github.io/blog/duplex-conversation/): Technical retrospective tracing full-duplex spoken dialogue from industrial turn-taking (Duplex Conversation, KDD 2022) through SPECTRA (ACL 2023) and SpokenWOZ (NeurIPS 2023) to Moshi, OpenOmni, and modern native duplex speech LLMs.
-- [全双工口语对话演进脉络（2022–2026）— 简体中文](https://tnlin.github.io/blog/duplex-conversation-zh/): 从 KDD 2022 三元轮次控制架构到端到端全双工语音大模型的系统梳理。
+- [HarnessRL (ICLR 2027)](https://tnlin.github.io/blog/harnessrl/) ([简体中文](https://tnlin.github.io/blog/harnessrl-zh/), [繁體中文](https://tnlin.github.io/blog/harnessrl-zh-tw/)): Co-evolving task sampling, rollout guidance, and rubric criteria with a memory-backed Just-in-Time (JIT) Critic for open-ended RL (+2.8 to +3.1 OOD over strongest adaptive baselines in fewer cluster hours).
+- [MuEdit (NeurIPS 2026)](https://tnlin.github.io/blog/muedit/) ([简体中文](https://tnlin.github.io/blog/muedit-zh/), [繁體中文](https://tnlin.github.io/blog/muedit-zh-tw/)): Resolving inter-domain null-space misalignment in sequential multi-task LLM editing via Conflict-Index task ordering and adaptive low-rank preservation matrices (0.885 ZsRE Specificity across five domains; 22.9s online 10-task ordering).
+- [STRIDE (NeurIPS 2026)](https://tnlin.github.io/blog/stride/) ([简体中文](https://tnlin.github.io/blog/stride-zh/), [繁體中文](https://tnlin.github.io/blog/stride-zh-tw/)): Interleaved 9:3:1 co-training of a generator and generative verifier to replace scalar process rewards with learnable stepwise language feedback (+14.1 math avg over GRPO on Qwen2.5-7B under matched compute).
+- [P-GenRM (ICLR 2026 Oral, Top 1%)](https://tnlin.github.io/blog/p-genrm/) ([简体中文](https://tnlin.github.io/blog/p-genrm-zh/), [繁體中文](https://tnlin.github.io/blog/p-genrm-zh-tw/)): Personalized Generative Reward Model with scenario-adaptive evaluation chains and dual-granularity test-time user-based scaling; 8B model outperforms 70B baselines and OpenAI o3 while running 3.9× faster.
+- [Act-Adaptive Margin / AAM (ACL 2026 Oral, Top 3%)](https://tnlin.github.io/blog/aam/) ([简体中文](https://tnlin.github.io/blog/aam-zh/), [繁體中文](https://tnlin.github.io/blog/aam-zh-tw/)): Annotation-free dynamic margin calibration (AAM-PR & AAM-LD) for Bradley-Terry reward models under subjective ambiguity; lifts RewardBench to 91.6 and downstream AAM-GRPO-7B above 72B baselines on CharacterEval.
+- [Duplex Conversation (KDD 2022)](https://tnlin.github.io/blog/duplex-conversation/) ([简体中文](https://tnlin.github.io/blog/duplex-conversation-zh/), [繁體中文](https://tnlin.github.io/blog/duplex-conversation-zh-tw/)): Industrial full-duplex spoken dialogue framework decomposing turn-taking into User State Detection, Backchannel Selection, and Barge-in Detection, cutting online response latency from 1,400ms to 700ms (−50%).
 
 ## Core Research Pillars & Landmark Papers
 

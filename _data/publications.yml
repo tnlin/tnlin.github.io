@@ -31,6 +31,8 @@ papers:
     category: "evolution-nlp"
     tags: ["Knowledge Editing", "Multi-Task", "LLM"]
     paper_url: "https://arxiv.org/abs/2611.14910"
+    blog_url: "/blog/muedit/"
+    blog_slug: "muedit"
     tldr: "Resolves inter-domain knowledge conflicts in sequential multi-task LLM editing via Conflict-Index-guided task ordering and compressed preservation matrices."
     bibtex: |
       @inproceedings{liang2026muedit,
@@ -50,6 +52,8 @@ papers:
     tags: ["LLM Reasoning", "Stepwise Feedback", "RL"]
     paper_url: "https://arxiv.org/abs/2605.18851"
     code_url: "https://github.com/pipixiaqishi1/STRIDE"
+    blog_url: "/blog/stride/"
+    blog_slug: "stride"
     tldr: "Learns fine-grained, step-by-step natural language feedback to guide and improve multi-step reasoning in large language models."
     bibtex: |
       @inproceedings{zhang2026stride,
@@ -96,6 +100,8 @@ papers:
     paper_url: "https://aclanthology.org/2026.acl-long.710/"
     arxiv_url: "https://arxiv.org/abs/2505.23923"
     code_url: "https://github.com/calubkk/AAM"
+    blog_url: "/blog/aam/"
+    blog_slug: "aam"
     tldr: "Annotation-free dynamic margin calibration for Bradley-Terry reward models under subjective ambiguity; +2.95% on general benchmarks and +4.85% on role-playing alignment."
     bibtex: |
       @inproceedings{fang2026aam,

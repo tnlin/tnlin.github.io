@@ -1,6 +1,6 @@
 ---
 layout: post
-featured: true
+featured: false
 category_key: speech
 category_label: "口語對話"
 title: "Duplex Conversation：面向類人互動的全雙工口語對話系統"
@@ -74,18 +74,11 @@ related_links:
 
 根源不在對話理解本身，而在通訊模式。傳統語音系統採**半雙工（Half-Duplex）**機制——像對講機一樣同一時間只能有一方發言。在 **Duplex Conversation**（KDD 2022）中，我們設計並於阿里智慧電話客服大規模落地工業級**全雙工（Full-Duplex）**口語對話框架，實現同時聽與說，並於線上 A/B 實驗將感知回應延遲降低 **50%**。
 
-<div class="takeaway-box">
-  <div class="takeaway-title">核心摘要</div>
-  <ul>
-    <li><strong>問題挑戰：</strong>固定 VAD 靜音門檻在「低延遲」與「不誤搶話」之間陷入兩難，規則式打斷在真實電話背景雜訊下誤觸發極高。</li>
-    <li><strong>核心方案：</strong>將全雙工互動拆解為三個耦合的多模態子任務——<strong>用戶狀態偵測</strong>、<strong>回饋語選擇</strong>與<strong>打斷偵測</strong>，結合多模態 Mixup 資料增強與半監督學習訓練輕量級模型。</li>
-    <li><strong>落地成果：</strong>用戶狀態偵測達 <strong>91.05% 準確率 / 85.08 F1</strong>，打斷偵測達 <strong>88.67 F1</strong>，回饋語人工正確率 <strong>91.2%</strong>；線上端對端感知延遲由 <strong>1,400ms 降至 700ms（−50%）</strong>。</li>
-  </ul>
-</div>
+  
 
 ---
 
-## 一、問題與挑戰：半雙工為何破壞口語體驗？
+## 半雙工為何破壞口語體驗
 
 借用通訊領域概念，口語互動分為單工、半雙工與全雙工三種模式。真實人類通話天生是**全雙工**的：雙方聲音持續重疊，穿插即時附和（「嗯」「好的」）、思考停頓與中途修正。
 
@@ -104,7 +97,7 @@ related_links:
 
 ---
 
-## 二、思考與方案：三元多模態子任務 + 半監督融合建模
+## 將全雙工輪次控制拆解為三個多模態子任務
 
 與其在固定 VAD 計時器上修補，Duplex Conversation 在串流語音與 ASR 文本上建立**三個緊密協同的多模態子任務**：
 
@@ -180,7 +173,7 @@ related_links:
 
 ---
 
-## 三、實驗與落地成果：離線躍升與線上 50% 延遲下降
+## 離線躍升與線上 50% 延遲下降
 
 在全部三個子任務中，聲學與文本雙模態融合皆大幅領先單模態；疊加對話上下文、多模態資料增強（MDA）與半監督學習（SSL）後效果持續提升：
 
@@ -240,7 +233,7 @@ related_links:
 
 ---
 
-## 四、核心啟發與工程經驗（Takeaways）
+## 來自百萬線上通話的工程經驗
 
 把全雙工對話系統推上百萬級線上電話後，我們總結出四條至今依然適用的關鍵經驗：
 

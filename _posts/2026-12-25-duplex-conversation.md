@@ -1,6 +1,6 @@
 ---
 layout: post
-featured: true
+featured: false
 category_key: speech
 category_label: "Spoken Dialogue"
 title: "Duplex Conversation: Towards Human-Like Turn-Taking in Spoken Dialogue"
@@ -74,18 +74,11 @@ Anyone who has spoken to a traditional voice assistant knows why it feels roboti
 
 The root cause is structural. Traditional spoken dialogue systems operate in **half-duplex**: like walkie-talkies, only one side can transmit at a time. In **Duplex Conversation** (KDD 2022), we built and deployed an industrial **full-duplex** spoken dialogue framework in Alibaba intelligent customer service — enabling simultaneous listening and speaking while cutting perceived response latency by **50%**.
 
-<div class="takeaway-box">
-  <div class="takeaway-title">At a Glance</div>
-  <ul>
-    <li><strong>The Challenge:</strong> Fixed VAD silence timers force a bad trade-off between sluggish latency and premature cut-offs, while naive barge-in rules break constantly under phone-line background noise.</li>
-    <li><strong>The Approach:</strong> Decompose full-duplex interaction into three coupled multimodal subtasks — <strong>User State Detection</strong>, <strong>Backchannel Selection</strong>, and <strong>Barge-in Detection</strong> — trained with multimodal Mixup augmentation and semi-supervised learning.</li>
-    <li><strong>The Outcome:</strong> Achieves <strong>91.05% Acc / 85.08 F1</strong> on User State Detection, <strong>88.67 F1</strong> on Barge-in Detection, <strong>91.2%</strong> Backchannel correctness, and reduces online response latency from <strong>1,400ms to 700ms (−50%)</strong> in live A/B tests.</li>
-  </ul>
-</div>
+  
 
 ---
 
-## 1. The Problem: Why Half-Duplex Breaks Natural Conversation
+## Why half-duplex breaks natural conversation
 
 Borrowing from telecommunications, spoken interaction falls into three communication regimes. Human phone calls are inherently **full-duplex**: speakers overlap constantly through quick acknowledgements (*"uh-huh"*, *"got it"*), brief hesitations, and mid-sentence course corrections.
 
@@ -104,7 +97,7 @@ In real telephone customer service, half-duplex engineering hits two hard walls:
 
 ---
 
-## 2. Our Approach: Three Coupled Subtasks + Multimodal Semi-Supervised Learning
+## Decomposing full-duplex turn-taking into three subtasks
 
 Rather than piling brittle heuristics onto VAD timers, Duplex Conversation models full-duplex interaction through **three explicit multimodal subtasks** running continuously on streaming audio and ASR transcripts:
 
@@ -180,7 +173,7 @@ Because real-world telephone audio is noisy and large-scale frame-level labeling
 
 ---
 
-## 3. Results: Offline Accuracy and 50% Lower Online Latency
+## Offline gains and halving online latency
 
 Across all three subtasks, fusing audio and text consistently outperforms either modality alone, and adding dialogue context, Multimodal Data Augmentation (MDA), and Semi-Supervised Learning (SSL) delivers steady gains:
 
@@ -240,7 +233,7 @@ In online A/B deployment on Alibaba intelligent customer service, replacing pass
 
 ---
 
-## 4. Key Takeaways & Deployment Lessons
+## Lessons from production deployment
 
 Deploying full-duplex interaction to millions of live phone calls surfaced practical engineering lessons that still apply directly to modern speech LLMs:
 

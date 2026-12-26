@@ -71,18 +71,11 @@ Reinforcement learning has made rapid progress in math and coding because unit t
 
 In practice, rubric-based RL often looks healthy on the training dashboard while degrading on real evaluations. As the policy improves, the training setup around it — which tasks it samples, how it explores, and how rubrics score responses — stays frozen. In **HarnessRL** (ICLR 2027), we audit why static rubric RL stalls and show that **co-evolving the entire training harness alongside the policy** improves both out-of-distribution generalization and total cluster efficiency.
 
-<div class="takeaway-box">
-  <div class="takeaway-title">At a Glance</div>
-  <ul>
-    <li><strong>The Diagnosis:</strong> Auditing a 500-step GRPO run reveals that <strong>61.6% of rollout pairs</strong> produce broken gradients — blind (12.0%), saturated (15.6%), or spurious (34.0%).</li>
-    <li><strong>The Approach:</strong> Treat task sampling ($p_t$), temporary rollout guidance ($g_t$), and rubrics ($c_t$) as a coupled harness updated by a dual-index memory and verified on the frozen policy by a <strong>Just-in-Time (JIT) Critic</strong>.</li>
-    <li><strong>The Outcome:</strong> On Qwen3.5-4B and Qwen3.5-9B, HarnessRL outperforms the strongest adaptive baseline by <strong>+2.8 to +3.1 OOD points</strong> (+5.9 over GRPO) while reaching peak OOD in <strong>fewer total cluster hours</strong> (17.5 vs. 20.4 hrs).</li>
-  </ul>
-</div>
+  
 
 ---
 
-## 1. The Problem: Why Static Rubrics Break Down Mid-Training
+## Why static rubrics stall mid-training
 
 To understand why training reward rises while real quality plateaus, we audited a 500-step rubric-based GRPO run on Qwen3.5-4B against a stronger, rubric-free Oracle Judge (Claude Sonnet 5; human consensus Kendall's $\tau = 0.82$).
 
@@ -133,9 +126,9 @@ The audit surfaces a clean structural insight: **different failure modes live in
 
 ---
 
-## 2. Our Approach: Co-Evolving the Harness Behind a JIT Critic
+## Co-evolving the training harness
 
-Instead of treating rubrics, sampling, and guidance as separate heuristics, HarnessRL formalizes the training environment around the policy as a three-interface **Training Harness** $\mathcal{H}_t = (p_t, g_t, c_t)$ updated by an outer **Harness Evolver ($\mathcal{E}$)** backed by **Memory ($\mathcal{M}$)**.
+Instead of treating rubrics, sampling, and guidance as separate heuristics, HarnessRL formalizes the training environment around the policy as a three-interface **Training Harness** $$\mathcal{H}_t = (p_t, g_t, c_t)$$ updated by an outer **Harness Evolver ($\mathcal{E}$)** backed by **Memory ($\mathcal{M}$)**.
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/motivation.png' | relative_url }}" alt="HarnessRL system architecture showing inner RL loop and outer Harness Evolver">
@@ -145,7 +138,7 @@ Instead of treating rubrics, sampling, and guidance as separate heuristics, Harn
 Making a training environment mutable is notoriously unstable — naive self-modifying loops oscillate or inject noisy rubrics. Two design choices make co-evolution reliable in practice:
 
 1. **Dual-Index Harness Memory ($\mathcal{M}$):** A *Time Index* tracks each task's multi-step trajectory so single-step rollout noise does not trigger needless edits. A *Semantics Index* (`bge-base-en-v1.5`, cosine $\ge 0.82$) retrieves successful trajectories from semantically related tasks as cross-task donors — supplying **58%** of accepted `<reference>` scaffolds and lifting critic acceptance from **44% to 71%**.
-2. **Just-in-Time (JIT) Critic:** We strictly decouple *proposing* a harness edit from *committing* it. Before an edit enters the next RL step, the JIT Critic measures its effect on the **current frozen policy** (allowing up to $B=3$ revision rounds). Guidance that is too strong ($\Delta_g > 28.0$, giving away the answer) or rubric edits that fail to close a gaming loophole ($\Delta_c < 3.1$) are rejected immediately.
+2. **Just-in-Time (JIT) Critic:** We strictly decouple *proposing* a harness edit from *committing* it. Before an edit enters the next RL step, the JIT Critic measures its effect on the **current frozen policy** (allowing up to $B=3$ revision rounds). Guidance that is too strong ($$\Delta_g > 28.0$$, giving away the answer) or rubric edits that fail to close a gaming loophole ($$\Delta_c < 3.1$$) are rejected immediately.
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/pipeline-elegant.png' | relative_url }}" alt="Single-step HarnessRL walkthrough showing JIT Critic rejection and calibrated Round 2 acceptance">
@@ -154,7 +147,7 @@ Making a training environment mutable is notoriously unstable — naive self-mod
 
 ---
 
-## 3. Results: Higher OOD Generalization in Fewer Cluster Hours
+## Higher out-of-distribution accuracy in fewer cluster hours
 
 We train **Qwen3.5-4B** and **Qwen3.5-9B** across five open-ended domains (medical, science, creative writing, role-play, and instruction following) and evaluate on both held-out in-domain sets and five independent out-of-distribution benchmarks: **MedQA**, **GPQA-Diamond**, **WritingBench**, **RoleBench**, and **IFBench**.
 
@@ -239,7 +232,7 @@ Tracing a single science prompt (*"Which properties of cellulose filter paper su
 
 ---
 
-## 4. Key Takeaways
+## What this means for open-ended RL
 
 1. **Reward hacking in open-ended RL is a systems problem, not just a judge problem.** Fixing rubrics alone creates blind tasks; fixing exploration alone accelerates saturation. Sampling, guidance, and scoring must co-evolve together.
 2. **Never commit an unverified environment update.** The largest ablation drop in HarnessRL comes from removing the JIT Critic (49.8 &rarr; 45.9 OOD on 4B; rubric reversals jump 1.6% &rarr; 14.1%). Measuring a proposed edit against the current frozen policy turns unstable self-modification into disciplined optimization.
