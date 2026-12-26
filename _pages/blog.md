@@ -2,7 +2,6 @@
 layout: page
 permalink: /blog/
 title: "Blog"
-seo_title: "Research Blog · Open-Ended RL, Reward Modeling & Spoken Dialogue"
 description: "Research blog posts on open-ended reinforcement learning, personalized generative reward models, and full-duplex spoken dialogue by Ting-En (Tony) Lin."
 ---
 

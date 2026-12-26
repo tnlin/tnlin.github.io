@@ -2,7 +2,6 @@
 layout: page
 permalink: /
 title: "Ting-En (Tony) Lin"
-seo_title: "Ting-En (Tony) Lin (林廷恩) · Research Scientist | RL, Reward Models & Spoken Dialogue"
 description: "Ting-En (Tony) Lin (林廷恩) is a Research Scientist at Qwen-Character, Alibaba Group, focusing on Open-Ended RL (HarnessRL, ICLR 2027), Personalized Generative Reward Models (P-GenRM, ICLR 2026 Oral), Subjective Reward Modeling (AAM, ACL 2026 Oral), and Full-Duplex Spoken Dialogue (Duplex Conversation, KDD 2022; OpenOmni, NeurIPS 2025)."
 redirect_from:
   - /about/

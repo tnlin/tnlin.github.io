@@ -2,7 +2,6 @@
 layout: page
 permalink: /publications/
 title: "Publications"
-seo_title: "Publications & Patents · Open-Ended RL, Reward Models & Spoken Dialogue"
 description: "Complete list of top-venue publications (ICLR, NeurIPS, ACL, EMNLP, KDD, TACL, AAAI, SIGIR) and granted patents by Ting-En (Tony) Lin on Open-Ended RL, Generative Reward Models, Full-Duplex Spoken Dialogue, and LLM Self-Evolution, with BibTeX and open-source code."
 ---
 

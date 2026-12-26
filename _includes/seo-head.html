@@ -1,6 +1,6 @@
 {% assign page_title = page.seo_title | default: page.title %}
 {% if page.url == "/" %}
-  {% assign full_title = "Ting-En (Tony) Lin (林廷恩) · Research Scientist | RL, Reward Models & Full-Duplex AI" %}
+  {% assign full_title = site.title %}
 {% elsif page_title %}
   {% assign full_title = page_title | append: " " | append: site.title_separator | append: " " | append: site.title %}
 {% else %}
