@@ -1,10 +1,10 @@
 ---
 layout: post
 featured: false
-title: "How DeepAligned tracks the same intent across training rounds"
-seo_title: "How DeepAligned tracks the same intent across training rounds"
+title: "How DeepAligned keeps labels from switching during training"
+seo_title: "How DeepAligned keeps labels from switching during training"
 date: 2021-02-05 09:00:00 +0800
-last_modified_at: 2026-12-26 12:10:40 +0800
+last_modified_at: 2026-12-26 12:36:35 +0800
 permalink: /blog/deepaligned/
 lang: en
 lang_label: "English"
@@ -13,7 +13,7 @@ read_time: "5 min read"
 math: false
 cover: /images/blog/deepaligned/cover.jpg
 cover_alt: "Interconnected geometric clusters with golden centroids linked by subtle alignment vectors across an architectural grid"
-description: "DeepAligned matches cluster centers across rounds of intent discovery. On CLINC, alignment with pretraining raised clustering accuracy from 55.80% to 86.49%."
+description: "One customer is waiting for lunch. Another got only half the order. DeepAligned keeps these groups identifiable when a model sorts the same messages again."
 keywords: ["DeepAligned", "Deep Aligned Clustering", "New Intent Discovery", "Open Intent Discovery", "Semi-Supervised Clustering", "Hungarian Algorithm", "Dialogue Systems", "AAAI 2021", "Ting-En Lin"]
 tags: ["Open Intent Discovery", "Semi-Supervised Clustering", "Dialogue Systems", "AAAI 2021"]
 publication: deepaligned
@@ -44,45 +44,48 @@ faqs:
 related_links:
   - title: "CDAC+"
     url: "/blog/cdac/"
-    note: "How pairs of questions can teach a model which distinctions matter."
+    note: "How to group refund questions even when the messages sound very different."
   - title: "ADB"
     url: "/blog/adb/"
-    note: "How to tell when a request falls outside every known category."
+    note: "How to tell when a banking chatbot should hand a request to a person."
 ---
 
-Yesterday a model grouped “Where’s my refund?” with “The shop sent the money back, but I can’t see it.” It called the group **7**. Today it finds the same two messages and calls their group **2**. Group 7 now means a missing card.
+“Where’s my lunch?” and “My lunch arrived without the soup” need different replies. The first customer wants a delivery update. The second needs help with a missing item.
 
-For someone reading a report, that is a minor nuisance. For a classifier trained to predict those numbers, it reverses yesterday’s lesson.
+A model can sort hundreds of messages like these into two groups before anyone gives the groups names. During training, we use temporary labels to teach the model where each message belongs. Here’s what can go wrong when we sort the same messages twice.
 
-How can we recognize yesterday’s refund group? **The group number can change overnight, but the average position of the refund requests usually moves much less.** DeepAligned uses that position to tell when two numbers refer to the same group.
+- **First pass.** Label A means “still waiting.” Label B means “missing item.”
+- **Second pass.** Label A means “missing item.” Label B means “still waiting.”
 
-## When a number becomes a training label
+**The grouping is still correct. The labels have swapped.** A classifier that just learned to answer A for “Where’s my lunch?” now gets marked wrong for doing exactly that.
 
-We start with a few labeled requests and many unlabeled ones. We use the labeled examples to teach BERT which distinctions matter. Then k-means groups all the sentence vectors around centers. Each group number becomes a temporary training label, or *pseudo-label*. The classifier learns from those labels, producing new vectors for the next round.
+## Why sort the same messages twice?
+
+We begin with a few messages people have labeled and many more they haven’t. Those first examples teach a language model, BERT, to put similar messages near one another. An algorithm called k-means groups the messages around a set of centers. Each group gets a temporary label, or *pseudo-label*. Training on those labels gives the model a chance to improve, so we group the messages again using what it learned.
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/deepaligned/example.png' | relative_url }}" alt="A small labeled sample and a larger mixture of requests with and without known intents.">
+  <img width="2607" height="1611" loading="lazy" decoding="async" src="{{ '/images/blog/deepaligned/example.webp' | relative_url }}" alt="A small labeled sample and a larger mixture of requests with and without known intents.">
   <figcaption><strong>Figure 1</strong> · The unlabeled pool contains familiar requests too. Sending every unlabeled example straight to a new category would split up existing ones.</figcaption>
 </figure>
 
-The catch is that k-means can return the same groups in any order. One fix is to start the final classification layer from scratch each time. That also discards what it learned about the difference between a refund and a missing card.
+The order in which k-means returns the groups is arbitrary. We could throw away the last layer of the classifier and teach it the new labels from scratch each round. That also discards what the layer learned about late deliveries and missing items.
 
-## Giving the refund group its number back
+## Following the messages when their labels change
 
-In [DeepAligned](https://arxiv.org/pdf/2012.08987) we save the center of every group. On the next round we calculate distances between old and new centers and find the one-to-one pairing with the smallest total distance. The Hungarian algorithm solves this matching problem.
+[DeepAligned](https://arxiv.org/pdf/2012.08987) saves the center of each group, the average position of its messages. If the new group B sits close to the old group A, that’s evidence that both contain customers still waiting for lunch. We can give the new group its old label back.
 
-Two new groups might both have yesterday’s refund group as their closest match. Only one can inherit its number. Matching *all* the centers together lets us weigh the alternatives for both groups.
+Sometimes two new groups are both closest to the same old group. To prevent both from taking its label, we match all the centers at once. The Hungarian algorithm finds the one-to-one pairing with the smallest total distance.
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/deepaligned/architecture.png' | relative_url }}" alt="The training loop links k-means centers in consecutive rounds and reuses the classifier.">
+  <img width="2612" height="1393" loading="lazy" decoding="async" src="{{ '/images/blog/deepaligned/architecture.webp' | relative_url }}" alt="The training loop links k-means centers in consecutive rounds and reuses the classifier.">
   <figcaption><strong>Figure 2</strong> · The next round inherits the previous round’s centers as reference points. The classifier can keep what it learned even if k-means returns the groups in a different order.</figcaption>
 </figure>
 
-The new refund group can now regain ID 7, even if some of its members have changed. We keep the classifier and train it again.
+Now “Where’s my lunch?” keeps label A in both rounds. A message can still move to a different group if the model learns something new about it.
 
-## Alignment helped most after pretraining
+## Matching labels helped most after the model had seen examples
 
-On CLINC, after pretraining on known intents, switching from resetting the classifier to aligning centers raised clustering accuracy from **55.80% to 86.49%**. Without pretraining, the same change raised accuracy from **23.02% to 28.63%**. Stable numbers help most when the groups already mean something.
+On CLINC, we first trained the model on examples people had labeled. Switching from a fresh classifier layer each round to matching the group centers raised the share of correctly grouped messages from **55.80% to 86.49%**. Without that initial training, the same change raised accuracy from **23.02% to 28.63%**. Stable labels helped most when the first groups were already useful.
 
 We treated 75% of intent types as known and labeled 10% of the training examples. The main experiment supplied the true number of groups. Tables 2 and 3 report averages over ten runs. ACC counts correct assignments after matching group IDs to actual categories.
 
@@ -132,7 +135,7 @@ We treated 75% of intent types as known and labeled 10% of the training examples
 </div>
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/deepaligned/clinc_curve.png' | relative_url }}" alt="Clustering results on CLINC as the fraction of known intents changes.">
+  <img width="4958" height="908" loading="lazy" decoding="async" src="{{ '/images/blog/deepaligned/clinc_curve.webp' | relative_url }}" alt="Clustering results on CLINC as the fraction of known intents changes.">
   <figcaption><strong>Figure 3</strong> · As the share of known intents rises, the model gets labeled examples from a wider variety of categories.</figcaption>
 </figure>
 
@@ -140,4 +143,4 @@ We treated 75% of intent types as known and labeled 10% of the training examples
 
 In Table 4 we tried starting with more groups than expected and counting those at least as large as the average. In this experiment we started with twice the true count. With 75% of intents known, we estimated **129 groups for CLINC’s 150** and **67 for BANKING’s 77**.
 
-Matching centers can keep a group’s identity stable. It cannot create an extra group when the estimate is too low. That matters for rare requests. I would check small groups that persist across runs. One of them could be the first few customers reporting a new refund problem.
+If the delivery system starts with just one group, swapping labels can never separate “still waiting” from “missing item.” In practice, I’d check which small groups keep appearing across runs. Even a handful of people reporting missing soup could point to a service issue worth tracking.

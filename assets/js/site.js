@@ -65,7 +65,10 @@
       let count = 0;
       items.forEach((item, i) => {
         const match = active === 'all' || item.dataset.cardCat === active || item.dataset.also === active;
-        item.hidden = !match || !words.every(word => index[i].includes(word));
+        // Require a whole word for RSI so "immersive" doesn't match it.
+        item.hidden = !match || !words.every(word =>
+          word === 'rsi' ? /\brsi\b/.test(index[i]) : index[i].includes(word)
+        );
         if (!item.hidden) count++;
       });
       groups.forEach(group => {
@@ -181,7 +184,23 @@
       button.setAttribute('aria-label', button.title + ' · ' + img.alt);
       img.before(button);
       button.appendChild(img);
+      // Keep the zoom control off the artwork so it never hides an axis label.
+      const figure = img.closest('figure');
+      const caption = figure.querySelector('figcaption');
+      if (caption && figure.querySelectorAll('img').length === 1) {
+        const zoom = document.createElement('button');
+        zoom.type = 'button';
+        zoom.className = 'caption-zoom';
+        zoom.setAttribute('aria-label', button.title);
+        zoom.setAttribute('aria-haspopup', 'dialog');
+        zoom.title = button.title;
+        zoom.textContent = '⤢';
+        zoom.addEventListener('click', () => button.click());
+        caption.prepend(zoom);
+      }
       button.addEventListener('click', () => {
+        const aspect = img.naturalWidth / img.naturalHeight || img.width / img.height || 1;
+        viewer.style.setProperty('--image-ratio', aspect);
         image.alt = img.alt;
         image.src = img.currentSrc || img.src;
         changeSize(false);

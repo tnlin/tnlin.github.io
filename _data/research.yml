@@ -6,6 +6,7 @@ languages:
 topics:
   - category: self-improvement
     anchor: rl
+    search_terms: RSI
     en:
       label: Primary focus
       title: Recursive Self-Improvement

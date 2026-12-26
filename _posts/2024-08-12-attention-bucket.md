@@ -1,10 +1,10 @@
 ---
 layout: post
 featured: false
-title: "How Attention Buckets handles tool descriptions in long prompts"
-seo_title: "How Attention Buckets handles tool descriptions in long prompts"
+title: "Attention Buckets: Why moving one line can change an AI’s answer"
+seo_title: "Attention Buckets: Why moving one line can change an AI’s answer"
 date: 2024-08-12 09:00:00 +0800
-last_modified_at: 2026-12-26 12:10:40 +0800
+last_modified_at: 2026-12-26 12:36:35 +0800
 permalink: /blog/attention-bucket/
 lang: en
 lang_label: "English"
@@ -13,7 +13,7 @@ read_time: "6 min read"
 math: false
 cover: /images/blog/attention-bucket/cover.jpg
 cover_alt: "Concentric brass and blue-steel optical rings focusing wavy incoming light beams into parallel golden rays"
-description: "Attention Buckets combines next-token predictions from several RoPE settings. A lookup test and ToolBench results show how position can affect tool use."
+description: "We moved a target entry in a list and watched retrieval accuracy change. Attention Buckets combines predictions made with different ways of encoding position."
 keywords: ["Attention Buckets", "RoPE", "Rotary Position Embedding", "Tool Use", "ToolBench", "Context Awareness", "RAG", "LLM Inference", "ACL 2024", "Ting-En Lin"]
 tags: ["Tool Use", "Long Context", "Attention", "ACL 2024"]
 publication: attention-bucket
@@ -53,48 +53,66 @@ related_links:
     note: "Why the order of two updates can change what a model remembers."
 ---
 
-“Reserve a meeting room for two hours.” The assistant selects the right tool and sends a duration of **2**. Buried in the tool documentation is a sentence saying that the duration must be in minutes. The booking expires before everyone has sat down.
+A list contains 50 codes, each paired with a number. A language model has one job. Find the number next to a particular code.
 
-In this hypothetical case, the tool description contains the answer and the conversion is easy. I’d try moving the line about units to several places in the prompt. If the answer flips between 2 and 120, the model’s use of that line depends on where it appears.
+Here’s a shortened example with made-up entries.
 
-## Move the evidence and keep the question fixed
+| Code | Number |
+|:--|--:|
+| K7 | 2 |
+| R4 | 120 |
+| M9 | 83 |
 
-In [our ACL paper](https://aclanthology.org/2024.acl-long.601/), we isolated that effect with a lookup task. We gave the model a list of random identifiers paired with values and asked for the value of one identifier. The random keys make memorization unlikely. Padding lets us move the target while keeping the prompt length fixed.
+What number goes with **R4**? The answer is **120** wherever that row appears. Yet in [our lookup experiment](https://aclanthology.org/2024.acl-long.601/), moving the target a short distance near the middle of the list reduced accuracy from **47.6% to 44.0%**.
+
+## What makes one position harder to read?
+
+We used random identifiers so the model would have to consult the list. We kept the question and total input length fixed as we changed the position of the entry. That let us test how much the answer depended on where the relevant information appeared.
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/attention-bucket/intro.png' | relative_url }}" alt="UUID key-value retrieval prompt, position-dependent accuracy fluctuations on Llama-2-7B, and RoPE oscillatory attention waveform">
-  <figcaption>The middle plot shows measured retrieval accuracy as we move the target. Peaks and troughs in the simplified RoPE curve on the right suggest positions where retrieval might change.</figcaption>
+  <img width="2533" height="1170" loading="lazy" decoding="async" src="{{ '/images/blog/attention-bucket/intro.webp' | relative_url }}" alt="UUID key-value retrieval prompt, position-dependent accuracy fluctuations on Llama-2-7B, and RoPE oscillatory attention waveform">
+  <figcaption>The middle plot shows actual lookup accuracy. Nearby positions can give quite different results. The curve on the right is a simplified prediction of how position affects the model’s attention.</figcaption>
 </figure>
 
-Why would some nearby positions work better than others? Many language models use **rotary position embeddings (RoPE)**. Before the model compares a query and a key, it rotates pairs of coordinates at different rates. The distance between tokens determines how far those rotations differ. At some distances the contributions reinforce one another. At others they partially cancel.
+To answer the question, the model needs to connect “R4” at the end of the prompt to “R4” many lines earlier. One factor in that connection is the distance between the two pieces of text.
 
-To isolate the positional effect, we derived a simplified curve with all query and key components set to one. Real attention also depends on the content of the prompt. The curve gives us positions to test.
+Many language models encode that distance with a technique called **RoPE**. A setting called the *base* affects which distances make it easier for the model to focus on a particular entry. Change the base and the difficult positions can move.
 
-We moved the target from a predicted peak near the middle of the prompt to a nearby trough. With 50 pairs and the default RoPE base of 10,000, retrieval accuracy fell from **47.6% to 44.0%**. With the base at 20,000, the corresponding figures were **82.6% and 80.4%**. A different base, 15,000, worked best in the 40-pair test. Which one should we pick for a real tool request?
+In the 50-pair experiment, the drop from 47.6% to 44.0% occurred with the default base of 10,000. With a base of 20,000, the corresponding scores were **82.6% and 80.4%**. But in a list of 40 pairs, 15,000 worked best. We can’t count on knowing the best setting for the next request.
 
-## One prompt, several ways to encode distance
+## Can several settings work together?
 
-With **Attention Buckets**, we run the same model on the same prompt several times in parallel. The weights stay fixed. Each pass uses a different RoPE base, which changes how fast the coordinates rotate. The passes share the tokens already generated but can disagree about the next one.
+**Attention Buckets** runs the same model on the same text in parallel with different RoPE bases. Each run predicts the next small piece of text, called a *token*. We combine those predictions and give every run the same chosen token before moving on.
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/attention-bucket/architecture.png' | relative_url }}" alt="Comparison of standard single-base Transformer decoding versus Attention Buckets parallel multi-base execution and confidence-weighted aggregation">
+  <img width="2183" height="1338" loading="lazy" decoding="async" src="{{ '/images/blog/attention-bucket/architecture.webp' | relative_url }}" alt="Comparison of standard single-base Transformer decoding versus Attention Buckets parallel multi-base execution and confidence-weighted aggregation">
   <figcaption>At each step we combine the predictions, decode a single token and append it to the input for every pass.</figcaption>
 </figure>
 
-Imagine a simplified choice between two single-token answers, 2 and 120. One pass assigns 60% to 2 and 40% to 120. Another assigns 10% to 2 and 90% to 120.
+Back to R4. For illustration, suppose the only possible next tokens are 2 and 120. The two runs disagree.
 
-We take each pass’s largest probability, 0.60 and 0.90, and apply a softmax across those values. This gives the passes weights of roughly 43% and 57%. The combined probability of **120** is about **69%**. In the actual decoder we do this across the entire vocabulary at every step.
+| Run | Probability of 2 | Probability of 120 |
+|:--|--:|--:|
+| First | 60% | 40% |
+| Second | 10% | 90% |
 
-The choice of bases matters too. We start at the training base and search for settings whose peaks fall near the troughs of those already chosen. For ToolBench this produced six bases, ranging from 10,000 to 25,000.
+The second run is more confident, so it gets a little more weight. The combined probability of **120** is about **69%**. The real model considers its whole vocabulary at each step.
+
+<details class="faq-item">
+  <summary>How we get 69% and choose the RoPE settings</summary>
+  <div class="faq-answer">We take the highest probability from each run, 0.60 and 0.90. Applying softmax converts these numbers into weights of about 43% and 57%. The weighted average for 120 is roughly 0.43 × 40% + 0.57 × 90%.<br><br>Rotary position embeddings (RoPE) rotate pairs of coordinates at different speeds before the model compares two pieces of text. At some distances the contributions reinforce each other. At others they partly cancel. Setting all query and key components to 1 gives us a simple curve for each base. We look for bases whose peaks fall near other bases’ troughs. On ToolBench we used six bases from 10,000 to 25,000.</div>
+</details>
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/attention-bucket/base_selection.png' | relative_url }}" alt="Complementary RoPE base search aligning candidate peaks with existing troughs and stacked attention waveforms across six searched bases">
+  <img width="2479" height="1005" loading="lazy" decoding="async" src="{{ '/images/blog/attention-bucket/base_selection.webp' | relative_url }}" alt="Complementary RoPE base search aligning candidate peaks with existing troughs and stacked attention waveforms across six searched bases">
   <figcaption>Each row represents a different RoPE base. At the same distance, a peak in one row can offset a trough in another.</figcaption>
 </figure>
 
-## Did the model complete more tasks?
+## Can this help an AI use tools?
 
-On ToolBench, we kept the 7B ToolLlama model, search procedure and API retriever fixed. Attention Buckets raised the **pass rate from 67.3% to 71.3%**. That’s the share of tasks the model completed. The **71.5% win rate** answers a different question. How often did a judge prefer the model’s solution to a ChatGPT-ReAct response?
+An AI choosing a software tool has a similar lookup problem. It may need a single line from a long list of instructions to call the right function. We tested whether better use of those instructions helped it finish the task.
+
+On ToolBench we kept the 7B ToolLlama model, search method and tool retriever fixed. Attention Buckets raised the **pass rate from 67.3% to 71.3%**. A separate **71.5% win rate** measures how often a judge preferred its solution to a ChatGPT-ReAct response.
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
@@ -142,8 +160,8 @@ On ToolBench, we kept the 7B ToolLlama model, search procedure and API retriever
 
 Could we save computation by averaging the positional curves first and running the model just once? In [Table 3](https://aclanthology.org/2024.acl-long.601.pdf#page=8), that shortcut brought the pass rate down to 56.0%. The order matters. Each pass needs a chance to process the prompt before we combine its prediction with the others.
 
-## When I would pay for extra passes
+## When is the extra work worth it?
 
-The weights stay fixed, but running several versions of a context takes memory and computation. Confidence can also be misplaced. If every pass is sure the tool wants hours, averaging preserves the mistake.
+Each additional run takes memory and computation. If every run confidently gives R4 the value 2, averaging the predictions won’t recover 120.
 
-For the meeting assistant, I’d vary the position of the unit and record the duration of each booking. I’d also try a cheaper fix, renaming the parameter `duration_minutes`. If the same position sensitivity keeps surfacing across tools, the cost of parallel decoding becomes easier to justify.
+I’d test the same question with the relevant entry in several places. If accuracy changes with position, it’s worth comparing Attention Buckets with a simpler fix, shortening the list or retrieving only the most relevant entries first.

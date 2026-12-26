@@ -1,10 +1,10 @@
 ---
 layout: post
 featured: false
-title: "Following a change of plans with self-explanation"
-seo_title: "Following a change of plans with self-explanation"
+title: "When a traveler changes plans, can ChatGPT update the right field?"
+seo_title: "When a traveler changes plans, can ChatGPT update the right field?"
 date: 2024-05-20 09:00:00 +0800
-last_modified_at: 2026-12-26 12:10:40 +0800
+last_modified_at: 2026-12-26 12:36:35 +0800
 permalink: /blog/self-explanation/
 lang: en
 lang_label: "English"
@@ -13,7 +13,7 @@ read_time: "4 min read"
 math: false
 cover: /images/blog/self-explanation/cover.jpg
 cover_alt: "A coiled blue ribbon passing through twin translucent glass prisms onto a faceted terracotta octahedron on a blueprint grid"
-description: "Self-explanation prompting improves MultiWOZ dialogue state tracking from 35.93 to 44.44 JGA in our ChatGPT evaluation. A train booking illustrates what changed."
+description: "A traveler changes the departure time. ChatGPT adds an arrival time. We tested whether explaining each turn helps the model track a booking on MultiWOZ."
 keywords: ["Self-Explanation Prompting", "Dialogue Understanding", "Task-Oriented Dialogue", "MultiWOZ", "STARv2", "Zero-Shot Prompting", "Chain-of-Thought", "LREC-COLING 2024", "Ting-En Lin"]
 tags: ["Prompting", "Dialogue Understanding", "Task-Oriented Dialogue", "LREC-COLING 2024"]
 publication: self-explanation
@@ -37,45 +37,48 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/self-explanation/"
 faqs:
-  - q: "What counts as a correct dialogue state?"
-    a: "Joint goal accuracy gives credit only if all required values match for that turn. A correct destination and day cannot compensate for assigning the time to the wrong field."
+  - q: "Does 44.44% mean that many bookings succeeded?"
+    a: "No. We checked the model’s record after each turn of a conversation. A single booking can involve several turns, and the benchmark doesn’t issue tickets."
   - q: "Does the prompt need examples of good explanations?"
     a: "In the zero-shot setup we provided only the task and the instruction. Explaining each turn still uses extra output tokens, which can add to both cost and response time."
 related_links:
   - title: "Dial-START"
     url: "/blog/dial-start/"
-    note: "How to spot a change of topic in a conversation."
+    note: "When a traveler switches from finding a train to looking for a hotel."
   - title: "SpokenWOZ"
     url: "/blog/spokenwoz/"
-    note: "What makes tracking a booking over the phone difficult."
+    note: "What makes it harder to follow a booking over the phone."
 ---
 
-A traveler wants a train out of Cambridge after 13:15. The agent describes the timetable. The traveler then asks for a Thursday train to Birmingham New Street, leaving after **13:45**.
+A traveler wants to leave half an hour later. The booking assistant adds an arrival time. How did a simple change of plans turn into an extra requirement?
 
-How many time constraints belong in the booking?
+Here’s the exchange from [our LREC-COLING paper](https://aclanthology.org/2024.lrec-main.1269.pdf), shortened to the part about timing. The traveler first asks for a train leaving after 1:15 p.m. After hearing the options, they ask to **leave after 1:45 p.m.**
 
-Just one. The second request replaces the first. In an example from [our LREC-COLING paper](https://aclanthology.org/2024.lrec-main.1269.pdf), the model dutifully recorded both times. It kept 13:15 as the departure constraint and invented an arrival constraint for 13:45. Every number in the answer appeared in the conversation. The booking was still wrong.
+- **What the model recorded** — Leave after 1:15. Arrive after 1:45.
+- **What the traveler asked for** — Leave after 1:45. No arrival time specified.
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/self-explanation/example.png' | relative_url }}" alt="A train booking example in which an earlier departure constraint is replaced with a later one.">
-  <figcaption><strong>Figure 1</strong> · In the upper answer, 13:45 appears under arrival. In the lower one, it replaces 13:15 under departure. The traveler never requested an arrival time.</figcaption>
+  <img width="2555" height="1347" loading="lazy" decoding="async" src="{{ '/images/blog/self-explanation/example.webp' | relative_url }}" alt="A train booking example in which an earlier departure constraint is replaced with a later one.">
+  <figcaption><strong>Figure 1</strong> · The top answer keeps both times. The bottom answer updates the departure field and leaves the arrival field empty.</figcaption>
 </figure>
 
-A check for invented numbers would miss this mistake. **The model found both times. It missed the relationship between them.** What if we asked it to explain what changed before filling in the booking?
+Both numbers came straight from the conversation. To get the booking right, the model had to work out that the second time **replaced** the first.
 
-## What changed in the last turn?
+## Ask what each speaker changed
 
-The traveler made a request. The agent described the schedule. The traveler then **revised** the request. That last verb tells us what to do with the earlier time.
+We tried a small change to the instructions. Before asking ChatGPT to fill in the form, we asked it to explain each turn of the conversation. We call this *self-explanation prompting*.
 
-Self-explanation prompting asks a language model to interpret each utterance before answering. Here’s one way to adapt the prompt for a booking assistant.
+For a booking assistant, you might phrase it this way.
 
-> For each turn, briefly state what the speaker added, confirmed or changed. Then fill in the current booking details. Leave unspecified fields empty.
+> Briefly explain what each speaker added, confirmed or changed. Fill in the booking with the traveler’s current requirements. Leave anything they haven’t specified blank.
 
-The timetable tells us which trains are available. Only the traveler’s reply changes when they want to leave. That gives the model a reason to replace the departure time and leave the arrival field empty.
+The agent’s list of trains describes what’s available. The traveler’s last message changes when they can leave. Once that distinction is explicit, there’s only one field to update.
 
-## A summary can leave out a change of plans
+## How often did ChatGPT get the whole form right?
 
-On MultiWOZ 2.1, ChatGPT got every field right on **35.93%** of turns when answering directly. Asking it to understand the dialogue first raised that figure to **36.52%**. Asking for a summary yielded **40.98%**, and interpreting each utterance yielded **44.44%**. One possible explanation for the gap in Table 4 is that a summary can preserve both times while losing the point at which the traveler changed their mind.
+On the MultiWOZ 2.1 benchmark, we checked the model’s record after each turn. A turn counted as correct only if **every field matched**, including any that should have stayed empty. This measure is called joint goal accuracy (JGA).
+
+ChatGPT got **35.93%** of turns right when answering directly and **44.44%** when it explained each turn. In Table 4 we also tried asking it to understand the conversation first (**36.52%**) or summarize it (**40.98%**). A summary can preserve both times while leaving out the fact that one replaced the other.
 
 <div class="distill-widget" data-widget>
 <div class="widget-header">
@@ -93,7 +96,7 @@ On MultiWOZ 2.1, ChatGPT got every field right on **35.93%** of turns when answe
 <tr><th scope="row">Four examples</th><td>40.38</td><td>52.39</td></tr>
 <tr class="highlight-row"><th scope="row">Self-explanation</th><td>44.44</td><td>63.66</td></tr>
 </tbody></table></div>
-<p>MultiWOZ checks whether the entire dialogue state is correct at each turn. STARv2 scores the model’s next-action predictions using weighted F1.</p>
+<p>MultiWOZ checks all the fields. STARv2 asks what the assistant should do next, such as asking for a missing date, and reports weighted F1.</p>
 </div>
 <div class="w-panel" data-w-panel="dst">
 <div class="table-wrap"><table aria-label="More state tracking"><thead><tr><th scope="col">Prompt</th><th scope="col">SGD · JGA</th><th scope="col">SpokenWOZ · JGA</th></tr></thead><tbody>
@@ -119,6 +122,6 @@ On MultiWOZ 2.1, ChatGPT got every field right on **35.93%** of turns when answe
 
 On MuTual, asking Llama 2-70B-Chat to explain each turn reduced accuracy from **56.09% to 45.26%**. The ChatGPT results also come with a caveat. We used temperature 0 for direct answers and 1 for self-explanation to encourage more varied explanations. Since both the prompt and the sampling settings changed, we can’t attribute the full difference to the wording alone.
 
-For a booking assistant, I’d start by testing self-explanation on changes of plan. Even with the better prompt, the model filled in every field correctly on fewer than half of the MultiWOZ turns. I’d still confirm the final details with the traveler before booking.
+Even the strongest result here left more than half the MultiWOZ turns with at least one wrong field. Before issuing a ticket, I’d still show the traveler the final details for confirmation.
 
-A useful next test is to hold the decoding settings fixed and change one line in the dialogue. Try “leave after 13:45” and then “arrive by 13:45.” A system that follows the revision should replace the old departure constraint in the first case and keep it alongside a new arrival deadline in the second. This small change tests whether the model treats the new time as a correction or a second constraint.
+For a follow-up test, I’d keep the model settings fixed and change just the traveler’s last request. “Leave half an hour later” should replace the old departure time. “I also need to arrive by 6 p.m.” should keep the departure time and add a new requirement. That difference is what I’d want the booking assistant to catch.

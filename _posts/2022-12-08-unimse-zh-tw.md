@@ -1,9 +1,9 @@
 ---
 layout: post
 featured: false
-title: "UniMSE 讓情感分析和情緒辨識互相借力"
-seo_title: "UniMSE（EMNLP 2022）：統一多模態情感分析與對話情緒識別的知識共享框架"
-last_modified_at: 2026-12-26 12:10:40 +0800
+title: "UniMSE 如何把情感分數和情緒標籤放在一起訓練？"
+seo_title: "UniMSE · 影片中的情感分數和情緒標籤"
+last_modified_at: 2026-12-26 12:36:35 +0800
 date: 2022-12-08 08:50:00 +0800
 permalink: /blog/unimse-zh-tw/
 lang: zh-Hant
@@ -13,7 +13,7 @@ read_time: "約 5 分鐘"
 math: false
 cover: /images/blog/unimse/cover.jpg
 cover_alt: "灰藍、鼠尾草綠與陶土紅三道水彩模態波流穿過金色同心融合透鏡匯聚為統一諧波"
-description: "UniMSE 如何連接影片裡的情感強度和情緒類別？從一條借來的標籤看跨資料集訓練的收益與風險。"
+description: "有些影片只有情感分數，有些只有情緒類別。UniMSE 先比對逐字稿，向相似片段借用缺少的標籤，再結合聲音和畫面訓練模型。"
 keywords: ["UniMSE", "多模態情感分析", "對話情緒辨識", "通用標籤", "預訓練模態融合", "對比學習", "EMNLP 2022", "林廷恩"]
 tags: ["多模態情感分析", "情緒辨識", "知識共享", "EMNLP 2022"]
 publication: unimse
@@ -37,44 +37,46 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/unimse/"
 faqs:
-  - q: "+1.6 一定代表高興嗎？"
-    a: "正分只縮小搜索範圍，借來的類別取決於哪段逐字稿最相似。光看分數無法指定一種情緒。"
+  - q: "情感分數 +1.6 就表示這個人很高興嗎？"
+    a: "分數只告訴我們這段話偏正面。要推測具體情緒，UniMSE 還要從其他正面樣本中找一段意思相近、已經標了情緒的對話。"
   - q: "情緒辨識評測也用自動補出的標籤嗎？"
     a: "自動補出的標籤用於訓練。評分時，我們用的是測試集原有的人工標註。"
 related_links:
 - title: UniSA
   url: /blog/unisa-zh-tw/
-  note: "一則評論既要評產品好壞，又要分辨顧客對哪項功能不滿意，模型怎麼作答？"
+  note: "顧客說音質好，卻又不推薦這副耳機。模型該判斷為好評還是負評？"
 - title: OmniCharacter
   url: /blog/omnicharacter-zh-tw/
-  note: "角色的台詞已經寫好了，怎樣把符合劇情的情緒也讀出來？"
+  note: "模型怎麼知道同一句「生日快樂」該大聲喊還是輕聲說？"
 ---
 
-「我真不敢相信，他們居然這樣收尾。」
+假設一位觀眾說：「我好喜歡這個結局！」
 
-一個觀眾氣得拍了桌子，另一個抬手擦掉眼淚。逐字稿完全一樣。就算他們都給結局打了低分，你大概也不會用同一句話安慰他們。
+一個研究團隊請標註者在 −3 到 +3 之間評分，表示這段評價有多正面或多負面。另一個團隊請人選出觀眾流露的情緒，例如「喜悅」。前者得到一個數字，後者得到一個詞。我們手上的影片通常只有其中一種標註。
 
-研究情感時，我們常遇到兩種很不一樣的標註方式。有的資料集請人把一段影片放在 −3 到 +3 的刻度上打分，另一些讓人選「憤怒」「悲傷」這樣的情緒詞。我們想讓模型兩種都學。可一段影片只有一半答案，該給它什麼訓練目標？
+**想把兩批影片放在一起訓練，有沒有辦法省下請人重新標註每一段影片的工夫？**
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/unimse/unified.png' | relative_url }}" alt="MELD、MOSI、MOSEI 與 IEMOCAP 情感與情緒樣本共享統一多模態嵌入與標籤空間示意">
+  <img width="1378" height="971" loading="lazy" decoding="async" src="{{ '/images/blog/unimse/unified.webp' | relative_url }}" alt="MELD、MOSI、MOSEI 與 IEMOCAP 情感與情緒樣本共享統一多模態嵌入與標籤空間示意">
   <figcaption><strong>圖 1</strong>　有的資料集標明觀眾的情感強度，有的紀錄具體情緒。兩者仍然可以按正面或負面反應來匹配。</figcaption>
 </figure>
 
-## 向另一個樣本借半個答案
+## 什麼樣的影片可以互相借標籤？
 
-**UniMSE** 給每個訓練樣本留了三個位置，分別紀錄正負傾向、強度分數和情緒類別。原始標註保留，空著的位置則向另一套標註方式下的相似樣本借。
+**UniMSE** 給每段影片留三個位置，依次紀錄正負傾向、情感分數和情緒類別。已經有的人工標註保留，空著的那一項向別的影片借。
 
-看論文裡得分 **+1.6** 的例子。我們知道它偏正面，就只在帶情緒標籤的正面樣本中搜尋。用句子編碼器 SimCSE 把逐字稿轉成向量，找出語義最接近的一段，借用它的情緒標籤。要是手頭只有情緒類別，也可以反過來找一個相似樣本，借用它的強度分數。
+拿論文裡情感分數為 **+1.6** 的片段來說。分數告訴我們，它屬於正面評價。要補上情緒名稱，我們先找出標有情緒的正面片段，再比較它們說的話和原片段有多相似。
+
+具體做法是用句子編碼器 SimCSE 把逐字稿變成向量，找到意思最接近的那段，借用它的情緒標籤。反過來，只有情緒標籤的片段也能用同樣的辦法借到一個分數。
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/unimse/universal_label.png' | relative_url }}" alt="通用標籤生成流程：於同極性集合中為 MSA 樣本 m2 檢索最相近的 ERC 樣本 e1 以補全情緒類別 joy">
+  <img width="2368" height="1892" loading="lazy" decoding="async" src="{{ '/images/blog/unimse/universal_label.webp' | relative_url }}" alt="通用標籤生成流程：於同極性集合中為 MSA 樣本 m2 檢索最相近的 ERC 樣本 e1 以補全情緒類別 joy">
   <figcaption><strong>圖 2</strong>　虛線連接 m₂ 和語義最相近的 e₁。強度分數來自 m₂，情緒標籤借自 e₁。</figcaption>
 </figure>
 
-假如最相似的那段影片標了「喜悅」，我們就得到一份完整的訓練目標 `正面 | +1.6 | 喜悅`。其中分數來自人工標註，情緒名稱則是檢索推斷的結果，兩者的可信度可能不同。
+如果最相似的片段標著「喜悅」，訓練目標就成了 `正面 | +1.6 | 喜悅`。其中 +1.6 是人看過原片段後給的分數，「喜悅」則來自另一段影片。
 
-這一步在訓練前完成，可以少做許多人工補標。可開頭那兩位觀眾也恰恰容易在這裡被混為一談。他們都被分進負面組，說的話完全一樣。只靠文字搜尋，誰也看不到那隻拍在桌上的手。
+這個辦法也會出錯。兩個人都說「我不喜歡這個結局」，一個氣得提高了嗓門，另一個卻哽咽起來。兩段都是負面評價，逐字稿也完全相同。只看文字，很難區分憤怒和悲傷。
 
 我們從 MOSI 隨機抽出 80 個樣本人工核對，自動補上的標籤約有 90% 正確。這次小規模檢查還留下一個問題。錯誤會不會集中在台詞和表演傳達不同意思的片段裡？
 
@@ -85,11 +87,11 @@ related_links:
 對比學習目標把同一段影片中不同模態的表示拉近，把不同樣本的表示推遠。解碼器生成一整組標籤。評測時，再讀出目前任務需要的那一欄。
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/unimse/architecture.png' | relative_url }}" alt="UniMSE 架構總覽：通用標籤標準化、統一聲學與視覺 LSTM、嵌入 T5 的預訓練模態融合層與樣本內外對比學習">
+  <img width="2566" height="1325" loading="lazy" decoding="async" src="{{ '/images/blog/unimse/architecture.webp' | relative_url }}" alt="UniMSE 架構總覽：通用標籤標準化、統一聲學與視覺 LSTM、嵌入 T5 的預訓練模態融合層與樣本內外對比學習">
   <figcaption><strong>圖 3</strong>　聲音和視覺特徵進入 T5 編碼器的最後三層，解碼器同時生成情感強度和情緒類別。</figcaption>
 </figure>
 
-## 訓練時多看情緒標籤，打分會更准嗎？
+## 學著辨別情緒，能把分數估得更準嗎？
 
 如果帶情緒標籤的對話真能幫助預測情感強度，那麼拿掉這些對話，預測就應該會變差。我們在 MOSI 上計算模型打分和人工打分之間的平均絕對誤差，越小越好。
 
@@ -97,7 +99,7 @@ related_links:
   <div class="widget-header">
     <div>
       <div class="widget-eyebrow">實驗結果</div>
-      <div class="widget-title">拿掉不同訓練信號之後</div>
+      <div class="widget-title">哪類資料、哪種輸入影響最大？</div>
     </div>
     <div class="widget-controls">
       <button class="w-btn active" type="button" data-w-tab="abl">訓練資料</button>
@@ -129,6 +131,6 @@ related_links:
 
 四個資料集一起訓練時，誤差是 **0.691**。拿掉標有對話情緒的 MELD，誤差升到 **0.722**。保留 MELD、拿掉 IEMOCAP，誤差則是 **0.718**。多看這些對話確實有幫助。可是，拿掉整個資料集也減少了訓練量，具體有多少改善來自情緒標籤本身呢？
 
-我想再做一組對照。保留所有影片，把每個借來的標籤換成正負傾向相同、但隨機挑選的標籤。接著把開頭那兩段影評這樣的例子單獨拿出來算分。如果按語義匹配在一般樣本上有幫助，遇到這類片段卻失靈了，就有理由讓找標籤的那一步也聽聽聲音、看看畫面。
+我想再做一組對照。保留所有影片，照樣分成正面、中性、負面三組，但在組內隨機借一個標籤。先比較隨機配對和按語意配對在所有影片上的表現，再單獨看「同一句負評，有人生氣、有人難過」這類片段。這樣就能看出哪些情況只看文字就夠了，哪些情況還需要聽聽聲音。
 
-完整 EMNLP 2022 論文請見 [ACL Anthology](https://aclanthology.org/2022.emnlp-main.534/)（[arXiv:2211.11256](https://arxiv.org/abs/2211.11256)），開源程式碼發佈於 [github.com/lemei/unimse](https://github.com/lemei/unimse)。
+完整 EMNLP 2022 論文請見 [ACL Anthology](https://aclanthology.org/2022.emnlp-main.534/)（[arXiv:2211.11256](https://arxiv.org/abs/2211.11256)），開源程式碼發布於 [github.com/lemei/unimse](https://github.com/lemei/unimse)。

@@ -1,109 +1,109 @@
 # Shared by the article header, the archive and featured cards.
 dpo-survey:
-  en: Two people choose opposite answers to the same question. The votes are tied, yet a model can still be three times as likely to write one answer as the other.
-  zh-Hans: 两个用户各选一个回答，票数打平。为什么训练后，模型生成其中一个回答的概率仍然可能是另一个的三倍？
-  zh-Hant: 兩位使用者各選一個回答，票數相同。為什麼訓練後，模型產生其中一個回答的機率仍可能是另一個的三倍？
+  en: Four friends splitting an $84 bill want a number. A parent teaching division wants the steps. What does DPO learn if each answer gets one vote?
+  zh-Hans: 同样问 84 ÷ 4，四个人平摊饭费想快点知道答案，家长给孩子讲题需要计算步骤。两种回答各得一票，DPO 会学到什么？
+  zh-Hant: 同樣問 84 ÷ 4，四個人分攤餐費想快點知道答案，家長教孩子除法需要計算步驟。兩種回答各得一票，DPO 會學到什麼？
 self-evolution-survey:
-  en: A student asks for a hint and gets the full solution. The tutor gets it right on the second try. Will it remember to hold back in the next lesson?
-  zh-Hans: 学生只要提示，AI 家教却给出了完整解答。学生提醒后，它改对了。下一堂课，怎样判断它是否真的吸取了经验？
-  zh-Hant: 學生只想要提示，AI 家教卻給了完整解答。學生提醒後，它改對了。下一堂課，怎麼判斷它是否真的學到了教訓？
+  en: An AI tutor gives away the answer when a student asks for a hint. It corrects itself after a reminder. What will it do in the next lesson?
+  zh-Hans: 学生只想要提示，AI 家教却直接给出了答案。提醒后，它改口了。怎么判断它下一堂课还记不记得？
+  zh-Hant: 學生只想要提示，AI 家教卻直接給了答案。提醒後，它改口了。怎麼判斷它下一堂課還記不記得？
 harnessrl:
-  en: On one science question, the model’s reward fell from 100 to 32.8. An independent judge gave the later answers higher scores. The training rubric had changed.
-  zh-Hans: 同一道科学题，模型的训练奖励从 100 降到了 32.8，独立评审却给出了更高的分数。我们翻出了两份评分表。
-  zh-Hant: 同一道科學題，模型的訓練獎勵從 100 降到 32.8，獨立評審卻給了更高的分數。我們找出前後兩份評分表，比較其中的差異。
+  en: An interview reminder earns full marks for giving the right time. Add the room number and the score drops. What changed in the way the model was graded?
+  zh-Hans: 第一条面试短信只写了时间，拿了满分。第二条补上了会议室，得分却降了。把两张评分表放在一起，就能看出原因。
+  zh-Hant: 第一封面試簡訊只寫了時間，拿了滿分。第二封補上會議室，分數卻降低了。把兩張評分表放在一起，就能看出原因。
 p-genrm:
-  en: You usually want a detailed comparison of flights. With 1% battery left, you just want to know which one to book.
-  zh-Hans: 你平时买机票总要货比三家。今天手机只剩 1% 的电，助手还该给你列一张比较表吗？
-  zh-Hant: 你平常買機票總要貨比三家。今天手機只剩 1% 的電，助理還該列一張比較表給你嗎？
+  en: You ask for music. Should the assistant suggest two songs or ask what you’re in the mood for? Your past choices offer a clue.
+  zh-Hans: 你请助手推荐音乐，它该直接报出两首歌，还是先问你想听哪一类？过去几次选择，能帮它判断你喜欢哪种回答吗？
+  zh-Hant: 請助理推薦音樂時，你希望它直接給兩首歌，還是先問你想聽哪一類？過去幾次選擇，能幫它判斷你喜歡哪種回答嗎？
 aam:
-  en: One line wins by a hair. Another wins because the alternative breaks character. A preference label records the winner in both cases and leaves out the margin.
-  zh-Hans: 台词 A 比 B 稍微传神，C 则完全跳出了角色。两次比较，训练数据里留下的都是「A 胜」。
-  zh-Hant: 台詞 A 比 B 稍微傳神，C 則完全跳出了角色。兩次比較，訓練資料裡留下的都是「A 勝」。
+  en: Hot chocolate and hot tea both fit a request for a hot drink with no coffee. An iced Americano misses both requirements. Should a reward model treat those choices alike?
+  zh-Hans: 想喝热饮，不要咖啡。热可可和热红茶都合适，冰美式却两条都没做到。奖励模型该怎样区分口味偏好和明确的错误？
+  zh-Hant: 想喝熱飲，不要咖啡。熱可可和熱紅茶都合適，冰美式卻兩項都沒做到。獎勵模型怎麼區分個人口味和明顯的錯誤？
 stride:
-  en: On MATH-500, explaining a mistake raised accuracy from 74.8% to 78.5% with the restart point held fixed. Then we let the solver go back further.
-  zh-Hans: 在 MATH-500 上，固定重试起点，只增加一段错误解释，准确率就从 74.8% 升到 78.5%。如果再让模型往前退几步呢？
-  zh-Hant: 在 MATH-500 上，固定重試的起點，只多給一段錯誤說明，準確率就從 74.8% 升到 78.5%。如果再讓模型往前退幾步呢？
+  en: A solver gets the final subtraction wrong. Should it redo that step or try an easier way to solve the whole problem? We tested both.
+  zh-Hans: 模型在最后一步减错了。让它重算这一步，还是退回去找个更简单的解法？我们把两种方法放在一起测了。
+  zh-Hant: 模型在最後一步減錯了。該讓它重算這一步，還是回頭找個更簡單的解法？我們測試了這兩種做法。
 muedit:
-  en: We changed the order of five editing tasks for AlphaEdit. On Llama 3 8B, its final success rate on the original English questions rose from 30.09% to 55.06%.
-  zh-Hans: 让 AlphaEdit 在 Llama 3 8B 上完成同样五项编辑任务。只改顺序，最后回测英文原题时，成功率就从 30.09% 升到了 55.06%。
-  zh-Hant: 讓 AlphaEdit 在 Llama 3 8B 上完成相同的五項編輯任務。只改順序，最後重測英文原題時，成功率就從 30.09% 升到 55.06%。
+  en: We gave AlphaEdit five tasks with 500 examples each. Changing the task order raised final accuracy on the original English questions from 30.09% to 55.06%.
+  zh-Hans: 五项任务，每项用 500 条样本做编辑。只换任务顺序，AlphaEdit 最后重测英文原题时，正确率从 30.09% 升到 55.06%。
+  zh-Hant: 五項任務，每項用 500 筆樣本做編輯。只調整任務順序，AlphaEdit 最後重測英文原題時，正確率從 30.09% 提高到 55.06%。
 duplex-conversation:
-  en: Three callers pause for 800 milliseconds. One is waiting for an answer, one is mid-sentence and one is looking for a receipt.
-  zh-Hans: 同样停顿 800 毫秒，有人在等答复，有人话只说了一半，还有人正在找收据。语音助手什么时候该开口？
-  zh-Hant: 同樣停頓 800 毫秒，有人在等答覆，有人話只說了一半，還有人正在找收據。語音助理什麼時候該開口？
+  en: After “My order number is…” a voice assistant should wait. The same pause after “Can you check my refund?” calls for an answer.
+  zh-Hans: 「我的订单号是……」和「能帮我查下退款吗？」说完都停了 0.8 秒。语音助手怎么知道什么时候该等，什么时候该答？
+  zh-Hant: 「我的訂單編號是……」和「可以幫我查一下退款進度嗎？」兩句話後面都有 0.8 秒的停頓。語音助理怎麼知道該等還是該回答？
 openomni:
-  en: Recordings come with transcripts. Images come with captions. Can a model trained on those pairs answer a spoken question about a picture?
-  zh-Hans: 训练时，模型听录音读转写，也看图片读说明。测试时，我们让它听着问题看图作答。
-  zh-Hant: 訓練時，模型聽錄音讀逐字稿，也看圖片讀說明。測試時，我們讓它聽著問題看圖作答。
+  en: Can we use recordings with transcripts and photos with captions to teach a model to answer “Which vegetarian dish is cheapest?” from a menu photo?
+  zh-Hans: 录音有逐字稿，照片有文字说明。能不能用这两种数据，让模型听到你问「哪道素菜最便宜」时，自己从菜单上找到答案？
+  zh-Hant: 錄音有逐字稿，照片有文字說明。能不能用這兩種資料，讓模型聽到你問「哪一道素食餐點最便宜」時，從菜單裡找出答案？
 omnicharacter:
-  en: A voice can sound exactly like a character and still deliver the line all wrong. We gave the speech model the context of the scene.
-  zh-Hans: 音色明明很像，怎么一开口就让人出戏？我们把角色刚刚经历的事情也告诉了语音合成模型。
-  zh-Hant: 音色明明很像，怎麼一開口就讓人出戲？我們把角色剛剛經歷的事情也告訴了語音合成模型。
+  en: At a party, you might shout “Happy birthday!” With a baby asleep nearby, you’d whisper it. How does a voice model know which to do?
+  zh-Hans: 朋友们一起倒数时，「生日快乐」可以大声喊。宝宝刚睡着，就得轻声说。语音模型怎么知道该用哪种语气？
+  zh-Hant: 一群朋友一起倒數，「生日快樂」可以大聲喊。寶寶剛睡著，就得輕聲說。語音模型怎麼知道該用哪種語氣？
 rpo:
-  en: Two meeting notices each break a different rule. Rewriting the instructions gives us two clear preferences from the same pair of drafts.
-  zh-Hans: 会议通知必须写时间，不能写地点。两份草稿各违反一条要求。改写指令后，同一对草稿能提供两条明确的偏好信号。
-  zh-Hant: 會議通知必須寫時間，不能寫地點。兩份草稿各違反一項要求。改寫指令後，同一對草稿能提供兩筆明確的偏好資料。
+  en: You ask for eggs but no bread. The assistant suggests an egg on toast or plain rice porridge. Both miss a requirement. Can the model still learn from them?
+  zh-Hans: 早餐想吃鸡蛋，不要面包。助手给出的煎蛋吐司和白粥都只满足一条要求。这两个回答还能用来训练吗？
+  zh-Hant: 早餐想吃雞蛋，不要麵包。助理推薦的煎蛋吐司和白粥都只符合一項要求。這兩個回答還能用來訓練嗎？
 mmevol:
-  en: The model counts six lamps correctly but mixes up the wall and ceiling lights. Our dataset grew to 447,000 visual instructions. How could we catch errors like this at scale?
-  zh-Hans: 模型数对了六盏灯，解释时却把壁灯和吊灯的数量弄反了。我们怎样在生成 44.7 万条视觉指令的过程中筛掉这类错误？
-  zh-Hant: 模型數對了六盞燈，解釋時卻把壁燈和吊燈的數量弄反了。我們怎麼在產生 44.7 萬筆視覺指令的過程中篩掉這類錯誤？
+  en: The model counted six lamps correctly. Only the explanation revealed that it had miscounted twice. How do we catch those mistakes in training data?
+  zh-Hans: 模型数对了六盏灯，一看解释才发现它数错了两次。这样的答案怎么从训练数据里筛出来？
+  zh-Hant: 模型數對了六盞燈，一看解釋才發現它數錯了兩次。怎麼從訓練資料中篩出這種答案？
 daif:
-  en: Should a reviewer explain a mistake, rewrite the answer or rank two drafts? We used the model’s own first draft to decide which feedback to request.
-  zh-Hans: 该请人指出问题、直接改写，还是比较两个版本？我们从模型自己写的初稿里找线索，决定要哪种反馈。
-  zh-Hant: 該請人指出問題、直接改寫，還是比較兩個版本？我們從模型自己寫的初稿裡找線索，決定要哪種回饋。
+  en: Should a second AI point out a flaw, rewrite the answer or pick the better of two drafts? DAIF uses the first draft to decide.
+  zh-Hans: 请另一个 AI 提意见、直接改写，还是从两份草稿中挑一份？DAIF 根据初稿决定要哪种反馈。
+  zh-Hant: 請另一個 AI 提建議、直接改寫，還是從兩份草稿中挑一份？DAIF 根據初稿決定要哪一種回饋。
 masked-thought:
-  en: The question says five eggs. The draft says three. We hid parts of worked solutions during training to see which number a model would trust.
-  zh-Hans: 题目写着吃掉五个蛋，草稿却写成三个。训练时遮掉部分解题过程，模型会更相信哪边？
-  zh-Hant: 題目說吃掉五顆蛋，草稿卻寫成三顆。訓練時遮住部分解題過程，模型會相信哪一邊？
+  en: The question says Janet ate five eggs. The draft still says to subtract three. Which calculation will the model write next?
+  zh-Hans: 题目改成了早餐吃五个蛋，旧草稿上写的还是「16 减 3」。模型接着写时，会用哪个数字？
+  zh-Hant: 題目改成早餐吃五顆蛋，舊草稿上寫的還是「16 減 3」。模型接著寫時，會用哪個數字？
 attention-bucket:
-  en: A tool expects minutes. The model sends hours. Moving the very same instruction to a different part of the prompt can change the result.
-  zh-Hans: 工具要求填分钟，模型却照抄了小时数。同一句单位说明，在提示词里换个位置就可能改变结果。
-  zh-Hant: 工具要求填分鐘，模型卻照抄了小時數。同一句單位說明，在提示詞裡換個位置就可能改變結果。
+  en: We moved one entry in a list of 50. The question and the answer stayed the same, yet the model found the answer less often.
+  zh-Hans: 一张表有 50 行。我们只挪动了要查的那一行，问题和答案都没变，模型却更容易查错。
+  zh-Hant: 一份清單有 50 筆資料。我們只移動要查的那一筆，問題和答案都沒變，模型卻更容易查錯。
 self-explanation:
-  en: The traveler says 13:15, then 13:45. Both are departure times. Why does one end up in the arrival field?
-  zh-Hans: 旅客先说 13:15，又改成 13:45。明明两次都在说出发时间，模型怎么填到了到达时间那一栏？
-  zh-Hant: 旅客先說 13:15，接著改成 13:45。明明兩次都在說出發時間，模型怎麼填進了抵達時間那一欄？
+  en: A traveler asks to leave half an hour later. The booking assistant keeps the old departure time and fills in an arrival time nobody asked for.
+  zh-Hans: 旅客想晚半小时出发。订票助手却保留了原来的出发时间，把新时间填进了到达栏。
+  zh-Hant: 旅客想晚半小時出發。訂票助理卻保留原本的出發時間，把新時間填進了抵達欄。
 spokenwoz:
-  en: The caller says “five” twice. Sometimes it belongs in the booking twice. Sometimes the second “five” is just a confirmation.
-  zh-Hans: 电话里同一个「五」出现了两次。什么时候该记两遍，什么时候第二遍只是确认？
-  zh-Hant: 電話裡同一個「五」出現了兩次。什麼時候該記兩遍，什麼時候第二遍只是確認？
+  en: A caller says “7525,” corrects it to “7524,” then adds four more digits. How does a phone assistant know what to replace and what to keep?
+  zh-Hans: 来电者报完「7525」，改口说「是 7524」，接着又报了四位。语音助手怎样分清哪几位要改、哪几位要接着记？
+  zh-Hant: 來電者唸完「7525」，改口說「是 7524」，接著又唸了四位。語音助理怎麼分辨哪些數字要改、哪些要接著記？
 unisa:
-  en: “Wonderful headphones. I returned them.” Before assigning a sentiment, ask which part of the review you care about.
-  zh-Hans: 「耳机真好听。我把它退了。」想给这条评论打分，得先问一句，你想知道的是哪一部分？
-  zh-Hant: 「耳機音質真好。我把它退了。」想替這則評論打分數，得先問一句，你在意的是哪個部分？
+  en: A customer loves the sound of a pair of headphones but finds them painful to wear. Should a model mark the review positive or negative?
+  zh-Hans: 「这副耳机音质好，可戴着夹耳朵，总体不推荐。」问音质，答案是好评。问佩戴感受，答案就变了。
+  zh-Hant: 「這副耳機音質好，但戴起來夾耳朵，整體來說不推薦。」問音質，答案是好評。問戴起來舒不舒服，答案就變了。
 dial-start:
-  en: “The train gets in at noon. Is there a hotel near the station?” One trip, two tasks, and no obvious break in the conversation.
-  zh-Hans: 「火车中午到。车站附近有酒店吗？」行程没变，话题已经从车次转到了住宿。
-  zh-Hant: 「火車中午到。車站附近有飯店嗎？」還是同一趟旅行，話題已經從班次轉到住宿。
+  en: A search for “hotel” lands on the agent’s reply. The conversation about accommodation began one turn earlier. Can a model find that point?
+  zh-Hans: 在通话记录里搜「酒店」，找到的是客服的回答。旅客上一句就开始问住处了，怎样让录音从那里开始播？
+  zh-Hant: 在通話紀錄裡搜尋「飯店」，找到的是客服的回答。旅客上一句就開始問住宿了，怎麼讓錄音從那裡開始播放？
 spectra:
-  en: A line about traffic sounds like a complaint. Can a model tell when the speaker is announcing plans to leave?
-  zh-Hans: 一句话里提到堵车，听起来像在抱怨。模型怎么知道，说话的人其实是想说自己要走了？
-  zh-Hant: 一句話裡提到塞車，聽起來像在抱怨。模型怎麼知道，說話的人其實是想說自己要走了？
+  en: A speaker mentions 45 minutes in traffic on the way to return a purchase. Are they complaining or telling us they’re heading out?
+  zh-Hans: 「我得去把这个退了，路上还得堵 45 分钟。」说话的人是在抱怨，还是在告诉大家自己要走了？
+  zh-Hant: 「我要去退貨，路上還得塞 45 分鐘。」說話的人是在抱怨，還是在告訴大家自己要走了？
 ectg:
-  en: Someone mentions a failed exam, then a breakup. How can an assistant acknowledge what happened without inventing a connection between the two?
-  zh-Hans: 一个人先说考砸了，又提到刚分手。怎样回应他的难过，又不擅自认定两件事有因果关系？
-  zh-Hant: 一個人先說考試沒考好，又提到剛分手。怎麼回應他的難過，又不擅自認定兩件事有因果關係？
+  en: A student mentions a failed exam, then a breakup. A reply about the next exam misses half the story.
+  zh-Hans: 学生说考试没过，又提到刚分手。只回一句「下次加油」，就漏掉了后半段话。
+  zh-Hant: 學生說考試沒過，接著提到剛分手。只回一句「下次加油」，就漏掉了後半段話。
 unimse:
-  en: Two people give the same film a negative review. One is furious. The other is heartbroken. Can a sentiment score help a model tell the difference?
-  zh-Hans: 两个人都给电影打了低分，一个气得拍桌子，一个难过得说不出话。情感分数能帮模型分清这两种情绪吗？
-  zh-Hant: 兩個人都給電影打了低分，一個氣得拍桌子，一個難過得說不出話。情感分數能幫模型分清這兩種情緒嗎？
+  en: One video has a sentiment score of +1.6. Another has an emotion label, “joy.” When can a model use one to fill in what’s missing from the other?
+  zh-Hans: 一段视频标着情感分数 +1.6，另一段标着「喜悦」。要把它们放在一起训练，怎样判断这两个标签能不能互相借用？
+  zh-Hant: 一段影片標了情感分數 +1.6，另一段標了「喜悅」。想用兩段影片一起訓練，怎麼判斷這兩個標籤能不能互相借用？
 deepaligned:
-  en: The same refund requests move from cluster 7 to cluster 2 overnight. A classifier trained on those numbers gets two conflicting lessons.
-  zh-Hans: 几乎相同的一批退款请求，昨天分在第 7 组，今天却成了第 2 组。用组号训练分类器，前后两轮就会教给它互相矛盾的答案。
-  zh-Hant: 幾乎相同的一批退款請求，昨天分在第 7 組，今天卻變成第 2 組。用組號訓練分類器，前後兩輪就會教給它互相矛盾的答案。
+  en: “Where’s my lunch?” and “My soup is missing” belong in different groups. What happens if those groups swap labels during training?
+  zh-Hans: 「外卖还没到」和「外卖少了碗汤」分成了两组。两次都分对了，为什么模型还是会学错？
+  zh-Hant: 「餐點還沒送到」和「餐點少了一碗湯」分成了兩組。兩次都分對了，為什麼模型還是會學錯？
 adb:
-  en: “I lost my card” and “I lost my cardholder” are a word apart. A bank should handle them differently.
-  zh-Hans: 「我的卡丢了」和「我的卡套丢了」只差一个字，银行却得给出完全不同的回应。
-  zh-Hant: 「我的卡掉了」跟「我的卡套掉了」只差一個字，銀行卻得做出完全不同的回應。
+  en: A banking chatbot can track a new card. If you ask to change the delivery address, it needs to know when to call in a person.
+  zh-Hans: 银行机器人能查新卡寄到哪儿了，改地址却要找人工客服。它怎么知道哪些请求该转给人？
+  zh-Hant: 銀行機器人能查新卡寄到哪了，改地址卻要找真人客服。它怎麼知道哪些請求該轉給人？
 cdac:
-  en: Should two programming questions go to the same expert because they both ask “how,” or because they both use Python?
-  zh-Hans: 两道编程题都在问「怎么做」，另外两道都用了 Python。该把哪一对交给同一位专家？
-  zh-Hant: 兩個問題都在問「怎麼寫」，另外兩個都用 Python。哪一組該交給同一位專家？
+  en: “Where’s my order?” and “Where’s my refund?” sound alike. A few examples can teach a model to sort messages by what the customer needs.
+  zh-Hans: 「快递到哪儿了？」和「退款到哪儿了？」问法相似，客服却要分开处理。少量例子就能帮模型学会按需求分组。
+  zh-Hant: 「包裹到哪了？」和「退款到哪了？」問法很像，客服卻得分開處理。少量例子就能幫模型學會依需求分組。
 smdn:
-  en: An airline assistant sends a refund request to the fares team. Two checks can flag the mistake without retraining the classifier.
-  zh-Hans: 机票助手把查询退款进度的请求转给了票价部门。利用已有分类器给出的两条线索，就有机会在转接前发现错误。
-  zh-Hant: 訂票助理把查詢退款進度的請求轉給了票價部門。我們利用現有分類器提供的兩條線索，在轉接前找出可能的錯誤。
+  en: You ask to change your flight. The chatbot tells you when it leaves. Two checks can catch that mistake without retraining the classifier.
+  zh-Hans: 你想改签，客服机器人却报出了起飞时间。两道检查能帮它在回复前发现错误，无需重新训练分类器。
+  zh-Hant: 你想改搭別班飛機，客服機器人卻只告訴你起飛時間。兩道檢查能幫它在回覆前發現錯誤，無須重新訓練分類器。
 deepunk:
-  en: A music assistant knows how to play a song. The first time someone asks it to add that song to a playlist, almost every word sounds familiar.
-  zh-Hans: 音乐助手学过「播放这首歌」，第一次听到「把这首歌加进歌单」，怎么判断自己还不会做？
-  zh-Hant: 音樂助理學過「播放這首歌」，第一次聽到「把這首歌加進播放清單」，怎麼判斷自己還不會做？
+  en: You ask a music app to add a song to a playlist. It starts playing the playlist instead. How could it have caught the mistake?
+  zh-Hans: 你让助手把一首歌加进歌单，它却直接播放了歌单。怎么让它先判断自己能不能办到？
+  zh-Hant: 你請助理把一首歌加進歌單，它卻直接播放了歌單。怎麼讓它先判斷自己能不能辦到？

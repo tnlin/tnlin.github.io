@@ -48,7 +48,7 @@ en:
   related: Related Research
   citeNote: Cite the original work
   what: What to watch for
-  blogIntro: I write about the experiments behind our papers on how language models learn, reason, and respond to people.
+  blogIntro: I write about the experiments behind our papers, from reward design to real-time dialogue.
   pubIntro: Papers are listed by year. An asterisk marks authors who contributed equally.
   book: How dialogue systems recognize familiar requests, detect unfamiliar ones and discover new intents.
 zh-Hans:
@@ -101,7 +101,7 @@ zh-Hans:
   related: 相关阅读
   citeNote: 引用原论文
   what: 解读结果时要注意什么
-  blogIntro: 我在这里写论文背后的实验，聊聊语言模型如何学习、推理，以及理解对话中的人。
+  blogIntro: 从奖励设计到实时对话，我在这里分享论文背后的实验和发现。
   pubIntro: 论文按发表年份排列，作者姓名后的星号表示同等贡献。
   book: 介绍对话系统如何识别已知意图、检测陌生请求，并从中发现新的意图类别。
 zh-Hant:
@@ -154,6 +154,6 @@ zh-Hant:
   related: 延伸閱讀
   citeNote: 引用原始論文
   what: 解讀結果時要注意什麼
-  blogIntro: 我在這裡寫論文背後的實驗，聊聊語言模型如何學習、推理，以及理解對話中的人。
+  blogIntro: 從獎勵設計到即時對話，我在這裡分享論文背後的實驗與發現。
   pubIntro: 論文依發表年份排列，作者姓名後的星號表示貢獻相同。
   book: 介紹對話系統如何辨識已知意圖、偵測陌生請求，並從中找出新的意圖類別。

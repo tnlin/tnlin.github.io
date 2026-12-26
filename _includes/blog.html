@@ -22,7 +22,7 @@
   {% unless post %}{% continue %}{% endunless %}
   {% assign area = site.data.blog_topics | where: 'category', work.category | first %}
   {% assign extra = site.data.blog_topics | where: 'category', work.secondary_topic | first %}
-  <article class="blog-card" data-card-cat="{{ area.category }}"{% if work.secondary_topic %} data-also="{{ work.secondary_topic }}"{% endif %} data-search="{{ slug }} {{ area.en.title | escape }} {{ extra.en.title | escape }} {{ extra[lang].title | escape }} {{ work.search_terms | escape }} {{ work.tags | join: ' ' | escape }} {{ post.keywords | join: ' ' | escape }} {{ post.tags | join: ' ' | escape }} {{ work.title | escape }} {{ work.authors | strip_html | escape }}">
+  <article class="blog-card" data-card-cat="{{ area.category }}"{% if work.secondary_topic %} data-also="{{ work.secondary_topic }}"{% endif %} data-search="{% include research-terms.html work=work %} {{ slug }} {{ area.en.title | escape }} {{ extra.en.title | escape }} {{ extra[lang].title | escape }} {{ work.search_terms | escape }} {{ work.tags | join: ' ' | escape }} {{ post.keywords | join: ' ' | escape }} {{ post.tags | join: ' ' | escape }} {{ work.title | escape }} {{ work.authors | strip_html | escape }}">
     <a class="blog-card-cover" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
       <img src="{{ post.cover | relative_url }}" width="1344" height="756" alt="{{ post.cover_alt | default: post.title | escape }}" {% if forloop.index > 3 %}loading="lazy" {% endif %}decoding="async">
     </a>

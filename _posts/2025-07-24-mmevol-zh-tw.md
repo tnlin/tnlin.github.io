@@ -1,10 +1,10 @@
 ---
 layout: post
 featured: false
-title: "MMEvol：燈的總數答對了，為什麼還要刪掉這道題？"
-seo_title: "MMEvol：燈的總數答對了，為什麼還要刪掉這道題？"
+title: "MMEvol：六盞燈，模型怎麼數錯兩次卻答對了？"
+seo_title: "MMEvol：六盞燈，模型怎麼數錯兩次卻答對了？"
 date: 2025-07-24 08:50:00 +0800
-last_modified_at: 2026-12-26 12:10:40 +0800
+last_modified_at: 2026-12-26 12:36:35 +0800
 permalink: /blog/mmevol-zh-tw/
 lang: zh-Hant
 lang_label: "繁體中文"
@@ -54,18 +54,16 @@ related_links:
 wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
 ---
 
-下圖這間公寓裡有幾盞燈？模型回答「六盞」。如果你負責審核這筆訓練資料，會留下它嗎？
+模型看了一張公寓照片，數出**六盞燈**。總數答對了。[MMEvol 論文](https://aclanthology.org/2025.findings-acl.1009/)圖 1 裡，它給的解釋可以簡寫成這樣。
 
-再請模型說說看，它是怎麼數的。
+> 三盞壁燈、兩盞吊燈、一盞檯燈。
 
-> 三盞壁燈、兩盞吊燈、一盞檯燈。總共六盞。
+照片裡其實是**兩盞壁燈、三盞吊燈**。兩處都數錯了，加起來卻剛好是對的。
 
-仔細看，牆上只有**兩盞**壁燈，廚房裡有**三盞**吊燈。兩個錯誤剛好抵銷了。光看最後那個「六」，這份解答就能通過審核。
-
-在 [MMEvol](https://aclanthology.org/2025.findings-acl.1009/) 裡，我們想讓多模態大型語言模型反覆利用同一張照片，自己出題、寫答案，當作訓練下一個模型的教材。數燈這個例子點出了其中的難處。**多問一句「怎麼數的」，就多了三處得回頭看圖核對的細節。**
+當時，我們正用模型產生看圖問答，拿來訓練另一個 AI。光核對最後那個「六」，這筆資料就能通過審核。接下來學習的模型，會把這份錯誤的解釋當成標準答案。
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/mmevol/overview.png' | relative_url }}" alt="MMEvol 三輪演化與淘汰總覽：呈現認知推理演化、互動演化與細粒度感知演化分支，以及淘汰計數錯誤與幻覺樣本的過程">
+  <img width="2557" height="2321" loading="lazy" decoding="async" src="{{ '/images/blog/mmevol/overview.webp' | relative_url }}" alt="MMEvol 三輪演化與淘汰總覽：呈現認知推理演化、互動演化與細粒度感知演化分支，以及淘汰計數錯誤與幻覺樣本的過程">
   <figcaption>綠色方框標出每輪篩選後留下的樣本。第一輪淘汰的解答把兩種燈的數量寫反了，第二輪淘汰的故事憑空多出一杯牛奶。</figcaption>
 </figure>
 
@@ -73,17 +71,17 @@ wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
 
 看這張[籃球賽的照片](https://arxiv.org/html/2409.05840v5/evo_example_base_prompt.png)。原題問「有幾位球員穿橘色球衣？」答案是三位。我們只請模型改寫題目，得到的結果大意是「圖中穿著橘色球衣的有多少人？」
 
-再蒐集一萬筆這樣的改寫，模型練習的還是數人頭。反過來，假如要它盡量提高難度，問「這次投籃拿了幾分」，照片裡球都還沒出手，誰也不知道答案。**題目可以任意改，照片卻停在同一秒。**
+換個說法，模型練習的還是數出同樣的三個人。但只顧著提高難度，也容易問出「這球進了嗎」這種沒辦法回答的問題。照片裡，球還在球員手上。
 
-在 MMEvol 裡，每輪隨機選一種方式改題。可以讓答題的人注意先前忽略的細節，改變使用者要求的回答形式，也可以讓答題的人多幾個步驟才能從圖中找到答案。論文裡的籃球賽照片剛好經歷了三種改寫。
+我們給出題模型三種選擇。可以換個細節來問、換一種回答形式，也可以讓答題的人把幾個線索串起來推理。每一輪隨機選一種。以下是論文裡這張球賽照片經歷的三輪改寫。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
-    <div><div class="widget-eyebrow">論文圖 11 · 題目摘要</div><div class="widget-title">從數球衣到判斷場上局勢</div></div>
+    <div><div class="widget-eyebrow">論文圖 11 · 題目摘要與解讀</div><div class="widget-title">一張籃球賽照片，三種任務</div></div>
     <div class="widget-controls">
-      <button type="button" class="w-btn active" data-w-tab="court1">第一輪 · 感知</button>
-      <button type="button" class="w-btn" data-w-tab="court2">第二輪 · 互動</button>
-      <button type="button" class="w-btn" data-w-tab="court3">第三輪 · 推理</button>
+      <button type="button" class="w-btn active" data-w-tab="court1">第一輪 · 找細節</button>
+      <button type="button" class="w-btn" data-w-tab="court2">第二輪 · 寫短詩</button>
+      <button type="button" class="w-btn" data-w-tab="court3">第三輪 · 串起線索</button>
     </div>
   </div>
   <div aria-live="polite">
@@ -93,7 +91,7 @@ wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
   </div>
 </div>
 
-即使看清楚比數，也未必知道誰領先。就算知道誰領先，也不能從比賽中的一張照片斷定誰贏了。
+第三題問的是預測。比數和球衣上的字樣可以回到照片裡核對，最後誰贏了卻無從得知。
 
 ## 怎麼讓模型把題目和畫面連起來？
 
@@ -104,20 +102,20 @@ wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
 把這些記錄放在一起，就能看出哪些物件很少出現在題目裡。下圖的原題只問前景有幾個人，改寫後問的是遠處有幾面旗子，各是什麼顏色。
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/mmevol/fpe.png' | relative_url }}" alt="細粒度感知演化提示與案例：由數前景九個人演化為辨識遠方三面旗幟的數量與顏色">
+  <img width="2572" height="845" loading="lazy" decoding="async" src="{{ '/images/blog/mmevol/fpe.webp' | relative_url }}" alt="細粒度感知演化提示與案例：由數前景九個人演化為辨識遠方三面旗幟的數量與顏色">
   <figcaption>數出前景的九個人時，很容易忽略紅框裡的三面旗子。放大後能辨認出藍、黃、紅三種顏色。</figcaption>
 </figure>
 
-如果每張街景都只問人和車，模型就很少練習辨認這些小物件。這是**細粒度感知演化**想補足的地方。到了下一張街景，我們又請模型把不同位置的線索串起來，這就是**認知推理演化**。一塊招牌被擋住了一部分，旁邊另一塊招牌能幫我們補出哪些字？
+問旗子，考的是模型能不能看清楚小物件。下一題還得把不同位置的線索串起來。招牌被擋住了一部分，能不能靠旁邊另一塊招牌補出缺的字？
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/mmevol/cre.png' | relative_url }}" alt="認知推理演化提示與案例：透過交叉比對兩塊招牌上的局部字元推測被遮擋的店名">
+  <img width="2561" height="1037" loading="lazy" decoding="async" src="{{ '/images/blog/mmevol/cre.webp' | relative_url }}" alt="認知推理演化提示與案例：透過交叉比對兩塊招牌上的局部字元推測被遮擋的店名">
   <figcaption>兩塊招牌上都看得到 254 和 LORS，可以據此推測部分缺字。至於頂端的店名，現有線索還不足以確認。</figcaption>
 </figure>
 
-**互動演化**讓模型練習寫詩、說故事等不同的任務。這裡有個微妙的分際。寫一個人回家的故事，當然可以虛構人物。可是一旦把「她喝了一杯牛奶」當成照片裡的事實，下一輪就可以接著問「那杯牛奶放在哪裡？」每句話都接得上，最初那杯牛奶卻從沒在照片裡出現。
+寫詩、說故事又有另一個難處。作者可以虛構細節，下一輪出題時卻不能把它當成照片裡的事實。以開頭的公寓照片為例，模型寫的故事裡多了一杯牛奶。假如下輪接著問「她把牛奶放在哪裡」，從照片裡根本找不到答案。
 
-所以每輪改寫後，模型還要對照新舊題目評分。新題目有增加實用的細節嗎？圖裡找得到支持這段解釋的證據嗎？通過篩選的樣本才有機會進入下一輪。論文附錄裡，五位專家抽查了 30 張圖片的 450 組改寫，篩選判斷的準確率約為 94%。這也提醒我們，篩選本身仍會出錯。
+因此，每輪改寫後，我們讓模型比較新舊題目，還要檢查答案能不能從圖裡找到依據。通過篩選的樣本才有機會用來出下一道題。五位專家抽查了 30 張圖的 450 組改寫，發現約 94% 的篩選判斷是正確的。
 
 ## 題目變難了，模型看得更準嗎？
 
@@ -173,6 +171,8 @@ wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
 
 ## 回到那六盞燈
 
-如果讓我為下一輪留一道題目，我會留下「請依位置分組，分別數出每種燈有幾盞，再算總數」，刪掉那份分錯組的解答。審核時，可以在照片裡一一指出兩盞壁燈、三盞吊燈和一盞檯燈。
+數燈這個例子裡，值得保留的是「壁燈、吊燈和檯燈各有幾盞」這個追問。刪掉原本的錯誤解釋，對照照片重新核對，就能得到正確答案。
 
-判斷一道新題目值不值得留下來，我會問，改寫以後，答題的人得多看圖裡哪個地方？只算總數，可以不管燈裝在哪裡。要求分組，就得分清楚哪幾盞在牆上，哪幾盞吊在廚房裡。
+> 兩盞壁燈、三盞吊燈、一盞檯燈。共六盞。
+
+總數沒變。這一次，讀者能在圖裡一一指出答案提到的每盞燈。

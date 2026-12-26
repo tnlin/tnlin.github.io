@@ -1,9 +1,9 @@
 ---
 layout: post
 featured: false
-title: "SPECTRA 把对话中的每个词对回录音"
-seo_title: "SPECTRA（ACL 2023）：显式跨模态对齐的语音-文本对话预训练"
-last_modified_at: 2026-12-26 12:10:40 +0800
+title: "SPECTRA 怎样从录音里听出说话人的意图？"
+seo_title: "SPECTRA · 词语在什么时候说出口，会影响意图判断吗？"
+last_modified_at: 2026-12-26 12:36:35 +0800
 date: 2023-07-10 08:55:00 +0800
 permalink: /blog/spectra-zh/
 lang: zh-Hans
@@ -13,7 +13,7 @@ read_time: "约 5 分钟"
 math: false
 cover: /images/blog/spectra/cover.jpg
 cover_alt: "层叠的灰蓝色语音波形通过垂直金色虚线精确锚定至下方绿色文本词元区间"
-description: "SPECTRA 用 960 小时的播客练习定位词语、辨别上下文。一个 MIntRec 例子让我们看到，语音和文字的对齐如何影响意图判断。"
+description: "SPECTRA 在 960 小时播客里学习定位每个词。在 MIntRec 的一道测试题上，加了这项训练，模型的判断从「抱怨」变成了「离开」。"
 keywords: ["SPECTRA", "语音文本预训练", "口语对话理解", "时间位置预测", "跨模态对齐", "WavLM", "ACL 2023", "林廷恩"]
 tags: ["语音文本预训练", "口语对话", "跨模态对齐", "ACL 2023"]
 publication: spectra
@@ -37,31 +37,31 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/spectra/"
 faqs:
-  - q: "新来电需要提前标注每个词的起止时间吗？"
-    a: "不需要。时间标注用在预训练阶段，实际判断意图时只需要语音和转写文字。"
+  - q: "每次拿到新录音，都要先标出每个词的起止时间吗？"
+    a: "词语的起止时间用来给模型做预训练。实际判断意图时，给模型录音和逐字稿就可以。"
   - q: "为什么更早的对话只保留文字？"
     a: "同样一段话，声音对应的序列更长。只保留两轮录音，可以在相同预算下多读几轮文字。"
 related_links:
 - title: SpokenWOZ
   url: /blog/spokenwoz-zh/
-  note: "录音里明明有这个数字，逐字稿却少了一位。助手能把预订记录填对吗？"
+  note: "电话里明明说了「八」，逐字稿里却没有。助手还能记对号码吗？"
 - title: Duplex Conversation
   url: /blog/duplex-conversation-zh/
-  note: "电话里停了一下，对方说完了吗？语音助手如何判断该不该接话。"
+  note: "对方说到「我的订单号是……」就停了，助手该接话吗？"
 ---
 
-一个人拎起袋子，说自己要堵上 45 分钟的车去退货。这句话该贴什么标签？说他在**抱怨**，好像有道理。说他在**告辞**，也说得通。
+> 「我得去把这个退了，路上还得堵 45 分钟。」
 
-在有 20 种意图可选的 MIntRec 测试集里，就有这样一道题。标注答案是「离开」。我们训练的一个版本选了「抱怨」，另一个版本答对了。两者差在预训练时的一道练习，听上去和意图分类几乎没关系。
+这是论文表 3 里一道英文测试题的大意。前半句听起来像在告诉大家自己要走了，后半句又像在抱怨堵车。MIntRec 给它标的意图是「离开」。我们训练的一个模型选了「抱怨」。
 
-我们让模型指出，**每个词是在什么时候说出来的**。
+加入一项额外训练后，模型答对了这道题。我们让它练的是**在录音里找出每个词的起止时间**。
 
-## 「四十五」这几个字说了多久？
+## 「四十五」说了多久？
 
-语音和文字用的是两套时钟。说话的人可以把「四十五」拖得很长来表示强调，接着飞快地说完后半句，最后声音越来越轻。转成文字，每个词就只剩下在句子里的位置。把整段录音和逐字稿一起交给模型，哪个词对应哪段声音，仍得由它自己摸索。
+你可以匀速念一遍，也可以把「四十五」拖得很长。两次的逐字稿完全一样，可第二次说到「分钟」时，录音已经多走了一小段。想让模型听出你特意强调的是哪几个字，就得先让它知道每个词对应哪段声音。
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/spectra/example.png' | relative_url }}" alt="SPECTRA 预训练示意：在多轮语音-文本对话上执行词级时间对齐与跨模态掩码建模">
+  <img width="2560" height="1478" loading="lazy" decoding="async" src="{{ '/images/blog/spectra/example.webp' | relative_url }}" alt="SPECTRA 预训练示意：在多轮语音-文本对话上执行词级时间对齐与跨模态掩码建模">
   <figcaption><strong>图 1</strong>　逐字稿上的每个词都有起止时间，可以在录音里找到对应的片段。</figcaption>
 </figure>
 
@@ -69,22 +69,22 @@ related_links:
 
 预训练期间，两个小预测头根据融合后的表示分别估计每个词的起点和终点。时间戳除以语音长度上限，目标值就落在 0 和 1 之间。一个只记住词序、再把总时间平均分配的模型，碰上被刻意拉长的「四十五」就会出错。
 
-## 句子听着没问题，怎么接不上话？
+## 录音和文字都对，怎么还会答非所问？
 
-给那句堵车的话换两种上文试试。前面有人问「你什么时候出发？」，这句话听起来像在宣布要走了。换成「你怎么这么不高兴？」，同一句话又像是在抱怨。光知道每个词的起止时间，还差一步。
+假设上一个人问：「到那儿要多久？」回答「路上要堵 45 分钟」说得通。换成「这件衣服花了我两百块」，录音和文字哪怕一字不差，也没有回答刚才的问题。
 
-现在，假设你在剪播客。前面的对话保留，把最后一句的录音换成另一期节目的片段，文字不动。再反过来，只换文字。最后，两者都换。加上未经改动的原版，模型得分清四种情况。
+我们把这种判断做成第二项训练。前面的对话不动，最后一句有四种可能。保留原样、只换录音、只换文字，或者把录音和文字一起换掉。
 
-这就是**跨模态回应选择**。换进来的句子可能字字通顺，可放在上一句话后面却答非所问。为了发现这一点，模型得读懂之前的对话。
+只换一边，听听录音、核对文字就有机会发现问题。两边一起换，录音和文字仍然对得上，模型就得回头读前面的对话。这项任务叫**跨模态回应选择**。
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/spectra/architecture.png' | relative_url }}" alt="SPECTRA 整体架构图：文本编码器、语音编码器、模态融合层以及时间位置预测与四分类跨模态回复选择任务">
+  <img width="2673" height="1268" loading="lazy" decoding="async" src="{{ '/images/blog/spectra/architecture.webp' | relative_url }}" alt="SPECTRA 整体架构图：文本编码器、语音编码器、模态融合层以及时间位置预测与四分类跨模态回复选择任务">
   <figcaption><strong>图 2</strong>　一项任务预测每个词的起止时间，另一项判断最后一轮的录音、逐字稿是否被替换。</figcaption>
 </figure>
 
 我们还会遮住部分文字和连续的语音片段，让模型尝试还原。为了节省计算，模型只听最近两轮的录音，文字则可以往前读得更远。
 
-## 那句抱怨，后来怎么判？
+## 加上这两项训练，模型答对了多少题？
 
 在 MIntRec 上，完整模型的意图准确率是 73.48%。拿掉词语时间预测，准确率降到 71.69%。开头那个例子里，做过时间定位练习的模型选了「离开」，另一个选了「抱怨」。
 
@@ -92,7 +92,7 @@ related_links:
   <div class="widget-header">
     <div>
       <div class="widget-eyebrow">实验结果</div>
-      <div class="widget-title">两道练习各起多大作用？</div>
+      <div class="widget-title">词语时间和前文各有什么用？</div>
     </div>
     <div class="widget-controls">
       <button class="w-btn active" type="button" data-w-tab="ablation">时间定位</button>
@@ -107,7 +107,7 @@ related_links:
     <div class="bar-row"><div class="bar-meta"><span>去掉回应选择</span><strong>72.58%</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:72.58%"></div></div></div>
   </div>
   <div class="w-panel" data-w-panel="pretrain">
-    <p>SpokenWoz 联合目标准确率。只改变文字历史长度（表 2）。</p>
+    <p>SpokenWOZ 所有字段都填对的轮次比例，比较文字上下文的长度（表 2）。</p>
     <div class="bar-row"><div class="bar-meta"><span>7 轮</span><strong>21.96%</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:21.96%"></div></div></div>
     <div class="bar-row"><div class="bar-meta"><span>1 轮</span><strong>19.78%</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:19.78%"></div></div></div>
   </div>
@@ -118,13 +118,18 @@ related_links:
   </div>
 </div>
 
-预订电话则更依赖前面的对话。在 SpokenWOZ 上，把模型能读到的对话从 7 轮缩到 1 轮，所有字段都填对的轮次比例就从 21.96% 降到 19.78%。时间戳能帮模型定位一个名字，却无法告诉它来电者之前已经取消了预订。
+在预订电话里，前文的用处更直观。对方说「还是改到星期六吧」，你听清了日期，却不知道他要改的是哪一笔预订。在 SpokenWOZ 上，把模型能读到的文字从 7 轮缩到 1 轮，所有字段都填对的轮次比例从 21.96% 降到 19.78%。
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/spectra/align_spectra.png' | relative_url }}" alt="SPECTRA 模态融合层全部 12 个注意力头的自注意力可视化，展示文本与语音之间丰富的跨模态交互">
-  <figcaption><strong>图 3</strong>　上排代表文字，下排代表语音。在这两个例子里，练过时间定位的模型在两排之间有更多连线。论文表 3 列出了相应的意图预测。</figcaption>
+  <img width="1688" height="791" loading="lazy" decoding="async" src="{{ '/images/blog/spectra/align_spectra.webp' | relative_url }}" alt="堵车案例中，学过词语时间定位的模型各注意力头的连线">
+  <figcaption><strong>图 3a · 练过词语时间定位</strong>　面对开头那句提到堵车的话，SPECTRA 判断为「告辞」。从左到右是 12 个注意力头（0–11），上排是文字，下排是语音。</figcaption>
 </figure>
 
-注意力图可以提示我们往哪里看，却很难说明究竟是「堵车」这个词、一个拖长的音，还是上文改变了判断。更直接的检验是把同一句话录两遍，一遍真在抱怨，一遍用来告辞。只换读法，模型会跟着改判吗？
+<figure class="blog-figure">
+  <img width="1472" height="792" loading="lazy" decoding="async" src="{{ '/images/blog/spectra/no_timing.webp' | relative_url }}" alt="同一段录音，未练过时间定位的对照模型">
+  <figcaption><strong>图 3b · 没练过词语时间定位</strong>　听同一段录音，对照模型判断为「抱怨」。上下两图只展示了一个例子，预测结果见论文表 3。</figcaption>
+</figure>
+
+图中的连线不能证明原录音里的人真的拖长了「四十五」，也说不清是哪条线索让模型改了判断。我想试着把同一句话录两遍，一遍抱怨堵车，一遍平静地告诉大家自己要走了。文字完全不变，模型能听出区别吗？
 
 完整 ACL 2023 论文请见 [arXiv:2305.11579](https://arxiv.org/abs/2305.11579)，预训练权重与代码开源于 [github.com/AlibabaResearch/DAMO-ConvAI/tree/main/spectra](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/spectra)。

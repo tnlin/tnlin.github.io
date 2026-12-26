@@ -1,9 +1,9 @@
 ---
 layout: post
 featured: false
-title: "Why a tie in DPO can still favor one reply"
-seo_title: "DPO Survey · What direct preference optimization learns from a tie"
-last_modified_at: 2026-12-26 12:10:40 +0800
+title: "Why DPO can favor one answer after a tied vote"
+seo_title: "Why DPO can favor one answer after a tied vote"
+last_modified_at: 2026-12-26 12:36:35 +0800
 date: 2026-12-26 08:45:00 +0800
 permalink: /blog/dpo-survey/
 lang: en
@@ -13,7 +13,7 @@ read_time: "5 min read"
 math: false
 cover: /images/blog/dpo-survey/cover.jpg
 cover_alt: "Teal and orange ribbons emerge from a single point and diverge among the engraved markings of a measuring instrument."
-description: "A worked example of Direct Preference Optimization (DPO) shows why a split vote can preserve 3-to-1 odds and how user context changes the training signal."
+description: "One person wants to split a bill. Another wants to teach division. Our DPO survey explains why a tied vote can preserve a three-to-one generation ratio."
 keywords: ["Direct Preference Optimization", "DPO", "Preference Learning", "LLM Alignment", "Personalization", "Ting-En Lin"]
 tags: ["Direct Preference Optimization", "Collective Alignment", "Survey"]
 publication: dpo-survey
@@ -38,47 +38,50 @@ hreflangs:
     url: "/blog/dpo-survey/"
 faqs:
   - q: "Would collecting more votes resolve the disagreement?"
-    a: "More votes can pin down the population average. Predicting what this person wants also requires context that distinguishes the two situations."
-  - q: "Does the result depend on the DPO temperature?"
+    a: "More votes can estimate how often people want a short answer on average. They still won’t tell us whether this person is splitting a bill or explaining division to a child."
+  - q: "What happens if we change β in the calculation?"
     a: "For this isolated pair, every positive β gives the same optimum under an even split. Changing β does change the gradients during training."
 related_links:
   - title: "P-GenRM (ICLR 2026 Oral)"
     url: "/blog/p-genrm/"
-    note: "Using a person’s previous choices to infer how to judge a new reply."
+    note: "How a person’s previous choices help an assistant judge what they want now."
   - title: "Act-Adaptive Margin (ACL 2026 Oral)"
     url: "/blog/aam/"
-    note: "How large should the reward gap be for a close call?"
+    note: "Both hot drinks fit the request. Iced coffee breaks it. How far apart should their scores be?"
   - title: "RPO (ACL 2025 Findings)"
     url: "/blog/rpo/"
-    note: "How two drafts can tie on a checklist while meeting completely different requirements."
+    note: "Two breakfast ideas miss different requirements. RPO can turn both into training examples."
 ---
 
-“Can you help me with 84 ÷ 4?”
+Four friends split an $84 dinner bill. One of them asks an assistant, “What’s 84 ÷ 4?” A parent helping a child with division types exactly the same question.
 
-**A** gives the answer. “21.”
+Here are two correct replies.
 
-**B** shows the work. “Split 84 into 80 and 4. Divide each by 4 to get 20 and 1. Add them to get 21.”
+> **A**　“21.”
 
-A shopper checking a receipt picks A. A parent teaching a child division picks B. Drop those details and the training data contains the same question twice, with one vote each way.
+> **B**　“Split 84 into 80 and 4. Share 80 equally among four people. Each gets 20. Split the remaining 4 and each gets 1 more. That makes 21.”
 
-Would [Direct Preference Optimization (DPO)](https://arxiv.org/abs/2305.18290) learn to generate A and B equally often? **It depends on the reference model.**
+At the restaurant, A tells everyone what to pay. The parent chooses B because it shows the child how the division works. Without that context, our training data contains two copies of the same question, one vote for A and one for B.
 
-Two quantities matter here.
+If we train on those two votes, should the assistant start writing each reply equally often?
 
-* **Generation ratio.** How many times as likely is the model to generate A as B? It can also write other answers.
-* **Preference.** Given exactly these two replies, how likely does the model think a person is to choose A?
+## A tie can leave the starting odds intact
 
-In standard DPO, the predicted vote depends on how far the generation ratio has moved from the reference model’s ratio. The reference is usually a copy of the model before preference training. An even split asks DPO to predict a 50% chance of a vote for A. Whether the two replies are equally likely to appear is a separate question.
+[Direct Preference Optimization (DPO)](https://arxiv.org/abs/2305.18290) learns from comparisons between replies. Its starting point is a *reference model*, usually a copy of the model before preference training. Suppose this reference is already **three times as likely to write A as B**.
 
-## What does a tie mean?
+A vote for A pushes its probability up relative to B. A vote for B pushes the other way. DPO measures those changes against the starting ratio. When the two votes have equal weight and we consider just this pair, they balance at the starting ratio of **3 to 1**.
 
-Suppose the reference model assigns A three times as much probability as B. Keep the two votes fixed and try three candidate models. Which one gets the lowest loss?
+That leaves us with two different numbers. DPO predicts a **50%** chance that someone comparing these replies will choose A. The model is still **three times as likely** to write A as B when it answers on its own.
+
+## What if we make both answers equally likely?
+
+Keep the votes and the reference model fixed. Change how likely the trained model is to write the short answer A relative to the explanation B. A lower loss means its prediction fits the votes better. Other replies are possible too. We’re comparing only these two.
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
       <div class="widget-eyebrow">Worked example · β = 1</div>
-      <div class="widget-title">Change the generation odds for A versus B</div>
+      <div class="widget-title">How likely is the short answer compared with the explanation?</div>
     </div>
     <div class="widget-controls">
       <button class="w-btn active" type="button" data-w-tab="equal">1 ∶ 1</button>
@@ -92,36 +95,37 @@ Suppose the reference model assigns A three times as much probability as B. Keep
         <div class="w-box"><h4>Predicted vote share for A</h4><p>25%</p></div>
         <div class="w-box"><h4>Mean DPO loss</h4><p>0.837</p></div>
       </div>
-      <p>Making the two replies equally likely moves the model toward B relative to the reference.</p>
+      <p>At 1 to 1, the short answer has lost ground relative to its starting point. DPO predicts that just 25% of voters would choose it, below the observed 50%.</p>
     </div>
     <div class="w-panel" data-w-panel="reference">
       <div class="w-grid-2">
         <div class="w-box"><h4>Predicted vote share for A</h4><p>50%</p></div>
         <div class="w-box"><h4>Mean DPO loss</h4><p>0.693</p></div>
       </div>
-      <p>This is the minimum. The predicted vote is evenly split while A remains three times as likely to be generated.</p>
+      <p>The ratio stays at 3 to 1. The predicted vote share matches the 50% we observed, and the loss is lowest.</p>
     </div>
     <div class="w-panel" data-w-panel="strong">
       <div class="w-grid-2">
         <div class="w-box"><h4>Predicted vote share for A</h4><p>75%</p></div>
         <div class="w-box"><h4>Mean DPO loss</h4><p>0.837</p></div>
       </div>
-      <p>Now the model overestimates support for A by exactly as much as it underestimated it in the first case.</p>
+      <p>At 9 to 1, the short answer has gained ground. DPO predicts 75% of the votes for A, overshooting by the same amount.</p>
     </div>
   </div>
 </div>
 
-Here’s the calculation. Let *r* be the ratio of the model’s probabilities for the two complete replies, A over B. With β = 1 and reference ratio 3, [Equation 7 of the original paper](https://arxiv.org/pdf/2305.18290#page=4) gives the predicted probability of a vote for A as **q = r / (r + 3)**.
+<details class="faq-item">
+  <summary>Why 3 to 1 gives the lowest loss</summary>
+  <div class="faq-answer">Let <em>r</em> be the probability of generating the complete reply A divided by that of generating B. The reference ratio is 3. With β = 1, <a href="https://arxiv.org/pdf/2305.18290#page=4">Equation 7 in the original DPO paper</a> gives the predicted probability of a vote for A as <strong>q = r / (r + 3)</strong>.<br><br>The two votes have equal weight. The average loss is <strong>−½ ln(q(1 − q))</strong>. The product inside the logarithm is largest when q = ½, so the loss is smallest there. Solving r / (r + 3) = ½ gives <strong>r = 3</strong>. The model can still assign probability to other replies.</div>
+</details>
 
-Each vote has equal weight. The average loss is **−½ ln(q(1 − q))**. The product inside the logarithm peaks at q = ½. Solving for *r* gives **3**. The change in log odds relative to the reference is zero. The model can still shift probability to other replies.
+These values come from the DPO formula for one isolated pair. A real model learns from many comparisons at once. Because those examples share the same model parameters, other votes can move this ratio.
 
-This is a calculation for one isolated pair. The numbers come from the loss function. A training run with shared parameters and many other examples can move this ratio.
+## Four choices hiding behind one vote
 
-## Four questions a split vote raises
+[Our survey](https://arxiv.org/abs/2503.11701) organizes research on DPO around four decisions. The dinner bill illustrates each one.
 
-[Our survey](https://arxiv.org/abs/2503.11701) groups DPO research along four dimensions. For the division problem, each suggests a different question.
-
-1. **Data strategy.** Did we keep the part of the conversation that explains why someone chose a reply?
+1. **Data strategy.** Do we keep the sentence explaining that the user needs to split a bill?
 2. **Learning framework.** Do we train on saved comparisons, or collect fresh judgments on what the current model writes?
 3. **Constraint mechanism.** What odds does the reference model already assign? A split vote can preserve a strong starting preference.
 4. **Model property.** Could length explain the result? Try two equally short replies that use different teaching strategies.
@@ -140,6 +144,12 @@ ORPO combines supervised learning with an odds-ratio preference objective. It sc
 
 ## What did the vote leave out?
 
-For the division example, I’d run a simple test. Add “I’m checking a receipt” or “I’m teaching my daughter” to the same question. Does the model now prefer the short answer in the first setting and the explanation in the second? Repeat with unseen problems, swap the order of the replies and report results separately for each setting.
+I’d give the same model two versions of the question.
+
+> “Four of us are splitting an $84 bill. What’s 84 ÷ 4?”
+>
+> “I’m teaching my child division. What’s 84 ÷ 4?”
+
+Does it get straight to the amount per person in the first case and show the steps in the second? To test whether the pattern holds, I’d repeat the comparison on fresh problems, swap the order of the replies and report the results separately for each setting.
 
 That’s a practical question for **collective alignment**. A split vote can hide two consistent preferences. [RPO](/blog/rpo/) looks at the requirements each answer met. [P-GenRM](/blog/p-genrm/) looks at which past choices matter for this user now. In the division example, a single sentence about the purpose of the question might be enough.

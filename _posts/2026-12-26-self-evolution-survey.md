@@ -3,7 +3,7 @@ layout: post
 featured: false
 title: "A Survey of LLM Self-Evolution"
 seo_title: "LLM Self-Evolution Survey · How models learn from experience"
-last_modified_at: 2026-12-26 12:10:40 +0800
+last_modified_at: 2026-12-26 12:36:35 +0800
 date: 2026-12-26 09:00:00 +0800
 permalink: /blog/self-evolution-survey/
 lang: en
@@ -56,13 +56,19 @@ related_links:
 wechat: "https://mp.weixin.qq.com/s/7uR_sz6vonBzzjpMjTI4SQ"
 ---
 
-A student asks an AI tutor for a hint on `3x + 4 = 19`. The tutor replies, “Subtract four from both sides, then divide by three. The answer is five.”
+A student asks an AI tutor for a hint.
 
-The arithmetic is right. The student is frustrated. “I wanted to work it out myself.”
+> **Student**   I’m stuck on 3x + 4 = 19. Can I have a hint?
+>
+> **Tutor**   Subtract 4, then divide by 3. The answer is 5.
+>
+> **Student**   I wanted to solve it myself.
+>
+> **Tutor**   What could you subtract from both sides to leave 3x on the left?
 
-On its second try the tutor asks, “What could you subtract from both sides to leave the term with x on its own?” That is a much better hint. **What will the tutor do tomorrow, in a fresh conversation with a different student?**
+The tutor changed its reply. Has it learned how to give a hint? **Start a new conversation and try a different equation.**
 
-In our survey, we call this broader process **LLM self-evolution**. A model attempts a task, gets evidence about how it went, and uses that experience to change what it does on a future attempt. One attraction is the chance to learn from practice even when no teacher has written an ideal answer for every problem. The catch is easy to see here. A grader that checks only the arithmetic would have marked the first reply as perfect.
+The distinction matters because an answer key would give the first reply full credit. The student’s objection tells us something the answer key misses. In [our survey on LLM self-evolution](https://arxiv.org/abs/2404.14387), we study how a model can collect experiences like this, decide what is worth keeping and use it on a later task.
 
 ## Three tutors give the same good hint
 
@@ -76,14 +82,14 @@ Imagine running three copies of that conversation. All three tutors now give a u
 
 These mechanisms can work together. The point of each test is to change one thing at a time. If a model performs well only while the complaint is in view, we have evidence for correction within a conversation. We still have no evidence that the lesson survives the conversation.
 
-This is the question we brought to [our 2024 survey on LLM self-evolution](https://arxiv.org/abs/2404.14387). A useful way to read the literature is to follow one experience all the way into the next attempt. The tutoring example is invented. The stages below come from the survey.
+The tutor is an illustration. The four stages below come from the survey.
 
 ## Follow one mistake through the loop
 
 Think of the student’s complaint as raw material. Turning it into a useful lesson takes four decisions.
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/self-evolution-survey/overview.png' | relative_url }}" width="1000" height="429" alt="The model acquires experience, refines it, updates, and evaluates its progress. The evaluation informs the next objective.">
+  <img width="2546" height="1087" loading="lazy" decoding="async" src="{{ '/images/blog/self-evolution-survey/overview.webp' | relative_url }}" alt="The model acquires experience, refines it, updates, and evaluates its progress. The evaluation informs the next objective.">
   <figcaption>In <a href="https://arxiv.org/html/2404.14387v2#S2.SS2">Figure 2 of the survey</a>, the results of one evaluation help determine the objective for the next round.</figcaption>
 </figure>
 

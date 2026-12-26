@@ -1,10 +1,10 @@
 ---
 layout: post
 featured: false
-title: "Masked Thought：解題時抄錯了數字，模型會回頭看題目嗎？"
-seo_title: "Masked Thought：解題時抄錯了數字，模型會回頭看題目嗎？"
+title: "Masked Thought：題目改了，AI 還會照著舊算式算嗎？"
+seo_title: "Masked Thought：題目改了，AI 還會照著舊算式算嗎？"
 date: 2024-08-14 08:50:00 +0800
-last_modified_at: 2026-12-26 12:10:40 +0800
+last_modified_at: 2026-12-26 12:36:35 +0800
 permalink: /blog/masked-thought-zh-tw/
 lang: zh-Hant
 lang_label: "繁體中文"
@@ -13,7 +13,7 @@ read_time: "約 6 分鐘"
 math: false
 cover: /images/blog/masked-thought/cover.jpg
 cover_alt: "跨越峽谷的石階與半透明虛線遮罩方塊，金色與陶紅色弧線越過缺口連結遠端推理節點"
-description: "訓練時遮住解題過程中的部分詞，模型能學會核對原題嗎？用 GSM8K 改題實驗、GSM-IC 干擾項測試和訓練成本解釋 Masked Thought 微調。"
+description: "題目說吃了五顆蛋，舊草稿上寫著減三。Masked Thought 實驗裡，兩個模型讀完同一份草稿，接著寫出了兩道不同的算式。"
 keywords: ["Masked Thought", "MFT", "數學推理", "思維鏈", "暴露偏置", "距離偏置", "SFT 正則化", "GSM8K", "ACL 2024", "林廷恩"]
 tags: ["數學推理", "思維鏈", "正則化", "ACL 2024"]
 publication: masked-thought
@@ -38,13 +38,13 @@ hreflangs:
     url: "/blog/masked-thought/"
 faqs:
   - q: "訓練時遮的是哪一部分？"
-    a: "我們遮住或替換解題步驟裡的部分詞元。題目和每一步要預測的正確詞元都維持原樣。"
+    a: "遮住的是訓練時給模型看的部分解題步驟。題目和評分用的標準答案都不變。"
   - q: "可以和模型自己生成的解答一起用嗎？"
     a: "可以。表 2 加入模型生成、最終答案正確的解法。在擴充過的樣本上訓練 Llama 2 7B，GSM8K 正確率從 SFT 的 47.6% 提高到 MFT 的 51.4%。"
 related_links:
   - title: "STRIDE（NeurIPS 2026）"
     url: "/blog/stride-zh-tw/"
-    note: "第一個錯誤出現在最後一行，解題模型該從哪一步重來？"
+    note: "模型在最後一步算錯了，該重算這一步，還是換個解法？"
   - title: "HarnessRL（ICLR 2027）"
     url: "/blog/harnessrl-zh-tw/"
     note: "怎麼依照模型的表現調整下一輪練習？"
@@ -53,42 +53,49 @@ related_links:
     note: "兩個回答不相上下時，獎勵模型給出的分數該相差多少？"
 ---
 
-農場主人收了 16 顆蛋，早餐吃掉五顆。剛吃完早餐，還剩幾顆？
+原題說，珍妮有 16 顆蛋，早餐吃掉三顆。第一步很好算，剩下 13 顆。
 
-假設草稿的第一行是這樣寫的。
+現在把題目裡的「三顆」改成「五顆」，草稿上還留著原來的數字。兩個語言模型看到的內容完全一樣。
 
-> 早餐後剩下的蛋 = 16 − 3 = ……
+> **改過的題目**　珍妮有 16 顆蛋，早餐吃了五顆，還剩幾顆？
+>
+> **舊草稿的開頭**　`16 − 3`
 
-如果順手填了 **13**，減法算對了，題卻答錯了。
+模型只能接著寫，不能擦掉前面的草稿。在[論文圖 5](https://aclanthology.org/2024.acl-long.320.pdf#page=8) 的實驗裡，兩個模型都在後面重新列了一遍算式。這裡把原題縮短到第一步，看看它們各自寫了什麼。
 
-這是[論文裡一道測試題](https://aclanthology.org/2024.acl-long.320.pdf#page=8)的簡化版。我們改了題目裡的數字，草稿沿用原來的算式。一般監督式微調（SFT）訓練出的模型接著寫了 13。採用 **Masked Thought 微調（MFT）** 的模型依照題目裡的五顆蛋計算，得到 11。為什麼前一個模型比較相信草稿？
+| 訓練方式 | 模型接著寫出的算式 |
+|---|---|
+| 用完整解答訓練 | `16 − 3 = 13` |
+| Masked Thought | `16 − 5 = 11` |
 
-## 正確的步驟，為什麼要遮住？
+兩個模型的減法都算對了。**只有第二個用了新題目裡的數字。**
 
-拿標準解答訓練模型時，通常會把這個位置之前的正確內容都給它看，再讓它預測下一個詞元。這種訓練方式叫作「教師強制」。一份長解答裡，上一行往往就有下一步計算要用的全部數字。模型只學會順著上一行算，也可能在訓練時表現得很好。
+## 看著正確解答學習，為什麼還會算錯？
 
-MFT 讓這條捷徑沒那麼可靠。題目完整保留，模型讀到的解題過程裡，隨機挑一些詞元遮住或替換掉。用來計算損失的正確答案保持原樣。
+一般監督式微調（SFT）會讓模型看到題目和已經寫好的正確步驟，請它預測接下來該寫什麼。只要看到「16 − 5 =」，模型連早餐那句話都不用讀，就能接著寫「11」。
+
+採用 Masked Thought 微調（MFT）時，我們有時會遮住算式的一部分，或替換其中幾個符號。題目和評分用的標準答案都不變。
 
 | 訓練方式 | 預測結果前看到的算式 | 目標 |
 |:--|:--|:--|
 | 一般 SFT | 16 − 5 = | 11 |
 | 一種遮蓋方式 | 16 − `[mask]` = | 11 |
 
-算式裡少了「五」，題目裡還找得到。表格為了方便閱讀，寫的是完整數字。實際訓練時，模型一次預測一個詞元。在約七千筆樣本的 GSM8K 實驗中，我們用**隨機詞元**替換選中的位置。實際作答時不用再遮。
+算式裡少了「五」，題目裡還找得到。表格裡的 `[mask]` 示範如何遮住一個數字。實際訓練時，模型會把文字切成稱為「詞元」的小片段。在約七千筆樣本的 GSM8K 實驗裡，我們用**隨機詞元**替換選中的片段。實際作答時不用再遮。
 
 ## 怎樣判斷模型參考了哪個數字？
 
 我們改動一個數字，觀察模型對後面數字的預測會不會跟著變。假如題目裡早餐吃掉的蛋從三顆變成五顆，答案就該變。如果只改草稿，正確答案應該維持不變。
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/masked-thought/dist.png' | relative_url }}" alt="SFT 與 MFT 於思維鏈內部不同距離區間之相依 token 對數量比較長條圖">
-  <figcaption>在 300 道 GSM8K 題目中，SFT 模型較依賴解答裡位置相近的數字。MFT 模型對距離較遠的數字，尤其是題目裡的數字，更敏感。</figcaption>
+  <img width="853" height="535" loading="lazy" decoding="async" src="{{ '/images/blog/masked-thought/question_dependency.webp' | relative_url }}" alt="模型對題目中數字的依賴隨距離的變化。紅色代表 MFT，藍色代表 SFT。">
+  <figcaption>改動題目中的一個數字，再看解題過程中後面的數字會不會跟著變。橫軸是兩個數字相隔的詞元數。在 300 道 GSM8K 題目中，間隔超過 100 個詞元的幾組裡，MFT 受題目影響的次數較多。</figcaption>
 </figure>
 
 當然，一段證明遮得太多，認真讀題也未必能把它補回來。實驗中，我們讓替換或遮蓋的比例從零逐漸增加。GSM8K 的目標比例是 40%。公式更密集的 MATH 則根據模型選用 10% 或 20%。
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/masked-thought/mask_rate.png' | relative_url }}" alt="Llama-2-7B 於 GSM8K 上不同遮罩比例下固定遮罩、線性預熱遮罩與 SFT 基線之準確率曲線">
+  <img width="987" height="663" loading="lazy" decoding="async" src="{{ '/images/blog/masked-thought/mask_rate.webp' | relative_url }}" alt="Llama-2-7B 於 GSM8K 上不同遮罩比例下固定遮罩、線性預熱遮罩與 SFT 基線之準確率曲線">
   <figcaption>目標遮蔽比例較高時，逐步提高遮蔽比例的模型，比一開始就採用目標比例的模型答得更準。</figcaption>
 </figure>
 
@@ -141,12 +148,12 @@ MFT 讓這條捷徑沒那麼可靠。題目完整保留，模型讀到的解題�
 這些數字裡有一筆容易忽略的成本。[論文附錄 C](https://aclanthology.org/2024.acl-long.320.pdf#page=18) 記錄了 GSM8K 的訓練輪數。一般 SFT 訓練三輪，MFT 訓練十輪。用的還是那些題，但訓練時間更長。要看同樣訓練步數下的進展，可以參考下圖用 Mistral 7B 和 MathInstruct 做的另一組實驗。
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/masked-thought/trend.png' | relative_url }}" alt="Mistral-7B 於 MathInstruct 微調期間 SFT 與 MFT 隨訓練步數變化之 GSM8K 準確率曲線">
+  <img width="955" height="666" loading="lazy" decoding="async" src="{{ '/images/blog/masked-thought/trend.webp' | relative_url }}" alt="Mistral-7B 於 MathInstruct 微調期間 SFT 與 MFT 隨訓練步數變化之 GSM8K 準確率曲線">
   <figcaption>橫軸是 Mistral 7B 在 MathInstruct 上訓練的步數，縱軸是 GSM8K 正確率。兩條曲線的高度差反映了相同步數下兩種方法的表現差距。</figcaption>
 </figure>
 
-## 草稿寫對了，模型還會用嗎？
+## 模型因此學會更難的數學了嗎？
 
-碰到更難的數學題，這組實驗就沒看到同樣的進步。只用 GSM8K 訓練時，同一個 Llama 模型在 MATH 上的正確率從 4.5% 略降到 4.4%。
+只用 GSM8K 訓練後，同一個 Llama 模型在難度較高的 MATH 測試上，正確率從 SFT 的 4.5% 變成 MFT 的 4.4%。這組結果看不出它在高難度數學上有所進步。
 
-我會在測試集裡保留三個版本的早餐題。第一版只改題目裡吃掉的蛋數，第二版只改草稿。一個從來不看草稿的模型，也可能把這兩題都答對。第三版把正確的中間結果寫在草稿裡，請模型用它完成下一步計算。這樣才知道，草稿值得參考時，模型還會不會用。
+早餐題能測出一項更具體的能力。只改題目裡吃掉的蛋數，答案應該跟著變。只把草稿裡的數字抄錯，答案應該維持不變。模型兩次減法都算對，還是可能通不過這項測試。

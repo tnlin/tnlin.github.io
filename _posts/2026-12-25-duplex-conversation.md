@@ -1,9 +1,9 @@
 ---
 layout: post
 featured: false
-title: "Duplex Conversation and the timing of a good interruption"
-seo_title: "Duplex Conversation (KDD 2022): Human-Like Turn-Taking in Spoken Dialogue Systems"
-last_modified_at: 2026-12-26 12:10:40 +0800
+title: "When should a voice assistant wait for you to finish?"
+seo_title: "Duplex Conversation · Knowing when to speak and when to listen"
+last_modified_at: 2026-12-26 12:36:35 +0800
 date: 2022-08-14 09:00:00 +0800
 permalink: /blog/duplex-conversation/
 redirect_from:
@@ -15,7 +15,7 @@ read_time: "6 min read"
 math: false
 cover: /images/blog/duplex/cover.jpg
 cover_alt: "Dual-channel overlapping speech waveforms representing full-duplex spoken dialogue"
-description: "Duplex Conversation uses speech and text to time a reply, acknowledge a pause, and respond to interruptions. What exactly fell from 1,400 to 700 milliseconds?"
+description: "A full-duplex phone assistant can listen while it speaks. We tested when to wait, when to acknowledge a caller and when to stop for a correction."
 keywords: ["Duplex Conversation", "Full-Duplex Spoken Dialogue", "Turn-Taking", "Barge-In Detection", "Backchannel Selection", "User State Detection", "KDD 2022", "Ting-En Lin"]
 tags: ["Spoken Dialogue", "Full-Duplex", "Turn-Taking", "Barge-In"]
 publication: duplex-conversation
@@ -39,109 +39,105 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/duplex-conversation/"
 faqs:
-  - q: "What counts as a backchannel?"
-    a: "A brief listener response that acknowledges the speaker without taking the turn, such as “mm-hmm.”"
+  - q: "Does saying “Sure” mean the assistant has finished the lookup?"
+    a: "It lets the caller know the assistant is listening while the lookup is still ahead. We call that brief acknowledgment a backchannel."
   - q: "Can the assistant cut in while a caller is speaking?"
     a: "The caller can interrupt at any time. We designed the assistant to wait for a pause before responding."
 related_links:
 - title: SPECTRA
   url: /blog/spectra/
-  note: "How word timing helps a speech model distinguish similar-sounding intentions."
+  note: "Why does it help a speech model to know exactly when a word was spoken?"
 - title: SpokenWOZ
   url: /blog/spokenwoz/
-  note: "A booking call tests whether the assistant can distinguish a new digit from a correction."
+  note: "When a caller says “7524” after “7525,” are they adding digits or correcting one?"
 - title: OpenOmni
   url: /blog/openomni/
-  note: "Once the assistant decides to speak, how quickly can it produce a clear, expressive reply?"
+  note: "How does a voice assistant answer a question about a picture aloud?"
 ---
 
-“Can you check my refund?”
+A caller says, “My order number is…” and pauses for 800 milliseconds. If the assistant jumps in with “Could I have your order number?”, it talks over the very digits it needs.
 
-“My order number is…”
+Now put the same 800 milliseconds after “Can you check my refund?” The caller is waiting for a reply.
 
-“Hang on, I had the receipt right here…”
-
-Give each caller exactly 800 milliseconds of silence. A timer sees the same event three times. A good operator hears a request, an unfinished sentence, and a search through somebody's pockets.
-
-For a long time, a practical way to make a phone bot feel faster was to shorten the pause that counted as the end of a turn. It also made the bot more likely to talk over the last two digits of an order number. **The faster we made it answer, the harder it became to finish the question.**
+**How long should the system wait?** A single silence threshold makes a poor rule for both calls. Set it too short and the assistant interrupts. Set it too long and people wonder whether anyone is listening.
 
 <figure class="blog-figure">
   <div style="display:flex;flex-direction:column;gap:10px;">
-    <img src="{{ '/images/blog/duplex/example_1.png' | relative_url }}" alt="Simplex one-way communication">
-    <img src="{{ '/images/blog/duplex/example_2.png' | relative_url }}" alt="Half-duplex walkie-talkie turn-taking">
-    <img src="{{ '/images/blog/duplex/example_3.png' | relative_url }}" alt="Full-duplex simultaneous listening and speaking">
+    <img width="2552" height="293" loading="lazy" decoding="async" src="{{ '/images/blog/duplex/example_1.webp' | relative_url }}" alt="Simplex one-way communication">
+    <img width="2553" height="370" loading="lazy" decoding="async" src="{{ '/images/blog/duplex/example_2.webp' | relative_url }}" alt="Half-duplex walkie-talkie turn-taking">
+    <img width="2556" height="423" loading="lazy" decoding="async" src="{{ '/images/blog/duplex/example_3.webp' | relative_url }}" alt="Full-duplex simultaneous listening and speaking">
   </div>
   <figcaption><strong>Fig. 1</strong>　A half-duplex system alternates between speaking and listening. In full duplex, the assistant can hear the caller throughout its reply.</figcaption>
 </figure>
 
-Full duplex keeps both channels open. It still leaves us with a choice at every pause. Who should speak next?
+A full-duplex assistant can keep listening even while it speaks. That lets it hear the caller starting to read the number. We also wanted it to learn when to leave enough room for the caller to start.
 
-## Two decisions hidden in a pause
+## Acknowledging a request before answering it
 
-We separated acknowledging the caller from taking over the conversation. A short “mm-hmm” signals that the line is still open. A full answer commits the system to a particular interpretation of the request.
+An agent can say “Sure” well before finding the refund details. We gave the system two separate decisions. Can it give that brief acknowledgment, called a *backchannel*? Has the caller finished the request so the main dialogue system can start answering?
 
-Our system first checks the caller’s state after 200 ms of silence. At 800 ms the same pause can lead to three different actions, depending on the words and tone just before it.
+Our phone system first checks the words and tone after 200 ms of silence. At 800 ms, it may take the turn, keep waiting or offer a short acknowledgment. Here is how that policy handles a refund call.
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
       <div class="widget-eyebrow">On the phone</div>
-      <div class="widget-title">What should the assistant do next?</div>
+      <div class="widget-title">A refund call, four ways the conversation can go</div>
     </div>
     <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="switch">Ready for a reply</button>
-      <button class="w-btn" type="button" data-w-tab="keep">More to come</button>
-      <button class="w-btn" type="button" data-w-tab="hesitation">Looking for the receipt</button>
-      <button class="w-btn" type="button" data-w-tab="bargein">Barge-In</button>
+      <button class="w-btn active" type="button" data-w-tab="switch">Complete request</button>
+      <button class="w-btn" type="button" data-w-tab="keep">Before the digits</button>
+      <button class="w-btn" type="button" data-w-tab="hesitation">Looking up the order</button>
+      <button class="w-btn" type="button" data-w-tab="bargein">Correction</button>
     </div>
   </div>
   <div class="w-panel active" data-w-panel="switch">
     <div class="w-grid-2">
-      <div class="w-box"><h4>On the line</h4><p>“Can you check my refund?” The caller has made a complete request.</p></div>
-      <div class="w-box"><h4>Assistant</h4><p>After 200 ms, acknowledge with “Sure.” At 800 ms, pass the question to the main dialogue engine.</p></div>
+      <div class="w-box"><h4>On the line</h4><p>“Can you check my refund?” The caller has finished the question.</p></div>
+      <div class="w-box"><h4>Assistant</h4><p>At 200 ms, decide to say “Sure.” At 800 ms, send the request to the main dialogue system.</p></div>
     </div>
   </div>
   <div class="w-panel" data-w-panel="keep">
     <div class="w-grid-2">
-      <div class="w-box"><h4>On the line</h4><p>“My order number is…” The caller has promised a number. No digits yet.</p></div>
-      <div class="w-box"><h4>Assistant</h4><p>Stay quiet at 200 and 800 ms. Join the next fragment to this one so the digits stay with the request.</p></div>
+      <div class="w-box"><h4>On the line</h4><p>“My order number is…” The digits are still to come.</p></div>
+      <div class="w-box"><h4>Assistant</h4><p>Wait at both 200 and 800 ms. Treat the next few digits as part of the same sentence.</p></div>
     </div>
   </div>
   <div class="w-panel" data-w-panel="hesitation">
     <div class="w-grid-2">
-      <div class="w-box"><h4>On the line</h4><p>“Hang on, I had the receipt right here…” The caller needs time and may wonder if the line is still open.</p></div>
-      <div class="w-box"><h4>Assistant</h4><p>At 800 ms, say “Take your time.” Leave the turn open for the number.</p></div>
+      <div class="w-box"><h4>On the line</h4><p>“Give me a second. I’m looking for the order.”</p></div>
+      <div class="w-box"><h4>Assistant</h4><p>At 800 ms, choose a brief reply such as “Take your time.” Keep listening for the number.</p></div>
     </div>
   </div>
   <div class="w-panel" data-w-panel="bargein">
     <div class="w-grid-2">
-      <div class="w-box"><h4>On the line</h4><p>The caller says “Uh-huh” or “Wait, wrong order” over the assistant’s voice. Only the second calls for the bot to stop.</p></div>
-      <div class="w-box"><h4>Assistant</h4><p>Continue after a brief acknowledgment. If the caller corrects the order, stop playback and listen.</p></div>
+      <div class="w-box"><h4>On the line</h4><p>While the assistant reads out the order, the caller says, “Wait, that’s the wrong order.”</p></div>
+      <div class="w-box"><h4>Assistant</h4><p>Stop reading and listen to the correction. A simple “uh-huh” would let the assistant continue.</p></div>
     </div>
   </div>
 </div>
 
-These times describe the policy we tested in customer service. The three-second timeout puts a bound on waiting. A person dictating a long account number in a second language might reasonably need a different policy.
+The 200 ms and 800 ms marks are decision times. The caller hears the result later, after processing and speech synthesis. If the caller stays silent for three seconds, the policy we tested treats the turn as complete.
 
 <figure class="blog-figure">
   <div style="display:flex;flex-direction:column;gap:10px;">
-    <img src="{{ '/images/blog/duplex/ability_2.png' | relative_url }}" alt="Backchanneling while listening">
-    <img src="{{ '/images/blog/duplex/ability_4.png' | relative_url }}" alt="Hesitation guidance without cutting off">
-    <img src="{{ '/images/blog/duplex/ability_6.png' | relative_url }}" alt="Semantic barge-in rejecting noise">
+    <img width="2569" height="264" loading="lazy" decoding="async" src="{{ '/images/blog/duplex/ability_2.webp' | relative_url }}" alt="Backchanneling while listening">
+    <img width="2576" height="303" loading="lazy" decoding="async" src="{{ '/images/blog/duplex/ability_4.webp' | relative_url }}" alt="Hesitation guidance without cutting off">
+    <img width="2572" height="272" loading="lazy" decoding="async" src="{{ '/images/blog/duplex/ability_6.webp' | relative_url }}" alt="Semantic barge-in rejecting noise">
   </div>
   <figcaption><strong>Fig. 2</strong>　The assistant can acknowledge a pause, wait through a hesitation, or yield to an interruption. Each action changes who speaks next.</figcaption>
 </figure>
 
-## A second voice on the line
+## When should the assistant stop talking?
 
-Suppose the bot starts explaining the refund policy and the caller says “Wait, wrong order.” The system should stop. If the caller says “uh-huh,” or a television comes on in the background, stopping could be equally frustrating.
+The correction in the last example can arrive even before the assistant finishes a sentence. Detecting another voice is easy to get wrong. Both “uh-huh” and “Wait” can be very short, and a TV in the background can trigger a false alarm.
 
 We treated this as a separate classification problem, revisiting the decision as the streaming transcript changed. The classifier uses the incoming sound, partial transcript, previous bot response, and timing of the interruption. The components ran on CPUs, so we used lightweight encoders. During training we mixed pairs of feature vectors and labels, and also used confident predictions on unlabeled calls to train on more examples.
 
 <figure class="blog-figure">
   <div class="figure-pair">
-    <img src="{{ '/images/blog/duplex/barge-in-analysis.png' | relative_url }}" alt="Failure breakdown of heuristic barge-in rules under real telephone noise">
-    <img src="{{ '/images/blog/duplex/model.png' | relative_url }}" alt="Multimodal semi-supervised architecture with Mixup augmentation">
+    <img width="2531" height="1531" loading="lazy" decoding="async" src="{{ '/images/blog/duplex/barge-in-analysis.webp' | relative_url }}" alt="Failure breakdown of heuristic barge-in rules under real telephone noise">
+    <img width="2554" height="1350" loading="lazy" decoding="async" src="{{ '/images/blog/duplex/model.webp' | relative_url }}" alt="Multimodal semi-supervised architecture with Mixup augmentation">
   </div>
   <figcaption><strong>Fig. 3</strong>　Background noise and short acknowledgments can both trigger false interruptions. The classifier weighs the sound, words, timing and previous reply.</figcaption>
 </figure>
@@ -189,7 +185,7 @@ The transcript alone was more useful than audio alone for telling whether a turn
 
 In the online A/B test (Table 5), the first audible response arrived in **700 ms with a backchannel, versus 1,400 ms without one**. Of that 700 ms difference, 600 ms came from acting at the earlier pause. Calling the smaller decision module saved 40 ms, and synthesizing the short acknowledgment saved another 60 ms.
 
-The caller heard “Sure” sooner. Looking up the refund could still take just as long.
+What arrived 700 ms sooner was “Sure.” The experiment timed the first sound the caller heard. It tells us little about how long the refund lookup took.
 
 One surprise in deployment was that recognized text often arrived 300–600 ms behind the audio. At the exact moment we needed a decision, a classifier trained on complete transcripts could be waiting for words it had always seen in training. We simulated this mismatch offline. For anyone rebuilding this experiment, I would also log the rate of callers forced to repeat a number alongside time to first sound. A fast acknowledgment earns its keep only if the bot still hears the rest.
 

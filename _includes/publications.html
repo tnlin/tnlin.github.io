@@ -24,7 +24,7 @@
     {% if pub.year == yr %}
     {% assign area = site.data.blog_topics | where: 'category', pub.category | first %}
     {% assign extra = site.data.blog_topics | where: 'category', pub.secondary_topic | first %}
-    <article class="pub-item" id="{{ pub.id }}" data-search="{{ area[lang].title | escape }} {{ area.en.title | escape }} {{ extra[lang].title | escape }} {{ extra.en.title | escape }} {{ pub.blog_slug }} {{ pub.search_terms | escape }} {{ pub.tags | join: ' ' | escape }} {{ pub.tldr | escape }}">
+    <article class="pub-item" id="{{ pub.id }}" data-search="{% include research-terms.html work=pub %} {{ area[lang].title | escape }} {{ area.en.title | escape }} {{ extra[lang].title | escape }} {{ extra.en.title | escape }} {{ pub.blog_slug }} {{ pub.search_terms | escape }} {{ pub.tags | join: ' ' | escape }} {{ pub.tldr | escape }}">
       <div class="pub-badges">
         <span class="badge badge-venue">{{ pub.venue }}</span>
         {% if pub.honor %}<span class="badge badge-honor">{{ pub.honor }}</span>{% endif %}

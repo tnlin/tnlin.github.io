@@ -1,0 +1,7 @@
+{%- comment -%}Keep the homepage research terms searchable independently of the blog filters.{%- endcomment -%}
+{%- for focus in site.data.research.topics -%}
+  {%- assign key_works = focus.papers | map: 'slug' -%}
+  {%- if key_works contains include.work.blog_slug -%}
+    {{ focus.en.title | escape }} {{ focus['zh-Hans'].title | escape }} {{ focus['zh-Hant'].title | escape }} {{ focus.search_terms | escape }}
+  {%- endif -%}
+{%- endfor -%}
