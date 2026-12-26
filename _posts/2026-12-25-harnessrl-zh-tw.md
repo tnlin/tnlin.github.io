@@ -3,21 +3,21 @@ layout: post
 featured: true
 category_key: rl
 category_label: "強化學習"
-title: "HarnessRL：面向開放式強化學習的協同演化訓練框架"
-seo_title: "HarnessRL（ICLR 2027）：面向開放式強化學習的協同演化訓練框架"
-subtitle: "靜態 Rubric GRPO 中有 61.6% 的 rollout 樣本對攜帶失效訊號。HarnessRL 透過即時評判器協同演化任務取樣、生成引導與評分準則，以更低總算力取得更高域外泛化。"
-card_summary: "對靜態 Rubric GRPO 的系統審計發現 61.6% 的樣本對訊號失效。HarnessRL 協同演化取樣、引導與評分準則，以更低總算力顯著提升域外泛化。"
-last_modified_at: 2026-12-26 10:00:00 +0800
+title: "HarnessRL：模型明明答得更好，獎勵怎麼從 100 掉到了 32.8？"
+seo_title: "HarnessRL · 開放式強化學習中如何讓訓練規則跟著模型變"
+subtitle: "同一道科學題，訓練到一半，評分標準變了。怎麼判斷模型學會了什麼，又該讓它接著練什麼？"
+card_summary: "同一道科學題，訓練到一半，評分標準變了。怎麼判斷模型學會了什麼，又該讓它接著練什麼？"
+last_modified_at: 2026-12-26 11:29:03 +0800
 date: 2026-12-25 10:00:00 +0800
 permalink: /blog/harnessrl-zh-tw/
 lang: zh-Hant
 lang_label: "繁體中文"
 venue: "ICLR 2027"
-read_time: "約 7 分鐘"
-math: true
+read_time: "約 9 分鐘"
+math: false
 cover: /images/blog/harnessrl/cover.jpg
 cover_alt: "HarnessRL 三介面協同演化訓練框架示意圖"
-description: "ICLR 2027 論文 HarnessRL 研究文章：揭示開放式 GRPO 中 61.6% 的失效樣本對（盲區、飽和、虛假），以及如何透過記憶庫與即時評判器協同演化訓練框架。"
+description: "從一道濾紙題追蹤 HarnessRL 如何改變取樣、提示和評分標準，並用獨立評審和域外測試檢驗開放式強化學習的效果。"
 keywords: ["HarnessRL", "開放式強化學習", "Rubric RL", "GRPO", "Reward Hacking", "訓練框架", "ICLR 2027", "林廷恩", "Qwen-Character"]
 tags: ["強化學習", "開放式 RL", "Rubric 獎勵", "GRPO"]
 publication: harnessrl
@@ -41,195 +41,136 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/harnessrl/"
 faqs:
-  - q: "HarnessRL 解決開放式強化學習（GRPO）中的什麼核心問題？"
-    a: "在醫療、科學、寫作、角色扮演等開放任務中，靜態 Rubric GRPO 有 61.6% 的 rollout 樣本對攜帶失效訊號：盲區（12.0%）、飽和（15.6%）與虛假準則（34.0%）。HarnessRL 協同演化任務取樣、生成引導與評分準則，同時壓低三類失效。"
-  - q: "為什麼只改 Rubric 或只加生成引導不夠？"
-    a: "單介面修改只會把問題推到另一個介面：只加引導會讓靜態題目更快飽和（15.6% → 17.1%）；只收緊準則會讓策略觸及不到新標準，反而拉高盲區比例（12.0% → 13.3%）。"
-  - q: "即時評判器（JIT Critic）的作用是什麼？"
-    a: "每次候選更新提交前，JIT Critic 都會在當前凍結策略上實測效果，僅放行落在校準區間內的改動。移除 JIT Critic 會讓 Qwen3.5-4B 域外分數從 49.8 掉至 45.9，準則倒掛率由 1.6% 升至 14.1%。"
-  - q: "引入外層演化器會增加總訓練算力嗎？"
-    a: "不會。雖然單步耗時較高（6.7 vs 4.3 叢集小時 / 百步），但 HarnessRL 在第 250 步就達到域外峰值，總耗時 17.5 叢集小時，低於 GRPO（第 475 步，20.4 叢集小時）。"
+- q: 為什麼不用獨立評審直接當訓練獎勵？
+  a: 我們需要一把不隨訓練變化的尺。獨立評審只用於分析，它的排序沒有提供給訓練框架。如果把這套評審也納入最佳化，就得再想辦法驗證模型是否只學會了迎合它。
+- q: 推理時還要帶著訓練提示嗎？
+  a: 不用。提示只在訓練中臨時提供，評測時移除。這樣才能檢驗離開提示後，模型能否在新問題上獨立完成任務。
+- q: 這算遞迴自我改進嗎？
+  a: 它讓模型的表現反過來影響下一輪的訓練方法。研究者仍然指定任務範圍、目標和驗證規則，自主選擇長期目標仍是開放問題。
 related_links:
-  - title: "P-GenRM（ICLR 2026 Oral）"
-    url: "/blog/p-genrm-zh-tw/"
-    note: "支援測試時用戶擴展的個人化生成式獎勵模型。"
-  - title: "Duplex Conversation（KDD 2022）"
-    url: "/blog/duplex-conversation-zh-tw/"
-    note: "面向類人互動的全雙工口語對話系統。"
+- title: 大型語言模型自我演化綜述
+  url: /blog/self-evolution-survey-zh-tw/
+  note: 學生說「我只想要個提示」，AI 家教改口了。用四個步驟追蹤這次經驗，看看它能否影響明天的回答。
+- title: DAIF
+  url: /blog/daif-zh-tw/
+  note: 同一份草稿，可以給建議、直接改寫，也可以請人從兩個版本中選一個。哪一種回饋最能幫助模型進步？
+- title: STRIDE
+  url: /blog/stride-zh-tw/
+  note: 最後一行的減法算錯了。該讓模型重算這一步，還是回到開頭，換個不用算平方的方法？
 ---
 
-假設我們讓模型練習寫作，有一條評分標準是「開頭要有具體例子」。訓練初期，取樣八次，沒有一篇做到。後來，八篇全都做到了。得分從零到滿分，這兩批回答卻有一個共同點。**這條標準給每個回答的分數都一樣。** 對 GRPO 這類依賴組內相對差異的演算法來說，它都沒能告訴模型該偏向哪一個回答。
+> 纖維素濾紙有哪些性質，使它適用於分析和臨床檢測？
 
-兩種情況需要的干預截然不同。第一次，可以給一點提示，讓模型有機會嘗試目標行為。第二次，或許該換一道更難的題。還有第三種可能，模型學會每次開頭都寫「舉個例子」，即使後面沒有例子，評審也照樣給分。
+這是我們從訓練集中抽出的一道科學問答題。只看它的獎勵曲線，訓練到第 130 步似乎就可以停了。那時一組回答的平均獎勵是 **100 分**。又訓練了 130 步，分數掉到 **32.8**。
 
-在 **HarnessRL** 中，我們根據這些差異調整任務取樣、生成時的提示和評分標準。每次調整生效前，都先在當前策略上驗證。這是我們探索[遞迴自我改進](/blog/self-evolution-survey-zh-tw/)的一個切入點。
+我們換了個辦法，把回答交給一位看不到訓練評分表的獨立評審，讓它們和同一批固定回答逐一比較。結果剛好反過來，品質分從 **58.1 升到 61.0**。
 
----
+把這兩個時刻的評分表攤開，事情就說得通了。到第 260 步，訓練系統把先前撤掉的兩項偶聯化學要求重新加了回來。原先答到滿分的水準，現在只能拿到部分分數。
 
-## 為何靜態 Rubric 會在訓練中途失效
+**當模型和試卷一起變化，怎樣知道模型到底有沒有進步？** 這也是我們做 [HarnessRL](https://arxiv.org/abs/2610.26426) 想回答的問題。
 
-為了釐清訓練獎勵與真實品質背離的根因，我們對 Qwen3.5-4B 的 500 步 Rubric GRPO 進行全量審計，引入不看 Rubric 的強評審模型（Claude Sonnet 5，與人類標註一致性 Kendall's $\tau = 0.82$）作為 Oracle 品質參照。
+<figure class="blog-figure">
+  <img src="{{ '/images/blog/harnessrl/fig-case-trace.png' | relative_url }}" alt="單一科學任務 500 步取樣權重、生成引導與評分準則協同演化軌跡">
+  <figcaption>先看圖中間的兩條曲線，再對照下方的修改紀錄。第 130 到 260 步之間，訓練標準變了。獨立評審始終使用同一組參照回答。這是單題紀錄，不能代表整個測試集。</figcaption>
+</figure>
+
+## 一道題拿滿分以後，還能教會模型什麼？
+
+開放式寫作、科學解釋或角色對話，很難像程式一樣跑一遍測試就判對錯。常見做法是把要求寫成一張評分表（rubric），逐項判斷，再加權求和。GRPO 讓模型對同一道題生成多個回答，利用它們在組內的分數差，增加高分回答的生成機率。
+
+這裡有個容易忽略的前提。**高分和低分之間，得有值得模型學習的差別。** 設想兩段回答都提到了濾紙的吸水性，只有一段解釋了液體為什麼能沿纖維移動。如果打分只看有沒有出現「吸水」這個詞，這條標準就區分不了兩段解釋。
+
+我們檢查了 Qwen3.5-4B 使用固定評分表訓練 500 步後的情況。每題生成 8 個回答，組成 28 對。訓練評分表給每對回答排一次序，獨立評審再從科學正確性、推理品質等角度給出自己的排序。
+
+<div class="distill-widget" data-widget>
+  <div class="widget-header">
+    <div><div class="widget-eyebrow">第 500 步 · 固定評分表</div><div class="widget-title">隨機抽一對回答，會遇到哪種情況？</div></div>
+    <div class="widget-controls"><button type="button" class="w-btn active" data-w-tab="t0">低分打平 12.0%</button><button type="button" class="w-btn" data-w-tab="t1">高分打平 15.6%</button><button type="button" class="w-btn" data-w-tab="t2">分出高低卻不一致 34.0%</button></div>
+  </div>
+  <div aria-live="polite">
+    <div class="w-panel active" data-w-panel="t0"><div class="w-grid-2"><div class="w-box"><h4>評分表看到的</h4><p>兩個回答同分，且都低於 50 分。</p></div><div class="w-box"><h4>模型缺的是什麼？</h4><p>可能連正確做法都沒試出來。暫時提醒它該解釋哪一步，再看能否產生有差異的回答。</p></div></div><p>論文把這類配對稱為盲區。這裡統計的是兩個回答打平，整組仍可能有其他分數。</p></div>
+<div class="w-panel" data-w-panel="t1"><div class="w-grid-2"><div class="w-box"><h4>評分表看到的</h4><p>兩個回答同分，且至少拿到 50 分。</p></div><div class="w-box"><h4>還要反覆練嗎？</h4><p>若多個批次都已掌握，降低這道題的抽樣頻率，把預算留給別的題。</p></div></div><p>這類配對被記作飽和。越早給足提示，越可能提前碰到這種情況。</p></div>
+<div class="w-panel" data-w-panel="t2"><div class="w-grid-2"><div class="w-box"><h4>評分表看到的</h4><p>分數不同，獨立評審卻判為平手或給出了相反順序。</p></div><div class="w-box"><h4>分差可信嗎？</h4><p>重看評分表到底在獎勵什麼。關鍵詞齊全的回答也可能把因果關係說反。</p></div></div><p>全部配對中有 19.8% 的順序完全相反，已經包含在 34.0% 內。</p></div>
+  </div>
+</div>
+
+三項相加是 **61.6%**。這個數字說的是訓練末期，在這套比較方法下，有多少回答對缺少可靠的排序訊號。把它解釋成「六成回答都錯了」就會誤判問題。
 
 <figure class="blog-figure">
   <div class="figure-pair">
     <img src="{{ '/images/blog/harnessrl/fig-cards.png' | relative_url }}" alt="三類失效訊號：盲區、飽和、虛假">
     <img src="{{ '/images/blog/harnessrl/fig-curves.png' | relative_url }}" alt="失效佔比與獎勵/真實品質背離曲線">
   </div>
-  <figcaption><strong>圖 1：</strong>左：對比 Rubric 評分（$S$）與 Oracle 真實排序（$Q$）劃分出三類失效樣本對。右：靜態 GRPO 中高達 61.6% 的樣本對失效（盲區 12.0%、飽和 15.6%、虛假 34.0% 且含 19.8% 反向倒掛），導致第 200 步之後訓練獎勵持續上漲而真實品質開始下滑。</figcaption>
+  <figcaption>左圖把打分與獨立排序並排放在一起。右圖裡，模型繼續拿到更高的訓練獎勵，獨立評審卻未必更喜歡它的回答。</figcaption>
 </figure>
 
-更重要的是，這三類失效分佈在 RL 迴圈的不同環節——**只調整其中一個旋鈕，往往會把失效推向另一個環節**。點擊下方標籤可對比三類失效與單介面修復的瓶頸：
+## 模型在學，誰來改下一輪練習？
 
-<div class="distill-widget" data-widget>
-  <div class="widget-header">
-    <div>
-      <div class="widget-eyebrow">互動診斷</div>
-      <div class="widget-title">三類 Rubric 失效機理與單介面修改的瓶頸</div>
-    </div>
-    <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="spurious">虛假準則 (34.0%)</button>
-      <button class="w-btn" type="button" data-w-tab="saturated">任務飽和 (15.6%)</button>
-      <button class="w-btn" type="button" data-w-tab="blind">探索盲區 (12.0%)</button>
-    </div>
-  </div>
-  <div class="w-panel active" data-w-panel="spurious">
-    <div class="w-grid-3">
-      <div class="w-box"><h4>失效表現</h4><p>Rubric 分出了高低，但 <strong>19.8% 的樣本對排序與真實品質完全相反</strong>。模型學會靠開頭稱讚、堆砌字數或宣稱「已滿足全部要求」刷分。</p></div>
-      <div class="w-box"><h4>單介面修復為何受限</h4><p>只收緊評分準則（EvoRubric / AMARIS）會讓新要求超出當前策略能力，反而推高<strong>盲區比例</strong>（12.0% &rarr; 13.3%）。</p></div>
-      <div class="w-box"><h4>HarnessRL 對策 &rarr; 評分準則 ($c_t$)</h4><p>在鎖定核心錨點下執行 <code>rewrite / split / merge / create / delete</code>，經 JIT Critic 驗證（$\Delta_c \in [3.1, 28.0]$，須實測壓低刷分樣本得分）。</p></div>
-    </div>
-  </div>
-  <div class="w-panel" data-w-panel="saturated">
-    <div class="w-grid-3">
-      <div class="w-box"><h4>失效表現</h4><p>組內所有 rollout 全部滿分（$S = [\checkmark,\checkmark,\checkmark,\checkmark]$），組內變異歸零，GRPO 優勢為 0，白白消耗算力。</p></div>
-      <div class="w-box"><h4>單介面修復為何受限</h4><p>在固定 Rubric 上只加生成引導（RuscaRL）會加速題目飽和，反而推高<strong>飽和比例</strong>（15.6% &rarr; 17.1%）。</p></div>
-      <div class="w-box"><h4>HarnessRL 對策 &rarr; 任務取樣 ($p_t$)</h4><p>逐步下調已掌握題目的取樣權重（$1.0 \to 0.61 \to 0.38 \to 0.17$），搭配重要性取樣修正 $u_t = 1/(Np_t^i)$ 維持梯度無偏。</p></div>
-    </div>
-  </div>
-  <div class="w-panel" data-w-panel="blind">
-    <div class="w-grid-3">
-      <div class="w-box"><h4>失效表現</h4><p>組內所有 rollout 全部失敗（$S = [\times,\times,\times,\times]$），策略靠自身探索始終碰不到正樣本，同樣變異歸零、無有效梯度。</p></div>
-      <div class="w-box"><h4>單介面修復為何受限</h4><p>永久性鷹架容易讓策略過擬合到訓練提示詞，域外遷移有限（僅較 GRPO 高 +0.4）。</p></div>
-      <div class="w-box"><h4>HarnessRL 對策 &rarr; 生成引導 ($g_t$)</h4><p>臨時掛載 <code>&lt;criterion&gt;</code>、<code>&lt;reference&gt;</code> 或 <code>&lt;critique&gt;</code>，驗證增幅在 $\Delta_g \in [10.2, 28.0]$ 內，掌握後立即撤除（評測時 $g_t = \emptyset$）。</p></div>
-    </div>
-  </div>
-</div>
+回到這張濾紙。沿著訓練紀錄往下讀，可以看到三個決定先後變得重要。
 
----
+1. **第 30 步，改評分標準。** 寬泛的化學描述難以區分好壞。系統把它拆成更具體的檢查項，分別看羥基數量和偶聯反應。
+2. **第 55 步，改作答時能看到的提示。** 新要求很明確，可這一組回答裡沒有一個說出反應名稱。繼續扣分也示範不了該怎麼答。系統臨時給出相關標準和參考材料。
+3. **第 130 步，改抽題頻率。** 模型已經能滿足目標要求，系統撤掉提示，降低這道題的權重。到第 260 步又暴露出遺漏，任務便有了新的練習價值。
 
-## 讓訓練框架與策略協同演化
-
-既然三類失效彼此耦合，HarnessRL 將訓練環境抽象為包含三個介面的**訓練框架（Training Harness）** $$\mathcal{H}_t = (p_t, g_t, c_t)$$，由外層**框架演化器（$\mathcal{E}$）**與**雙索引記憶庫（$\mathcal{M}$）**共同維護。
+我們把**練哪道題、給什麼提示、按什麼打分**這三件事合稱為訓練框架（harness）。內層照常更新模型參數。外層讀取這一組回答及逐項得分，參考這道題以前的紀錄和類似題目的經驗，再決定改哪裡。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/motivation.png' | relative_url }}" alt="HarnessRL 系統架構：內層 RL 迴圈與外層演化器">
-  <figcaption><strong>圖 2：</strong>HarnessRL 整體架構。內層 GRPO 按 $p_t$ 取題、於臨時引導 $g_t$ 下取樣、由 $c_t$ 評分；外層演化器檢索記憶庫 $\mathcal{M}$ 完成歸因、提案與實測驗證。</figcaption>
+  <figcaption>順著內層走一圈，能看到一次普通的策略更新。外層多問了一件事，下一輪還該用同樣的方法出題和打分嗎？</figcaption>
 </figure>
 
-讓訓練環境動態演進最大的風險是震盪與雜訊放大。我們在演算法與工程上引入兩項關鍵約束：
+## 改錯了評分表，比不改更麻煩
 
-1. **雙索引記憶庫（$\mathcal{M}$）：** *時間索引*追蹤單題跨步歷史，避免被單步隨機取樣誤導；*語意索引*（`bge-base-en-v1.5`，餘弦相似度 $\ge 0.82$）檢索語意相近任務的成功軌跡作為跨任務參考——貢獻了 **58%** 的有效 `<reference>` 引導，並將評判器採納率由 **44% 提升至 71%**。
-2. **即時評判器（JIT Critic）：** 嚴格分離「提出修改」與「採納修改」。任何引導或準則改寫在生效前都必須在**當前凍結策略**上實測驗證（最多 $B=3$ 輪修訂）。過強的引導（$$\Delta_g > 28.0$$）或未能堵住刷分漏洞的準則修改（$$\Delta_c < 3.1$$）會直接駁回。
+假設系統給出一條几乎把答案寫完的提示，分數自然會漲。要是模型下一輪仍得靠它，訓練就很難留下有用的能力。
+
+因此，外層提出的修改先要經過一次小對照實驗。即時評判器（JIT Critic）固定目前模型，試用新提示，看它是否提供了適量幫助。若改的是評分表，就用新舊兩張表給**同一批已有回答**重新打分，檢查先前靠投機拿高分的回答是否還佔便宜。這樣能把修改本身的影響單獨拿出來看。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/pipeline-elegant.png' | relative_url }}" alt="單步演化實錄：JIT Critic 駁回第 1 輪提案並於第 2 輪校準放行">
-  <figcaption><strong>圖 3：</strong>單步演化實錄。第 1 輪中過強的引導（$\Delta_g = +31.7$）與無效準則修改（$\Delta_c = -0.4$）均被 JIT Critic 駁回，引導第 2 輪產生校準更新。結合記憶庫與即時評判器，準則倒掛率由 <strong>22.3%</strong> 降至 <strong>1.6%</strong>。</figcaption>
+  <figcaption>換一道寫作題看這個過程。第一輪的提示讓分數一下漲了 31.7 分，超過設定的上限。系統退回修改，第二輪才採納。這裡的邊界來自實驗校準。</figcaption>
 </figure>
 
----
+去掉這一步，4B 模型在域外測試上的平均分從 49.8 降到 45.9。另一個值得看的數字是最後 100 步裡，系統有多常推翻自己剛做過的評分修改。保留評判器時是 **1.6%**，去掉後是 **14.1%**。
 
-## 更高的域外泛化，更低的總訓練算力
+## 離開這張試卷，模型還能答得更好嗎？
 
-我們在五個開放領域（醫療、科學、創意寫作、角色扮演、指令遵循）上訓練 **Qwen3.5-4B** 與 **Qwen3.5-9B**，並於域內保留集與五個獨立域外基準（**MedQA**、**GPQA-Diamond**、**WritingBench**、**RoleBench**、**IFBench**）進行系統評測。
+我們撤掉提示，使用五套獨立測試，涵蓋醫療、科學、寫作、角色扮演和指令遵循。下表比較各方法表現最好的檢查點，分數越高越好。
+
+| 訓練方法 | 4B 域外均分 | 9B 域外均分 |
+|:--|--:|--:|
+| 固定評分表 GRPO | 43.9 | 51.4 |
+| AMARIS++ | 47.0 | 54.2 |
+| **HarnessRL** | **49.8** | **57.3** |
+
+AMARIS++ 也會修改這三項設定。因此，和它對比，比只看固定評分表更能說明額外的驗證與記憶設計有沒有用。下方可以切換模型規模，看看平均數後面究竟是哪些任務在變化。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
-    <div>
-      <div class="widget-eyebrow">實驗結果對比</div>
-      <div class="widget-title">HarnessRL 對比靜態 GRPO 與各類自適應基線</div>
-    </div>
-    <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="9b-ood">Qwen3.5-9B · 域外 OOD</button>
-      <button class="w-btn" type="button" data-w-tab="9b-id">Qwen3.5-9B · 域內 ID</button>
-      <button class="w-btn" type="button" data-w-tab="4b-ood">Qwen3.5-4B · 域外 OOD</button>
-      <button class="w-btn" type="button" data-w-tab="4b-id">Qwen3.5-4B · 域內 ID</button>
-    </div>
+    <div><div class="widget-eyebrow">五項域外測試 · 表 2</div><div class="widget-title">各領域的分數如何變化？</div></div>
+    <div class="widget-controls"><button type="button" class="w-btn active" data-w-tab="t0">Qwen3.5-4B</button><button type="button" class="w-btn" data-w-tab="t1">Qwen3.5-9B</button></div>
   </div>
-
-  <div class="w-panel active" data-w-panel="9b-ood">
-    <div class="bar-row"><div class="bar-meta"><span><strong>HarnessRL</strong> — 醫療 58.9 · 科學 41.6 · 寫作 78.3 · 角色 63.9 · 指令 43.6</span><strong>57.3 (+3.1)</strong></div><div class="bar-track"><div class="bar-val warm" style="width:96%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>AMARIS++（三介面無 JIT Critic）</span><strong>54.2</strong></div><div class="bar-track"><div class="bar-val" style="width:82%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>AMARIS（準則演化 + 記憶）</span><strong>53.8</strong></div><div class="bar-track"><div class="bar-val" style="width:80%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>EvoRubric（僅準則演化）</span><strong>53.5</strong></div><div class="bar-track"><div class="bar-val" style="width:78%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>SkillRL / RuscaRL（僅生成引導）</span><strong>52.0 / 51.7</strong></div><div class="bar-track"><div class="bar-val muted" style="width:71%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GRPO（靜態 Rubric）</span><strong>51.4</strong></div><div class="bar-track"><div class="bar-val muted" style="width:68%"></div></div></div>
-  </div>
-
-  <div class="w-panel" data-w-panel="9b-id">
-    <div class="bar-row"><div class="bar-meta"><span><strong>HarnessRL</strong> — 醫療 64.6 · 科學 69.9 · 寫作 73.8 · 角色 63.5 · 指令 75.9</span><strong>69.5 (+2.9)</strong></div><div class="bar-track"><div class="bar-val warm" style="width:96%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>AMARIS++</span><strong>66.6</strong></div><div class="bar-track"><div class="bar-val" style="width:82%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>AMARIS / EvoRubric</span><strong>66.0 / 65.9</strong></div><div class="bar-track"><div class="bar-val" style="width:79%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>RuscaRL / SkillRL</span><strong>65.8 / 65.4</strong></div><div class="bar-track"><div class="bar-val muted" style="width:77%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GRPO（靜態 Rubric）</span><strong>63.6</strong></div><div class="bar-track"><div class="bar-val muted" style="width:67%"></div></div></div>
-  </div>
-
-  <div class="w-panel" data-w-panel="4b-ood">
-    <div class="bar-row"><div class="bar-meta"><span><strong>HarnessRL</strong> — 醫療 46.5 · 科學 35.4 · 寫作 73.0 · 角色 56.6 · 指令 37.5</span><strong>49.8 (+2.8)</strong></div><div class="bar-track"><div class="bar-val warm" style="width:96%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>AMARIS++</span><strong>47.0</strong></div><div class="bar-track"><div class="bar-val" style="width:80%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>AMARIS / EvoRubric</span><strong>46.5 / 46.2</strong></div><div class="bar-track"><div class="bar-val" style="width:77%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>SkillRL / RuscaRL</span><strong>44.6 / 44.3</strong></div><div class="bar-track"><div class="bar-val muted" style="width:66%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GRPO（靜態 Rubric）</span><strong>43.9</strong></div><div class="bar-track"><div class="bar-val muted" style="width:62%"></div></div></div>
-  </div>
-
-  <div class="w-panel" data-w-panel="4b-id">
-    <div class="bar-row"><div class="bar-meta"><span><strong>HarnessRL</strong> — 醫療 59.3 · 科學 64.6 · 寫作 69.2 · 角色 58.9 · 指令 70.7</span><strong>64.5 (+3.0)</strong></div><div class="bar-track"><div class="bar-val warm" style="width:96%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>AMARIS++</span><strong>61.5</strong></div><div class="bar-track"><div class="bar-val" style="width:81%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>AMARIS / RuscaRL</span><strong>60.9 / 60.8</strong></div><div class="bar-track"><div class="bar-val" style="width:78%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>EvoRubric / SkillRL</span><strong>60.7 / 60.4</strong></div><div class="bar-track"><div class="bar-val muted" style="width:76%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GRPO（靜態 Rubric）</span><strong>57.8</strong></div><div class="bar-track"><div class="bar-val muted" style="width:63%"></div></div></div>
+  <div aria-live="polite">
+    <div class="w-panel active" data-w-panel="t0"><div class="w-grid-2"><div class="w-box"><h4>AMARIS++ · 47.0</h4><p>醫療 44.1，科學 32.3，寫作 70.6，角色 54.0，指令 34.1。</p></div><div class="w-box"><h4>HarnessRL · 49.8</h4><p>醫療 46.5，科學 35.4，寫作 73.0，角色 56.6，指令 37.5。</p></div></div><p>五項分數均上升，指令遵循的差距最大，為 3.4 分。</p></div>
+<div class="w-panel" data-w-panel="t1"><div class="w-grid-2"><div class="w-box"><h4>AMARIS++ · 54.2</h4><p>醫療 56.0，科學 38.4，寫作 75.2，角色 61.2，指令 40.1。</p></div><div class="w-box"><h4>HarnessRL · 57.3</h4><p>醫療 58.9，科學 41.6，寫作 78.3，角色 63.9，指令 43.6。</p></div></div><p>9B 的平均差距為 3.1 分。五項任務的評分方式各異，適合在同一任務內比較。</p></div>
   </div>
 </div>
 
-### 三類失效同步下降，總算力位於帕累托前沿
-
-- **唯一同步壓低三類失效的方法：** HarnessRL 將獎勵評分與 Oracle 真實品質的一致率由 **38.4% 提升至 48.9%**。
-- **單步略貴，但總算力更省：** 儘管 JIT 驗證使每百步耗時為 6.7 叢集小時（GRPO 為 4.3 叢集小時，16 節點 H100），但有效梯度密度大幅提升——HarnessRL 在**第 250 步（17.5 叢集小時）**即達域外最高點，總成本低於 GRPO（第 475 步，20.4 叢集小時）與 AMARIS++（第 300 步，18.3 叢集小時）。
-
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/fig-signal-classes.png' | relative_url }}" alt="500 步訓練過程中盲區、飽和與虛假樣本對比例變化">
-  <figcaption><strong>圖 4：</strong>訓練全程三類失效比例演化（Qwen3.5-4B）。唯有 HarnessRL 同時壓低盲區、飽和與虛假三類失效。</figcaption>
+  <figcaption>再看最初的診斷。4B 模型的三類問題分別降至 10.5%、13.4% 和 27.2%。能與獨立評審排序一致的配對從 38.4% 增至 48.9%，仍有過半配對沒有給出一致訊號。</figcaption>
 </figure>
+
+## 如果只能訓練 17.5 小時
+
+驗證並不便宜。在論文的 4B 叢集配置下，每 100 步，固定評分表用 4.3 小時，HarnessRL 要用 6.7 小時。只看吞吐量，後者明顯吃虧。
+
+但給兩邊相同的 **17.5 個叢集小時**，固定評分表跑到了 400 步，域外均分 43.8。HarnessRL 跑了 250 步，已經達到 49.8。即使允許固定評分表繼續跑到自己的最佳檢查點，也要花 20.4 小時，得到 43.9。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/harnessrl/fig-efficiency.png' | relative_url }}" alt="單步耗時構成與達到最佳 OOD 檢查點的總叢集算力對比">
-  <figcaption><strong>圖 5：</strong>16 節點 H100 叢集上的算力—效果帕累托前沿。HarnessRL 以更少的總叢集小時取得更高的域外表現。</figcaption>
+  <figcaption>左邊拆開每一步的成本，右邊比較達到最佳檢查點所需的總時間。換硬體、模型或驗證頻率時，兩個數字都要重新測量。</figcaption>
 </figure>
 
-### 單題 500 步演化實錄
+回頭看那次從 100 掉到 32.8 的訓練獎勵，最值得保留的其實是**舊回答和舊評分表**。先讓同一批迴答接受兩張表的檢查，再把新舊模型放到同一套獨立測試裡比較。這樣，下一次看到曲線急轉彎，就知道該檢查訓練方法，還是檢查模型本身。
 
-追蹤一道科學問答題（*「纖維素濾紙的哪些性質使其適合分析與臨床用途？」*）可清楚看見三個介面如何接力配合：
-
-<figure class="blog-figure">
-  <img src="{{ '/images/blog/harnessrl/fig-case-trace.png' | relative_url }}" alt="單一科學任務 500 步取樣權重、生成引導與評分準則協同演化軌跡">
-  <figcaption><strong>圖 6：</strong>單題生命週期追蹤。第 260 步收緊一條寬鬆準則後，訓練獎勵由 100 驟降至 32.8，但 Oracle 真實品質卻由 58.1 穩步上升至 61.0。</figcaption>
-</figure>
-
-- **Step 30（虛假）：** 捕獲「六個羥基」這一化學幻覺在寬鬆準則下拿到高分，改寫為精確化學檢查項。
-- **Step 55（盲區）：** 模型尚未探索出偶聯反應機理，臨時掛載 `<criterion>` 與 `<reference>` 引導。
-- **Step 130（飽和）：** 核心考點掌握後撤除引導、下調取樣權重並合併冗餘細則。
-- **Step 260–440：** 引入更深層區分維度（固有性質 vs 工程改性），把取樣預算讓渡給尚未飽和的難題。
-
----
-
-## 對開放式強化學習的啟示
-
-1. **開放式 RL 的 Reward Hacking 不是單純的打分器問題，而是系統耦合問題。** 單獨改 Rubric 會製造盲區，單獨加引導會加速飽和；取樣分佈、探索引導與評分標準必須聯動演化。
-2. **絕不放行未經實測驗證的環境修改。** 消融實驗中掉點最大的正是移除 JIT Critic（4B 域外 49.8 &rarr; 45.9，準則倒掛率 1.6% &rarr; 14.1%）。在當前凍結策略上做即時實測，是動態訓練框架穩定的關鍵。
-3. **訓練獎勵突然下降有時反而是更健康的訊號。** 如圖 6 所示，堵住虛假評分漏洞會讓表面分數驟降，卻換來真實能力的持續攀升；監控訊號健康度比追求單調上漲的 Judge 分數更有價值。
-4. **高訊號密度比廉價單步更划算。** 投入少量單步算力篩選與校準有效梯度，能把達到最優域外泛化的總步數與總叢集小時同步壓低。
-
-### 如何解讀這些結果
-
-開頭的八次取樣是為了舉例。實驗中，我們分別看留出任務上的表現和實際消耗的叢集機時。單憑訓練獎勵漲得更快，很難判斷這兩項是否改善。
-
-完整方法細節與消融實驗請參閱[論文原文（arXiv:2610.26426）](https://arxiv.org/abs/2610.26426)與[程式碼倉庫](https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/HarnessRL)。
+這也是 [遞迴自我改進](/blog/self-evolution-survey-zh-tw/) 裡我最關心的一步。讓系統提出新的訓練辦法以後，還要給它一種發現自己改錯了的辦法。

@@ -3,10 +3,11 @@ layout: post
 featured: false
 category_key: speech
 category_label: "Spoken & Multimodal"
-title: "Duplex Conversation: Towards Human-Like Turn-Taking in Spoken Dialogue"
+title: "Duplex Conversation and the timing of a good interruption"
 seo_title: "Duplex Conversation (KDD 2022): Human-Like Turn-Taking in Spoken Dialogue Systems"
-subtitle: "Why traditional voice assistants feel like walkie-talkies — and how formulating full-duplex interaction as multimodal User State Detection, Backchannel Selection, and Barge-in Detection cuts production response latency by 50%."
-card_summary: "Formulating full-duplex spoken dialogue as multimodal User State Detection, Backchannel Selection, and Barge-in Detection — cutting production response latency by 50% in real phone calls."
+subtitle: "Two callers pause for 800 milliseconds. One wants an answer. The other is looking for a receipt. How should a voice assistant tell them apart?"
+card_summary: "Two callers pause for 800 milliseconds. One wants an answer. The other is looking for a receipt. How should a voice assistant tell them apart?"
+last_modified_at: 2026-12-26 11:29:03 +0800
 date: 2022-08-14 09:00:00 +0800
 permalink: /blog/duplex-conversation/
 redirect_from:
@@ -14,11 +15,11 @@ redirect_from:
 lang: en
 lang_label: "English"
 venue: "KDD 2022"
-read_time: "7 min read"
+read_time: "6 min read"
 math: false
 cover: /images/blog/duplex/cover.jpg
 cover_alt: "Dual-channel overlapping speech waveforms representing full-duplex spoken dialogue"
-description: "Research blog on Duplex Conversation (KDD 2022): formalizing full-duplex spoken dialogue into User State Detection, Backchannel Selection, and Barge-in Detection with multimodal Mixup and semi-supervised learning, cutting online response latency by 50%."
+description: "Duplex Conversation uses speech and text to time a reply, acknowledge a pause, and respond to interruptions. What exactly fell from 1,400 to 700 milliseconds?"
 keywords: ["Duplex Conversation", "Full-Duplex Spoken Dialogue", "Turn-Taking", "Barge-In Detection", "Backchannel Selection", "User State Detection", "KDD 2022", "Ting-En Lin"]
 tags: ["Spoken Dialogue", "Full-Duplex", "Turn-Taking", "Barge-In"]
 publication: duplex-conversation
@@ -42,34 +43,31 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/duplex-conversation/"
 faqs:
-  - q: "What makes a spoken dialogue system full-duplex rather than half-duplex?"
-    a: "Half-duplex systems alternate strictly between listening and speaking using fixed silence timers. A full-duplex system listens and speaks simultaneously — handling smooth turn-taking, real-time backchanneling, hesitation patience, and accurate barge-in while audio streams overlap."
-  - q: "What are the three core subtasks introduced in Duplex Conversation (KDD 2022)?"
-    a: "Duplex Conversation decomposes human-like spoken interaction into three multimodal subtasks: User State Detection (turn-switch, turn-keep, or turn-keep with hesitation), Backchannel Selection (choosing context-appropriate acknowledgements), and Barge-in Detection (distinguishing intentional interruptions from noise or backchannels)."
-  - q: "How does Duplex Conversation reduce online response latency by 50%?"
-    a: "In production A/B tests on Alibaba intelligent customer service, triggering fast backchannels at a 200ms IPU silence threshold (with a 10ms Duplex model and cached 40ms TTS) reduces perceived response latency from 1,400ms down to 700ms."
-  - q: "Why are both audio and text modalities essential for turn-taking and barge-in?"
-    a: "Neither modality is enough alone: on User State Detection, text-only achieves 62.31 F1 and audio-only 58.14 F1, whereas combining both jumps to 77.06 F1 (and 85.08 F1 with dialogue context, multimodal data augmentation, and semi-supervised learning). On Barge-in Detection, multimodal fusion + SSL lifts F1 from 47.73 (text) / 76.32 (audio) to 88.67."
+  - q: "What counts as a backchannel?"
+    a: "A brief listener response that acknowledges the speaker without taking the turn, such as “mm-hmm.”"
+  - q: "Does the bot interrupt a speaking customer?"
+    a: "Our customer service policy let callers interrupt the bot. It did not initiate a takeover while the caller was speaking."
 related_links:
-  - title: "HarnessRL (ICLR 2027)"
-    url: "/blog/harnessrl/"
-    note: "Co-evolving task sampling, rollout guidance, and rubrics for open-ended RL."
-  - title: "P-GenRM (ICLR 2026 Oral)"
-    url: "/blog/p-genrm/"
-    note: "Personalized generative reward models with test-time user-based scaling."
+- title: SPECTRA
+  url: /blog/spectra/
+  note: A line about traffic sounds like a complaint. Can a model tell when the speaker is announcing plans to leave?
+- title: SpokenWOZ
+  url: /blog/spokenwoz/
+  note: The caller says “five” twice. Sometimes it belongs in the booking twice. Sometimes the second “five” is just a confirmation.
+- title: OpenOmni
+  url: /blog/openomni/
+  note: A model learns to read a departure board from written questions. Can it find the right gate when a traveler asks aloud?
 ---
 
-Anyone who has spoken to a traditional voice assistant knows why it feels robotic: you finish a sentence, wait through an awkward silence while a fixed timer expires, and if you pause mid-thought — *"Uh, let me find my order number..."* — the system either cuts you off prematurely or ignores you when you actually try to interrupt.
+“Can you check my refund?”
 
-The root cause is structural. Traditional spoken dialogue systems operate in **half-duplex**: like walkie-talkies, only one side can transmit at a time. In **Duplex Conversation** (KDD 2022), we built and deployed an industrial **full-duplex** spoken dialogue framework in Alibaba intelligent customer service — enabling simultaneous listening and speaking while cutting perceived response latency by **50%**.
+“My order number is…”
 
-  
+“Hang on, I had the receipt right here…”
 
----
+Give each caller exactly 800 milliseconds of silence. A timer sees the same event three times. A good operator hears a request, an unfinished sentence, and a search through somebody's pockets.
 
-## Why half-duplex breaks natural conversation
-
-Borrowing from telecommunications, spoken interaction falls into three communication regimes. Human phone calls are inherently **full-duplex**: speakers overlap constantly through quick acknowledgements (*"uh-huh"*, *"got it"*), brief hesitations, and mid-sentence course corrections.
+For a long time, a practical way to make a phone bot feel faster was to shorten the pause that counted as the end of a turn. It also made the bot more likely to talk over the last two digits of an order number. **The faster we made it answer, the harder it became to finish the question.**
 
 <figure class="blog-figure">
   <div style="display:flex;flex-direction:column;gap:10px;">
@@ -77,63 +75,59 @@ Borrowing from telecommunications, spoken interaction falls into three communica
     <img src="{{ '/images/blog/duplex/example_2.png' | relative_url }}" alt="Half-duplex walkie-talkie turn-taking">
     <img src="{{ '/images/blog/duplex/example_3.png' | relative_url }}" alt="Full-duplex simultaneous listening and speaking">
   </div>
-  <figcaption><strong>Figure 1:</strong> Simplex (broadcast only), Half-duplex (strict alternating turns), and Full-duplex (simultaneous listening and speaking). Natural calls continuously combine backchanneling, user state shifts, and barge-in on overlapping audio streams.</figcaption>
+  <figcaption><strong>Fig. 1</strong>　Follow the direction of the arrows. In the last arrangement the system can continue to hear the caller while its own audio is playing.</figcaption>
 </figure>
 
-In real telephone customer service, half-duplex engineering hits two hard walls:
-- **The VAD silence dilemma:** Setting the silence threshold too short (e.g., 500ms) interrupts users whenever they pause to think; setting it too long (e.g., 1.5–3s) makes every turn feel sluggish.
-- **Noisy barge-in failures:** Heuristic energy or ASR-length triggers cannot tell the difference between a user saying *"Wait, change the address"*, a passive *"mm-hmm"*, and a TV playing in the background.
+A full-duplex connection lets both sides send audio at once. That solves a technical problem. It leaves the social question unanswered. If both parties can talk at once, whose turn is it?
 
----
+## Two decisions hidden in a pause
 
-## Decomposing full-duplex turn-taking into three subtasks
+We separated acknowledging the caller from taking over the conversation. A short “mm-hmm” signals that the line is still open. A full answer commits the system to a particular interpretation of the request.
 
-Rather than piling brittle heuristics onto VAD timers, Duplex Conversation models full-duplex interaction through **three explicit multimodal subtasks** running continuously on streaming audio and ASR transcripts:
+In our deployment, the bot made its first decision after 200 ms of silence. At 800 ms, it might answer, keep listening, or offer reassurance. Which would you choose for each of our three callers?
 
-1. **User State Detection:** Classifies every pause at the 800ms VAD boundary into *Turn-Switch* (finished speaking), *Turn-Keep* (continuing), or *Turn-Keep with Hesitation* (thinking/searching).
-2. **Backchannel Selection:** Multi-label classification choosing context-appropriate acknowledgements (*"mm-hmm"*, *"okay"*, *"I understand"*) at fast 200ms inter-pausal units (IPUs) or during hesitation.
-3. **Barge-in Detection:** Determines whether overlapping user speech during bot playback is an intentional interruption that should cancel playback immediately, or ambient noise / passive backchannel to ignore.
-
-Inspect how the system handles each user state across silence boundaries below:
+Switch between the first three cases below. Then try **Barge-In**. Now the bot is the one talking, and the meaning of “mm-hmm” has changed again.
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">Interactive Turn-Taking Logic</div>
-      <div class="widget-title">Decision Timeline Across 200ms IPU, 800ms VAD, and 3000ms Timeout</div>
+      <div class="widget-eyebrow">On the phone</div>
+      <div class="widget-title">What should the assistant do next?</div>
     </div>
     <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="switch">Turn-Switch</button>
-      <button class="w-btn" type="button" data-w-tab="keep">Turn-Keep</button>
-      <button class="w-btn" type="button" data-w-tab="hesitation">Hesitation</button>
+      <button class="w-btn active" type="button" data-w-tab="switch">Ready for a reply</button>
+      <button class="w-btn" type="button" data-w-tab="keep">More to come</button>
+      <button class="w-btn" type="button" data-w-tab="hesitation">Looking for the receipt</button>
       <button class="w-btn" type="button" data-w-tab="bargein">Barge-In</button>
     </div>
   </div>
   <div class="w-panel active" data-w-panel="switch">
     <div class="w-grid-2">
-      <div class="w-box"><h4>Observed Multimodal Cues</h4><p>Acoustic pitch drops cleanly and transcript forms a complete intent (e.g., <em>"Can you check my refund status?"</em>).</p></div>
-      <div class="w-box"><h4>System Action</h4><p><strong>200ms IPU:</strong> Optional fast backchannel (<em>"Sure"</em>).<br><strong>800ms VAD:</strong> Immediate End-of-Turn &rarr; triggers main dialogue engine without waiting for a 3s timeout.</p></div>
+      <div class="w-box"><h4>On the line</h4><p>“Can you check my refund?” The caller has made a complete request.</p></div>
+      <div class="w-box"><h4>Assistant</h4><p>After 200 ms, acknowledge with “Sure.” At 800 ms, pass the question to the main dialogue engine.</p></div>
     </div>
   </div>
   <div class="w-panel" data-w-panel="keep">
     <div class="w-grid-2">
-      <div class="w-box"><h4>Observed Multimodal Cues</h4><p>Sustained/rising intonation or syntactically incomplete clause (e.g., <em>"I placed an order yesterday, and..."</em>).</p></div>
-      <div class="w-box"><h4>System Action</h4><p><strong>200ms &amp; 800ms:</strong> Keep listening silently without cutting off.<br><strong>800–3000ms:</strong> Concatenate subsequent ASR segments cleanly until completion or 3s timeout.</p></div>
+      <div class="w-box"><h4>On the line</h4><p>“My order number is…” The caller has promised a number. No digits yet.</p></div>
+      <div class="w-box"><h4>Assistant</h4><p>Stay quiet at 200 and 800 ms. Join the next fragment to this one so the digits stay with the request.</p></div>
     </div>
   </div>
   <div class="w-panel" data-w-panel="hesitation">
     <div class="w-grid-2">
-      <div class="w-box"><h4>Observed Multimodal Cues</h4><p>Filled pauses, stretched syllables, or searching cues (e.g., <em>"Wait, let me check the tracking number..."</em>).</p></div>
-      <div class="w-box"><h4>System Action</h4><p><strong>800ms VAD:</strong> Emit reassuring backchannel (<em>"Take your time"</em> / <em>"Mm-hmm"</em>) while holding the floor and concatenating ASR up to 3000ms.</p></div>
+      <div class="w-box"><h4>On the line</h4><p>“Hang on, I had the receipt right here…” The caller needs time and may wonder if the line is still open.</p></div>
+      <div class="w-box"><h4>Assistant</h4><p>At 800 ms, say “Take your time.” Leave the turn open for the number.</p></div>
     </div>
   </div>
   <div class="w-panel" data-w-panel="bargein">
     <div class="w-grid-2">
-      <div class="w-box"><h4>Observed Multimodal Cues</h4><p>User speaks while the bot is still talking. Classifier fuses audio prosody, ASR text, dialogue context, and barge-in timing.</p></div>
-      <div class="w-box"><h4>System Action</h4><p><strong>True Barge-In:</strong> Immediately flush TTS buffer and pivot.<br><strong>Noise / Backchannel:</strong> Suppress false interruption and finish the current utterance smoothly.</p></div>
+      <div class="w-box"><h4>On the line</h4><p>The bot is speaking. Compare “Uh-huh” with “Wait, wrong order.” Both break the silence. Only one asks for the floor.</p></div>
+      <div class="w-box"><h4>Assistant</h4><p>Continue after a brief acknowledgment. If the caller corrects the order, stop playback and listen.</p></div>
     </div>
   </div>
 </div>
+
+These times describe the policy we tested in customer service. The three-second timeout puts a bound on waiting. A person dictating a long account number in a second language might reasonably need a different policy.
 
 <figure class="blog-figure">
   <div style="display:flex;flex-direction:column;gap:10px;">
@@ -141,94 +135,68 @@ Inspect how the system handles each user state across silence boundaries below:
     <img src="{{ '/images/blog/duplex/ability_4.png' | relative_url }}" alt="Hesitation guidance without cutting off">
     <img src="{{ '/images/blog/duplex/ability_6.png' | relative_url }}" alt="Semantic barge-in rejecting noise">
   </div>
-  <figcaption><strong>Figure 2:</strong> Three real production interaction patterns enabled by Duplex Conversation: real-time backchanneling, patient hesitation handling, and noise-robust semantic barge-in.</figcaption>
+  <figcaption><strong>Fig. 2</strong>　Look for the difference between a brief acknowledgment and the start of a full reply. Only the latter requires the caller to have finished.</figcaption>
 </figure>
 
-### Multimodal Fusion, Data Augmentation, and Semi-Supervised Learning
+## A second voice on the line
 
-Because real-world telephone audio is noisy and large-scale frame-level labeling is expensive, our modeling architecture combines three elements (Figure 3):
+Suppose the bot starts explaining the refund policy and the caller says “Wait, wrong order.” The system should stop. If the caller says “uh-huh,” or a television comes on in the background, stopping could be equally frustrating.
 
-- **Aligned Multimodal Fusion:** Encodes raw acoustic features alongside ASR text and prior bot context (plus barge-in timing features for interruption detection), keeping inference under **10ms**.
-- **Multimodal Data Augmentation (MDA):** Applies Mixup across paired audio and text representations to smooth decision boundaries across noisy channels.
-- **Semi-Supervised Learning (SSL):** Leverages large volumes of unlabeled production phone calls via high-confidence pseudo-labeling, boosting macro-F1 significantly on both User State and Barge-in detection.
+We treated this as a separate classification problem, revisiting the decision as the streaming transcript changed. The classifier uses the incoming sound, partial transcript, previous bot response, and timing of the interruption. The components ran on CPUs, so we used lightweight encoders. During training we mixed pairs of feature vectors and labels, and also used confident predictions on unlabeled calls to train on more examples.
 
 <figure class="blog-figure">
   <div class="figure-pair">
     <img src="{{ '/images/blog/duplex/barge-in-analysis.png' | relative_url }}" alt="Failure breakdown of heuristic barge-in rules under real telephone noise">
     <img src="{{ '/images/blog/duplex/model.png' | relative_url }}" alt="Multimodal semi-supervised architecture with Mixup augmentation">
   </div>
-  <figcaption><strong>Figure 3:</strong> Left: error analysis of rule-based barge-in triggers in real calls, where ambient noise and non-interrupting speech dominate false triggers. Right: our multimodal fusion model with Mixup data augmentation and semi-supervised learning.</figcaption>
+  <figcaption><strong>Fig. 3</strong>　Compare what triggered false interruptions with the inputs available to the classifier. A transcript alone offers little evidence that a sound came from the background.</figcaption>
 </figure>
 
----
-
-## Offline gains and halving online latency
-
-Across all three subtasks, fusing audio and text consistently outperforms either modality alone, and adding dialogue context, Multimodal Data Augmentation (MDA), and Semi-Supervised Learning (SSL) delivers steady gains:
+Choosing a short acknowledgment was different again. “Sure” and “okay” might both fit. We allowed multiple acceptable labels and used groups of similar requests to estimate how often each one fits.
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">Experimental Results</div>
-      <div class="widget-title">Ablation Progression Across User State, Barge-In, and Backchannel Subtasks</div>
+      <div class="widget-eyebrow">Read the results</div>
+      <div class="widget-title">Which cues help the most?</div>
     </div>
     <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="usd">User State (F1 / Acc)</button>
-      <button class="w-btn" type="button" data-w-tab="bi">Barge-In (F1)</button>
-      <button class="w-btn" type="button" data-w-tab="bc">Backchannel (Correctness)</button>
+      <button class="w-btn active" type="button" data-w-tab="usd">Turn state</button>
+      <button class="w-btn" type="button" data-w-tab="bi">Barge-in</button>
+      <button class="w-btn" type="button" data-w-tab="bc">Acknowledgments</button>
     </div>
   </div>
-
   <div class="w-panel active" data-w-panel="usd">
-    <div class="bar-row"><div class="bar-meta"><span><strong>Full Model (Audio + Text + Context + MDA + SSL)</strong> — Acc 91.05%</span><strong>85.08 F1</strong></div><div class="bar-track"><div class="bar-val warm" style="width:96%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Audio + Text + SSL — Acc 88.77%</span><strong>82.73 F1</strong></div><div class="bar-track"><div class="bar-val" style="width:88%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Audio + Text + MDA — Acc 88.32%</span><strong>79.92 F1</strong></div><div class="bar-track"><div class="bar-val" style="width:81%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Audio + Text — Acc 86.47%</span><strong>77.06 F1</strong></div><div class="bar-track"><div class="bar-val sage" style="width:74%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Text Only — Acc 76.39%</span><strong>62.31 F1</strong></div><div class="bar-track"><div class="bar-val muted" style="width:45%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Audio Only — Acc 79.47%</span><strong>58.14 F1</strong></div><div class="bar-track"><div class="bar-val muted" style="width:38%"></div></div></div>
+    <p>Macro F1 for the three caller states (Table 2).</p>
+    <div class="bar-row"><div class="bar-meta"><span>Text</span><strong>62.31</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:62.31%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Audio</span><strong>58.14</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:58.14%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Both</span><strong>77.06</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:77.06%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Full system</span><strong>85.08</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:85.08%"></div></div></div>
   </div>
-
   <div class="w-panel" data-w-panel="bi">
-    <div class="bar-row"><div class="bar-meta"><span><strong>Full Model (+ Timing + Context + MDA + SSL)</strong> — P 91.27 / R 86.21</span><strong>88.67 F1</strong></div><div class="bar-track"><div class="bar-val warm" style="width:96%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Audio + Text + SSL — P 89.26 / R 83.20</span><strong>86.12 F1</strong></div><div class="bar-track"><div class="bar-val" style="width:90%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Audio + Text + MDA — P 89.91 / R 78.70</span><strong>83.93 F1</strong></div><div class="bar-track"><div class="bar-val" style="width:84%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Audio + Text + Context — P 89.95 / R 76.60</span><strong>82.74 F1</strong></div><div class="bar-track"><div class="bar-val" style="width:81%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Audio + Text — P 89.38 / R 70.01</span><strong>78.52 F1</strong></div><div class="bar-track"><div class="bar-val sage" style="width:72%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Audio Only / Text Only</span><strong>76.32 / 47.73 F1</strong></div><div class="bar-track"><div class="bar-val muted" style="width:66%"></div></div></div>
+    <p>Macro F1 for detecting interruptions (Table 3).</p>
+    <div class="bar-row"><div class="bar-meta"><span>Text</span><strong>47.73</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:47.73%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Audio</span><strong>76.32</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:76.32%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Both</span><strong>78.52</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:78.52%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Full system</span><strong>88.67</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:88.67%"></div></div></div>
   </div>
-
   <div class="w-panel" data-w-panel="bc">
-    <div class="bar-row"><div class="bar-meta"><span><strong>Multi-label + Soft-label</strong> — Hamming Loss 10.53 (lower is better)</span><strong>91.2%</strong></div><div class="bar-track"><div class="bar-val warm" style="width:96%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Multi-label — Hamming Loss 11.04</span><strong>90.1%</strong></div><div class="bar-track"><div class="bar-val" style="width:92%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Single-label — Hamming Loss 21.94</span><strong>84.3%</strong></div><div class="bar-track"><div class="bar-val muted" style="width:74%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Weighted random — Hamming Loss 23.74</span><strong>77.6%</strong></div><div class="bar-track"><div class="bar-val muted" style="width:55%"></div></div></div>
+    <p>Share of responses judged appropriate by human raters (Table 4).</p>
+    <div class="bar-row"><div class="bar-meta"><span>Weighted random</span><strong>77.6%</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:77.60%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Single label</span><strong>84.3%</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:84.30%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Multiple labels</span><strong>90.1%</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:90.10%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Multiple + soft labels</span><strong>91.2%</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:91.20%"></div></div></div>
   </div>
 </div>
 
-### Production Online A/B Latency Breakdown
+Notice how the ranking flips. Text alone beats audio alone for deciding whether a caller has finished. For recognizing an interruption, audio beats text by **28.59 F1 points**. The words “my order number is” are a strong clue that more is coming. To decide if a sound over the bot’s voice is an interruption, you may need to hear whether it even sounds like a person addressing the bot.
 
-In online A/B deployment on Alibaba intelligent customer service, replacing passive waiting at the 800ms VAD boundary with a 200ms IPU backchannel loop (running the Duplex model in **10ms** with cached **40ms** TTS) cuts end-to-end perceived response latency exactly in half:
+## Where did the 700 milliseconds go?
 
-| Pipeline Stage | Standard Half-Duplex (w/o Backchannel) | Duplex Conversation (w/ Backchannel) |
-| :--- | :---: | :---: |
-| Audio stream upload to ASR | 100 ms | 100 ms |
-| ASR processing | 150 ms | 150 ms |
-| Silence wait threshold (VAD vs. IPU) | 800 ms | **200 ms** |
-| VAD trigger delay | 100 ms | 100 ms |
-| Core dialog engine vs. Duplex model | 50 ms | **10 ms** |
-| TTS synthesis (standard vs. cached backchannel) | 100 ms | **40 ms** |
-| Audio stream return & playback | 100 ms | 100 ms |
-| **Total Perceived Latency** | **1,400 ms** | **700 ms (−50%)** |
+In the online A/B test (Table 5), the first audible response arrived in **700 ms with a backchannel, versus 1,400 ms without one**. Of that 700 ms difference, 600 ms came from acting at the earlier pause. Calling the smaller decision module saved 40 ms, and synthesizing the short acknowledgment saved another 60 ms.
 
----
+The caller heard “Sure” sooner. Looking up the refund could still take just as long.
 
-## Lessons from production deployment
-
-Deploying full-duplex interaction to millions of live phone calls surfaced practical engineering lessons that still apply directly to modern speech LLMs:
-
-1. **Audio and text are strictly complementary for turn-taking.** Neither modality works well in isolation: acoustic prosody reveals pitch drops, gasps, and hesitation, while text reveals syntactic completeness. Fusing both jumps User State F1 by nearly +15 points over text alone and +19 points over audio alone.
-2. **Online ASR lag creates silent train–serve skew.** Offline audio and transcripts are perfectly aligned, whereas online streaming ASR lags behind raw audio by 100–250ms. Modeling turn-taking reliably requires accounting for this alignment gap during training and inference.
-3. **Full-duplex is a middleware problem as much as a modeling problem.** Fast 10ms models only pay off if streaming audio routing, TTS playback cancellation, and ASR segment concatenation are tightly coordinated in the serving layer.
-4. **Explicit turn-taking primitives outlast specific model architectures.** Even as speech systems have evolved from cascaded ASR/TTS pipelines to native end-to-end speech LLMs, the same three interaction primitives — *user state detection*, *backchanneling*, and *noise-robust barge-in* — remain the core determinants of whether a voice agent feels natural.
+One surprise in deployment was that recognized text often arrived 300–600 ms behind the audio. At the exact moment we needed a decision, a classifier trained on complete transcripts could be waiting for words it had always seen in training. We simulated this mismatch offline. For anyone rebuilding this experiment, I would also log the rate of callers forced to repeat a number alongside time to first sound. A fast acknowledgment earns its keep only if the bot still hears the rest.
 
 Read the full paper on [arXiv (2205.15060)](https://arxiv.org/abs/2205.15060) or in the [ACM KDD 2022 Proceedings](https://doi.org/10.1145/3534678.3539209).

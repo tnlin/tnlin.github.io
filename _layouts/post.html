@@ -24,6 +24,7 @@ layout: default
       </div>
       <div class="post-resources">
         {% include resources.html work=work style="link-pill" %}
+        {% if page.wechat %}<a class="link-pill" href="{{ page.wechat | escape }}" target="_blank" rel="noopener">{{ ui.wechat }}</a>{% endif %}
         <a class="link-pill" href="#bibtex-citation">BibTeX</a>
       </div>
       {% if page.cover %}
@@ -32,6 +33,9 @@ layout: default
       </figure>
       {% endif %}
     </header>
+    <details class="mobile-toc" hidden>
+      <summary>{{ ui.contents }}</summary>
+    </details>
     <div class="post-content">
       {{ content | replace: '<img src=', '<img loading="lazy" decoding="async" src=' }}
 
@@ -74,3 +78,10 @@ layout: default
     <ul id="toc-list" class="toc-list"></ul>
   </aside>
 </div>
+<dialog class="figure-viewer" aria-label="{{ ui.enlarge }}">
+  <form method="dialog">
+    <button type="button" data-expand="{{ ui.expand }}" data-fit="{{ ui.fit }}">{{ ui.expand }}</button>
+    <button type="submit" autofocus>{{ ui.close }} &times;</button>
+  </form>
+  <div class="figure-scroll" tabindex="0"></div>
+</dialog>

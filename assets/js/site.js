@@ -94,6 +94,16 @@
       tocList.appendChild(li);
       links.push({ id: h.id, el: h, a });
     });
+    const mobileToc = document.querySelector('.mobile-toc');
+    if (mobileToc && links.length) {
+      const list = tocList.cloneNode(true);
+      list.removeAttribute('id');
+      mobileToc.appendChild(list);
+      mobileToc.hidden = false;
+      list.addEventListener('click', e => {
+        if (e.target.closest('a')) mobileToc.open = false;
+      });
+    }
     if (links.length === 0) {
       const aside = document.querySelector('.post-toc');
       if (aside) aside.style.display = 'none';
@@ -107,6 +117,42 @@
       }, { rootMargin: '-80px 0px -70% 0px' });
       links.forEach((item) => observer.observe(item.el));
     }
+  }
+
+  // One native dialog per article. Keep the inline figures in the HTML.
+  const viewer = document.querySelector('.figure-viewer');
+  if (viewer && typeof viewer.showModal === 'function') {
+    const scroll = viewer.querySelector('.figure-scroll');
+    const size = viewer.querySelector('[data-expand]');
+    const image = document.createElement('img');
+    scroll.appendChild(image);
+    function changeSize(expanded) {
+      scroll.classList.toggle('original', expanded);
+      size.textContent = expanded ? size.dataset.fit : size.dataset.expand;
+      size.setAttribute('aria-pressed', String(expanded));
+      scroll.scrollTop = scroll.scrollLeft = 0;
+    }
+    size.addEventListener('click', () => changeSize(!scroll.classList.contains('original')));
+    viewer.addEventListener('click', e => {
+      if (e.target === viewer) viewer.close();
+    });
+    document.querySelectorAll('.post-content figure img').forEach(img => {
+      if (img.closest('a,button,picture')) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'figure-zoom';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.title = viewer.getAttribute('aria-label');
+      button.setAttribute('aria-label', button.title + ' · ' + img.alt);
+      img.before(button);
+      button.appendChild(img);
+      button.addEventListener('click', () => {
+        image.alt = img.alt;
+        image.src = img.currentSrc || img.src;
+        changeSize(false);
+        viewer.showModal();
+      });
+    });
   }
 
   // BibTeX drawer toggles + one-click Copy
@@ -138,6 +184,7 @@
 
   // Interactive Distill-style widgets
   document.querySelectorAll('[data-widget]').forEach((widget) => {
+    widget.classList.add('interactive');
     const btns = widget.querySelectorAll('[data-w-tab]');
     const panels = widget.querySelectorAll('[data-w-panel]');
     btns.forEach((btn) => {

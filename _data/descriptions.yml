@@ -1,108 +1,108 @@
 dpo-survey:
-  en: "Two users see the same two answers and make opposite choices. What does direct preference optimization (DPO) learn from a tie?"
-  zh-Hans: "同样的两个回答，两位用户各选一个。面对平票，直接偏好优化（DPO）会学到什么？"
-  zh-Hant: "同樣的兩個回答，兩位使用者各選一個。遇到平手，直接偏好最佳化（DPO）會學到什麼？"
+  en: Two users rank the same replies in opposite orders. A three-to-one example shows how the reference model shapes what DPO learns.
+  zh-Hans: 两个用户的选择刚好相反。用一个 3 比 1 的例子，算清参考模型在直接偏好优化中起了什么作用。
+  zh-Hant: 兩位使用者的選擇剛好相反。用一個 3 比 1 的例子，算清參考模型在直接偏好最佳化中扮演的角色。
 self-evolution-survey:
-  en: "An AI tutor learns to give a better hint. What will it do tomorrow with a different student and a new problem?"
-  zh-Hans: "学生说「我只想要个提示」，AI 家教改口了。明天换个学生、换道题，它还会直接报答案吗？"
-  zh-Hant: "學生說「我只想要個提示」，AI 家教改口了。明天換個學生、換道題，它還會直接報答案嗎？"
+  en: An AI tutor learns to offer a hint. What survives when the chat ends, the student changes and the next lesson begins?
+  zh-Hans: 学生说「我只想要个提示」，AI 家教改口了。用四个步骤追踪这次经验，看看它能否影响明天的回答。
+  zh-Hant: 學生說「我只想要個提示」，AI 家教改口了。用四個步驟追蹤這次經驗，看看它能否影響明天的回答。
 harnessrl:
-  en: "As a model improves, how should we change the tasks it practices, the hints it gets, and the rules we use to grade it?"
-  zh-Hans: "模型进步了，训练时该怎么调整选题、提示和评分标准？"
-  zh-Hant: "模型進步了，訓練時該怎麼調整選題、提示和評分標準？"
+  en: One science question, two checkpoints, two different grading guides. What happens when the training rules change along with the model?
+  zh-Hans: 同一道科学题，训练到一半，评分标准变了。怎么判断模型学会了什么，又该让它接着练什么？
+  zh-Hant: 同一道科學題，訓練到一半，評分標準變了。怎麼判斷模型學會了什麼，又該讓它接著練什麼？
 p-genrm:
-  en: "You usually like a detailed answer. What can a reward model learn from your past choices about when to keep it short?"
-  zh-Hans: "你平时喜欢详细的回答。奖励模型能从你过去的选择中看出，什么时候该长话短说吗？"
-  zh-Hant: "你平常喜歡詳細的回答。獎勵模型能從你過去的選擇中看出，什麼時候該長話短說嗎？"
+  en: You usually compare flights in detail. Your phone is about to die. Can a reward model tell which preference matters now?
+  zh-Hans: 你平时买机票总要货比三家。今天手机只剩 1% 的电，助手还该给你列一张比较表吗？
+  zh-Hant: 你平常買機票總要貨比三家。今天手機只剩 1% 的電，助理還該列一張比較表給你嗎？
 aam:
-  en: "When you barely prefer one reply over another, how far apart should a reward model score them?"
-  zh-Hans: "两条回复都不错，你只稍微偏爱其中一条。奖励模型该让它们相差几分？"
-  zh-Hant: "兩則回覆都不錯，你只稍微偏愛其中一則。獎勵模型該讓它們相差幾分？"
+  en: A line of dialogue can win by a hair or because the other reply breaks character entirely. Both comparisons leave the same label in a preference dataset.
+  zh-Hans: 两句台词，一句稍微传神些。再换一组，其中一个角色连自己的身份都忘了。两次选择在训练数据里却长得一样。
+  zh-Hant: 兩句台詞，一句稍微傳神些。再換一組，其中一個角色連自己的身分都忘了。兩次選擇在訓練資料裡卻長得一樣。
 stride:
-  en: "We train a critic to spot where a proof goes wrong and suggest what the solver should try next."
-  zh-Hans: "我们训练模型找出证明中出错的那一步，再提示解题者接下来可以怎么做。"
-  zh-Hant: "我們訓練模型找出證明中出錯的那一步，再提示解題者接下來可以怎麼做。"
+  en: A calculation goes wrong on the last line. Should we fix the subtraction or go back to the moment the solver chose to expand two squares?
+  zh-Hans: 最后一行减法算错了。该让模型重算这一行，还是回到最开始，换个不用算平方的解法？
+  zh-Hant: 最後一行的減法算錯了。該讓模型重算這一步，還是回到開頭，換個不用算平方的方法？
 muedit:
-  en: "If a model needs updates in several domains, can changing the order of edits keep them from interfering with each other?"
-  zh-Hans: "同一个模型要更新多个领域的知识。调整修改顺序，能减少彼此干扰吗？"
-  zh-Hant: "同一個模型要更新多個領域的知識。調整修改順序，能減少彼此干擾嗎？"
+  en: Fix a fact in English, then update the same model in Chinese. Will the first fix still work after four more tasks?
+  zh-Hans: 先修正英文问答，再更新中文知识。等五项任务都做完，第一处修改还管用吗？
+  zh-Hant: 先修正英文問答，再更新中文知識。等五項任務都做完，第一次修改還有效嗎？
 duplex-conversation:
-  en: "When a caller pauses, should a voice assistant wait, say “mm-hmm,” or take its turn?"
-  zh-Hans: "电话那头的人停顿了一下，语音助手该继续听、应一声「嗯」，还是接过话来？"
-  zh-Hant: "電話那頭的人停頓了一下，語音助理該繼續聽、應一聲「嗯」，還是接著說話？"
+  en: Two callers pause for 800 milliseconds. One wants an answer. The other is looking for a receipt. How should a voice assistant tell them apart?
+  zh-Hans: 电话那头安静了 800 毫秒。一个人在等答复，另一个人还在找订单号，语音助手怎么分辨？
+  zh-Hant: 電話那頭安靜了 800 毫秒。一個人在等答覆，另一個人還在找訂單號，語音助理怎麼分辨？
 openomni:
-  en: "We use text as a link between images and speech, then train the model to match its tone of voice to the conversation."
-  zh-Hans: "我们用文字把图像和语音联系起来，让模型看图回答问题时，语气也能传达情绪。"
-  zh-Hant: "我們用文字把影像和語音連結起來，讓模型看圖回答問題時，語氣也能傳達情緒。"
+  en: A model learns to read a departure board from written questions. Can it find the right gate when a traveler asks aloud?
+  zh-Hans: 看图问答练习里的问题都是文字。到了机场，旅客开口问登机口在哪，模型还能看懂同一块屏幕吗？
+  zh-Hant: 看圖問答的練習題都是文字。到了機場，旅客開口問登機門在哪，模型還能讀懂同一面看板嗎？
 omnicharacter:
-  en: "How can a character’s pauses, rhythm, and tone of voice convey the same personality as their words?"
-  zh-Hans: "聊了好几轮，怎样让角色连停顿和语气的变化都符合自己的个性？"
-  zh-Hant: "聊了好幾輪，怎麼讓角色連停頓和語氣的變化都符合自己的個性？"
+  en: A character can sound like the right person and still deliver a line all wrong. What information should reach the speech synthesizer?
+  zh-Hans: 音色明明很像，怎么一开口就让人出戏？我们让语音合成器也能读懂角色刚刚经历了什么。
+  zh-Hant: 音色明明很像，怎麼一開口就讓人出戲？我們讓語音合成器也能讀懂角色剛剛經歷了什麼。
 rpo:
-  en: "When replies follow different parts of an instruction, can we rewrite the prompt to make the better answer clear?"
-  zh-Hans: "一条回复符合字数要求，另一条格式正确。能否改写指令，让哪条更好变得一目了然？"
-  zh-Hant: "一則回覆符合字數要求，另一則格式正確。能否改寫指令，讓哪一則更好變得一目了然？"
+  en: A meeting notice must include the time and withhold the room. Each draft breaks one rule. Before discarding the tie, try changing the assignment.
+  zh-Hans: 一句通知，必须写时间，不能写地点。两份候选稿各违反了一条要求。把它们都扔掉以前，试着换一下题目。
+  zh-Hant: 一句通知，必須寫時間，不能寫地點。兩份候選稿各違反了一條要求。把它們都扔掉以前，試著換一下題目。
 mmevol:
-  en: "How do we ask harder questions about the same image without inventing details that aren’t there?"
-  zh-Hans: "围绕同一张图，怎样让问题越问越难，又不凭空编造画面中的细节？"
-  zh-Hant: "圍繞同一張圖，怎麼讓問題越問越難，又不憑空編造畫面中的細節？"
+  en: A model counts six lamps correctly, then invents an explanation. How do we keep the harder question without teaching the model to guess?
+  zh-Hans: 模型数对了六盏灯，解释时却把壁灯和吊灯的数量弄反了。怎样给看图问答增加难度，又不把错误教给下一个模型？
+  zh-Hant: 模型數對了六盞燈，解釋時卻把壁燈和吊燈的數量弄反了。怎麼讓看圖問答更有挑戰，又不把錯誤教給下一個模型？
 daif:
-  en: "We use task difficulty to decide when to offer a critique, rewrite an answer, or rank competing replies."
-  zh-Hans: "题目难度不同，什么时候该指出问题、直接改写答案，或告诉模型哪条回复更好？"
-  zh-Hant: "題目難度不同，什麼時候該指出問題、直接改寫答案，或告訴模型哪則回覆更好？"
+  en: Three reviewers can help with the same weak draft in different ways. The useful question is which kind of feedback the model can act on.
+  zh-Hans: 同一份草稿，可以提建议、直接改写，也可以让人从两个版本中选一个。哪种反馈最能帮模型进步？
+  zh-Hant: 同一份草稿，可以給建議、直接改寫，也可以請人從兩個版本中選一個。哪一種回饋最能幫助模型進步？
 masked-thought:
-  en: "Can hiding parts of a worked solution during training teach a model to look back at the original problem?"
-  zh-Hans: "训练时遮住部分解题过程，能让模型学会回头看题目给了哪些条件吗？"
-  zh-Hant: "訓練時遮住部分解題過程，能讓模型學會回頭看題目給了哪些條件嗎？"
+  en: The question says five eggs. The draft says three. We hid parts of worked solutions during training to see which number a model would trust.
+  zh-Hans: 题目写着吃掉五个蛋，草稿却写成三个。训练时遮掉部分解题过程，模型会更相信哪边？
+  zh-Hant: 題目說吃掉五顆蛋，草稿卻寫成三顆。訓練時遮住部分解題過程，模型會相信哪一邊？
 attention-bucket:
-  en: "Why can a model suddenly find the right tool when we move its description a few lines up in the prompt?"
-  zh-Hans: "只把工具说明在提示词里往前挪几行，模型怎么突然就能选对工具了？"
-  zh-Hant: "只把工具說明在提示詞裡往前挪幾行，模型怎麼突然就能選對工具了？"
+  en: A tool expects minutes. The model sends hours. Before rewriting the instructions, try moving the line that specifies the unit.
+  zh-Hans: 工具要求填分钟，模型却照抄了小时数。先别重写提示词，试试把说明单位的那一行换个位置。
+  zh-Hant: 工具要求填分鐘，模型卻照抄了小時數。先別急著改寫提示，試著把說明單位的那一行移個位置。
 self-explanation:
-  en: "We ask the model to explain each turn in a conversation before answering questions about it."
-  zh-Hans: "先让模型逐句解释对话，再回答问题，看看它能否跟上用户不断变化的需求。"
-  zh-Hant: "先讓模型逐句解釋對話，再回答問題，看看它能否跟上使用者不斷變化的需求。"
+  en: The traveler says 13:15, then 13:45. Both are departure times. Why does one end up in the arrival field?
+  zh-Hans: 旅客先说 13:15，又改成 13:45。明明两次都在说出发时间，模型怎么填到了到达时间那一栏？
+  zh-Hant: 旅客先說 13:15，接著改成 13:45。明明兩次都在說出發時間，模型怎麼填進了抵達時間那一欄？
 spokenwoz:
-  en: "A caller reads out a number in chunks and corrects a digit later. Can a voice assistant piece it back together?"
-  zh-Hans: "来电者分几次报完号码，过了一会儿又改了一位。语音助手能记对完整号码吗？"
-  zh-Hant: "來電者分幾次報完號碼，過了一會兒又改了一碼。語音助理能記對完整號碼嗎？"
+  en: The caller says “five” twice. Sometimes it belongs in the booking twice. Sometimes the second “five” is just a confirmation.
+  zh-Hans: 电话里同一个「五」出现了两次。什么时候该记两遍，什么时候第二遍只是确认？
+  zh-Hant: 電話裡同一個「五」出現了兩次。什麼時候該記兩遍，什麼時候第二遍只是確認？
 unisa:
-  en: "Can the same model read the tone of a review, spot what the writer liked, and recognize emotion in a video?"
-  zh-Hans: "同一个模型能读懂评论的语气、找出作者喜欢的地方，还能识别视频里人物的情绪吗？"
-  zh-Hant: "同一個模型能讀懂評論的語氣、找出作者喜歡的地方，還能辨識影片裡人物的情緒嗎？"
+  en: “Wonderful headphones. I returned them.” Before assigning a sentiment, ask which part of the review you care about.
+  zh-Hans: 「耳机真好听。我把它退了。」想给这条评论打分，得先问一句，你想知道的是哪一部分？
+  zh-Hant: 「耳機音質真好。我把它退了。」想替這則評論打分數，得先問一句，你在意的是哪個部分？
 dial-start:
-  en: "A call drifts from taxis to trains to hotels. How can a model spot topic changes when nobody has marked them?"
-  zh-Hans: "一通电话从打车聊到火车，又聊到订酒店。没人标注话题分界，模型怎么判断哪里换了话题？"
-  zh-Hant: "一通電話從叫車聊到火車，又聊到訂房。沒人標註話題分界，模型怎麼判斷哪裡換了話題？"
+  en: “The train gets in at noon. Is there a hotel near the station?” One trip, two tasks, and no obvious break in the conversation.
+  zh-Hans: 「火车中午到。车站附近有酒店吗？」行程没变，话题已经从车次转到了住宿。
+  zh-Hant: 「火車中午到。車站附近有飯店嗎？」還是同一趟旅行，話題已經從班次轉到住宿。
 spectra:
-  en: "We train a model on podcasts to predict when each word is spoken and which reply fits the conversation."
-  zh-Hans: "我们用播客对话训练模型，预测每个词的起止时间，再根据上下文选出合适的回应。"
-  zh-Hant: "我們用 Podcast 對話訓練模型，預測每個詞的起訖時間，再根據上下文選出合適的回應。"
+  en: A line about traffic sounds like a complaint. Can a model tell when the speaker is announcing plans to leave?
+  zh-Hans: 一句话里提到堵车，听起来像在抱怨。模型怎么知道，说话的人其实是想说自己要走了？
+  zh-Hant: 一句話裡提到塞車，聽起來像在抱怨。模型怎麼知道，說話的人其實是想說自己要走了？
 ectg:
-  en: "After “I just went through a breakup,” what makes a reply feel more personal than “I’m sorry to hear that”?"
-  zh-Hans: "听到「我刚分手，很难过」，怎么接话才会让对方觉得你真的听懂了？"
-  zh-Hant: "聽到「我剛分手，很難過」，怎麼接話才會讓對方覺得你真的聽懂了？"
+  en: Someone mentions a failed exam, then a breakup. Which detail should shape the next reply, and how much should the model assume?
+  zh-Hans: 先说考砸了，再提刚分手。下一句要接住哪件事？又怎样避免替对方脑补故事？
+  zh-Hant: 先說考試沒考好，接著才提到剛分手。下一句該回應哪件事？又該怎麼避免自己腦補？
 unimse:
-  en: "Can learning to recognize anger or joy in a video help a model tell how strongly a speaker feels?"
-  zh-Hans: "学会从视频中分辨说话者是生气还是高兴，能帮助模型判断情感有多强烈吗？"
-  zh-Hant: "學會從影片中分辨說話者是生氣還是高興，能幫助模型判斷情感有多強烈嗎？"
+  en: Two people give the same film a negative review. One is furious. The other is heartbroken. Can a sentiment score help a model tell the difference?
+  zh-Hans: 两个人都给电影打了低分，一个气得拍桌子，一个难过得说不出话。情感分数能帮模型分清这两种情绪吗？
+  zh-Hant: 兩個人都給電影打了低分，一個氣得拍桌子，一個難過得說不出話。情感分數能幫模型分清這兩種情緒嗎？
 deepaligned:
-  en: "We match groups of requests by their centers so a newly discovered intent can keep its label across training rounds."
-  zh-Hans: "每轮训练都会重新聚类。怎么让同一类用户需求在下一轮保留原来的标签？"
-  zh-Hant: "每輪訓練都會重新分群。怎麼讓同一類使用者需求在下一輪保留原來的標籤？"
+  en: A cluster of refund requests can change its ID overnight even when its members barely move. What does that do to a model learning from those IDs?
+  zh-Hans: 退款请求昨天是第 7 组，今天成了第 2 组。拿组号教模型，怎么避免昨天学的今天又得推翻？
+  zh-Hant: 退款問題昨天分到第 7 組，今天變成第 2 組。用組號教模型，怎麼避免今天又得從頭學？
 adb:
-  en: "People can phrase the same request in many ways. How far can the wording change before the intent changes too?"
-  zh-Hans: "有些需求的说法特别多。判断一句话是否属于某个意图时，能否为每类意图单独划界？"
-  zh-Hant: "有些需求的說法特別多。判斷一句話是否屬於某個意圖時，能否為每類意圖單獨劃界？"
+  en: “I lost my card” and “I lost my cardholder” are a word apart. A bank should handle them differently.
+  zh-Hans: 「我的卡丢了」和「我的卡套丢了」只差一个字，银行却得给出完全不同的回应。
+  zh-Hant: 「我的卡掉了」跟「我的卡套掉了」只差一個字，銀行卻得做出完全不同的回應。
 cdac:
-  en: "Can examples of requests an assistant already handles help us discover what else people are asking for?"
-  zh-Hans: "能否用已知意图的例子引导模型，从对话记录里发现用户还有哪些新需求？"
-  zh-Hant: "能否用已知意圖的例子引導模型，從對話紀錄裡發現使用者還有哪些新需求？"
+  en: Should two programming questions go to the same expert because they both ask “how,” or because they both use Python?
+  zh-Hans: 两道编程题都在问「怎么做」，另外两道都用了 Python。该把哪一对交给同一位专家？
+  zh-Hant: 兩個問題都在問「怎麼寫」，另外兩個都用 Python。哪一組該交給同一位專家？
 smdn:
-  en: "Can an existing intent classifier flag unfamiliar requests without retraining on examples of what to reject?"
-  zh-Hans: "已经上线的意图分类器，能否在不重新训练的情况下识别超出服务范围的请求？"
-  zh-Hant: "已經上線的意圖分類器，能否在不重新訓練的情況下辨識超出服務範圍的請求？"
+  en: An airline bot can quote fares but cannot track a refund. What can its existing model tell us before it sends a passenger to the wrong desk?
+  zh-Hans: 机票助手会查票价，还不会查退款进度。能从已有模型里看出，它什么时候可能指错路吗？
+  zh-Hant: 訂票助理會查票價，還不會查退費進度。能從現有模型看出它什麼時候可能指錯路嗎？
 deepunk:
-  en: "Training a model to group similar requests tightly makes unusual requests easier to spot."
-  zh-Hans: "训练时让同一意图的不同说法聚得更紧，陌生的请求就更容易被发现。"
-  zh-Hant: "訓練時讓同一意圖的不同說法聚得更緊，陌生的請求就更容易被發現。"
+  en: How can a music assistant recognize a feature it has never been taught to handle?
+  zh-Hans: 每天都在播放音乐的助手，第一次听到「把这首歌加进歌单」会怎么办？
+  zh-Hant: 每天都在播音樂的助理，第一次聽到「把這首歌加進歌單」會怎麼做？

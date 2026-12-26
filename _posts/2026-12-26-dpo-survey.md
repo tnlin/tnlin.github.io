@@ -3,15 +3,17 @@ layout: post
 featured: false
 category_key: rm
 category_label: "Preference Optimization"
-title: "A Survey of Direct Preference Optimization"
-subtitle: "Two people rank the same replies in opposite orders. What should a model learn from a split vote?"
-card_summary: "Two people rank the same replies in opposite orders. What should a model learn from a split vote?"
+title: "Why a tie in DPO can still favor one reply"
+seo_title: "DPO Survey · What direct preference optimization learns from a tie"
+subtitle: "Two users rank the same replies in opposite orders. A three-to-one example shows how the reference model shapes what DPO learns."
+card_summary: "Two users rank the same replies in opposite orders. A three-to-one example shows how the reference model shapes what DPO learns."
+last_modified_at: 2026-12-26 11:29:03 +0800
 date: 2026-12-26 08:45:00 +0800
 permalink: /blog/dpo-survey/
 lang: en
 lang_label: "English"
 venue: "arXiv 2025"
-read_time: "3 min read"
+read_time: "5 min read"
 math: false
 cover: /images/blog/dpo-survey/cover.jpg
 cover_alt: "Teal and orange ribbons emerge from a single point and diverge among the engraved markings of a measuring instrument."
@@ -64,6 +66,13 @@ related_links:
 One person is checking a receipt. The other is helping a child learn division. They pick opposite replies. Remove that context from the training data and we have the same prompt twice, with one vote each way.
 
 Would [Direct Preference Optimization (DPO)](https://arxiv.org/abs/2305.18290) learn to generate A and B equally often? **It depends on the reference model.**
+
+We can answer that question without training a model. First separate two probabilities that often get conflated.
+
+* **Generation.** If the model starts from this prompt, how likely is it to write A compared with B? Other answers are possible too.
+* **Preference.** Given exactly these two replies, how likely does the model think a person is to choose A?
+
+In standard DPO the second prediction depends on how much the policy has shifted the first ratio away from a reference model, typically the checkpoint we started from. Giving A one vote and B one vote asks the preference prediction to land at 50%. It says nothing yet about how often the reference model writes each answer.
 
 ## What does a tie mean?
 
@@ -124,3 +133,19 @@ This is a calculation for one isolated pair. The numbers come from the loss func
 I’d start with the data. Give the model the original request again, this time with either “I’m checking a receipt” or “I’m teaching my daughter.” Then test on new arithmetic problems and report the results separately for each setting.
 
 That’s the part of **collective alignment** I find most interesting. Two people can give perfectly consistent feedback and still look like noise to a model that missed the first sentence.
+
+## Which variant should we try?
+
+The division example isolates a property of the loss. We also ran actual training experiments for [Table II of the survey](https://arxiv.org/html/2503.11701v1#S4). Here are three rows for Mistral-7B. Each cell is a mean over six tasks, including instruction following, math and reasoning.
+
+| Training | Starting from Base | Starting from Instruct |
+|:--|--:|--:|
+| Supervised fine-tuning | 25.4 | **34.9** |
+| DPO | 26.8 | 34.2 |
+| ORPO | **31.6** | 32.6 |
+
+ORPO, which combines supervised learning and an odds-ratio preference objective, leads these rows by a wide margin on the left. On the right it finishes below the supervised baseline. We also prepared the preference data differently for the instruction-tuned models, regenerating responses to the UltraFeedback prompts. This comparison cannot isolate the effect of a starting checkpoint.
+
+For our tutor, I would run the cheaper test first. Recover the two missing contexts. Check whether the short reply wins for a person verifying a bill and the explanation wins for a person teaching division. Repeat with unseen problems and swap the order of the replies. If that alone resolves most ties, we have learned where to spend our next labeling budget.
+
+That also tells us when to move beyond a single population average. [RPO](/blog/rpo/) asks whether the request itself conceals conflicting constraints. [P-GenRM](/blog/p-genrm/) asks which preferences from this particular person are relevant. Both start by recovering information a single vote leaves out.

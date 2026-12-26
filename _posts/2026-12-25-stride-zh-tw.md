@@ -3,20 +3,21 @@ layout: post
 featured: false
 category_key: rl
 category_label: "強化學習"
-title: "STRIDE：面向大模型推理的可學習分步語言回饋"
-seo_title: "STRIDE（NeurIPS 2026）：面向大模型推理的可學習分步語言回饋"
-subtitle: "標量獎勵只能告訴推理模型「20 步證明最後答錯了」，卻說不清錯在哪一步、為何出錯。STRIDE 將生成式驗證器與策略交替協同訓練，定位首個出錯步驟並以自然語言回饋引導軌跡糾偏。"
-card_summary: "將過程監督由低頻寬標量獎勵升級為可協同訓練的分步語言回饋，於同算力下讓 Qwen2.5-7B 數學推理均分領先 GRPO +14.1 分、域外推理領先 +7.3 分。"
+title: "STRIDE：模型算錯了，該從哪一步重新開始？"
+seo_title: "STRIDE：模型算錯了，該從哪一步重新開始？"
+subtitle: "最後一行的減法算錯了。該讓模型重算這一步，還是回到開頭，換個不用算平方的方法？"
+card_summary: "最後一行的減法算錯了。該讓模型重算這一步，還是回到開頭，換個不用算平方的方法？"
 date: 2026-12-25 09:15:00 +0800
+last_modified_at: 2026-12-26 11:29:03 +0800
 permalink: /blog/stride-zh-tw/
 lang: zh-Hant
 lang_label: "繁體中文"
 venue: "NeurIPS 2026"
 read_time: "約 6 分鐘"
-math: true
+math: false
 cover: /images/blog/stride/cover.jpg
 cover_alt: "半透明推理節點在幾何圓弧引導下逐步修正回到最優路徑"
-description: "NeurIPS 2026 論文 STRIDE 研究文章：以 9:3:1 交替週期協同訓練策略模型與生成式驗證器，以分步語言回饋取代標量過程獎勵實現軌跡糾偏。"
+description: "STRIDE 讓驗證器指出推理錯誤，解題模型從多個位置再試。用一道平方差題理解分步語言回饋，再看 MATH-500 上單點、多點再試的消融結果。"
 keywords: ["STRIDE", "大模型推理", "分步語言回饋", "RLVR", "GRPO", "過程監督", "生成式驗證器", "NeurIPS 2026", "林廷恩"]
 tags: ["強化學習", "大模型推理", "過程監督", "NeurIPS 2026"]
 publication: stride
@@ -40,137 +41,146 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/stride/"
 faqs:
-  - q: "為何標量過程獎勵在複雜多步推理上仍然容易觸頂？"
-    a: "單一標量（如 r = 0.2）會把截然不同的錯誤混為一談——算術符號寫反與跳步邏輯漏洞拿到的數值懲罰完全相同，策略只能靠盲目試錯重新摸索。"
-  - q: "STRIDE 無需人工分步標註，如何協同訓練生成器與驗證器？"
-    a: "STRIDE 採 9:3:1 三階段交替週期：階段一以結果獎勵 GRPO 訓練策略模型；階段二僅依最終對錯訓練生成式驗證器，使其學會將結果訊號拆解為逐步驟的自然語言診斷；階段三在首個出錯步之前多點截斷失敗軌跡，以語言批評作為上下文觸發完成糾偏。"
-  - q: "STRIDE 的提升是否僅來自多花訓練算力？"
-    a: "不是。在嚴格對齊的 40 GPU 小時（8×H20）預算下，增加 GRPO 步數（74.4）或擴大批次（75.2）在 MATH-500 上幾乎無增益，標量協同訓練 TANGO 達 81.4，而 STRIDE 達 84.6。"
-  - q: "STRIDE 能否與推論時擴展（Best-of-N + PRM）疊加？"
-    a: "可以。STRIDE 單次取樣 pass@1（84.6）即超越 GRPO + 16 路 BoN + PRM（79.6）；疊加 8 路 BoN + PRM 後 MATH-500 進一步升至 88.2。"
+  - q: "實際作答時還需要驗證器嗎？"
+    a: "單次作答（pass@1）直接評估解題模型。論文還單獨測試了生成多個答案，再用過程獎勵模型排序的做法。"
+  - q: "為什麼驗證器會找錯第一處錯誤？"
+    a: "整體判斷正確就能得到獎勵，這個獎勵並未說明具體哪一行算錯了。定位錯誤的能力需要單獨評估。"
 related_links:
   - title: "HarnessRL（ICLR 2027）"
     url: "/blog/harnessrl-zh-tw/"
-    note: "面向開放式強化學習的協同演化訓練框架。"
+    note: "當模型進步時，如何調整它接下來練習的題目？"
   - title: "P-GenRM（ICLR 2026 Oral）"
     url: "/blog/p-genrm-zh-tw/"
-    note: "支援測試時用戶擴展的個人化生成式獎勵模型。"
+    note: "同樣的回答，使用者過去的選擇會怎樣影響評分？"
 ---
 
-基於可驗證獎勵的強化學習（RLVR）大幅提升了大模型的數學與程式推理能力，但結果式 RL 很快會撞上一道熟悉的牆：當一段 20 步推導最終算錯，策略模型只收到一個冷冰冰的 `0`。即便引入步驟級過程獎勵模型（PRM），每個錯誤仍被壓縮成低頻寬標量——無論是移項加減號寫反（`2x + 5 = 13 ⇒ 2x = 18`），還是毫無根據的邏輯跳步（`2x + 5 = 13 ⇒ x = 3`），模型看到的都是同一個 `r = 0.2`。
+先找找，下面這題從哪一步開始算錯了。
 
-在 **STRIDE**（NeurIPS 2026）中，我們將過程監督由一維標量升級為**可學習的分步語言回饋**。驗證器不再只是站在場邊打分的裁判，而是與策略模型協同演化，定位推理鏈中首個出錯位置，並以自然語言批評直接引導模型重走正確路徑。
+> 求 101² − 99²。
+>
+> 1. 101² = 10,201。
+>
+> 2. 99² = 9,801。
+>
+> 3. 10,201 − 9,801 = 300。
 
----
+前兩步都對。可如果我坐在學生旁邊，我可能會請他回到**第一步之前**。仔細看，兩個數只差 2，相加正好是 200。套用平方差公式，直接算 2 × 200 就行。
 
-## 為何標量獎勵在多步推理上容易觸頂
+做 [STRIDE](https://arxiv.org/abs/2605.18851) 時，我們也遇到了這個選擇。模型算錯了，可以修正最早出現的錯誤，也可以回頭檢查更早做的決定。那個決定在數學上完全成立，卻讓後面的計算容易出錯。怎麼讓模型把兩種機會都用起來？
 
-結果式 GRPO 只能把最終對錯分攤至整條長鏈條；即便是與標量驗證器協同訓練（如 TANGO），標量分依然存在明顯資訊瓶頸——它只告訴模型「這一步不好」，卻說不出*哪裡算錯*、*漏了哪條邏輯*。
+## 同一個錯誤，從兩個位置重來
 
-點擊切換下方兩種錯誤，直觀對比標量獎勵與自然語言回饋的資訊頻寬差距：
+只檢查答案，知道的是 300 錯了。給每一步評分，可以指出第三行分數低。再往前走一步，讓驗證器用一句話解釋哪裡有問題，解題模型就知道下一次具體可以試什麼。
+
+切換下面兩個起點，看看解法怎麼變。這是為了說明原理設計的例子，兩條路線最後都要核對答案。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">回饋資訊頻寬對比</div>
-      <div class="widget-title">標量過程獎勵 vs STRIDE 分步自然語言批評</div>
+      <div class="widget-eyebrow">解題範例</div>
+      <div class="widget-title">101² − 99²</div>
     </div>
     <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="arith">算術符號錯誤</button>
-      <button class="w-btn" type="button" data-w-tab="logic">邏輯跳步錯誤</button>
+      <button class="w-btn active" type="button" data-w-tab="arith">修正第三行</button>
+      <button class="w-btn" type="button" data-w-tab="logic">回到第一行之前</button>
     </div>
   </div>
   <div class="w-panel active" data-w-panel="arith">
     <div class="w-grid-2">
-      <div class="w-box"><h4>標量過程獎勵</h4><p>步驟：<code>2x + 5 = 13 ⇒ 2x = 18</code><br>回饋：<strong>r = 0.2（低分）</strong><br>只能籠統壓低對應 token 機率，無法區分算術失誤與思路方向錯誤。</p></div>
-      <div class="w-box"><h4>STRIDE 分步語言批評</h4><p><em>「移項加法逆元誤用：該步錯誤地將 5 加到等式右側，而非相減。」</em><br>為策略於出錯步 $t^{\ast}$ 之前重新生成提供精準上下文糾偏指令。</p></div>
+      <div class="w-box"><h4>保留兩個平方的結果</h4><p>驗證器指出減法有誤。「試試先減去 9,800。還要再減多少？」</p></div>
+      <div class="w-box"><h4>繼續算</h4><p>10,201 − 9,800 = 401。<br>再減去剩下的 1，得到 <strong>400</strong>。</p></div>
     </div>
+    <p>保留原來的思路，只修正一步運算。</p>
   </div>
   <div class="w-panel" data-w-panel="logic">
     <div class="w-grid-2">
-      <div class="w-box"><h4>標量過程獎勵</h4><p>步驟：<code>2x + 5 = 13 ⇒ x = 3</code><br>回饋：<strong>r = 0.2（低分）</strong><br>與算術錯誤拿到完全相同數值，抹平了不同推理缺陷的本質差異。</p></div>
-      <div class="w-box"><h4>STRIDE 分步語言批評</h4><p><em>「缺失中間推導步驟：應得 x = 4，直接跳至 x = 3 既缺乏邏輯依據，數值也不正確。」</em><br>明確引導模型補全中間代數推導，而非憑直覺猜測。</p></div>
+      <div class="w-box"><h4>重新選擇解法</h4><p>解題模型重新看到原題，可以先考慮其他辦法，再決定是否展開平方。</p></div>
+      <div class="w-box"><h4>先分解因式</h4><p>(101 − 99) × (101 + 99)<br>= 2 × 200 = <strong>400</strong>。</p></div>
     </div>
+    <p>這次繞過了容易出錯的減法。因式分解這條路需要解題模型自己找到。</p>
   </div>
 </div>
 
----
+即使驗證器非常準確，提前幾步再試也有價值。把兩個平方分別算出來沒有任何數學錯誤。只負責找錯的老師，完全可以給這兩步打勾。
 
-## 策略、驗證器與分步糾偏的交替協同訓練
+## 兩個模型怎麼一起學？
 
-STRIDE 以 **9 : 3 : 1** 的節奏交替執行三個階段，協同最佳化**生成器** $$G_\theta$$ 與**生成式驗證器** $$V_\phi$$，且全程**不需任何人工步驟級標註**：
+我們讓一個模型負責**解題**，另一個負責**逐步檢查**。在 Qwen 實驗中，兩個角色分別由 Qwen2.5-Math-7B 和 Qwen2.5-7B 擔任。訓練驗證器時，我們已經知道最終答案對不對，只要檢查它的整體判斷是否正確，就能給出獎勵，省去了逐行人工標記。
+
+這裡有個風險。驗證器能看出 300 錯了，卻可能把責任歸到第一步。因此，我們把「建議從哪裡再試」和「怎樣算有進步」分開處理。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/stride/framework.png' | relative_url }}" alt="STRIDE 三階段交替框架：基礎 GRPO、生成式驗證器 RLVR 與引導軌跡重走">
-  <figcaption><strong>圖 1：</strong>STRIDE 三階段交替協同框架。基礎策略最佳化（階段一）、結果監督的生成式驗證器訓練（階段二）與基於多點錨點的語言引導軌跡糾偏（階段三）按 9:3:1 節奏穩定推進。</figcaption>
+  <figcaption>沿著一次失敗的解答看到第三階段。驗證器的評語進入下一次作答的提示，最終答案的對錯則決定新解法在組內的相對獎勵。</figcaption>
 </figure>
 
-- **基礎策略最佳化（階段一，佔 9/13）：** 以標準結果式 GRPO 夯實生成連貫推理鏈的基本能力。
-- **生成式驗證器最佳化（階段二，佔 3/13）：** 同樣僅依賴最終答案正誤（$$\hat{c}_O = c_O^{\ast}$$）跑 RLVR，讓驗證器 $$V_\phi$$ 學會將結果訊號拆解為逐步驟的自然語言診斷 $$(v_1, \dots, v_T) = V_\phi(x, y)$$，精準定位首個出錯步 $t^{\ast}$。
-- **引導軌跡糾偏（階段三，佔 1/13）：** 挑出生成器答錯且驗證器準確抓錯的樣本，於 $[1, t^{\ast}]$ 範圍進行**多點錨點截斷**，將語言批評 $$v_{t^{\ast}}$$ 作為上下文觸發訊號，於純糾偏分佈上專攻錯題修復——於 MATH-500 上，單點糾偏將分數由 **74.6** 推至 **78.5**，而多點錨點 + 語言回饋進一步推升至 **84.6**。
+訓練中交替進行三種更新。
 
----
+1. **解題。** 每一題嘗試五次。群組相對策略最佳化（GRPO）會比較同一組答案的對錯。如果五次全錯，組內就沒有哪一次比其他次更值得鼓勵。
+2. **檢查。** 解題模型每更新三次，驗證器就用新解答訓練一次。它逐步寫出評語，再給出整體判斷。判斷對了，驗證器才能得到獎勵。
+3. **再試。** 累積九次解題更新、三次驗證器更新後，選出所有嘗試都失敗、驗證器也看出失敗的題目。從最早被指出的錯誤以及更早的多個位置，分別保留之前的推導，重新往下寫。這次只用重新作答的結果訓練解題模型。
 
-## 同算力下大幅超越 GRPO 與標量協同訓練
+假如新答案裡終於有一次得到 400，其他幾次還是 300，GRPO 就有了可以比較的好壞樣本。如果整組仍然全錯，每次嘗試的相對優勢都是零。評語寫得再有說服力，也不能直接為解題模型加分。
 
-我們在 **Qwen2.5-7B** 與 **Llama-3.1-8B** 上系統評測五個數學推理基準（**MATH-500**、**AIME 2024**、**AIME 2025**、**AMC 2023**、**OlympiadBench**）與四個域外通用推理基準（**BGQA**、**CRUXEval**、**StrategyQA**、**TableBench**）。
+## 是提示有用，還是重來的位置重要？
+
+我們在 MATH-500 上分別改變這兩個條件。固定在最早出錯的那一步再試，加入文字提示後，正確率從 74.8% 升到 78.5%。即使不給提示，多選幾個起點也有幫助。
+
+| 再試位置 | 無文字提示 | 有文字提示 |
+|:--|--:|--:|
+| 最早出錯的一步 | 74.8% | 78.5% |
+| 多個位置 | 79.1% | **84.6%** |
+
+這組實驗裡，兩項結合效果最好。但再試要花時間。在同樣的八張 H20 上，一般 GRPO 跑了 32 小時，STRIDE 跑了 40 小時。切換到「相同訓練時間」，可以看到我們也給 GRPO 40 小時，用多出的時間增加訓練步數或每批多取一些樣本。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">實驗結果對比</div>
-      <div class="widget-title">STRIDE 對比 GRPO、標量協同訓練 TANGO 與同算力基線</div>
+      <div class="widget-eyebrow">Qwen2.5 · 7B</div>
+      <div class="widget-title">換一種比較條件，結果有什麼變化？</div>
     </div>
     <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="math">Qwen2.5-7B · 數學五項</button>
-      <button class="w-btn" type="button" data-w-tab="ood">Qwen2.5-7B · 域外四項</button>
-      <button class="w-btn" type="button" data-w-tab="compute">40h 同算力對比</button>
-      <button class="w-btn" type="button" data-w-tab="infer">疊加推論時擴展</button>
+      <button class="w-btn active" type="button" data-w-tab="math">五項數學測試</button>
+      <button class="w-btn" type="button" data-w-tab="ood">四項其他測試</button>
+      <button class="w-btn" type="button" data-w-tab="compute">相同訓練時間</button>
+      <button class="w-btn" type="button" data-w-tab="infer">增加答題次數</button>
     </div>
   </div>
-
   <div class="w-panel active" data-w-panel="math">
-    <div class="bar-row"><div class="bar-meta"><span><strong>STRIDE（本文）</strong> — MATH500 84.6 · AIME24 26.7 · AIME25 23.3 · AMC23 75.0 · Olym 46.1</span><strong>51.1 均分</strong></div><div class="bar-track"><div class="bar-val warm" style="width:96%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>TANGO（標量協同訓練） — MATH500 81.4 · AIME24 20.0 · AIME25 20.0 · AMC23 65.0</span><strong>46.1 均分</strong></div><div class="bar-track"><div class="bar-val" style="width:85%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Eurus-2-7B-PRIME — MATH500 80.4 · AIME24 26.7 · AIME25 13.3 · AMC23 60.0</span><strong>44.8 均分</strong></div><div class="bar-track"><div class="bar-val sage" style="width:82%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GRPO（結果式 RLVR） — MATH500 74.6 · AIME24 13.3 · AIME25 10.0 · AMC23 50.0</span><strong>37.0 均分</strong></div><div class="bar-track"><div class="bar-val muted" style="width:65%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Qwen2.5-7B-SFT 基座</span><strong>25.8 均分</strong></div><div class="bar-track"><div class="bar-val muted" style="width:45%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>SFT</span><strong>25.8</strong></div><div class="bar-track"><div class="bar-val muted" style="width:25.8%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>GRPO</span><strong>37.0</strong></div><div class="bar-track"><div class="bar-val muted" style="width:37%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>TANGO</span><strong>46.1</strong></div><div class="bar-track"><div class="bar-val sage" style="width:46.1%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>STRIDE</span><strong>51.1</strong></div><div class="bar-track"><div class="bar-val warm" style="width:51.1%"></div></div></div>
+    <p>MATH-500、AIME 2024、AIME 2025、AMC 2023 和 OlympiadBench 的平均分。TANGO 結合每一步的分數和最終結果獎勵。</p>
   </div>
-
   <div class="w-panel" data-w-panel="ood">
-    <div class="bar-row"><div class="bar-meta"><span><strong>STRIDE（本文）</strong> — BGQA 66.8 · CRUXEval 57.0 · StrategyQA 92.0 · TableBench 43.8</span><strong>64.9 均分</strong></div><div class="bar-track"><div class="bar-val warm" style="width:96%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>TANGO（標量協同訓練） — BGQA 60.5 · CRUXEval 51.4 · StrategyQA 90.0 · TableBench 42.3</span><strong>61.1 均分</strong></div><div class="bar-track"><div class="bar-val" style="width:84%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GRPO（結果式 RLVR） — BGQA 55.3 · CRUXEval 48.8 · StrategyQA 88.1 · TableBench 38.2</span><strong>57.6 均分</strong></div><div class="bar-track"><div class="bar-val muted" style="width:72%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Qwen2.5-7B-SFT 基座</span><strong>52.8 均分</strong></div><div class="bar-track"><div class="bar-val muted" style="width:58%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>SFT</span><strong>52.8</strong></div><div class="bar-track"><div class="bar-val muted" style="width:52.8%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>GRPO</span><strong>57.6</strong></div><div class="bar-track"><div class="bar-val muted" style="width:57.6%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>TANGO</span><strong>61.1</strong></div><div class="bar-track"><div class="bar-val sage" style="width:61.1%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>STRIDE</span><strong>64.9</strong></div><div class="bar-track"><div class="bar-val warm" style="width:64.9%"></div></div></div>
+    <p>BoardgameQA、CRUXEval、StrategyQA 和 TableBench 的平均分。其中相對 TANGO 提高最多的是 BoardgameQA，增加 6.3 分。</p>
   </div>
-
   <div class="w-panel" data-w-panel="compute">
-    <div class="bar-row"><div class="bar-meta"><span><strong>STRIDE</strong> · 40 GPU 小時（8×H20，200 步）</span><strong>84.6 MATH-500</strong></div><div class="bar-track"><div class="bar-val warm" style="width:96%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>TANGO · 40 GPU 小時（200 步）</span><strong>81.4 MATH-500</strong></div><div class="bar-track"><div class="bar-val" style="width:86%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GRPO（更大批次） · 40 GPU 小時（200 步）</span><strong>75.2 MATH-500</strong></div><div class="bar-track"><div class="bar-val muted" style="width:65%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>標準 GRPO · 32 GPU 小時（200 步）</span><strong>74.6 MATH-500</strong></div><div class="bar-track"><div class="bar-val muted" style="width:63%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GRPO（更多步數） · 40 GPU 小時（250 步）</span><strong>74.4 MATH-500</strong></div><div class="bar-track"><div class="bar-val muted" style="width:62%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>GRPO · 增加步數</span><strong>74.4%</strong></div><div class="bar-track"><div class="bar-val muted" style="width:74.4%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>GRPO · 增加每批樣本數</span><strong>75.2%</strong></div><div class="bar-track"><div class="bar-val muted" style="width:75.2%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>TANGO</span><strong>81.4%</strong></div><div class="bar-track"><div class="bar-val sage" style="width:81.4%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>STRIDE</span><strong>84.6%</strong></div><div class="bar-track"><div class="bar-val warm" style="width:84.6%"></div></div></div>
+    <p>每種方法都在八張 H20 上訓練約 40 小時，比較 MATH-500 正確率。</p>
   </div>
-
   <div class="w-panel" data-w-panel="infer">
-    <div class="bar-row"><div class="bar-meta"><span><strong>STRIDE + BoN(8) + PRM</strong> · 推論 8 條軌跡</span><strong>88.2 MATH-500</strong></div><div class="bar-track"><div class="bar-val warm" style="width:98%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>STRIDE (pass@1)</strong> · 單條軌跡（已勝 GRPO 16 路取樣）</span><strong>84.6 MATH-500</strong></div><div class="bar-track"><div class="bar-val sage" style="width:88%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GRPO + BoN(16) + PRM · 16 條軌跡</span><strong>79.6 MATH-500</strong></div><div class="bar-track"><div class="bar-val muted" style="width:74%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GRPO + BoN(8) + PRM · 8 條軌跡</span><strong>78.2 MATH-500</strong></div><div class="bar-track"><div class="bar-val muted" style="width:70%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GRPO (pass@1) · 單條軌跡</span><strong>74.6 MATH-500</strong></div><div class="bar-track"><div class="bar-val muted" style="width:58%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>GRPO · pass@1</span><strong>74.6%</strong></div><div class="bar-track"><div class="bar-val muted" style="width:74.6%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>GRPO · best of 8</span><strong>78.2%</strong></div><div class="bar-track"><div class="bar-val muted" style="width:78.2%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>GRPO · best of 16</span><strong>79.6%</strong></div><div class="bar-track"><div class="bar-val muted" style="width:79.6%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>STRIDE · pass@1</span><strong>84.6%</strong></div><div class="bar-track"><div class="bar-val sage" style="width:84.6%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>STRIDE · best of 8</span><strong>88.2%</strong></div><div class="bar-track"><div class="bar-val warm" style="width:88.2%"></div></div></div>
+    <p>MATH-500 正確率。多次作答時用過程獎勵模型選出一個答案。GRPO 訓練了 32 小時，STRIDE 訓練了 40 小時。</p>
   </div>
 </div>
 
-同算力對照尤其明顯：將 GRPO 延長至 250 步或加大批次以對齊 40 小時 GPU 預算，MATH-500 仍停留在 **74.4–75.2**；而將相同預算投入協同語言驗證與軌跡糾偏，成績躍升至 **84.6**。在 **Llama-3.1-8B** 上亦然：數學均分由 GRPO 的 **32.3** 升至 **36.0**，域外推理均分由 **52.3** 升至 **54.2**。
+[論文表 3](https://arxiv.org/html/2605.18851v1) 的平均分和表 4 到表 6 的對照實驗回答的是不同問題。五項數學測試裡包括 AIME 2025，STRIDE 在這項上得了 23.3%。**84.6%** 是單看 MATH-500 的成績。
 
----
+## 我會保留的檢查
 
-## 讓驗證從「事後打分」走向「過程糾偏」
+在訓練更複雜的驗證器前，我想先統計原本整組全錯的題目裡，有多少在重新作答後至少對了一次。接著，把同一道題從被指出錯誤的位置再試和從更早位置再試的結果分開看。這樣才能分清模型學到的是更穩的減法，還是更好的解題策略。
 
-STRIDE 揭示了推理模型後訓練中三條值得關注的規律：
-
-- **自然語言回饋是比標量獎勵高得多的資訊通道。** 即使驗證器本身僅以最終對錯訓練，讓它用自然語言指出錯因也能釋放出標量 PRM 難以企及的糾錯效率。
-- **多點錨點與錯誤定位同樣重要。** 僅在出錯點 $t^{\ast}$ 截斷（MATH-500 `78.5`）往往修補不了上游埋下的錯誤假設；於 $[1, t^{\ast}]$ 多點取樣錨點並結合語言回饋，才把糾偏成功率由 `1.2%` 拉升至 `6.8%`，推動總分達 `84.6`。
-- **訓練期語言引導與推論時搜尋正交疊加。** STRIDE 將更穩健的推理習慣直接內化進策略權重，單次取樣即超越 GRPO 的 16 路搜尋，再疊加 8 路 BoN + PRM 更進一步推高至 `88.2`。
-
-完整演算法細節與案例請參閱[論文原文（arXiv:2605.18851）](https://arxiv.org/abs/2605.18851)與[開源程式碼](https://github.com/pipixiaqishi1/STRIDE)。
+算術題還有個開放式對話很少具備的便利條件。400 對不對，可以獨立驗算。換成對話，如果同一個模型既建議怎麼改，又負責宣布改得更好，就需要額外的證據來判斷使用者是否真的更滿意。

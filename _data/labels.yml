@@ -44,6 +44,11 @@ en:
   topics: Research topics
   details: Details
   contents: On this page
+  wechat: Chinese article on WeChat
+  enlarge: Enlarge figure
+  expand: Original size
+  fit: Fit to screen
+  close: Close
   faq: Frequently Asked Questions
   related: Related Research
   citeNote: Cite the original work
@@ -97,6 +102,11 @@ zh-Hans:
   topics: 研究主题
   details: 详情
   contents: 目录
+  wechat: 微信原文
+  enlarge: 放大图片
+  expand: 原始尺寸
+  fit: 适合屏幕
+  close: 关闭
   faq: 常见问题
   related: 相关阅读
   citeNote: 引用原论文
@@ -150,6 +160,11 @@ zh-Hant:
   topics: 研究主題
   details: 詳細資料
   contents: 目錄
+  wechat: 微信原文
+  enlarge: 放大圖片
+  expand: 原始尺寸
+  fit: 符合螢幕大小
+  close: 關閉
   faq: 常見問題
   related: 延伸閱讀
   citeNote: 引用原始論文

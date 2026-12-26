@@ -3,20 +3,21 @@ layout: post
 featured: false
 category_key: editing
 category_label: "Evolution & Editing"
-title: "Self-Explanation Prompting: Unlocking Multi-Turn Dialogue Understanding Without Demonstrations"
-seo_title: "Self-Explanation Prompting (LREC-COLING 2024): Improving Multi-Turn Dialogue Understanding in LLMs"
-subtitle: "Zero-shot Chain-of-Thought shines on concise math word problems yet drops GPT-3.5-Turbo by 8.29 points on MultiWOZ 2.1. Asking an LLM to explain every dialogue utterance before answering flips the script — outperforming zero-shot baselines across six dialogue benchmarks and beating 4-shot prompting on five of them."
-card_summary: "Zero-shot, task-agnostic utterance-by-utterance self-explanation prompting lifts GPT-3.5-Turbo by +8.51 on MultiWOZ 2.1 (44.44 JGA) and +11.78 on STARv2 (63.66 F1), beating 4-shot ICL across five of six dialogue benchmarks."
+title: "How self-explanation helps a language model follow a change of plans"
+seo_title: "How self-explanation helps a language model follow a change of plans"
+subtitle: "The traveler says 13:15, then 13:45. Both are departure times. Why does one end up in the arrival field?"
+card_summary: "The traveler says 13:15, then 13:45. Both are departure times. Why does one end up in the arrival field?"
 date: 2024-05-20 09:00:00 +0800
+last_modified_at: 2026-12-26 11:29:03 +0800
 permalink: /blog/self-explanation/
 lang: en
 lang_label: "English"
 venue: "LREC-COLING 2024"
-read_time: "5 min read"
-math: true
+read_time: "4 min read"
+math: false
 cover: /images/blog/self-explanation/cover.jpg
 cover_alt: "A coiled blue ribbon passing through twin translucent glass prisms onto a faceted terracotta octahedron on a blueprint grid"
-description: "Research blog on Self-Explanation Prompting (LREC-COLING 2024): why Chain-of-Thought underperforms on long multi-turn dialogues, and how utterance-by-utterance zero-shot self-explanation boosts MultiWOZ 2.1, STARv2, SGD, SpokenWOZ, MELD, and MuTual."
+description: "Self-explanation prompting improves MultiWOZ dialogue state tracking from 35.93 to 44.44 JGA in our ChatGPT evaluation. A train booking illustrates what changed."
 keywords: ["Self-Explanation Prompting", "Dialogue Understanding", "Task-Oriented Dialogue", "MultiWOZ", "STARv2", "Zero-Shot Prompting", "Chain-of-Thought", "LREC-COLING 2024", "Ting-En Lin"]
 tags: ["Prompting", "Dialogue Understanding", "Task-Oriented Dialogue", "LREC-COLING 2024"]
 publication: self-explanation
@@ -40,127 +41,88 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/self-explanation/"
 faqs:
-  - q: "Why does zero-shot Chain-of-Thought hurt performance on multi-turn task-oriented dialogue?"
-    a: "Math reasoning datasets have very short contexts (MultiArith averages 16.6 tokens, GSM8K 33.6 tokens) where the answer must be derived via internal arithmetic steps. Multi-turn dialogues are orders of magnitude longer (SGD averages 940.9 tokens, MultiWOZ 1,229.7 tokens) and anchor the answer inside external conversational state — causing generic 'think step by step' CoT to drop GPT-3.5-Turbo on MultiWOZ 2.1 from 35.93 down to 27.64 JGA."
-  - q: "How does Self-Explanation prompting work in practice?"
-    a: "It formats any dialogue task into a zero-shot, task-agnostic prompt ('C:[C]. Q:[Q]. A:[A]') instructing the model to analyze the conversation utterance by utterance and provide an explanation for each turn before answering. Articulating turn-level intent and updates converts noisy conversational text into structured state abstractions without requiring any few-shot demonstrations or dataset-specific retrievers."
-  - q: "How does Self-Explanation compare to zero-shot and 4-shot baselines across the six benchmarks?"
-    a: "On GPT-3.5-Turbo, Self-Explanation wins all six benchmarks in the zero-shot setting and outperforms 4-shot in-context learning on five of six: MultiWOZ 2.1 reaches 44.44 (+8.51 over Vanilla, +2.84 over 4-shot), STARv2 reaches 63.66 (+11.78 over Vanilla, +10.73 over 4-shot), SGD reaches 21.81, SpokenWOZ 14.89, MELD 61.71, and MuTual 71.58 (paired with GPT-4, scores climb to 50.97, 70.27, 25.75, 25.94, 63.51, and 91.87)."
-  - q: "Where does Self-Explanation deliver the largest gains, and where are its limits?"
-    a: "Gains are largest on schema-driven task-oriented dialogue (STARv2 next-action prediction and MultiWOZ 2.1 dialogue state tracking), where tracking slot updates, temporal constraints, and speaker roles is crucial. On emotion recognition (MELD) and response selection (MuTual), gains are more modest because semantic utterance explanations do not capture all subtle affective cues."
+  - q: "What counts as a correct dialogue state?"
+    a: "Joint goal accuracy gives credit only if all required values match for that turn. A correct destination and day cannot compensate for assigning the time to the wrong field."
+  - q: "Did we need to write examples of good explanations?"
+    a: "The zero-shot setup gives the task and the instruction without demonstrations. Producing a turn-by-turn interpretation still takes extra output tokens. Measure latency and cost alongside task accuracy."
 related_links:
-  - title: "Duplex Conversation (KDD 2022)"
-    url: "/blog/duplex-conversation/"
-    note: "Full-duplex turn-taking, backchanneling, and barge-in detection in spoken dialogue."
-  - title: "MuEdit (NeurIPS 2026)"
-    url: "/blog/muedit/"
-    note: "Resolving inter-domain null-space conflicts in sequential multi-task LLM editing."
-  - title: "Act-Adaptive Margin (ACL 2026 Oral)"
-    url: "/blog/aam/"
-    note: "Annotation-free dynamic margin calibration for subjective dialogue reward modeling."
+  - title: "Dial-START"
+    url: "/blog/dial-start/"
+    note: "Tell when a conversation moves to a different task."
+  - title: "SpokenWOZ"
+    url: "/blog/spokenwoz/"
+    note: "See what changes when a booking happens over the phone."
 ---
 
-Append *"Let's think step by step"* to a grade-school math word problem and an LLM's accuracy leaps. Try the same zero-shot Chain-of-Thought (CoT) prompt on a multi-turn hotel or train reservation in **MultiWOZ 2.1**, and something surprising happens: GPT-3.5-Turbo's Joint Goal Accuracy does not improve — it plunges from **35.93 down to 27.64**.
+A traveler wants a train out of Cambridge after 13:15. The agent describes the timetable. The traveler then asks for a Thursday train to Birmingham New Street, leaving after **13:45**.
 
-In **Self-Explanation Prompting Improves Dialogue Understanding in Large Language Models** (LREC-COLING 2024), we diagnose why reasoning-oriented prompts stumble on multi-turn dialogue and introduce a simple, zero-shot alternative inspired by cognitive psychology. By asking an LLM to **explain every utterance in the dialogue before executing the task**, **Self-Explanation prompting** outperforms Vanilla, Zero-shot CoT, and Plan-and-Solve across all six dialogue benchmarks — and beats 4-shot in-context learning on five of them without consuming extra context on demonstrations.
+How many time constraints belong in the booking?
 
----
-
-## Why reasoning prompts misfire on multi-turn dialogue
-
-Any language task can be decomposed into two parts: a context $\mathcal{C}$ and a question $\mathcal{Q}$. Looking closely at what $\mathcal{C}$ and $\mathcal{Q}$ demand exposes a stark structural contrast between mathematical reasoning and dialogue understanding:
-
-- **Reasoning tasks search internally over short contexts.** Benchmarks like `MultiArith` (averaging **16.6 tokens**) and `GSM8K` (**33.6 tokens**) present concise premises whose final numerical answer never appears verbatim in $\mathcal{C}$. Prompting methods like CoT and Plan-and-Solve shine here because the bottleneck is orchestrating multi-step internal computations.
-- **Dialogue understanding searches externally over sprawling contexts.** Multi-turn task-oriented dialogue (TOD) benchmarks like `SGD` (**940.9 tokens** on average) and `MultiWOZ` (**1,229.7 tokens**) are roughly 35×–70× longer. The answer — whether a departure time, a revised destination, or the next workflow action — lives inside $\mathcal{C}$, scattered across interleaving user requests, system clarifications, and mid-conversation revisions.
-
-Few-shot in-context learning offers an awkward workaround at best: because each dialogue plus its slot schema is already lengthy, stuffing even four demonstrations into the prompt rapidly saturates context capacity (and on `SGD` and `MELD`, 4-shot prompting actually scores *below* zero-shot Vanilla!). Specialized text-to-SQL pipelines help declarative state tracking, yet require per-dataset example retrievers and break down on procedural tasks such as next-action prediction.
-
----
-
-## Turn-by-turn self-explanation as a cognitive scaffold
-
-In educational psychology, Chi et al. (1989) demonstrated that learners who pause to **self-explain** unfamiliar material grasp underlying structure far more reliably than those who read passively. Translating this principle to LLMs yields **Self-Explanation prompting**: a zero-shot, task-agnostic template structured as `C:[C]. Q:[Q]. A:[A]`, where the instruction `[A]` explicitly directs the model:
-
-> *"Before you answer, first analyze the dialogue utterance by utterance, give every utterance an explanation. Then answer the questions based on your explanation."*
-
-Using simple greedy decoding, forcing the model to articulate an explanation for each individual turn transforms low-level conversational prose into explicit high-level abstractions — speaker intent, state updates, and slot boundaries — before committing to a final prediction.
+Just one. The second request replaces the first. In an example from [our LREC-COLING paper](https://aclanthology.org/2024.lrec-main.1269.pdf), the model dutifully recorded both times. It kept 13:15 as the departure constraint and invented an arrival constraint for 13:45. Every number in the answer appeared in the conversation. The booking was still wrong.
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/self-explanation/example.png' | relative_url }}" alt="Comparison of Vanilla prompting versus Self-Explanation prompting on a MultiWOZ train booking dialogue">
-  <figcaption><strong>Figure 1:</strong> Train-booking dialogue from MultiWOZ. Top: without explanation ahead, the LLM misreads the user's revised departure time ("leave after 13:45") as <code>train-arriveby</code> while leaving the stale <code>train-leaveat: after 13:15</code> intact. Bottom: explaining each utterance explicitly flags turn 3 as an update to turn 1, producing the exact dialogue state.</figcaption>
+  <img src="{{ '/images/blog/self-explanation/example.png' | relative_url }}" alt="A train booking example in which an earlier departure constraint is replaced with a later one.">
+  <figcaption><strong>Figure 1</strong> · In the upper answer, 13:45 appears under arrival. In the lower one, it replaces 13:15 under departure. The traveler never requested an arrival time.</figcaption>
 </figure>
 
-Error analysis on MultiWOZ highlights three recurring failure modes that utterance-level self-explanation cleanly resolves (compared against Vanilla prompting, generic *"first understand"*, or coarse *"first summarize"* triggers):
+The mistake is easy to miss if you check only whether the model found the right facts. **It found both times. It missed the relationship between them.** That suggested a different way to ask the question.
 
-1. **Temporal constraint confusion:** Given *"I need to get to Michaelhouse cafe by 12:45"*, Vanilla maps the timestamp to `taxi-leaveat: 12:45`; Self-Explanation parses *"by"* correctly as `taxi-arriveby: 12:45`.
-2. **Dropped slot mentions:** Given *"I am leaving Cambridge at 12:00 on Sunday, can you please tell me the travel time on that ride?"*, Vanilla outputs `train-departure: None`, whereas Self-Explanation retains `train-departure: cambridge`.
-3. **Speaker-role / schema bleed:** When a user asks for *"attraction downing college"* and the *system* replies *"Yes, it's on Regent Street in the centre of town"*, Vanilla spuriously promotes the system's description into a user constraint (`attraction-area: centre`), whereas Self-Explanation keeps only the user's stated `attraction-name: downing college`.
+## Give the model a specific reading task
 
----
+When you read a conversation, you keep track of what each person has done with each turn. One person made a request. The other offered a schedule. The first person then revised their request. That last verb, **revised**, tells you what to do with the earlier time.
 
-## Evaluation across six dialogue understanding benchmarks
+Self-explanation prompting asks a language model to interpret each utterance before answering. To try it on a booking, you can adapt the instruction like this.
 
-We test Self-Explanation across **six datasets spanning three distinct dialogue families** using `gpt-3.5-turbo` (and pair Self-Explanation with **GPT-4** to test scaling across stronger backbones):
+> For each turn, briefly state what the speaker added, confirmed or changed. Then fill in the current booking details. Leave unspecified fields empty.
 
-- **Declarative TOD (Dialogue State Tracking, Joint Goal Accuracy):** `MultiWOZ 2.1` (7 domains, 35 slots, >10k dialogues), `SGD` (16 domains, >16k dialogues), and `SpokenWOZ` (8 domains, 5.7k spoken dialogues, 35 slots).
-- **Procedural TOD (Next-Action Prediction, Weighted F1):** `STARv2` (24 tasks across 13 domains defined by flowchart-like directed graphs).
-- **Emotion Recognition & Response Selection:** `MELD` (>10k utterances from *Friends*) and `MuTual` (8k multi-turn listening-comprehension dialogues).
+For the traveler, the timetable describes available trains. The later departure time updates a preference. The distinction gives the model a reason to replace an entry and leave the arrival field empty.
+
+## Would any extra reading step help?
+
+On MultiWOZ 2.1, direct answers got the entire state right **35.93%** of the time. Asking the model to understand the dialogue first produced **36.52%**. Asking for a summary reached **40.98%**. Interpreting each utterance reached **44.44%**. These are the published results in Table 4. A summary can compress a long booking, but it might also compress away the moment someone changed their mind.
 
 <div class="distill-widget" data-widget>
-  <div class="widget-header">
-    <div>
-      <div class="widget-eyebrow">Benchmark Explorer</div>
-      <div class="widget-title">Self-Explanation Across Six Dialogue Understanding Datasets (GPT-3.5-Turbo &amp; GPT-4)</div>
-    </div>
-    <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="core">MultiWOZ 2.1 &amp; STARv2</button>
-      <button class="w-btn" type="button" data-w-tab="dst">SGD &amp; SpokenWOZ (DST)</button>
-      <button class="w-btn" type="button" data-w-tab="erc">MELD (ERC) &amp; MuTual (RS)</button>
-    </div>
-  </div>
-
-  <div class="w-panel active" data-w-panel="core">
-    <div class="bar-row"><div class="bar-meta"><span><strong>Self-Explanation + GPT-4</strong> — MultiWOZ 2.1 JGA <strong>50.97</strong></span><strong>STARv2 70.27 F1</strong></div><div class="bar-track"><div class="bar-val warm" style="width:98%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>Self-Explanation (GPT-3.5-Turbo)</strong> — MultiWOZ <strong>44.44 (+8.51)</strong> · Zero-Shot</span><strong>STARv2 63.66 (+11.78)</strong></div><div class="bar-track"><div class="bar-val sage" style="width:90%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Plan-and-Solve (Zero-Shot) — MultiWOZ 39.19</span><strong>STARv2 56.74</strong></div><div class="bar-track"><div class="bar-val" style="width:79%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Vanilla + 4-Shots (In-Context Learning) — MultiWOZ 41.60</span><strong>STARv2 52.93</strong></div><div class="bar-track"><div class="bar-val muted" style="width:74%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Vanilla (Zero-Shot) — MultiWOZ 35.93</span><strong>STARv2 51.88</strong></div><div class="bar-track"><div class="bar-val muted" style="width:71%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Zero-Shot Chain-of-Thought — MultiWOZ 27.64 (-8.29 vs. Vanilla)</span><strong>STARv2 51.85</strong></div><div class="bar-track"><div class="bar-val muted" style="width:68%"></div></div></div>
-  </div>
-
-  <div class="w-panel" data-w-panel="dst">
-    <div class="bar-row"><div class="bar-meta"><span><strong>Self-Explanation + GPT-4</strong> — SGD <strong>25.75</strong> · SpokenWOZ <strong>25.94</strong></span><strong>25.85 Avg JGA</strong></div><div class="bar-track"><div class="bar-val warm" style="width:98%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>Self-Explanation (GPT-3.5-Turbo)</strong> — SGD <strong>21.81</strong> · SpokenWOZ <strong>14.89</strong></span><strong>18.35 Avg JGA</strong></div><div class="bar-track"><div class="bar-val sage" style="width:76%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Plan-and-Solve — SGD 21.11 · SpokenWOZ 14.50</span><strong>17.81 Avg JGA</strong></div><div class="bar-track"><div class="bar-val" style="width:72%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Zero-Shot Chain-of-Thought — SGD 19.69 · SpokenWOZ 13.26</span><strong>16.48 Avg JGA</strong></div><div class="bar-track"><div class="bar-val muted" style="width:66%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Vanilla (Zero-Shot) — SGD 18.96 · SpokenWOZ 13.75</span><strong>16.36 Avg JGA</strong></div><div class="bar-track"><div class="bar-val muted" style="width:64%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Vanilla + 4-Shots — SGD 17.34 · SpokenWOZ 14.13</span><strong>15.74 Avg JGA</strong></div><div class="bar-track"><div class="bar-val muted" style="width:61%"></div></div></div>
-  </div>
-
-  <div class="w-panel" data-w-panel="erc">
-    <div class="bar-row"><div class="bar-meta"><span><strong>Self-Explanation + GPT-4</strong> — MELD <strong>63.51</strong> · MuTual <strong>91.87</strong></span><strong>91.87 MuTual</strong></div><div class="bar-track"><div class="bar-val warm" style="width:98%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Vanilla + 4-Shots (GPT-3.5-Turbo) — MELD 55.09 (-4.05) · MuTual <strong>72.51</strong></span><strong>72.51 MuTual</strong></div><div class="bar-track"><div class="bar-val" style="width:79%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>Self-Explanation (GPT-3.5-Turbo)</strong> — MELD <strong>61.71</strong> · MuTual 71.58 (Best Zero-Shot)</span><strong>71.58 MuTual</strong></div><div class="bar-track"><div class="bar-val sage" style="width:77%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Zero-Shot Chain-of-Thought — MELD 61.48 · MuTual 70.61</span><strong>70.61 MuTual</strong></div><div class="bar-track"><div class="bar-val muted" style="width:74%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Plan-and-Solve — MELD 58.38 · MuTual 69.77</span><strong>69.77 MuTual</strong></div><div class="bar-track"><div class="bar-val muted" style="width:72%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Vanilla (Zero-Shot) — MELD 59.14 · MuTual 68.97</span><strong>68.97 MuTual</strong></div><div class="bar-track"><div class="bar-val muted" style="width:69%"></div></div></div>
-  </div>
+<div class="widget-header">
+<div class="widget-title">Six dialogue tests with ChatGPT</div>
+<div class="widget-controls">
+<button type="button" class="w-btn active" data-w-tab="core">Booking and next action</button>
+<button type="button" class="w-btn" data-w-tab="dst">More state tracking</button>
+<button type="button" class="w-btn" data-w-tab="erc">Emotion and reply</button>
+</div>
+</div>
+<div class="w-panel active" data-w-panel="core">
+<div class="table-wrap"><table aria-label="Booking and next action"><thead><tr><th scope="col">Prompt</th><th scope="col">MultiWOZ · JGA</th><th scope="col">STARv2 · F1</th></tr></thead><tbody>
+<tr><th scope="row">Direct</th><td>35.93</td><td>51.88</td></tr>
+<tr><th scope="row">Zero-shot CoT</th><td>27.45</td><td>51.85</td></tr>
+<tr><th scope="row">Four examples</th><td>40.38</td><td>52.39</td></tr>
+<tr class="highlight-row"><th scope="row">Self-explanation</th><td>44.44</td><td>63.66</td></tr>
+</tbody></table></div>
+<p>The first column checks the whole dialogue state. STARv2 asks the model to predict the next action and reports weighted F1.</p>
+</div>
+<div class="w-panel" data-w-panel="dst">
+<div class="table-wrap"><table aria-label="More state tracking"><thead><tr><th scope="col">Prompt</th><th scope="col">SGD · JGA</th><th scope="col">SpokenWOZ · JGA</th></tr></thead><tbody>
+<tr><th scope="row">Direct</th><td>18.96</td><td>13.75</td></tr>
+<tr><th scope="row">Zero-shot CoT</th><td>19.69</td><td>13.26</td></tr>
+<tr><th scope="row">Four examples</th><td>17.34</td><td>14.13</td></tr>
+<tr class="highlight-row"><th scope="row">Self-explanation</th><td>21.81</td><td>14.89</td></tr>
+</tbody></table></div>
+<p>On SpokenWOZ, the gap between direct answers and self-explanation narrows to 1.14 points.</p>
+</div>
+<div class="w-panel" data-w-panel="erc">
+<div class="table-wrap"><table aria-label="Emotion and reply"><thead><tr><th scope="col">Accuracy</th><th scope="col">MELD</th><th scope="col">MuTual</th></tr></thead><tbody>
+<tr><th scope="row">Direct</th><td>59.14</td><td>68.97</td></tr>
+<tr><th scope="row">Zero-shot CoT</th><td>61.48</td><td>70.61</td></tr>
+<tr><th scope="row">Four examples</th><td>55.09</td><td>72.51</td></tr>
+<tr class="highlight-row"><th scope="row">Self-explanation</th><td>61.71</td><td>71.58</td></tr>
+</tbody></table></div>
+<p>On MuTual, choosing the best reply works slightly better with four examples. The order reverses on emotion recognition in MELD.</p>
+</div>
 </div>
 
-The cross-benchmark picture is remarkably crisp:
+## When an explanation costs more than it buys
 
-- **Consistent zero-shot leadership across all six datasets.** On `gpt-3.5-turbo`, Self-Explanation tops Vanilla, Zero-shot CoT, and Plan-and-Solve on every benchmark — with dramatic margins on structured TOD (`+11.78` over Vanilla and `+11.81` over CoT on `STARv2`; `+8.51` over Vanilla and `+16.80` over CoT on `MultiWOZ 2.1`).
-- **Matches or beats 4-shot ICL without spending prompt budget on examples.** Self-Explanation surpasses `Vanilla + 4-shots` on five of six datasets (`MultiWOZ 2.1`: `44.44` vs. `41.60`; `STARv2`: `63.66` vs. `52.93`; `SGD`: `21.81` vs. `17.34`; `SpokenWOZ`: `14.89` vs. `14.13`; `MELD`: `61.71` vs. `55.09`) and comes within a point on `MuTual` (`71.58` vs. `72.51`).
-- **Clear boundary conditions.** Gains are strongest where fine-grained semantic grounding and schema tracking govern accuracy (`STARv2`, `MultiWOZ 2.1`, `SGD`, `SpokenWOZ`), and noticeably more modest on emotion recognition (`MELD`), where tone and subtext extend beyond literal semantic paraphrasing. Scaling the backbone to **GPT-4** compounds every gain further (`50.97` MultiWOZ, `70.27` STARv2, `25.94` SpokenWOZ, `91.87` MuTual).
+There are two reasons to test this on your own model. First, on MuTual, Llama 2-70B-Chat dropped from **56.09% to 45.26%** when asked for self-explanations. Second, our ChatGPT experiments used temperature 0 for prompting without explanations and 1 for self-explanation. The higher temperature allows more variation in the output, so that comparison changes the sampling setting along with the instruction. We cannot attribute the full difference to wording alone.
 
----
+For a booking assistant, the result is a reason to test explanations first on changes of plan. Even with the better prompt, the model got fewer than half of the complete MultiWOZ states right. A real reservation still needs a check of the final details.
 
-## Match the prompting scaffold to the task's search space
-
-Self-Explanation Prompting carries a durable lesson for designing prompts in conversational and agentic systems:
-
-- **Separate reasoning bottlenecks from comprehension bottlenecks.** Generic step-by-step reasoning prompts assume short inputs and internal computation; on long multi-turn transcripts, forcing explicit utterance-level grounding avoids state drift and beats CoT by `+11.8` to `+16.8` points.
-- **Granularity matters.** Asking the model to explain *each utterance individually* keeps later revisions, speaker roles, and timestamps cleanly separated — preventing the silent omissions that slip through high-level summaries.
-- **Zero-shot comprehension scaffolds scale cleanly with stronger models.** Because Self-Explanation requires zero task-specific exemplars or retrievers, the same one-sentence instruction transfers immediately across declarative DST, procedural workflow actions, emotion recognition, and response selection.
-
-Read the full LREC-COLING 2024 paper on [arXiv:2309.12940](https://arxiv.org/abs/2309.12940).
+A useful next test is to hold the decoding settings fixed and change one line in the dialogue. Try “leave after 13:45” and then “arrive by 13:45.” A system that follows the revision should replace the old departure constraint in the first case and keep it alongside a new arrival deadline in the second. This small change tests whether the model treats the new time as a correction or a second constraint.

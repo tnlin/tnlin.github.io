@@ -3,20 +3,21 @@ layout: post
 featured: false
 category_key: editing
 category_label: "演化与编辑"
-title: "Dial-START：基于话题感知话语表示的无监督对话主题分割"
-seo_title: "Dial-START（SIGIR 2023）：基于话题感知话语表示的无监督对话主题分割"
-subtitle: "通用句向量与相邻轮连贯性各自只能捕捉多主题对话的一半信号。Dial-START 将连贯性编码器与基于邻近话语匹配及伪分割自监督训练的话题编码器结合，在 DialSeg711 与 Doc2Dial 上将 Pk 和 WinDiff 误差分别大幅降低约 9 与 7 个百分点。"
-card_summary: "通过邻近话语匹配（NUM）与伪分割去噪从无标注多主题对话中学习话题感知表示，并与对话连贯性联合打分，将 DialSeg711 的 Pk 降至 17.86、Doc2Dial 降至 38.11。"
+title: "哪一句开始换了话题？Dial-START 怎样给对话分段"
+seo_title: "哪一句开始换了话题？Dial-START 怎样给对话分段"
+subtitle: "「火车中午到。车站附近有酒店吗？」行程没变，话题已经从车次转到了住宿。"
+card_summary: "「火车中午到。车站附近有酒店吗？」行程没变，话题已经从车次转到了住宿。"
 date: 2023-07-23 08:55:00 +0800
+last_modified_at: 2026-12-26 11:29:03 +0800
 permalink: /blog/dial-start-zh/
 lang: zh-Hans
 lang_label: "简体中文"
 venue: "SIGIR 2023"
 read_time: "约 5 分钟"
-math: true
+math: false
 cover: /images/blog/dial-start/cover.jpg
 cover_alt: "四段柔和流动的水彩地层被清晰垂直的黄铜轴线精准切分，象征无监督对话主题边界分割"
-description: "SIGIR 2023 论文 Dial-START 研究博客：结合 NSP-BERT 对话连贯性与 SimCSE 话题感知表示，通过邻近话语匹配与伪分割自监督任务实现无监督对话主题分割。"
+description: "Dial-START 在没有人工分段标记的情况下学习对话主题分割。711 段对话的实验显示，直接把邻近句当成同一话题，反而会提高分段错误率。"
 keywords: ["Dial-START", "对话主题分割", "无监督分割", "话题感知表示", "SimCSE", "TextTiling", "SIGIR 2023", "林廷恩"]
 tags: ["对话主题分割", "无监督学习", "话题表示", "SIGIR 2023"]
 publication: dial-start
@@ -40,127 +41,95 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/dial-start/"
 faqs:
-  - q: "为什么仅靠通用语义相似度或对话连贯性都不足以做好无监督对话主题分割？"
-    a: "不同主题的话语仍可能共享高频实体（例如“Cambridge”同时出现在打车、火车与酒店段落），从而误导通用句向量；而对话连贯性只衡量相邻两轮的问答承接，同一主题段内相隔数轮的话语虽话题一致却未必局部连贯。"
-  - q: "Dial-START 如何在没有任何边界标注的前提下学出话题感知的话语表示？"
-    a: "Dial-START 提出邻近话语匹配（NUM）任务，将窗口 w=5 内的邻近话语视作候选正例，并与伪分割边界取交集以剔除跨边界噪声，再通过边界排序损失优化 SimCSE 话题编码器。"
-  - q: "Dial-START 在 DialSeg711 和 Doc2Dial 上带来了多大幅度的误差下降？"
-    a: "在 DialSeg711 上，Dial-START 将 Pk 与 WinDiff（WD）压低至 17.86 与 19.80，较 CSM（26.80 / 28.24）绝对下降约 9 个百分点；在更大规模的 Doc2Dial 上推进至 38.11 Pk 与 40.72 WD，较前 SOTA 绝对改善约 7 个百分点。"
-  - q: "为什么伪分割（Pseudo-segmentation）在邻近话语匹配中如此关键？"
-    a: "消融实验表明，去掉伪分割后 DialSeg711 的 Pk 从 17.86 恶化至 29.92（Doc2Dial 从 38.11 恶化至 44.10），甚至不如完全不用话题编码器（27.60 / 41.34）——因为未过滤的邻近窗口会频繁把跨主题边界的话语错配为正样本。"
+  - q: "隔几句还算相邻？"
+    a: "训练话题编码器时，我们先在前后各五句话里选邻居，再用初步分段结果筛选候选配对。"
+  - q: "无监督是说完全没用过标签吗？"
+    a: "这里的无监督指人工标注的对话边界只用于评测。话题编码器的起点是监督版 SimCSE，它在预训练阶段见过其他带标签的数据。"
 related_links:
-  - title: "SPECTRA（ACL 2023）"
-    url: "/blog/spectra-zh/"
-    note: "融合多轮回复选择与显式跨模态时间对齐的语音-文本对话预训练模型。"
-  - title: "SpokenWOZ（NeurIPS 2023）"
+  - title: "Self-Explanation"
+    url: "/blog/self-explanation-zh/"
+    note: "话题没变，用户却改了主意，怎样追踪新的要求？"
+  - title: "SpokenWOZ"
     url: "/blog/spokenwoz-zh/"
-    note: "覆盖 8 个领域、20.3 万轮真实电话交互的大规模语音-文本任务型对话基准。"
-  - title: "MuEdit（NeurIPS 2026）"
-    url: "/blog/muedit-zh/"
-    note: "定量刻画并化解多任务连续模型编辑中的跨领域知识冲突。"
+    note: "看看真实口语里的停顿和修正给任务追踪带来什么困难。"
 ---
 
-真实的长对话很少从头到尾只聊一件事。一通咨询电话可能先订出租车、再查火车时刻、最后找车站附近的酒店——全挤在同一段连续记录里。**对话主题分割（Dialogue Topic Segmentation，DTS）** 负责把这段长流重新切分为主题内聚的片段，是对话摘要、检索增强问答与长程回复生成的关键前置环节。
+试着给下面这通电话分个段。
 
-由于人工标注主题边界成本高昂且不同领域标准不一，主流方法长期走**无监督两阶段范式**：先为每对相邻话语的间隔计算相关性得分，再用 TextTiling 等算法寻找谷值边界。然而，既有无监督打分器要么只依赖通用语义相似度（词重叠、BERT/SentenceBERT 句向量），要么只依赖相邻轮次的对话连贯性（如 CSM）。在 **Dial-START**（SIGIR 2023）中，我们剖析了这两种代理信号的盲区，并提出直接从无标注多主题对话中自监督学习话题感知表示的方法，大幅压低分割误差。
+> 「火车几点到剑桥？」<br>
+> 「快到中午的时候。」<br>
+> 「好。剑桥车站附近有酒店吗？」
 
----
+写旅行日记，三句话放在一起很自然。给客服电话做目录，最后一句大概就要另起一段，归到**住宿**。以后旅客想找那家酒店，翻到这一段就行。
 
-## 为何语义相似度与局部连贯性都不等于话题一致
+假如每天有几万通电话，没人有空逐句标出从哪里转到了新话题，该怎么自动做这份目录？Dial-START 会同时看两件事。**这句话接在这里顺不顺？旅客接下来要办的还是同一件事吗？**
 
-看图 1 这段典型的多领域对话：用户先在剑桥叫车，接着改查前往剑桥的火车，最后预订剑桥火车站附近的酒店。两种经典代理指标在此立刻暴露局限：
+## 话接得很顺，话题却换了
 
-- **表层语义容易混淆不同主题：** “Cambridge” 与 “train station” 横跨打车、火车与酒店三个段落，直接用通用 NLI 句向量衡量余弦相似度会把跨边界话语错误拉近。
-- **对话连贯性视野过于局部：** 连贯性刻画的是 $$u_{i+1}$$ 是否紧承 $$u_i$$ 作答。火车段落中首句需求与末句订票确认相隔数轮，虽高度同题却并无直接问答连贯关系；此外，先前代表方法 CSM 只能借助单主题的 DailyDialog 及其对话级主题标签构造样本，无法直接利用海量的无标注多主题对话。
+前两句几乎没有重复的词，却是一问一答。第三句再次提到剑桥，接在前面也很自然，可旅客想办的事已经变了。只看用词是否相似，或只听上下句是否连贯，都会漏掉一部分信息。
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/dial-start/example.png' | relative_url }}" alt="多主题对话示例：对比话题相似度与相邻话语连贯性在打车、火车与酒店段落中的差异">
-  <figcaption><strong>图 1：</strong>话题相似度与局部对话连贯性的本质区别。同一主题段内非相邻话语话题一致却不一定局部连贯，而分属不同主题段的话语却可能共享重叠实体。</figcaption>
+  <img src="{{ '/images/blog/dial-start/example.png' | relative_url }}" alt="一段旅行对话里先后提到了出租车、火车和剑桥的酒店。">
+  <figcaption><strong>图 1</strong> · 找找任务切换前后都出现的 Cambridge。同一个地名很容易把话题的分界藏起来。</figcaption>
 </figure>
 
----
+[Dial-START](https://arxiv.org/pdf/2305.02747) 给每两句之间的空隙打两个分。一个模型看下一句接得是否自然，另一个把空隙两侧邻近的句子向量分别取平均，再算余弦相似度，估计两边是否在聊同一个话题。把两个分数合起来后，TextTiling 算法会去找相关性明显低于周围的位置，作为分段候选。
 
-## 融合局部连贯性与自监督话题感知表示
+## 没人标过分段，怎么教？
 
-给定包含 $n$ 句的对话 $$D = \{u_1, u_2, \dots, u_n\}$$ 及其 $n-1$ 个候选间隔 $$V = \{v_1, \dots, v_{n-1}\}$$，**Dial-START** 并行引入两个互补编码器，并将融合后的相关性序列交由 TextTiling 切分边界：
+最方便的办法是假设离得近的句子就在聊同一件事。问题是，话题刚刚切换的地方偏偏最容易出错。「快到中午的时候」和打听酒店的那句，恰好紧挨着。
 
-- **话题编码器（Topic Encoder）：** 以 `sup-simcse-bert-base-uncased` 初始化，将每轮话语映射为话题感知向量 $$\mathbf{h}_i = \text{SimCSE}(u_i)$$。
-- **连贯性编码器（Coherence Encoder）：** 沿用 CSM 的 NSP-BERT 计算间隔 $$v_i$$ 处的局部回应连贯分 $$c_i = \text{NSP-BERT}([u_{i-1}; u_i], u_{i+1})$$。
-- **联合相关性打分：** 将间隔两侧两轮窗口平均向量的余弦相似度与局部连贯分相加，再经 TextTiling 得出分割边界 $B$：
+我们先对整段对话做一次初步切分。两句话既靠得近，又落在同一段里，才拿来当正例。既隔得远，又分属不同段落，才拿来当反例。两条线索意见不一致的配对，可以先跳过。
 
-$$r_i = \text{sim}\!\left(\frac{\mathbf{h}_{i-1} + \mathbf{h}_i}{2},\; \frac{\mathbf{h}_{i+1} + \mathbf{h}_{i+2}}{2}\right) + c_i, \qquad B = \text{TextTiling}(R)$$
+还有一道练习。给一段真实对话换个后半截，替换材料可以来自同一通电话的别处，也可以来自另一通电话。让模型给原来的接法打更高的分，就能练习分辨上下文是否合得来。
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/dial-start/architecture.png' | relative_url }}" alt="Dial-START 整体框架图：TextTiling 分割流程、话题与连贯性双编码器、伪分割去噪邻近话语匹配与相关性建模">
-  <figcaption><strong>图 2：</strong>Dial-START 框架总览。左：相关性序列经 TextTiling 输出边界；中：话题编码器与连贯性编码器联合计算相关性；右：面向无标注多主题对话的两项自监督任务——伪分割去噪邻近话语匹配与真假片段相关性建模。</figcaption>
+  <img src="{{ '/images/blog/dial-start/architecture.png' | relative_url }}" alt="话题与连贯性编码器给句间空隙打分，再由 TextTiling 挑选边界。">
+  <figcaption><strong>图 2</strong> · 图左是所有可能的分段位置，图右展示模型怎样通过配对练习，学会给这些位置打分。</figcaption>
 </figure>
 
-为在**完全无标注的多主题对话**上训练双编码器，我们设计了两项自监督任务：
+## 练错了，可能比没练还糟
 
-1. **结合伪分割的邻近话语匹配（NUM）：** 同一对话中距离 $$u_i$$ 在窗口 $w$（$w = 5$）以内的邻近话语（集合 $$U_i$$）更可能同题，窗口之外（$$\overline{U_i}$$）则更可能异题。但在多主题对话里，一旦窗口跨过主题切换点就会引入严重噪声。因此我们引入伪分割结果，记与 $$u_i$$ 处于同一伪片段的话语集合为 $$W_i$$、片段之外为 $$\overline{W_i}$$，取二者交集得到净化后的正负样本对：
-   $$P_i^{+} = U_i \cap W_i, \qquad P_i^{-} = \overline{U_i} \cap \overline{W_i}$$
-   并采用边界排序损失训练话题编码器（其中 $$e_{i, j} = \text{sim}(\mathbf{h}_i, \mathbf{h}_j)$$，$\eta$ 为边界超参）：
-   $$\mathcal{L}_{\text{NUM}}(u_i) = \frac{1}{|P_i^{+}| \cdot |P_i^{-}|} \sum_{p^{+} \in P_i^{+}} \sum_{p^{-} \in P_i^{-}} \max\!\big(0,\; \eta + e_{i, p^{-}} - e_{i, p^{+}}\big)$$
-2. **相关性建模（Relevance Modeling，RM）：** 为联合优化话题与连贯性编码器，对每个间隔 $$v_i$$ 保留左侧话语，将右侧话语随机替换为同对话其他位置或跨对话的话语构成负片段，迫使真实片段得分 $$r_i^{+}$$ 高于合成片段得分 $$r_i^{-}$$：
-   $$\mathcal{L}_{\text{RM}}(v_i) = \max\!\big(0,\; \eta + r_i^{-} - r_i^{+}\big)$$
+DialSeg711 有 711 段英语对话。完全跳过邻句配对练习，错误率为 **20.64%**。保留练习，直接相信距离，错误率升到 **29.92%**。加上粗分段筛选后，才降至 **17.86%**。
 
----
-
-## 在 DialSeg711 与 Doc2Dial 上大幅压低分割误差
-
-我们在两个广泛使用的英文多主题对话基准上，以标准分割误差指标 $$P_k$$ 与 WinDiff（$$\text{WD}$$，**均越低越好**）进行对比评测：
-
-- **DialSeg711：** 融合 MultiWOZ 与 KVRET 的 711 段真实对话，平均每段对话含 4.9 个主题片段、每片段 5.6 轮话语。
-- **Doc2Dial：** 基于 450 余篇四领域文档构建的 4,100 余段对话，平均每段对话含 3.7 个主题片段、每片段 3.5 轮话语。
+这里说的错误率叫 Pₖ。想象把一个小窗口沿着对话往下滑，每次都问，窗口两端还在聊同一件事吗？Pₖ 统计模型与人工判断不一致的比例。另一个指标 WindowDiff（WD）则比较窗口里切了几刀。
 
 <div class="distill-widget" data-widget>
-  <div class="widget-header">
-    <div>
-      <div class="widget-eyebrow">分割误差对比（越低越好 ↓）</div>
-      <div class="widget-title">Dial-START 对比无监督基线与组件消融结果（P<sub>k</sub> ↓ / WD ↓）</div>
-    </div>
-    <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="ds711">DialSeg711</button>
-      <button class="w-btn" type="button" data-w-tab="d2d">Doc2Dial</button>
-      <button class="w-btn" type="button" data-w-tab="abl">组件消融</button>
-    </div>
-  </div>
-
-  <div class="w-panel active" data-w-panel="ds711">
-    <div class="bar-row"><div class="bar-meta"><span><strong>Dial-START（本文）</strong> — WD 19.80（较 CSM 降低约 9 点）</span><strong>17.86 P<sub>k</sub> ↓</strong></div><div class="bar-track"><div class="bar-val warm" style="width:35%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>CSM (unsup) — WD 26.35</span><strong>24.30 P<sub>k</sub> ↓</strong></div><div class="bar-track"><div class="bar-val sage" style="width:48%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>CSM（依赖 DailyDialog 主题与动作标注）— WD 28.24</span><strong>26.80 P<sub>k</sub> ↓</strong></div><div class="bar-track"><div class="bar-val" style="width:53%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>BayesSeg — WD 35.60</span><strong>30.97 P<sub>k</sub> ↓</strong></div><div class="bar-track"><div class="bar-val muted" style="width:61%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>TeT + Embedding / TextTiling — WD 41.27 / 44.63</span><strong>39.37 / 40.44</strong></div><div class="bar-track"><div class="bar-val muted" style="width:78%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GraphSeg / TeT + NSP — WD 44.76 / 48.50</span><strong>43.74 / 46.84</strong></div><div class="bar-track"><div class="bar-val muted" style="width:88%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GreedySeg — WD 53.85</span><strong>50.95 P<sub>k</sub> ↓</strong></div><div class="bar-track"><div class="bar-val muted" style="width:96%"></div></div></div>
-  </div>
-
-  <div class="w-panel" data-w-panel="d2d">
-    <div class="bar-row"><div class="bar-meta"><span><strong>Dial-START（本文）</strong> — WD 40.72（较 CSM 降低约 7 点）</span><strong>38.11 P<sub>k</sub> ↓</strong></div><div class="bar-track"><div class="bar-val warm" style="width:68%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>CSM — WD 47.32</span><strong>45.23 P<sub>k</sub> ↓</strong></div><div class="bar-track"><div class="bar-val sage" style="width:81%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>CSM (unsup) — WD 49.84</span><strong>45.30 P<sub>k</sub> ↓</strong></div><div class="bar-track"><div class="bar-val" style="width:82%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>BayesSeg — WD 62.13</span><strong>46.65 P<sub>k</sub> ↓</strong></div><div class="bar-track"><div class="bar-val muted" style="width:84%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GreedySeg / TeT + NSP — WD 51.56 / 54.86</span><strong>50.66 / 50.79</strong></div><div class="bar-track"><div class="bar-val muted" style="width:91%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GraphSeg / TextTiling — WD 51.59 / 57.42</span><strong>51.54 / 52.02</strong></div><div class="bar-track"><div class="bar-val muted" style="width:93%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>TeT + Embedding / TeT + CLS — WD 55.73 / 57.92</span><strong>53.72 / 54.34</strong></div><div class="bar-track"><div class="bar-val muted" style="width:97%"></div></div></div>
-  </div>
-
-  <div class="w-panel" data-w-panel="abl">
-    <div class="bar-row"><div class="bar-meta"><span><strong>完整 Dial-START</strong> — Doc2Dial：38.11 P<sub>k</sub> / 40.72 WD</span><strong>17.86 P<sub>k</sub> / 19.80 WD</strong></div><div class="bar-track"><div class="bar-val warm" style="width:48%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>去除 NUM 任务 — Doc2Dial：40.40 P<sub>k</sub> / 44.18 WD</span><strong>20.64 P<sub>k</sub> / 22.25 WD</strong></div><div class="bar-track"><div class="bar-val sage" style="width:58%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>去除话题编码器（仅连贯性）— Doc2Dial：41.34 P<sub>k</sub> / 44.36 WD</span><strong>27.60 P<sub>k</sub> / 29.84 WD</strong></div><div class="bar-track"><div class="bar-val muted" style="width:76%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>去除伪分割（原始 NUM）— Doc2Dial：44.10 P<sub>k</sub> / 48.29 WD</span><strong>29.92 P<sub>k</sub> / 31.77 WD</strong></div><div class="bar-track"><div class="bar-val muted" style="width:84%"></div></div></div>
-  </div>
+<div class="widget-header">
+<div class="widget-title">分段错误率，越低越好</div>
+<div class="widget-controls">
+<button type="button" class="w-btn active" data-w-tab="ds711">DialSeg711</button>
+<button type="button" class="w-btn" data-w-tab="d2d">Doc2Dial</button>
+<button type="button" class="w-btn" data-w-tab="abl">少做一步会怎样？</button>
+</div>
+</div>
+<div class="w-panel active" data-w-panel="ds711">
+<div class="table-wrap"><table aria-label="DialSeg711"><thead><tr><th scope="col">方法</th><th scope="col">Pₖ ↓</th><th scope="col">WD ↓</th></tr></thead><tbody>
+<tr><th scope="row">TextTiling</th><td>40.44</td><td>44.63</td></tr>
+<tr><th scope="row">CSM</th><td>26.80</td><td>28.24</td></tr>
+<tr><th scope="row">CSM (unsup.)</th><td>24.30</td><td>26.35</td></tr>
+<tr class="highlight-row"><th scope="row">Dial-START</th><td>17.86</td><td>19.80</td></tr>
+</tbody></table></div>
+<p>与无监督版 CSM 相比，Pₖ 下降 6.44 个百分点。</p>
+</div>
+<div class="w-panel" data-w-panel="d2d">
+<div class="table-wrap"><table aria-label="Doc2Dial"><thead><tr><th scope="col">方法</th><th scope="col">Pₖ ↓</th><th scope="col">WD ↓</th></tr></thead><tbody>
+<tr><th scope="row">TextTiling</th><td>52.02</td><td>57.42</td></tr>
+<tr><th scope="row">CSM</th><td>45.23</td><td>47.32</td></tr>
+<tr><th scope="row">CSM (unsup.)</th><td>45.30</td><td>49.84</td></tr>
+<tr class="highlight-row"><th scope="row">Dial-START</th><td>38.11</td><td>40.72</td></tr>
+</tbody></table></div>
+<p>在 Doc2Dial 中，一个话题平均只持续 3.5 句话。即使用 Dial-START，Pₖ 依然超过 38%。</p>
+</div>
+<div class="w-panel" data-w-panel="abl">
+<div class="table-wrap"><table aria-label="少做一步会怎样？"><thead><tr><th scope="col">改动</th><th scope="col">DialSeg711 · Pₖ</th><th scope="col">Doc2Dial · Pₖ</th></tr></thead><tbody>
+<tr><th scope="row">去掉话题编码器</th><td>27.60</td><td>41.34</td></tr>
+<tr><th scope="row">去掉邻句训练</th><td>20.64</td><td>40.40</td></tr>
+<tr><th scope="row">邻句不筛选</th><td>29.92</td><td>44.10</td></tr>
+<tr class="highlight-row"><th scope="row">完整模型</th><td>17.86</td><td>38.11</td></tr>
+</tbody></table></div>
+<p>在两个数据集上，直接相信邻近句的关系，效果都比完全跳过邻句训练还差。</p>
+</div>
 </div>
 
----
-
-## 给自监督去噪，才是盘活无标注对话的关键
-
-消融实验给出了两条简洁而锐利的实践经验：
-
-- **话题相似度能有效纠偏局部连贯性的“短视”。** 拿掉话题编码器后，DialSeg711 的 $$P_k$$ 误差陡增近 10 个百分点（`17.86` → `27.60`），Doc2Dial 亦从 `38.11` 升至 `41.34`——说明仅靠局部回应关系很容易在同主题内部过度切分。
-- **多主题对话上的原始邻近自监督如果不去噪，反而会起反作用。** 保留 NUM 但去掉伪分割过滤后，DialSeg711 的 $$P_k$$ 恶化到 `29.92`（Doc2Dial 恶化到 `44.10`），甚至比完全不用话题编码器更差。正是“邻近窗口 ∩ 伪分割边界”的净化策略，把充满跨界噪声的无标注对话转化为了干净的话题监督信号，在两大基准上分别实现约 9 点与 7 点的绝对误差下降。
-
-完整 SIGIR 2023 论文请见 [arXiv:2305.02747](https://arxiv.org/abs/2305.02747)，代码与数据已开源于 [github.com/AlibabaResearch/DAMO-ConvAI/tree/main/dial-start](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/dial-start)。
+用没标过的对话训练模型，选对练习题很重要。两个数据集上，筛掉可疑配对都能降低错误率。即便如此，在需要参考文档作答、包含四千多段对话的 Doc2Dial 上，错误率仍有 **38.11%**。真要给客服做这份目录，我还会多测一步。搜「酒店」跳过来，能不能同时看到旅客的要求和客服推荐的那家店？

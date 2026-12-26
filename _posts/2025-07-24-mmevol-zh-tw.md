@@ -3,20 +3,21 @@ layout: post
 featured: false
 category_key: editing
 category_label: "演化與編輯"
-title: "MMEvol：以多模態指令演化突破視覺語言模型的資料品質瓶頸"
-seo_title: "MMEvol（ACL 2025 Findings）：面向多模態大模型的迭代式視覺指令演化與淘汰"
-subtitle: "視覺語言模型的架構微調邊際收益日漸遞減，而常規圖文指令資料卻普遍形式單一、推理淺層、偏重前景主物體。MMEvol 自 SEED-163K 出發，沿細粒度感知、認知推理鏈與互動多樣性三路協同演化並嚴格淘汰幻覺樣本，在 13 項基準上帶來 +3.1 至 +4.0 分躍升。"
-card_summary: "三輪結構化多模態指令演化（細粒度感知、視覺推理鏈、互動多樣性）結合指令淘汰機制，僅憑 1.6M 指令資料即在 13 項基準將開源 MLLM 推升至 62.4。"
+title: "MMEvol：燈的總數答對了，為什麼還要刪掉這道題？"
+seo_title: "MMEvol：燈的總數答對了，為什麼還要刪掉這道題？"
+subtitle: "模型數對了六盞燈，解釋時卻把壁燈和吊燈的數量弄反了。怎麼讓看圖問答更有挑戰，又不把錯誤教給下一個模型？"
+card_summary: "模型數對了六盞燈，解釋時卻把壁燈和吊燈的數量弄反了。怎麼讓看圖問答更有挑戰，又不把錯誤教給下一個模型？"
 date: 2025-07-24 08:50:00 +0800
+last_modified_at: 2026-12-26 11:29:03 +0800
 permalink: /blog/mmevol-zh-tw/
 lang: zh-Hant
 lang_label: "繁體中文"
 venue: "ACL 2025 Findings"
-read_time: "約 6 分鐘"
+read_time: "約 8 分鐘"
 math: false
 cover: /images/blog/mmevol/cover.jpg
 cover_alt: "費波那契鸚鵡螺螺旋從植物透鏡般的視覺晶格逐步演化為精密多面體推理結構"
-description: "ACL 2025 Findings 論文 MMEvol 研究文章：融合細粒度感知演化、認知推理演化、互動演化與指令淘汰的多模態 Evol-Instruct 框架，在 13 項視覺語言基準全面領先。"
+description: "MMEvol 如何從 16.3 萬筆種子樣本生成 44.7 萬筆圖文指令？從數燈、辨認旗幟和讀招牌三個例子，理解資料演化與篩選對多模態模型的影響。"
 keywords: ["MMEvol", "多模態大模型", "Evol-Instruct", "視覺指令微調", "視覺幻覺", "SEED-163K", "ACL 2025 Findings", "林廷恩"]
 tags: ["多模態大模型", "Evol-Instruct", "自我演化", "ACL 2025 Findings"]
 publication: mmevol
@@ -40,122 +41,142 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/mmevol/"
 faqs:
-  - q: "為何不能把純文字 Evol-Instruct 直接套用到圖文指令資料上？"
-    a: "視覺指令必須嚴格受限於影像真實內容。無約束的文字式改寫極易脫離圖像、陷入淺層複述，甚至憑空捏造不存在的物件，反而擴大模型的視覺幻覺。"
-  - q: "MMEvol 的三條演化方向與指令淘汰機制分別扮演什麼角色？"
-    a: "每輪演化依均衡比例於細粒度感知演化（挖掘被忽略的長尾小物件）、認知推理演化（拉長多步視覺操作鏈）與互動演化（拓展非預定義任務格式）間選取，再透過指令淘汰剔除計數錯誤與幻覺分支。"
-  - q: "指令淘汰（Instruction Elimination）對抑制幻覺有多關鍵？"
-    a: "在 6K 規模七基準消融中，疊加三條演化路徑但關閉淘汰時，平均分雖由 44.0 升至 47.6（+3.8），POPE 抗幻覺得分卻滑落 1.2 分（84.8→83.6）；啟用淘汰後 POPE 反升至 86.5（+1.7），均分進一步達 48.7（+4.7）。"
-  - q: "以 MMEvol 訓練的模型與更龐大資料集的開源 MLLM 相比表現如何？"
-    a: "在標準 LLaVA-NeXT 架構下僅使用 0.6M 預訓練與 1.6M 指令微調資料，MMEvol-8B 於 13 項基準均分達 60.0（較種子基線 56.9 提升 +3.1，勝過 7M 資料的 Cambrian-1-8B 57.1 與 570M 預訓練的 MiniCPM-V2.5-8B 59.6），MMEvol-Qwen2-7B 更達 62.4（+4.0）。"
+  - q: "44.7 萬筆樣本就有 44.7 萬張新照片嗎？"
+    a: "這裡統計的是演化出的圖文指令樣本。同一張種子影像可以產生多個指令。"
+  - q: "篩選後每一項都提高了嗎？"
+    a: "在 6,000 筆樣本的實驗中，平均分提高的同時，MME 認知部分從 40.1 略降到 39.9。所以還要逐項看成績。"
 related_links:
   - title: "OpenOmni（NeurIPS 2025）"
     url: "/blog/openomni-zh-tw/"
-    note: "直接採用 MMEvol 演化語料完成高效圖文指令微調的全模態大模型。"
+    note: "把模型看到的內容、說出的話和說話的語氣聯繫起來。"
   - title: "MuEdit（NeurIPS 2026）"
     url: "/blog/muedit-zh-tw/"
-    note: "面向跨領域順序多工模型編輯的知識衝突化解方法。"
+    note: "調整模型編輯的順序，哪些知識能保留下來？"
   - title: "HarnessRL（ICLR 2027）"
     url: "/blog/harnessrl-zh-tw/"
-    note: "面向開放式強化學習的任務採樣、引導與評分標準協同演化。"
+    note: "當模型進步時，如何調整它接下來練習的題目？"
+wechat: "https://mp.weixin.qq.com/s/BD43ImiKw7kQ2MfoDFwxJg"
 ---
 
-當多模態大語言模型（MLLM）逐步收斂至「視覺編碼器 + 投影層 + LLM」的經典架構後，單純修改模型結構的效益愈發有限，真正的瓶頸轉移到**圖文指令資料品質**。既有視覺指令語料普遍受困於三項短板：**指令形式單一**（受制於固定問答模板）、**推理鏈淺層**（缺乏多步視覺操作脈絡）、**對齊粒度粗糙**（聚焦前景顯眼目標，忽略長尾小物件而誘發幻覺）。
+下圖這間公寓裡有幾盞燈？模型回答「六盞」。如果你負責審核這筆訓練資料，會留下它嗎？
 
-文字領域的 `Evol-Instruct` 曾大幅推升 LLM 能力，但直接照搬到圖文資料往往適得其反——不受影像約束的多輪改寫很快會滋生「看圖編故事」的幻覺。在 **MMEvol**（ACL 2025 Findings）中，我們自精選的 **SEED-163K** 出發，提出一套視覺約束下的**三路迭代演化 + 嚴格指令淘汰**典範，於 13 項視覺語言基準僅憑 `1.6M` 精煉指令資料即取得 **+3.1**（Llama3-8B）至 **+4.0**（Qwen2-7B）的平均躍升。
+再請模型說說看，它是怎麼數的。
 
----
+> 三盞壁燈、兩盞吊燈、一盞檯燈。總共六盞。
 
-## 視覺約束下的三路演化與幻覺淘汰
+仔細看，牆上只有**兩盞**壁燈，廚房裡有**三盞**吊燈。兩個錯誤剛好抵銷了。光看最後那個「六」，這份解答就能通過審核。
 
-MMEvol 從 LLaVA-Instruct、ShareGPT4V 與 Cambrian-1 科學圖表資料中整理出 163K 唯一影像種子集 **SEED-163K**，並為每筆樣本顯式標準化四個結構欄位：**視覺物件域**（錨定影像中真實物件以抑制幻覺）、**九類原子能力域**（5 項視覺中心能力：定位、指代、計算、OCR、存在判斷；4 項語言中心能力：關係描述、場景理解、行為預測、世界知識關聯）、**視覺操作鏈域**與**指令格式域**。
+在 [MMEvol](https://aclanthology.org/2025.findings-acl.1009/) 裡，我們想讓多模態大型語言模型反覆利用同一張照片，自己出題、寫答案，當作訓練下一個模型的教材。數燈這個例子點出了其中的難處。**多問一句「怎麼數的」，就多了三處得回頭看圖核對的細節。**
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/mmevol/overview.png' | relative_url }}" alt="MMEvol 三輪演化與淘汰總覽：呈現認知推理演化、互動演化與細粒度感知演化分支，以及淘汰計數錯誤與幻覺樣本的過程">
-  <figcaption><strong>圖 1：</strong>由單筆種子問答（「圖中有幾盞燈？」）出發的三輪 MMEvol 演化與淘汰。藍、橘、綠路徑分別開展複雜推理、視角轉換與細粒度細節，同時指令淘汰精準剪除第 1 輪數燈錯誤與第 2 輪憑空捏造的「一杯牛奶」幻覺。</figcaption>
+  <figcaption>從底部往上看。第一輪被淘汰的解答把兩類燈的數量寫反了，第二輪被淘汰的故事添了一杯牛奶。沿著綠色方框，可以看到哪些樣本還能用來出新題。</figcaption>
 </figure>
 
-每輪演化以均衡的 `1/3` 機率隨機擇一執行三條正交演化路徑（消融證實均衡配比勝過任何偏置比例），接著立即執行**指令淘汰（I-Elim）**評估演化增益並剔除失敗樣本：
+## 一張球賽照片，能出幾種題目？
 
-- **細粒度感知演化（FP-Evol）：** 主動挖掘影像裡被忽略的次要與長尾小物件，打破「只問前景大目標」的慣性，明顯拉平 200 類視覺物件的長尾分佈。
+假設你手上有一張[籃球賽的照片](https://arxiv.org/html/2409.05840v5/evo_example_base_prompt.png)。原本的題目是「有幾位球員穿橘色球衣？」答案是三位。請模型把問題改得更豐富一些，論文裡用簡單提示得到的結果，大意是「圖中穿著橘色球衣的有多少人？」
+
+再蒐集一萬筆這樣的改寫，模型練習的還是數人頭。反過來，假如要它盡量提高難度，問「這次投籃拿了幾分」，照片裡球都還沒出手，誰也不知道答案。**題目可以任意改，照片卻停在同一秒。**
+
+我們換了個方式請模型出題。每次從三個方向隨機抽一個，讓新題目用上先前忽略的細節，或換一種互動方式，或多幾個步驟才能從畫面找出答案。切換下方三輪改寫，看看這張照片能提供哪些線索。
+
+<div class="distill-widget" data-widget>
+  <div class="widget-header">
+    <div><div class="widget-eyebrow">論文圖 11 · 題目摘要</div><div class="widget-title">從數球衣到判斷場上局勢</div></div>
+    <div class="widget-controls">
+      <button type="button" class="w-btn active" data-w-tab="court1">第一輪 · 感知</button>
+      <button type="button" class="w-btn" data-w-tab="court2">第二輪 · 互動</button>
+      <button type="button" class="w-btn" data-w-tab="court3">第三輪 · 推理</button>
+    </div>
+  </div>
+  <div aria-live="polite">
+    <div class="w-panel active" data-w-panel="court1"><p><strong>穿橘色 8 號球衣的球員在做什麼？</strong></p><p>先根據顏色和背號找到這位球員，再看他的手、腳和球的位置。他雙手持球，已經跳起來，準備投籃。原本只要數出三個人，根本用不著看清楚背號。</p></div>
+    <div class="w-panel" data-w-panel="court2"><p><strong>寫一首短詩，呈現這場比賽此刻的氣氛。</strong></p><p>可以把 8 號球員躍起、球還握在手裡的瞬間寫進詩裡。原本的任務是找出一個標準答案，現在得選出能傳達緊張感的細節。</p></div>
+    <div class="w-panel" data-w-panel="court3"><p><strong>穿哪個顏色球衣的隊伍比較有機會贏？</strong></p><p>論文範例讀出計分板上的 71 比 55，再嘗試把隊名和藍色球衣上的字樣配對。如果 71 分確實屬於藍隊，就有理由看好藍隊。隊名看不清楚時，這個判斷也得有所保留。</p></div>
+  </div>
+</div>
+
+這只是其中一次實際的演化順序。第三輪最難的地方是確認哪個分數屬於哪支球隊。即使看清楚比數，也未必知道誰領先，更不能把比賽中的領先寫成最後的勝負。
+
+## 怎麼讓模型把題目和畫面連起來？
+
+我們從 LLaVA-Instruct、ShareGPT4V 等來源蒐集圖文資料，補充科學問答和圖表等任務，整理出 **16.3 萬張不同的圖片**。要讓模型反覆看圖出題，得先告訴它，怎樣才算真的換了一道題目。
+
+因此，每道題都要記錄用到哪些物件、需要哪些能力、看圖時要做哪些操作，以及使用者期待什麼形式的回答。以球賽為例，「讀數字」是一種能力，「找到計分板、讀出兩隊分數，再核對隊名」才是一連串可以逐步檢查的操作。
+
+這樣做也能看出訓練資料裡哪些東西老是被忽略。下圖前景的九個人很顯眼。先別看放大圖，試著找找看，遠處有幾面旗子？各是什麼顏色？
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/mmevol/fpe.png' | relative_url }}" alt="細粒度感知演化提示與案例：由數前景九個人演化為辨識遠方三面旗幟的數量與顏色">
-  <figcaption><strong>圖 2：</strong>細粒度感知演化將平淡的前景人數統計（「圖中有幾個人？」）轉化為聚焦遠景長尾目標的精細追問——精準辨識遠處三面藍、黃、紅旗幟。</figcaption>
+  <figcaption>看左上角的紅框。放大才容易認出三面旗子，分別是藍色、黃色和紅色。要回答原本有幾個人的問題，完全可以略過這個角落。</figcaption>
 </figure>
 
-- **認知推理演化（CR-Evol）：** 透過組合多項視覺原子操作函式拉長推理步數，使淺層辨識升級為多跳視覺推論。
+如果每張街景都只問人和車，模型就很少練習辨認這些小物件。這是**細粒度感知演化**想補足的地方。到了下一張街景，我們又請模型把不同位置的線索串起來，這就是**認知推理演化**。一塊招牌被擋住了一部分，旁邊另一塊招牌能幫我們補出哪些字？
 
 <figure class="blog-figure">
-  <img src="{{ '/images/blog/mmevol/cre.png' | relative_url }}" alt="認知推理演化提示與案例：透過交叉比對兩塊招牌上的局部字元推論出被遮擋的店名">
-  <figcaption><strong>圖 3：</strong>認知推理演化把單步招牌 OCR 改造成多步邏輯推理：藉由兩塊路牌上重複出現的「254」與殘缺詞「LORS」，逐步推斷豎牌上方模糊字樣應為「HAPPY HARRY'S」。</figcaption>
+  <img src="{{ '/images/blog/mmevol/cre.png' | relative_url }}" alt="認知推理演化提示與案例：透過交叉比對兩塊招牌上的局部字元推測被遮擋的店名">
+  <figcaption>先找重複出現的 254 和 LORS。這些線索可以支持對殘缺文字的推測。再看招牌頂部的店名，你會發現證據弱得多。</figcaption>
 </figure>
 
-- **互動演化（I-Evol）：** 跳脫制式問答框限，自動生成第一人稱視角描述、空間位置比較與創意推理等非預定義任務格式。
+**互動演化**讓模型練習寫詩、說故事等不同的任務。這裡有個微妙的分際。寫一個人回家的故事，當然可以虛構人物。可是一旦把「她喝了一杯牛奶」當成照片裡的事實，下一輪就可以接著問「那杯牛奶放在哪裡？」每句話都接得上，最初那杯牛奶卻從沒在照片裡出現。
 
-在 30K 抽樣診斷中，三輪演化使單筆指令平均增加 **+0.68 項原子能力**、視覺操作推理鏈平均延長 **+0.86 步**。五位專家對 30 組多場景樣本的人工覆核驗證了極高準確率：FP-Evol **89.3%**、I-Evol **88.7%**、CR-Evol **92.0%**，指令淘汰準確率更達 **94.5%**。
+所以每輪改寫後，模型還要對照新舊題目評分。新題目有增加實用的細節嗎？圖裡找得到支持這段解釋的證據嗎？通過篩選的樣本才有機會進入下一輪。論文附錄裡，五位專家抽查了 30 張圖片的 450 組改寫，篩選判斷的準確率約為 94%。這也提醒我們，篩選本身仍會出錯。
 
----
+## 題目變難了，模型看得更準嗎？
 
-## 13 項視覺語言基準與核心消融實測
+先看題目。我們隨機抽出 3 萬筆種子樣本，比較演化前後的標註。平均每題多用到 0.68 項基本能力，視覺推理過程也多了 0.86 步。再看答題的模型，結論就有點不同了。
 
-我們於標準 **LLaVA-NeXT** 架構（`CLIP-ViT-L` + 線性投影層，底座分別為 `Llama3-8B-Instruct` 與 `Qwen2-7B-Instruct`）採用 `0.6M` 預訓練（LLaVA-Pretrain-595K）與 `1.6M` 指令微調混合集，在 **13 項視覺語言基準**上與種子基線及更大資料規模的開源模型正面對決。
+在 6,000 筆樣本的實驗裡，三種演化方式都用上後，七項測試的平均分數從 44.0 提高到 47.6。但專門測試「圖裡到底有沒有這個物件」的 **POPE** 反而從 84.8 降到 83.6。加入篩選後，平均分數提高到 **48.7**，POPE 回升到 **86.5**。切換下方兩個標示 6K 的頁籤，可以看到兩者的走勢從哪裡開始分歧。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">實驗結果對比</div>
-      <div class="widget-title">MMEvol 在 13 項視覺語言基準與核心演化消融中的表現</div>
+      <div class="widget-eyebrow">MMEvol 實驗</div>
+      <div class="widget-title">選擇一組實驗</div>
     </div>
     <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="avg13">13 項基準總均分</button>
-      <button class="w-btn" type="button" data-w-tab="skills">推理與抗幻覺細項</button>
-      <button class="w-btn" type="button" data-w-tab="ablate">演化與淘汰消融（6K）</button>
-      <button class="w-btn" type="button" data-w-tab="method">方法與教師模型（3K）</button>
+      <button class="w-btn active" type="button" data-w-tab="avg13">13 項平均分</button>
+      <button class="w-btn" type="button" data-w-tab="skills">6K · 物體幻覺</button>
+      <button class="w-btn" type="button" data-w-tab="ablate">6K · 七項平均分</button>
+      <button class="w-btn" type="button" data-w-tab="method">3K · 出題模型</button>
     </div>
   </div>
-
   <div class="w-panel active" data-w-panel="avg13">
-    <div class="bar-row"><div class="bar-meta"><span><strong>MMEvol-Qwen2-7B</strong>（0.6M PT / 1.6M IT）— 較種子基線（58.4）提升 +4.0</span><strong>62.4 均分</strong></div><div class="bar-track"><div class="bar-val warm" style="width:97%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>MMEvol-8B（Llama3）</strong>（0.6M PT / 1.6M IT）— 較種子基線（56.9）提升 +3.1</span><strong>60.0 均分</strong></div><div class="bar-track"><div class="bar-val sage" style="width:92%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>MiniCPM-V2.5-8B（570M PT / 9.1M IT，權重開源）</span><strong>59.6 均分</strong></div><div class="bar-track"><div class="bar-val" style="width:91%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>LLaVA-NeXT*-Qwen2-7B（種子基線，1.1M IT）</span><strong>58.4 均分</strong></div><div class="bar-track"><div class="bar-val muted" style="width:88%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Cambrian-1-13B / Cambrian-1-8B（2.5M PT / 7.0M IT）</span><strong>57.5 / 57.1 均分</strong></div><div class="bar-track"><div class="bar-val muted" style="width:85%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>LLaVA-NeXT*-8B（種子）/ LLaVA-NeXT-8B / VILA-1.5-13B（50.5M PT）</span><strong>56.9 / 54.8 / 54.6</strong></div><div class="bar-track"><div class="bar-val muted" style="width:81%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>LLaVA-NeXT · Llama 3 8B</span><strong>56.9</strong></div><div class="bar-track"><div class="bar-val muted" style="width:56.9%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>MMEvol · Llama 3 8B</span><strong>60.0</strong></div><div class="bar-track"><div class="bar-val warm" style="width:60%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>LLaVA-NeXT · Qwen2 7B</span><strong>58.4</strong></div><div class="bar-track"><div class="bar-val muted" style="width:58.4%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>MMEvol · Qwen2 7B</span><strong>62.4</strong></div><div class="bar-track"><div class="bar-val warm" style="width:62.4%"></div></div></div>
+    <p>請在相同語言模型下比較。這裡的 LLaVA-NeXT 對應表 4 中用種子資料訓練、帶星號的兩列。</p>
   </div>
-
   <div class="w-panel" data-w-panel="skills">
-    <div class="bar-row"><div class="bar-meta"><span><strong>MMSInst（視覺推理）</strong> — MMEvol-Qwen2-7B <strong>41.8</strong> · MMEvol-8B <strong>32.3</strong> vs Cambrian-1-8B 28.3 · MiniCPM-V2.5 28.2</span><strong>41.8 / 32.3</strong></div><div class="bar-track"><div class="bar-val warm" style="width:96%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>MIA（開放域指令遵循）</strong> — MMEvol-8B <strong>78.8</strong> · MMEvol-Qwen2-7B <strong>77.6</strong> vs MiniCPM-V2.5 76.3 · Cambrian-1-8B 68.7</span><strong>78.8 / 77.6</strong></div><div class="bar-track"><div class="bar-val sage" style="width:95%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>HallBench（抗幻覺）</strong> — MMEvol-Qwen2-7B <strong>64.1</strong> · MMEvol-8B <strong>62.3</strong> vs MiniCPM-V2.5 59.2 · Cambrian-1-8B 47.8</span><strong>64.1 / 62.3</strong></div><div class="bar-track"><div class="bar-val" style="width:90%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>MME-Cognition 與 MathVista-M</strong> — MMEvol-Qwen2-7B <strong>55.8 / 52.4</strong> vs 種子 44.6 / 49.3 · Cambrian-1-8B 41.1 / 47.0</span><strong>55.8 / 52.4</strong></div><div class="bar-track"><div class="bar-val" style="width:86%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>POPE 與 BLINK</strong> — MMEvol-Qwen2-7B <strong>87.8 / 47.7</strong> vs 種子 86.4 / 44.7 · Cambrian-1-8B 86.4 / 44.9</span><strong>87.8 / 47.7</strong></div><div class="bar-track"><div class="bar-val muted" style="width:84%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>種子資料</span><strong>84.8</strong></div><div class="bar-track"><div class="bar-val muted" style="width:84.8%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>演化後</span><strong>83.6</strong></div><div class="bar-track"><div class="bar-val sage" style="width:83.6%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>演化並篩選後</span><strong>86.5</strong></div><div class="bar-track"><div class="bar-val warm" style="width:86.5%"></div></div></div>
+    <p>POPE 得分越高，模型判斷物體是否存在的能力越強。在演化之後加上篩選，這項得分提高了 2.9 分。</p>
   </div>
-
   <div class="w-panel" data-w-panel="ablate">
-    <div class="bar-row"><div class="bar-meta"><span><strong>完整 MMEvol（FP + I + CR + 淘汰）</strong> — POPE <strong>86.5 (+1.7)</strong> · RWQA <strong>55.3 (+11.8)</strong> · MMStar 40.3</span><strong>48.7 (+4.7)</strong></div><div class="bar-track"><div class="bar-val warm" style="width:97%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>FP + I + CR（無指令淘汰）— RWQA 54.4 · MME-C 40.1 · <em>POPE 跌至 83.6 (-1.2)</em></span><strong>47.6 (+3.8)</strong></div><div class="bar-track"><div class="bar-val sage" style="width:92%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>僅 FP + I-Evol — MMStar 38.2 · RWQA 48.9 · POPE 83.8</span><strong>45.8 (+1.8)</strong></div><div class="bar-track"><div class="bar-val" style="width:84%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>僅 FP-Evol — MMStar 37.3 · RWQA 46.7 · POPE 85.0</span><strong>44.9 (+0.9)</strong></div><div class="bar-track"><div class="bar-val muted" style="width:79%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>種子資料基線（6K）— MMStar 36.5 · RWQA 43.5 · POPE 84.8</span><strong>44.0</strong></div><div class="bar-track"><div class="bar-val muted" style="width:74%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>種子資料</span><strong>44.0</strong></div><div class="bar-track"><div class="bar-val muted" style="width:44%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>調整關注對象</span><strong>44.9</strong></div><div class="bar-track"><div class="bar-val muted" style="width:44.9%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>再改變互動方式</span><strong>45.8</strong></div><div class="bar-track"><div class="bar-val muted" style="width:45.8%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>再增加推理步驟</span><strong>47.6</strong></div><div class="bar-track"><div class="bar-val sage" style="width:47.6%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>演化並篩選後</span><strong>48.7</strong></div><div class="bar-track"><div class="bar-val warm" style="width:48.7%"></div></div></div>
+    <p>各列依序加入新的處理步驟。比較最後兩列，可以看到這組實驗中篩選的效果。</p>
   </div>
-
   <div class="w-panel" data-w-panel="method">
-    <div class="bar-row"><div class="bar-meta"><span><strong>MMEvol（Qwen2-VL-72B 教師，3K）</strong> — MMStar <strong>39.1</strong> · AI2D <strong>57.8</strong> · HallBench <strong>46.4</strong></span><strong>41.2 均分</strong></div><div class="bar-track"><div class="bar-val warm" style="width:96%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>MMEvol（GPT-4o-mini，3K，1/3 : 1/3 : 1/3）</strong> — RWQA <strong>53.2</strong> · AI2D 55.1 · MMStar 37.9</span><strong>40.5 均分</strong></div><div class="bar-track"><div class="bar-val sage" style="width:93%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>MMEvol 偏置比例（2/3 CR / 2/3 FP / 2/3 I）</span><strong>40.0 / 39.8 / 39.2</strong></div><div class="bar-track"><div class="bar-val muted" style="width:89%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>MIMIC-IT 基線（3K）— RWQA 34.5 · AI2D 47.6 · MMStar 32.1</span><strong>34.1 均分 (-6.4)</strong></div><div class="bar-track"><div class="bar-val muted" style="width:68%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>MIMIC-IT</span><strong>34.1</strong></div><div class="bar-track"><div class="bar-val muted" style="width:34.1%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>MMEvol · GPT-4o mini</span><strong>40.5</strong></div><div class="bar-track"><div class="bar-val sage" style="width:40.5%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>MMEvol · Qwen2-VL-72B</span><strong>41.2</strong></div><div class="bar-track"><div class="bar-val warm" style="width:41.2%"></div></div></div>
+    <p>見附錄表 8、9。3K 實驗用 HallusionBench 替換了 POPE，平均分對應的測試項目和 6K 實驗不同。</p>
   </div>
 </div>
 
----
+三輪演化一共得到約 **44.7 萬筆圖文指令**。我們把這些指令和其他資料混合，訓練兩個版本的 LLaVA-NeXT。[論文表 4](https://arxiv.org/html/2409.05840v5) 中，13 項測試的平均分數在 Llama 3 8B 上從 56.9 提高到 60.0，在 Qwen2 7B 上從 58.4 提高到 62.4。兩組實驗的指令總量都從約 110 萬筆增加到 160 萬筆，資料的內容和數量都變了。
 
-## 高品質多模態資料演化的三條實務法則
+作為參考，Cambrian-1-8B 用了約 700 萬筆指令，平均分數為 57.1。MMEvol-8B 用了不到四分之一的指令，平均高出 2.9 分。兩個系統的預訓練資料和模型設計也有差異。想知道篩選本身發揮了多少作用，前面那組 6K 實驗更有說服力。
 
-MMEvol 的系統消融為合成視覺語言資料留下三條經得起複現的經驗：
+## 回到那六盞燈
 
-- **只演化不淘汰，會以幻覺換取分數。** 三路演化雖讓 7 項基準均分大漲 `+3.8`，卻因混入失敗樣本讓 POPE 下滑 `-1.2`；補上 `指令淘汰` 後，POPE 反升 `+1.7`（`86.5`），總均分再推進 `+1.1`（`48.7`）。
-- **多維均衡演化勝過單點強化。** 感知、推理與互動 `1/3 : 1/3 : 1/3` 均分採樣勝過所有偏置設定（`40.5` vs `39.2–40.0`），並於同為 3K 資料量下領先 `MIMIC-IT` 達 `+6.4` 分。
-- **高密度演化語料能以小博大。** 僅憑 `0.6M` 預訓練與 `1.6M` 微調資料，`MMEvol-8B`（`60.0`）與 `MMEvol-Qwen2-7B`（`62.4`）即全面超越 `Cambrian-1`（`7.0M` IT）與 `MiniCPM-V2.5`（`570M` PT / `9.1M` IT）——同一批精煉資料也成為後續 **OpenOmni** 視覺指令微調的核心支柱。
+如果讓我為下一輪留一道題目，我會留下「請依位置分組，分別數出每種燈有幾盞，再算總數」，刪掉那份分錯組的解答。審核時，可以在照片裡一一指出兩盞壁燈、三盞吊燈和一盞檯燈。
 
-歡迎閱讀 ACL 2025 Findings 完整論文 [arXiv:2409.05840](https://arxiv.org/abs/2409.05840)，或至 [Hugging Face](https://huggingface.co/datasets/Tongyi-ConvAI/MMEvol) 下載演化資料集。
+現在看一筆演化後的資料，我最想問的是，題目改寫以後，答題的人得多看圖裡哪個地方？能把它指出來，下一輪就多了值得學習、也能查證的新東西。

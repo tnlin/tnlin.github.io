@@ -3,20 +3,21 @@ layout: post
 featured: false
 category_key: speech
 category_label: "语音与多模态"
-title: "OmniCharacter：面向沉浸式角色扮演的语音-语言协同交互模型"
+title: "OmniCharacter 让语音模型读懂台词背后的剧情"
 seo_title: "OmniCharacter（ACL 2025）：289ms 低延迟沉浸式语音-语言角色扮演智能体"
-subtitle: "纯文本角色扮演智能体只能模仿角色“说什么”，却抹去了他们“怎么说”。OmniCharacter 将语音-语言协同理解、角色语音解码器与 10K 多轮语料 OmniCharacter-10K 结合，在 289ms 延迟下呈现性格与声线高度统一的沉浸式交互。"
-card_summary: "结合语音-语言协同大模型、角色语音解码器与 OmniCharacter-10K（20 角色、10,072 段多轮对话、375 小时音频），CharacterEval 达 3.221 且语音响应低至 289ms。"
+subtitle: "音色明明很像，怎么一开口就让人出戏？我们让语音合成器也能读懂角色刚刚经历了什么。"
+card_summary: "音色明明很像，怎么一开口就让人出戏？我们让语音合成器也能读懂角色刚刚经历了什么。"
+last_modified_at: 2026-12-26 11:29:03 +0800
 date: 2025-07-28 08:55:00 +0800
 permalink: /blog/omnicharacter-zh/
 lang: zh-Hans
 lang_label: "简体中文"
 venue: "ACL 2025"
 read_time: "约 6 分钟"
-math: true
+math: false
 cover: /images/blog/omnicharacter/cover.jpg
 cover_alt: "两具雕刻感戏剧面具展现悲喜神态，由交织的声波波形与谐波弧线彼此连接"
-description: "ACL 2025 论文 OmniCharacter 研究博客：面向沉浸式角色扮演的语音-语言协同模型、角色语音解码器（SpeechLLM + OT-CFM + HiFi-GAN）以及 OmniCharacter-10K 数据集。"
+description: "OmniCharacter 让语音解码器同时参考人设和对话历史。五位评审从清晰度、沉浸感等六个角度评价了角色的声音。"
 keywords: ["OmniCharacter", "角色扮演智能体", "语音语言模型", "角色声线", "CharacterEval", "ACL 2025", "林廷恩"]
 tags: ["角色扮演智能体", "语音语言模型", "Character AI", "ACL 2025"]
 publication: omnicharacter
@@ -40,137 +41,129 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/omnicharacter/"
 faqs:
-  - q: "为什么纯文本角色扮演智能体或通用语音大模型难以提供真正的沉浸感？"
-    a: "纯文本角色扮演丢失了音色、停顿与情绪张力等副语言线索，而 LLaMA-Omni 等通用语音模型只能使用单一固定助手音色，会直接破坏角色身份。"
-  - q: "OmniCharacter 如何在不产生重复语音 token 或语义漂移的前提下生成角色专属语音？"
-    a: "模型避免让 7B 主干直接同时预测文本与语音 token，而是采用解耦设计：由 Qwen2.5-7B-Instruct 负责语音-语言协同理解，再经线性投影驱动轻量级 SpeechLLM（Qwen2.5-0.5B-Instruct）预测 16K 离散语音单元，最后结合角色说话人嵌入通过 OT-CFM 与 HiFi-GAN 合成波形。"
-  - q: "OmniCharacter 的响应速度与语音沉浸感表现如何？"
-    a: "OmniCharacter 的语音响应延迟低至 289ms，快于 GPT-4o（320ms）且支持 20 位特色角色音色；在 OmniCharacter-10K 的五位专家人工评测中，沉浸感达 8.52/10、情感表现达 6.23/10，远超 LLaMA-Omni（4.68 / 3.44）。"
-  - q: "引入语音模态联合训练会对纯文本角色扮演能力造成拖累吗？"
-    a: "恰恰相反，语音训练带来了正向增益。在涵盖未见角色的纯文本基准 CharacterEval 上，OmniCharacter 综合得分 3.221（人工评测 3.26），优于去除音频的消融版本（3.206 / 3.11），并超越 GPT-4（3.006）、MiniMax（3.134）与 BC-NPC-Turbo（3.169）。"
+  - q: "音色相似度高就够了吗？"
+    a: "同一个人可以如释重负，也可以很不耐烦。只认出是谁在说话，还分不清这两种读法。"
+  - q: "语音响应有多快？"
+    a: "论文表 8 的实验条件下，OmniCharacter 的语音响应延迟为 289 毫秒，LLaMA-Omni 为 226 毫秒。"
 related_links:
-  - title: "OpenOmni（NeurIPS 2025）"
-    url: "/blog/openomni-zh/"
-    note: "为 OmniCharacter 提供语音-语言预训练初始化的开源全模态底座。"
-  - title: "Act-Adaptive Margin（ACL 2026 Oral）"
-    url: "/blog/aam-zh/"
-    note: "面向多轮角色扮演主观偏好歧义的动态奖励边界校准。"
-  - title: "Duplex Conversation（KDD 2022）"
-    url: "/blog/duplex-conversation-zh/"
-    note: "口语对话系统中的全双工话轮切换、反馈语与打断机制。"
+- title: OpenOmni
+  url: /blog/openomni-zh/
+  note: 看图问答练习里的问题都是文字。到了机场，旅客开口问登机口在哪，模型还能看懂同一块屏幕吗？
+- title: Act-Adaptive Margin
+  url: /blog/aam-zh/
+  note: 两句台词，一句稍微传神些。再换一组，其中一个角色连自己的身份都忘了。两次选择在训练数据里却长得一样。
+- title: P-GenRM
+  url: /blog/p-genrm-zh/
+  note: 你平时买机票总要货比三家。今天手机只剩 1% 的电，助手还该给你列一张比较表吗？
 ---
 
-角色扮演智能体（RPA）已经能在文字对话框里惟妙惟肖地模仿人物口吻，但只要互动停留在静默的文本里，角色的灵魂总会缺了一半。面对同一句倾诉，钟离会先沉稳停顿再低声宽慰，雷电将军则会以凌厉威严的口吻下达命令——括号里的`(严肃)`或`(停顿)`只能苍白暗示，真正直击人心的，是**音色、语速、停顿与情绪起伏**。
+试着把这句台词念两遍。
 
-在 **OmniCharacter**（ACL 2025）中，我们将角色扮演推进到**无缝语音-语言人格交互**阶段：通过语音-语言协同大模型、专用的**角色语音解码器**，以及包含 20 位角色、10,072 段多轮对话和 135K 语音回复的 **OmniCharacter-10K** 数据集，OmniCharacter 以低至 **289ms** 的端到端响应延迟（快于 GPT-4o 的 `320ms`）同时守住角色人设与独特声线，在文本与语音评测上全面领先既有方案。
+> 你来晚了。
 
----
+第一遍，你是站长，手里拿着时刻表，正在等一个迟到的同事。第二遍，你还是那位站长，可这回，推门进来的是那个失联多日、大家以为再也见不到的同事。
 
-## 让声线人设真正融入对话闭环
+台词没变，说话的人也没变。可你希望在声音里听到的东西，几乎全变了。
 
-把纯文本角色模型粗暴串联外部 TTS 不仅增加延迟、割裂上下文韵律，而 SpeechGPT、LLaMA-Omni 等通用语音大模型往往只能发出千篇一律的通用音色，瞬间打破沉浸感。
+如果对话助手只把最后一句话和一段参考录音交给语音合成器，两场戏送进去的内容就一模一样。**从对话到声音的路上，剧情丢了。**
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/omnicharacter/intro.png' | relative_url }}" alt="纯文本角色扮演与 OmniCharacter 语音人设对比：展示钟离、万叶与雷电将军截然不同的声线风格与情绪表现">
-  <figcaption><strong>图 1：</strong>（a）纯文本 RPA 难以显式传达音色风格、停顿与情绪细节；（b）OmniCharacter 将声线人设直接纳入对话生成，在多元角色间自然切换语气与情绪。</figcaption>
+  <figcaption><strong>图 1</strong>　想象一下图中角色的声音。配音演员看过前面的对话，能读出哪些只拿到最后一句台词的人听不出来的意思？</figcaption>
 </figure>
 
-OmniCharacter 将多轮上下文重新定义为 $$U_n = [X_1, Y_1, \dots, X_n]$$，使每一轮用户输入 $$X_i$$ 均可自由切换**纯语音**（$$X_i^{S}$$）、**纯文本**（$$X_i^{T}$$）或**语音+文本**（$$X_i^{S+T}$$），同时协同输出语义一致的文本回复（$$Y_n^{T}$$）与角色专属语音（$$Y_n^{S}$$）。
+## 如果你是导演，会怎么给演员讲戏？
 
----
+| 演员需要知道什么 | 普通迟到 | 失踪后重逢 |
+|---|---|---|
+| 谁在说话？ | 站长 | 站长 |
+| 刚才发生了什么？ | 同事没能按时接班 | 失联多日的同事平安回来了 |
+| 这句台词可以怎么念？ | 干脆利落，重读「晚」 | 先松一口气，后半句轻一点 |
 
-## 语音-语言协同建模与角色语音解码器
+这只是两种可能的演法，却能帮我们看清问题。参考录音能告诉合成器该用谁的声音。可要让它知道刚才发生了什么，总不能每生成一句回答，都找个人写一遍表演提示吧？
 
-OmniCharacter 从 **OpenOmni** 初始化核心语音-语言权重，并将语义理解与声学合成解耦为两个协同模块，避免多任务训练互相干扰：
+## 把剧情和台词一起传下去
+
+在 **OmniCharacter** 里，对话模型能读到人设和对话历史，还可以通过语音编码器听用户说话。当它写下回答时，内部的隐藏状态保留了形成这句话时的部分信息。我们让一个较小的语音模型也读到这些状态。这样，对话本身就能提供表演的线索。
+
+为什么要分成两个模型？我们可以把短短一段声音编码成一个符号，叫作语音单元。最初，我们试过让同一个语言模型直接预测文字和语音单元。有时它会重复发音，有时说出来的内容和写出来的文字对不上。于是，我们把训练目标拆开，在两个模型之间保留一条传递语境的通道。
+
+第一步训练语音适配器和 7B 语言模型，让它们根据输入写出回答。第二步训练一个线性投影层和 0.5B 语音模型。小模型每次预测下一个语音单元，既能参考自己已经生成的单元，也能看到经过投影的对话状态。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/omnicharacter/framework.png' | relative_url }}" alt="OmniCharacter 整体架构：语音-语言协同模型与包含 SpeechLLM 和 OT-CFM 的角色语音解码器">
-  <figcaption><strong>图 2：</strong>OmniCharacter 架构总览。下方由 Whisper-large-v3、帧下采样适配器与 Qwen2.5-7B-Instruct 融合角色档案、对话历史与语音输入；上方角色语音解码器结合 0.5B SpeechLLM、条件注入 OT-CFM 与 HiFi-GAN 生成高保真角色语音。</figcaption>
+  <figcaption><strong>图 2</strong>　沿着两条路线看语音合成模块的输入。一条带来这场戏的背景，说话人向量则告诉模型该用谁的声音。</figcaption>
 </figure>
 
-1. **语音-语言协同模型：** **Whisper-large-v3** 将第 $n$ 轮语音 $$X_n^{S}$$ 编码为帧序列 $$M_n^{S}$$，语音适配器每 $k$ 帧拼接降采样为紧凑序列 $$Z_{n,i}^{S}$$，再经投影 $$\tau$$ 对齐到 **Qwen2.5-7B-Instruct** 嵌入空间：
-   $$Z_{n,i}^{S} = M_{n, k \cdot i}^{S} \oplus M_{n, k \cdot i + 1}^{S} \oplus \dots \oplus M_{n, k \cdot i + k - 1}^{S}, \qquad E_n^{S} = \tau(Z_n^{S})$$
-   将其与角色档案 $P$、对话历史 $$U_n$$ 及文本提问 $$X_n^{T}$$ 拼接，以自回归语言损失 $$\mathcal{L}_{\text{language}}$$ 统一建模。
-2. **角色上下文引导的语音单元预测：** 若直接让 7B 主干同时预测文本 token $$O^{T}$$ 与语音 token $$O^{S}$$，训练极不稳定，易出现重复语音与语义幻觉。OmniCharacter 将 LLM 隐藏表征 $H$ 经线性层 $\phi$ 映射后送入轻量化 **SpeechLLM**（**Qwen2.5-0.5B-Instruct**），专职自回归预测 GLM-4-Voice 的 16K 离散语音单元：
-   $$O_m^{S} \sim \text{SpeechLLM}\!\left(O_m^{S} \mid O_{1:m-1}^{S}, \phi(H)\right)$$
-3. **角色感知语音合成：** 以**最优传输条件流匹配（OT-CFM）**结合上下文表征 $H$、角色说话人嵌入 $v$ 与离散语音单元 $$O^{S}$$，从初始梅尔谱 $$p_0$$ 生成富含角色音色与情绪的梅尔谱图，再由 **HiFi-GAN** 声码器还原为连续波形 $$Y_n^{S}$$：
-   $$Y_n^{S} = \text{HiFi-GAN}\!\left(\text{OT-CFM}(p_0 \mid H, v, O^{S})\right)$$
+最后，条件流匹配模型结合语音单元、对话背景和说话人向量，生成一幅**梅尔频谱图**。它记录了不同频段的能量如何随时间变化。声码器再把这幅图还原成能播放的声音。
 
-两阶段训练（8 × A100，3 个 epoch）先以 $$\mathcal{L}_{\text{language}}$$ 微调适配器与 7B LLM，再仅训练线性层与 0.5B SpeechLLM（$$\mathcal{L}_{\text{speech}}$$），并复用 GLM-4-Voice 预训练声学合成权重。
+回到站长的例子。即使说话人向量保持不变，两段剧情对应的对话状态也不同。模型有机会知道第二次见面有多难得。至于它有没有读出如释重负的感觉，还得请人来听。
 
----
+## 如果伏笔埋在十轮对话之前呢？
 
-## 构建 OmniCharacter-10K 角色语音数据集
-
-为填补语音-语言角色扮演数据空白，我们基于《原神》挑选了 **20 位中英双语角色**（10 位中文、10 位英文），构建了包含 **10,072 段多轮对话**（训练 `9,672` / 测试 `400`，平均 `15` 轮，超 `80%` 对话超过 10 轮）、**135K 条语音回复**、总计 **375.14 小时**音频（训练 `360.3h` + 测试 `14.84h`）的 **OmniCharacter-10K** 数据集。
+一句话里的宽慰，可能来自十轮之前的一个约定。为了让训练样本也有这样的前情，我们给两个语言模型分配不同身份，让它们展开对话，再用角色录音训练多说话人语音合成系统，为这些对话配音，最后做质量检查。
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/omnicharacter/data.png' | relative_url }}" alt="OmniCharacter-10K 四步数据构建流程与数据集统计特性">
-  <figcaption><strong>图 3：</strong>OmniCharacter-10K 构建流程：（1）LLM 扩展并人工校对的角色档案，（2）双模型角色扮演动态多轮对话生成，（3）基于 40K 配音种子训练的多说话人 VITS 与用户侧 CosyVoice 语音合成，（4）文本与声学双维质检。</figcaption>
+  <figcaption><strong>图 3</strong>　从设计人设一路看到质量检查。写对白和表演对白分两步完成，两步都可能引入偏差。</figcaption>
 </figure>
 
-每条样本均经过严格清洗：文本侧只保留超过 3 轮的规范 `ABAB` 对话，并剔除“我是一个乐于助人的 AI 助手”等出戏模板；语音侧使用 **Whisper-large-v3** 过滤 `WER > 10` 的样本，并用 **WavLLM** 剔除与参考声线余弦相似度低于 `0.8` 的合成音频。
+OmniCharacter-10K 有 9,672 段训练对话和 400 段测试对话，平均每段 15 轮。训练和测试用的是同一批 20 个角色，适合观察熟悉的角色遇到新情境时怎么表现。遇到一个全新的声音，难度又不同。
 
----
+## 听众究竟听到了什么？
 
-## 角色扮演基准、专家语音评测与低延迟实测
-
-我们在未见角色的文本基准（**CharacterEval**、**SocialBench**）、语音指令遵循（**OmniCharacter-10K** S2TIF / S2SIF）、五位专家语音打分、通用语音识别与端到端延迟上全面验证了 OmniCharacter。
+五位专家从六个角度给语音打分，每项 1 到 10 分。先看**沉浸感**，再切到**合宜度**。沉浸感关心这个声音能不能把你带进故事，合宜度关心这句台词在此时此刻说得合不合适。前者得到 8.52 分，后者只有 5.63 分。就像你听得出这位站长很有威严，却不一定听得出他终于放下心来。
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">实验结果对比</div>
-      <div class="widget-title">OmniCharacter 在角色扮演、语音指令遵循、专家听感与响应延迟上的表现</div>
+      <div class="widget-eyebrow">读实验结果</div>
+      <div class="widget-title">同一段声音，可以怎么评？</div>
     </div>
     <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="ceval">CharacterEval（未见角色）</button>
-      <button class="w-btn" type="button" data-w-tab="speechif">OmniCharacter-10K 语音遵循</button>
-      <button class="w-btn" type="button" data-w-tab="human">专家语音评测（1–10 分）</button>
-      <button class="w-btn" type="button" data-w-tab="social">SocialBench 与响应延迟</button>
+      <button class="w-btn active" type="button" data-w-tab="human">沉浸感</button>
+      <button class="w-btn" type="button" data-w-tab="fit">合宜度</button>
+      <button class="w-btn" type="button" data-w-tab="speechif">风格</button>
+      <button class="w-btn" type="button" data-w-tab="ceval">CharacterEval</button>
+      <button class="w-btn" type="button" data-w-tab="social">SocialBench</button>
     </div>
   </div>
-
-  <div class="w-panel active" data-w-panel="ceval">
-    <div class="bar-row"><div class="bar-meta"><span><strong>OmniCharacter（7B）</strong> — 一致性 2.941 · 对话 3.516 · 吸引力 3.206 · 人工评测 <strong>3.26</strong></span><strong>3.221</strong></div><div class="bar-track"><div class="bar-val warm" style="width:97%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>OmniCharacter（无音频消融）— 一致性 2.928 · 对话 3.522 · 吸引力 3.168 · 人工 3.11</span><strong>3.206</strong></div><div class="bar-track"><div class="bar-val sage" style="width:95%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>BC-NPC-Turbo（闭源角色模型）— 一致性 2.764 · 对话 3.798 · 吸引力 2.946</span><strong>3.169</strong></div><div class="bar-track"><div class="bar-val" style="width:92%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Qwen2.5-7B-Instruct†（纯文本微调）/ MiniMax — 3.138 / 3.134</span><strong>3.138 / 3.134</strong></div><div class="bar-track"><div class="bar-val muted" style="width:88%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>InternLM-20B / Baichuan2-13B — 3.123 / 3.116</span><strong>3.123 / 3.116</strong></div><div class="bar-track"><div class="bar-val muted" style="width:86%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GPT-4 / Qwen2.5-7B-Instruct（原始底座，人工 2.99）</span><strong>3.006 / 2.804</strong></div><div class="bar-track"><div class="bar-val muted" style="width:74%"></div></div></div>
+  <div class="w-panel active" data-w-panel="human">
+    <p>五位专家听评，满分 10 分（表 5）。</p>
+    <div class="bar-row"><div class="bar-meta"><span>OmniCharacter</span><strong>8.52</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:85.20%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>LLaMA-Omni</span><strong>4.68</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:46.80%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>SpeechGPT</span><strong>3.64</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:36.40%"></div></div></div>
   </div>
-
+  <div class="w-panel" data-w-panel="fit">
+    <p>同一组专家评估语气是否合适，满分 10 分（表 5）。</p>
+    <div class="bar-row"><div class="bar-meta"><span>OmniCharacter</span><strong>5.63</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:56.30%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>LLaMA-Omni</span><strong>4.78</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:47.80%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>SpeechGPT</span><strong>4.23</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:42.30%"></div></div></div>
+  </div>
   <div class="w-panel" data-w-panel="speechif">
-    <div class="bar-row"><div class="bar-meta"><span><strong>OmniCharacter</strong> — S2TIF 内容 <strong>3.89</strong> · 风格 <strong>4.18</strong>（GPT-4o 1–5 分）</span><strong>4.04 S2TIF 均分</strong></div><div class="bar-track"><div class="bar-val warm" style="width:95%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>OmniCharacter</strong> — S2SIF 内容 <strong>2.64</strong> · 风格 <strong>2.55</strong>（GPT-4o 1–5 分）</span><strong>2.60 S2SIF 均分</strong></div><div class="bar-track"><div class="bar-val sage" style="width:68%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>LLaMA-Omni — S2TIF 内容 2.46 · 风格 2.71 · S2SIF 2.26 / 2.38</span><strong>2.59 / 2.32</strong></div><div class="bar-track"><div class="bar-val muted" style="width:60%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>SpeechGPT — S2TIF 内容 1.25 · 风格 1.28 · S2SIF 1.79 / 1.85</span><strong>1.27 / 1.82</strong></div><div class="bar-track"><div class="bar-val muted" style="width:36%"></div></div></div>
+    <p>语音输入与输出的指令遵循，由 ChatGPT 评估风格（表 4）。</p>
+    <div class="bar-row"><div class="bar-meta"><span>OmniCharacter</span><strong>2.55</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:51.00%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>LLaMA-Omni</span><strong>2.38</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:47.60%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>SpeechGPT</span><strong>1.85</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:37.00%"></div></div></div>
   </div>
-
-  <div class="w-panel" data-w-panel="human">
-    <div class="bar-row"><div class="bar-meta"><span><strong>沉浸感（Immersion）</strong> — OmniCharacter <strong>8.52</strong> vs LLaMA-Omni 4.68 vs SpeechGPT 3.64</span><strong>8.52 / 10 (+3.84)</strong></div><div class="bar-track"><div class="bar-val warm" style="width:94%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>流畅度与清晰度</strong> — OmniCharacter <strong>7.97 / 7.88</strong> vs LLaMA-Omni 6.88 / 6.69</span><strong>7.97 / 7.88</strong></div><div class="bar-track"><div class="bar-val sage" style="width:88%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>声线一致性</strong> — OmniCharacter <strong>6.84</strong> vs LLaMA-Omni 4.27 vs SpeechGPT 3.86</span><strong>6.84 / 10 (+2.57)</strong></div><div class="bar-track"><div class="bar-val" style="width:78%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>情感表现力</strong> — OmniCharacter <strong>6.23</strong> vs LLaMA-Omni 3.44 vs SpeechGPT 3.75</span><strong>6.23 / 10 (+2.79)</strong></div><div class="bar-track"><div class="bar-val" style="width:72%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>语境得体度</strong> — OmniCharacter <strong>5.63</strong> vs LLaMA-Omni 4.78 vs SpeechGPT 4.23</span><strong>5.63 / 10 (+0.85)</strong></div><div class="bar-track"><div class="bar-val muted" style="width:64%"></div></div></div>
+  <div class="w-panel" data-w-panel="ceval">
+    <p>文字角色扮演综合得分（表 2）。</p>
+    <div class="bar-row"><div class="bar-meta"><span>OmniCharacter</span><strong>3.221</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:64.42%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>去掉语音</span><strong>3.206</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:64.12%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Qwen2.5-7B-Instruct</span><strong>2.804</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:56.08%"></div></div></div>
   </div>
-
   <div class="w-panel" data-w-panel="social">
-    <div class="bar-row"><div class="bar-meta"><span><strong>SocialBench（7B 档）：OmniCharacter</strong> — 情境理解 <strong>58.03</strong> · 长程记忆 <strong>57.86</strong> · 风格 <strong>70.93</strong></span><strong>58.53 均分</strong></div><div class="bar-track"><div class="bar-val warm" style="width:92%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>SocialBench：Qwen-7B-Chat / LLaMA-2-70B-Chat / Mistral-7B</span><strong>56.93 / 48.83 / 41.96</strong></div><div class="bar-track"><div class="bar-val muted" style="width:84%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>语音响应延迟：OmniCharacter</strong> — 支持 20 位角色专属声线（快于 GPT-4o）</span><strong>289 ms</strong></div><div class="bar-track"><div class="bar-val sage" style="width:72%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>语音响应延迟：GPT-4o / LLaMA-Omni（仅单一通用女声）</span><strong>320 ms / 226 ms</strong></div><div class="bar-track"><div class="bar-val muted" style="width:80%"></div></div></div>
+    <p>SocialBench 综合得分（表 3）。</p>
+    <div class="bar-row"><div class="bar-meta"><span>Qwen-14B-Chat</span><strong>62.80</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:62.80%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>OmniCharacter</span><strong>58.53</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:58.53%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Qwen-7B-Chat</span><strong>56.93</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:56.93%"></div></div></div>
   </div>
 </div>
 
----
+和 LLaMA-Omni 相比，沉浸感相差 3.84 分，合宜度只差 0.85 分。评审人数有限，两套系统的差异也远不止传给语音解码器的内容。
 
-## 音频模态如何反哺角色理解与交互体验
+另一个实验把训练中的语音去掉，在角色与训练集不同的 CharacterEval 上比较**文字回答**。不加语音的总分是 3.206，加上语音后是 3.221。两套实验的角色和评分尺度都不同。对做语音助手的人来说，一个实际的启发是，即使文字评测看起来不错，也得给听众留一场试听。
 
-除了赋予角色鲜活声线，OmniCharacter 的实验还带来了三条面向多模态交互智能体的发现：
-
-- **语音协同训练会反哺纯文本角色扮演能力。** 在测试集角色完全未见过的 CharacterEval 上，完整版 OmniCharacter（自动评测 `3.221` / 人工 `3.26`）稳定领先去音频消融版（`3.206` / `3.11`），并以 7B 规模超越 `InternLM-20B`（`3.123`）和 `GPT-4`（`3.006`）。
-- **解耦式 SpeechLLM 预测既保语义又保通用语音能力。** 将 `0.5B` SpeechLLM 挂载于 `7B` 语义隐藏状态之上，不仅避免重复语音单元幻觉，也在 LibriSpeech test-other 上保持 `4.23` WER（略优于 `Whisper-large-v3` 的 `4.53` 与 `Qwen2-Audio` 的 `4.50`）。
-- **个性化角色音色无需牺牲实时交互速度。** 高区分度角色说话人嵌入配合 OT-CFM + HiFi-GAN，在 20 位角色间实现 `8.52/10` 的专家沉浸度评分，同时以 `289ms` 的响应速度跑在 `GPT-4o`（`320ms`）前面。
+我想接着做一场盲听。固定说话人、台词和音量，让听众读完两段剧情，再随机播放两个版本的「你来晚了」。他们能把录音和剧情一一配对吗？这样就能直接检验，剧情有没有一路传到声音里。
 
 欢迎阅读 ACL 2025 完整论文 [arXiv:2505.20277](https://arxiv.org/abs/2505.20277)，或在 [Hugging Face](https://huggingface.co/datasets/Tongyi-ConvAI/OmniCharacter) 获取 **OmniCharacter-10K** 数据集。

@@ -3,15 +3,17 @@ layout: post
 featured: false
 category_key: editing
 category_label: "LLM Self-Evolution"
-title: "A Survey on Self-Evolution of Large Language Models"
-subtitle: "A tutor gives away the answer, hears a complaint, and tries again. What would convince us that it learned something it can use tomorrow?"
-card_summary: "What can an LLM learn from its own attempts? A four-stage framework, a lesson from MMEvol, and an open question about who designs the next round of training."
+title: "LLM self-evolution: What survives the next conversation?"
+seo_title: "LLM Self-Evolution Survey · How models learn from experience"
+subtitle: "An AI tutor learns to offer a hint. What survives when the chat ends, the student changes and the next lesson begins?"
+card_summary: "An AI tutor learns to offer a hint. What survives when the chat ends, the student changes and the next lesson begins?"
+last_modified_at: 2026-12-26 11:29:03 +0800
 date: 2026-12-26 09:00:00 +0800
 permalink: /blog/self-evolution-survey/
 lang: en
 lang_label: "English"
 venue: "arXiv 2024"
-read_time: "5 min read"
+read_time: "8 min read"
 math: false
 cover: /images/blog/self-evolution-survey/cover.jpg
 cover_alt: "A network of fine lines unfurls into a fern whose curling leaflets echo the shape of the entire frond."
@@ -55,6 +57,7 @@ related_links:
   - title: "DAIF (TACL 2025)"
     url: "/blog/daif/"
     note: "Choosing between critiques, revisions, and preferences based on task uncertainty."
+wechat: "https://mp.weixin.qq.com/s/7uR_sz6vonBzzjpMjTI4SQ"
 ---
 
 A student asks an AI tutor for a hint on `3x + 4 = 19`. The tutor replies, “Subtract four from both sides, then divide by three. The answer is five.”
@@ -63,13 +66,25 @@ The arithmetic is right. The student is frustrated. “I wanted to work it out m
 
 On its second try the tutor asks, “What could you subtract from both sides to leave the term with x on its own?” That is a much better hint. **What will the tutor do tomorrow, in a fresh conversation with a different student?**
 
-That question gets at why we wrote [A Survey on Self-Evolution of Large Language Models](https://arxiv.org/abs/2404.14387) in 2024. A model can rewrite an answer in seconds. To understand what it has learned, we need to follow the experience into the next attempt. The tutoring example here is illustrative. The framework comes from the survey.
+In our survey, we call this broader process **LLM self-evolution**. A model attempts a task, gets evidence about how it went, and uses that experience to change what it does on a future attempt. One attraction is the chance to learn from practice even when no teacher has written an ideal answer for every problem. The catch is easy to see here. A grader that checks only the arithmetic would have marked the first reply as perfect.
 
----
+## Three tutors give the same good hint
 
-## What survives the next attempt?
+Imagine running three copies of that conversation. All three tutors now give a useful hint. We look inside each one and discover three different explanations.
 
-We split self-evolution into four phases. Each one forces a design decision that is easy to miss if we only look at the final reply.
+| What changed? | Where did the lesson go? | A test that could expose it |
+|:--|:--|:--|
+| A second attempt | The complaint is still in the conversation | Start an empty chat |
+| A persistent note | The tutor retrieves the student’s preference | Disable retrieval on the same question |
+| An updated model | Practice examples changed the weights | Compare the two checkpoints with identical inputs and retrieval disabled |
+
+These mechanisms can work together. The point of each test is to change one thing at a time. If a model performs well only while the complaint is in view, we have evidence for correction within a conversation. We still have no evidence that the lesson survives the conversation.
+
+This is the question we brought to [our 2024 survey on LLM self-evolution](https://arxiv.org/abs/2404.14387). A useful way to read the literature is to follow one experience all the way into the next attempt. The tutoring example is invented. The stages below come from the survey.
+
+## Follow one mistake through the loop
+
+Think of the student’s complaint as raw material. Turning it into a useful lesson takes four decisions.
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/self-evolution-survey/overview.png' | relative_url }}" width="1000" height="429" alt="The model acquires experience, refines it, updates, and evaluates its progress. The evaluation informs the next objective.">
@@ -82,6 +97,16 @@ We split self-evolution into four phases. Each one forces a design decision that
 4. **Evaluation.** Try a new problem. Then change what the student wants. A tutor that always withholds the answer will look excellent if every test asks for a hint.
 
 The distinction in step three explains why two methods can both count as self-evolution. [STaR](https://arxiv.org/abs/2203.14465) gives the model the correct answer after a failed attempt, asks it to produce a new rationale, and fine-tunes on reasoning that leads to correct answers. [Reflexion](https://arxiv.org/abs/2303.11366) lets an agent write down a lesson from feedback and recall it on a later trial. Its weights stay fixed. For a memory-based system, it matters whether that memory will still be available at test time.
+
+## What makes a mistake useful training data?
+
+Say the tutor has a thousand old lessons and an hour to practice. The survey separates three decisions that often get lumped together as “generate more data.”
+
+* **Choose the task.** We could select an existing conversation where a student asked for a hint. We could also generate a new one where a student changes their mind. The former preserves what people actually say. The latter lets us practice a rare turn on purpose.
+* **Choose what counts as feedback.** A calculator can verify that the solution is five. A student can tell us whether the tutor spoiled the exercise. Asking the calculator twice will never answer the second question.
+* **Choose what to do with a failure.** Filtering keeps a good hint and discards the spoiler. Correction turns the spoiler into a draft to revise. If the tutor never produced a useful hint, filtering alone leaves no example to learn from.
+
+These choices interact. Suppose we keep only lessons where the student says “Thanks.” Some students thank the teacher after seeing a full solution. We would be training for polite endings, with little evidence that the student got to do the work. Can we design a test that catches that mistake?
 
 ## A small test for a tutor
 
@@ -142,12 +167,18 @@ Here are three rows from our [6K ablation, Table 1](https://arxiv.org/html/2409.
 
 If we had tracked only the average, the increase from **44.0 to 47.6** would have looked like a clear win. POPE fell by **1.2 points**. Filtering the evolved data brought POPE back above the baseline. In the language of the survey, acquisition and refinement deserve separate experiments.
 
-## Who chooses the next lesson?
+## Who gets to choose the next lesson?
 
-[Section 8.2](https://arxiv.org/html/2404.14387v2#S8.SS2) asks how much of the process a system can design for itself. At the lowest level, people specify both the goal and the procedure. At the middle level, people set the goal and the system chooses how to pursue it. At the highest level we described, the system can diagnose a weakness and choose its next objective, too. That last level remains an open research problem.
+At this point someone still has to notice the model’s blind spot. A tutor can generate a thousand new equations and never discover that the student might change their mind. More practice on one kind of mistake will not reveal the other one.
 
-This is where the survey connects to my work on **recursive self-improvement**. In [HarnessRL](/blog/harnessrl/), we let the training procedure change alongside the policy. When every sampled answer passes a criterion, that criterion gives the policy little guidance about which answer to prefer. We can change which tasks we sample, what hints we provide during training, or how we score the answers.
+[Section 8.2 of the survey](https://arxiv.org/html/2404.14387v2#S8.SS2) separates levels of autonomy. Applied to this example, they look like this.
 
-For the tutor, imagine that every reply now avoids giving the answer away. The next useful exercise might be a student who changes their mind halfway through. **Can the system discover that exercise on its own?** I would test its proposed curriculum against a fixed one, giving both the same training budget and the same unseen conversations. That is the experiment I care about when a system claims to have improved how it learns.
+* A teacher picks the goal and writes the exercises. The model practices giving one hint at a time.
+* A teacher sets the goal. The system selects the exercises and decides when to remove the scaffolding.
+* The system notices that a good first hint can still lead to a bad conversation. It proposes a new objective, recognizing when the student wants a different kind of help.
 
-Read the [full survey](https://arxiv.org/abs/2404.14387) or browse our [reading list on GitHub](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/Awesome-Self-Evolution-of-LLM).
+That third step remains a research question. In [HarnessRL](/blog/harnessrl/), a later project, we let the policy’s behavior change the selection of tasks, the guidance and the grading rules within a goal set by people. The advantage of that narrower question is that we can test it. We remove the hints, hold the test fixed and compare models trained with the same compute.
+
+For the tutor I would go one step further. Give two systems the same set of past conversations. Hand one the original practice schedule and let the other design tomorrow’s lesson. Keep the final test hidden, including the conversations where students change their minds. **Which system discovers that those are the examples worth practicing?**
+
+The [survey reading list](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/Awesome-Self-Evolution-of-LLM) is organized around the steps that separate that question from a better second answer.

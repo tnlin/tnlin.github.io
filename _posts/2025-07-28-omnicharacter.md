@@ -3,20 +3,21 @@ layout: post
 featured: false
 category_key: speech
 category_label: "Spoken & Multimodal"
-title: "OmniCharacter: Immersive Role-Playing Agents with Seamless Speech-Language Interaction"
+title: "OmniCharacter gives a voice actor the context behind a line"
 seo_title: "OmniCharacter (ACL 2025): Immersive Speech-Language Role-Playing Agents with 289ms Latency"
-subtitle: "Text-only role-playing agents mimic what a character says while erasing how they sound. OmniCharacter unifies speech-language understanding with a Role Speech Decoder and the 10K-dialogue OmniCharacter-10K corpus — delivering character-faithful voice and personality at 289ms latency."
-card_summary: "Unifies speech-language personality modeling with a Role Speech Decoder and OmniCharacter-10K (20 roles, 10,072 multi-turn dialogues, 375h audio), topping CharacterEval at 3.221 with 289ms voice latency."
+subtitle: "A character can sound like the right person and still deliver a line all wrong. What information should reach the speech synthesizer?"
+card_summary: "A character can sound like the right person and still deliver a line all wrong. What information should reach the speech synthesizer?"
+last_modified_at: 2026-12-26 11:29:03 +0800
 date: 2025-07-28 09:00:00 +0800
 permalink: /blog/omnicharacter/
 lang: en
 lang_label: "English"
 venue: "ACL 2025"
 read_time: "6 min read"
-math: true
+math: false
 cover: /images/blog/omnicharacter/cover.jpg
 cover_alt: "Twin sculpted theatrical masks expressing contrasting emotions connected by interwoven vocal waveforms and harmonic arcs"
-description: "Research blog on OmniCharacter (ACL 2025): speech-language collaborative role-playing agents with a Role Speech Decoder (SpeechLLM + OT-CFM + HiFi-GAN) and the OmniCharacter-10K dataset at 289ms latency."
+description: "OmniCharacter gives its speech decoder access to the role and conversation. Five listeners scored the resulting voices on six dimensions, from clarity to immersion."
 keywords: ["OmniCharacter", "Role-Playing Agents", "Speech-Language Model", "Character AI", "Voice Persona", "CharacterEval", "ACL 2025", "Ting-En Lin"]
 tags: ["Role-Playing Agent", "Speech-Language", "Character AI", "ACL 2025"]
 publication: omnicharacter
@@ -40,137 +41,131 @@ hreflangs:
   - lang: "x-default"
     url: "/blog/omnicharacter/"
 faqs:
-  - q: "Why aren't text-only role-playing agents or generic speech LLMs enough for immersive character interaction?"
-    a: "Text-only RPAs lose vocal paralinguistic cues like timbre, pauses, and commanding or gentle inflection, while generic speech models such as LLaMA-Omni speak in a single fixed assistant voice that breaks character identity."
-  - q: "How does OmniCharacter generate character-faithful speech without hallucinating or repeating tokens?"
-    a: "Instead of asking the main 7B LLM to emit both text and speech tokens directly, OmniCharacter decouples them: a Speech-Language Collaborative LLM (Qwen2.5-7B-Instruct) models multimodal context, and a Role Speech Decoder projects its hidden representations into a lightweight SpeechLLM (Qwen2.5-0.5B-Instruct) to predict 16K discrete speech tokens, followed by character-conditioned OT-CFM Mel synthesis and HiFi-GAN."
-  - q: "How fast and immersive is OmniCharacter compared to GPT-4o and LLaMA-Omni?"
-    a: "OmniCharacter responds in 289ms — faster than GPT-4o (320ms) while synthesizing 20 distinct character voices. In five-expert human evaluation on OmniCharacter-10K, it achieves 8.52/10 in immersion and 6.23/10 in emotional expression versus LLaMA-Omni's 4.68 and 3.44."
-  - q: "Does training jointly with speech hurt or help text-based role-playing?"
-    a: "It helps. On CharacterEval (evaluating unseen characters in text), OmniCharacter reaches 3.221 overall (and 3.26 in human evaluation), outperforming both its text-only ablation (3.206 / 3.11), GPT-4 (3.006), MiniMax (3.134), and BC-NPC-Turbo (3.169)."
+  - q: "Does a high voice similarity score settle this question?"
+    a: "The same speaker can sound relieved or annoyed. Voice identity alone cannot distinguish those readings."
+  - q: "How fast was the model?"
+    a: "Table 8 reports 289 ms for OmniCharacter and 226 ms for LLaMA-Omni under the paper’s test conditions."
 related_links:
-  - title: "OpenOmni (NeurIPS 2025)"
-    url: "/blog/openomni/"
-    note: "Text-pivoted omnimodal backbone that initializes OmniCharacter's speech-language alignment."
-  - title: "Act-Adaptive Margin (ACL 2026 Oral)"
-    url: "/blog/aam/"
-    note: "Calibrating reward models for subjective ambiguity in multi-turn role-playing."
-  - title: "Duplex Conversation (KDD 2022)"
-    url: "/blog/duplex-conversation/"
-    note: "Human-like turn-taking, backchannels, and barge-in in spoken dialogue systems."
+- title: OpenOmni
+  url: /blog/openomni/
+  note: A model learns to read a departure board from written questions. Can it find the right gate when a traveler asks aloud?
+- title: Act-Adaptive Margin
+  url: /blog/aam/
+  note: A line of dialogue can win by a hair or because the other reply breaks character entirely. Both comparisons leave the same label in a preference dataset.
+- title: P-GenRM
+  url: /blog/p-genrm/
+  note: You usually compare flights in detail. Your phone is about to die. Can a reward model tell which preference matters now?
 ---
 
-Role-Playing Agents (RPAs) have made LLM characters surprisingly articulate in chat boxes, yet something unmistakable vanishes the moment conversation stays trapped in text. When a stressed companion asks for a break, Zhongli answers with a measured pause and calm gravity, whereas the Raiden Shogun responds with razor-sharp command. Written stage directions like `(serious)` or `(pause)` merely gesture at what a listener feels instantly through **timbre, cadence, and vocal emotion**.
+Try reading this line twice.
 
-In **OmniCharacter** (ACL 2025), we move RPAs beyond silent text into **seamless speech-language personality interaction**. By coupling a multimodal collaborative LLM with a dedicated **Role Speech Decoder** and releasing **OmniCharacter-10K** (20 distinct characters, 10,072 multi-turn dialogues, 135K audio responses), OmniCharacter preserves both textual personality and distinct vocal identity at **289ms** response latency — faster than GPT-4o (`320ms`) while surpassing specialized text RPAs and general speech LLMs alike.
+> You're late.
 
----
+The first time, you're a stationmaster with a timetable in hand. The second time, you're that same stationmaster after a missing colleague has walked in alive.
 
-## Why vocal persona belongs inside the dialogue loop
+The words can stay the same. The speaker's identity can stay the same. Almost everything you want to hear in the voice has changed.
 
-Piping a text RPA into an off-the-shelf TTS system introduces awkward latency and drops conversational prosody, while existing speech LLMs like SpeechGPT or LLaMA-Omni default to a single generic voice regardless of who is speaking.
+That is a difficult case for an assistant that sends only the final sentence and a voice sample to a text-to-speech system. Both inputs are identical across the two scenes. **By the time the synthesizer got the line, it had lost the story.**
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/omnicharacter/intro.png' | relative_url }}" alt="Comparison between text-based role-playing agents and OmniCharacter showing distinct vocal personas for Zhongli, Kazuha, and Raiden Shogun">
-  <figcaption><strong>Figure 1:</strong> (a) Text-based RPAs struggle to convey vocal style, pauses, and emotion explicitly. (b) OmniCharacter integrates vocal persona directly into interactive dialogue across distinct character voices.</figcaption>
+  <figcaption><strong>Fig. 1</strong>　Listen in your head to each character. What could a voice actor infer from the conversation that a synthesizer reading the last sentence would miss?</figcaption>
 </figure>
 
-Instead of treating speech as an afterthought, OmniCharacter redefines dialogue context $$U_n = [X_1, Y_1, \dots, X_n]$$ so every user turn $$X_i$$ seamlessly accepts **audio-only** ($$X_i^{S}$$), **text-only** ($$X_i^{T}$$), or **audio-text** ($$X_i^{S+T}$$) input, while the agent returns semantically aligned text ($$Y_n^{T}$$) and character-voiced speech ($$Y_n^{S}$$).
+## What would you tell the actor?
 
----
+Imagine writing two sets of directions for the same line.
 
-## Speech-language collaboration and the Role Speech Decoder
+| What the actor needs | Routine delay | Unexpected reunion |
+|---|---|---|
+| Who is speaking? | Stationmaster | Stationmaster |
+| What happened? | A shift started late | A missing colleague came home |
+| How might the line sound? | Clipped, with stress on “late” | A breath before the words, a softer ending |
 
-OmniCharacter initializes its core alignment weights from **OpenOmni** and splits modeling cleanly into two collaborative stages so semantic reasoning and vocal acoustics never fight for capacity:
+These are possible readings of our example. They expose a design choice. A voice sample can tell the synthesizer who is speaking. How do we tell it what just happened without making someone write stage directions for every reply?
+
+## Pass the story along with the line
+
+In **OmniCharacter**, a dialogue model reads the role profile and conversation history, and can also listen to the user through a speech encoder. As it writes a reply, its internal representations contain information about how the reply came about. We give a smaller speech model access to those representations. In effect, the dialogue itself supplies the direction.
+
+Why use two models? A speech unit is a short piece of sound represented as a token. When we asked the same language model to predict both words and speech units directly, it sometimes repeated sounds or produced speech that disagreed with the text. We separated the training objectives while keeping a connection between them.
+
+First, we train a speech adapter and a 7B language model to write replies. Then we train a linear projection and a 0.5B speech model. Each time this smaller model predicts the next speech unit, it can use both the units it has already generated and the projected dialogue states.
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/omnicharacter/framework.png' | relative_url }}" alt="Architecture of OmniCharacter showing the Speech-Language Collaborative Model and the two-part Role Speech Decoder">
-  <figcaption><strong>Figure 2:</strong> OmniCharacter architecture. Bottom: Whisper-large-v3, frame-grouping adaptor, and Qwen2.5-7B-Instruct align role profiles, context, and speech queries. Top: the Role Speech Decoder pairs a 0.5B SpeechLLM with condition-injected OT-CFM and HiFi-GAN.</figcaption>
+  <figcaption><strong>Fig. 2</strong>　Trace the two routes into the speech synthesis module. One carries information about the scene. The speaker embedding carries information about whose voice to produce.</figcaption>
 </figure>
 
-1. **Speech-Language Collaborative Model:** A **Whisper-large-v3** encoder transforms turn-$n$ speech $$X_n^{S}$$ into frame features $$M_n^{S}$$. To remove temporal redundancy, a speech adaptor groups every $k$ consecutive frames into compact vectors $$Z_{n,i}^{S}$$ and projects them via $$\tau$$ into the embedding space of **Qwen2.5-7B-Instruct**:
-   $$Z_{n,i}^{S} = M_{n, k \cdot i}^{S} \oplus M_{n, k \cdot i + 1}^{S} \oplus \dots \oplus M_{n, k \cdot i + k - 1}^{S}, \qquad E_n^{S} = \tau(Z_n^{S})$$
-   Concatenated with role profile $P$, dialogue history $$U_n$$, and any text query $$X_n^{T}$$, the LLM trains autoregressively on text responses ($$\mathcal{L}_{\text{language}}$$).
-2. **Role-Context Guided Speech Token Prediction:** Asking the main 7B LLM to directly emit both text tokens $$O^{T}$$ and discrete speech tokens $$O^{S}$$ destabilizes training and triggers repetitive audio hallucinations. Instead, OmniCharacter routes the LLM's rich hidden context representations $H$ through a linear projection $\phi$ into a lightweight **SpeechLLM** (**Qwen2.5-0.5B-Instruct**) that predicts 16K-vocabulary GLM-4-Voice speech tokens autoregressively:
-   $$O_m^{S} \sim \text{SpeechLLM}\!\left(O_m^{S} \mid O_{1:m-1}^{S}, \phi(H)\right)$$
-3. **Role-Aware Speech Synthesis:** An **Optimal-Transport Conditional Flow Matching (OT-CFM)** decoder transforms an initial Mel spectrogram $$p_0$$ conditioned on dialogue context $H$, character speaker embedding $v$, and predicted speech tokens $$O^{S}$$ into a persona-faithful Mel spectrogram, which **HiFi-GAN** converts into continuous waveform $$Y_n^{S}$$:
-   $$Y_n^{S} = \text{HiFi-GAN}\!\left(\text{OT-CFM}(p_0 \mid H, v, O^{S})\right)$$
+Finally, a conditional flow matching model turns the speech units, context, and a speaker embedding into a **mel spectrogram**, a picture of how energy at different frequencies changes over time. A vocoder turns that picture into a waveform.
 
-Two-stage training (3 epochs on 8 × A100 GPUs) first tunes the adaptor and 7B LLM under $$\mathcal{L}_{\text{language}}$$, then tunes only the linear projection and 0.5B SpeechLLM under $$\mathcal{L}_{\text{speech}}$$ while reusing pretrained GLM-4-Voice synthesis weights.
+Go back to the stationmaster. We can keep the speaker embedding fixed while the dialogue states change from the first scene to the second. The model now has access to the missing cue. Whether it actually expresses relief is a question for a listener.
 
----
+## What if the key detail came ten turns ago?
 
-## Building OmniCharacter-10K
-
-To ground speech-language role-playing in richly contextualized multi-turn audio, we constructed **OmniCharacter-10K** across **20 distinctive characters** (10 Chinese and 10 English from *Genshin Impact*), spanning **10,072 dialogues** (`9,672` train / `400` test, averaging `15` turns per conversation with `>80%` exceeding 10 turns) and **375.14 hours of speech** (`135K` audio responses).
+Relief might only make sense because of a promise made ten turns ago. To create training examples with that kind of history, we gave two language models separate profiles and had them talk. We synthesized speech for those exchanges using a multi-speaker system trained with character recordings, then checked the generated material.
 
 <figure class="blog-figure">
   <img src="{{ '/images/blog/omnicharacter/data.png' | relative_url }}" alt="OmniCharacter-10K four-step data construction pipeline and dataset statistics">
-  <figcaption><strong>Figure 3:</strong> OmniCharacter-10K construction pipeline: (1) LLM-expanded and human-verified character profiles, (2) dual-LLM dynamic multi-turn dialogue simulation, (3) multi-speaker VITS (trained on 40K voice-actor clips) and CosyVoice synthesis, and (4) strict text and audio verification.</figcaption>
+  <figcaption><strong>Fig. 3</strong>　Read the stages from profile creation to quality checks. The dialogue and its performance are generated in separate steps, so both can introduce errors.</figcaption>
 </figure>
 
-Every sample passes strict quality gates: dialogues must follow clean `ABAB` turns longer than three rounds with generic assistant clichés removed, while synthesized audio is automatically rejected if **Whisper-large-v3** WER exceeds `10` or **WavLLM** timbre cosine similarity to reference voice clips drops below `0.8`.
+OmniCharacter-10K contains 9,672 training conversations and 400 test conversations, averaging 15 turns. The same 20 characters appear in both splits. That makes the test useful for measuring new interactions with familiar characters. A new character's voice is a different challenge.
 
----
+## What did the listeners hear?
 
-## Role-playing benchmarks, expert voice ratings, and latency
-
-We evaluate OmniCharacter across unseen-character text benchmarks (**CharacterEval**, **SocialBench**), speech-language instruction following (**OmniCharacter-10K** S2TIF/S2SIF), five-expert voice quality ratings, general ASR/TTS generalization, and end-to-end speech latency.
+Five experts scored generated speech on six dimensions from 1 to 10. Start with **Immersion**, then try **Fit**. Immersion asks whether the voice draws you into the role. Appropriateness asks whether the performance suits the moment. On the same test, the model scored 8.52 for immersion and 5.63 for appropriateness. A voice can draw a listener in while still landing awkwardly in a particular scene.
 
 <div class="distill-widget" data-widget>
   <div class="widget-header">
     <div>
-      <div class="widget-eyebrow">Benchmark Explorer</div>
-      <div class="widget-title">OmniCharacter Across Role-Play, Speech Instruction Following, Human Voice Eval &amp; Latency</div>
+      <div class="widget-eyebrow">Read the results</div>
+      <div class="widget-title">One voice, several ways to judge it</div>
     </div>
     <div class="widget-controls">
-      <button class="w-btn active" type="button" data-w-tab="ceval">CharacterEval (Unseen Roles)</button>
-      <button class="w-btn" type="button" data-w-tab="speechif">OmniCharacter-10K S2TIF/S2SIF</button>
-      <button class="w-btn" type="button" data-w-tab="human">Expert Voice Eval (1–10)</button>
-      <button class="w-btn" type="button" data-w-tab="social">SocialBench &amp; Latency</button>
+      <button class="w-btn active" type="button" data-w-tab="human">Immersion</button>
+      <button class="w-btn" type="button" data-w-tab="fit">Fit</button>
+      <button class="w-btn" type="button" data-w-tab="speechif">Style</button>
+      <button class="w-btn" type="button" data-w-tab="ceval">CharacterEval</button>
+      <button class="w-btn" type="button" data-w-tab="social">SocialBench</button>
     </div>
   </div>
-
-  <div class="w-panel active" data-w-panel="ceval">
-    <div class="bar-row"><div class="bar-meta"><span><strong>OmniCharacter (7B)</strong> — Consistency 2.941 · Conv 3.516 · Attr 3.206 · Human Eval <strong>3.26</strong></span><strong>3.221</strong></div><div class="bar-track"><div class="bar-val warm" style="width:97%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>OmniCharacter w/o audio — Consistency 2.928 · Conv 3.522 · Attr 3.168 · Human Eval 3.11</span><strong>3.206</strong></div><div class="bar-track"><div class="bar-val sage" style="width:95%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>BC-NPC-Turbo (Proprietary RPA) — Consistency 2.764 · Conv 3.798 · Attr 2.946</span><strong>3.169</strong></div><div class="bar-track"><div class="bar-val" style="width:92%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Qwen2.5-7B-Instruct† (Text SFT) / MiniMax — 3.138 / 3.134</span><strong>3.138 / 3.134</strong></div><div class="bar-track"><div class="bar-val muted" style="width:88%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>InternLM-20B / Baichuan2-13B — 3.123 / 3.116</span><strong>3.123 / 3.116</strong></div><div class="bar-track"><div class="bar-val muted" style="width:86%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>GPT-4 / Qwen2.5-7B-Instruct (Base) — Human Eval Base 2.99</span><strong>3.006 / 2.804</strong></div><div class="bar-track"><div class="bar-val muted" style="width:74%"></div></div></div>
+  <div class="w-panel active" data-w-panel="human">
+    <p>Five expert listeners, 1–10 scale (Table 5).</p>
+    <div class="bar-row"><div class="bar-meta"><span>OmniCharacter</span><strong>8.52</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:85.20%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>LLaMA-Omni</span><strong>4.68</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:46.80%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>SpeechGPT</span><strong>3.64</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:36.40%"></div></div></div>
   </div>
-
+  <div class="w-panel" data-w-panel="fit">
+    <p>Appropriateness, same panel and scale (Table 5).</p>
+    <div class="bar-row"><div class="bar-meta"><span>OmniCharacter</span><strong>5.63</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:56.30%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>LLaMA-Omni</span><strong>4.78</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:47.80%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>SpeechGPT</span><strong>4.23</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:42.30%"></div></div></div>
+  </div>
   <div class="w-panel" data-w-panel="speechif">
-    <div class="bar-row"><div class="bar-meta"><span><strong>OmniCharacter</strong> — S2TIF Content <strong>3.89</strong> · Style <strong>4.18</strong> (1–5 GPT-4o)</span><strong>4.04 S2TIF Avg</strong></div><div class="bar-track"><div class="bar-val warm" style="width:95%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>OmniCharacter</strong> — S2SIF Content <strong>2.64</strong> · Style <strong>2.55</strong> (1–5 GPT-4o)</span><strong>2.60 S2SIF Avg</strong></div><div class="bar-track"><div class="bar-val sage" style="width:68%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>LLaMA-Omni — S2TIF Content 2.46 · Style 2.71 · S2SIF 2.26 / 2.38</span><strong>2.59 / 2.32</strong></div><div class="bar-track"><div class="bar-val muted" style="width:60%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>SpeechGPT — S2TIF Content 1.25 · Style 1.28 · S2SIF 1.79 / 1.85</span><strong>1.27 / 1.82</strong></div><div class="bar-track"><div class="bar-val muted" style="width:36%"></div></div></div>
+    <p>Speech-to-speech instruction following, style judged by ChatGPT (Table 4).</p>
+    <div class="bar-row"><div class="bar-meta"><span>OmniCharacter</span><strong>2.55</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:51.00%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>LLaMA-Omni</span><strong>2.38</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:47.60%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>SpeechGPT</span><strong>1.85</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:37.00%"></div></div></div>
   </div>
-
-  <div class="w-panel" data-w-panel="human">
-    <div class="bar-row"><div class="bar-meta"><span><strong>Immersion</strong> — OmniCharacter <strong>8.52</strong> vs. LLaMA-Omni 4.68 vs. SpeechGPT 3.64</span><strong>8.52 / 10 (+3.84)</strong></div><div class="bar-track"><div class="bar-val warm" style="width:94%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>Fluency &amp; Clarity</strong> — OmniCharacter <strong>7.97 / 7.88</strong> vs. LLaMA-Omni 6.88 / 6.69</span><strong>7.97 / 7.88</strong></div><div class="bar-track"><div class="bar-val sage" style="width:88%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>Voice Consistency</strong> — OmniCharacter <strong>6.84</strong> vs. LLaMA-Omni 4.27 vs. SpeechGPT 3.86</span><strong>6.84 / 10 (+2.57)</strong></div><div class="bar-track"><div class="bar-val" style="width:78%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>Emotional Expression</strong> — OmniCharacter <strong>6.23</strong> vs. LLaMA-Omni 3.44 vs. SpeechGPT 3.75</span><strong>6.23 / 10 (+2.79)</strong></div><div class="bar-track"><div class="bar-val" style="width:72%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>Appropriateness</strong> — OmniCharacter <strong>5.63</strong> vs. LLaMA-Omni 4.78 vs. SpeechGPT 4.23</span><strong>5.63 / 10 (+0.85)</strong></div><div class="bar-track"><div class="bar-val muted" style="width:64%"></div></div></div>
+  <div class="w-panel" data-w-panel="ceval">
+    <p>Overall written role-play score (Table 2).</p>
+    <div class="bar-row"><div class="bar-meta"><span>OmniCharacter</span><strong>3.221</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:64.42%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Without audio</span><strong>3.206</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:64.12%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Qwen2.5-7B-Instruct</span><strong>2.804</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:56.08%"></div></div></div>
   </div>
-
   <div class="w-panel" data-w-panel="social">
-    <div class="bar-row"><div class="bar-meta"><span><strong>SocialBench (7B class): OmniCharacter</strong> — Situation <strong>58.03</strong> · Long Memory <strong>57.86</strong> · Style <strong>70.93</strong></span><strong>58.53 Avg</strong></div><div class="bar-track"><div class="bar-val warm" style="width:92%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>SocialBench: Qwen-7B-Chat / LLaMA-2-70B-Chat / Mistral-7B</span><strong>56.93 / 48.83 / 41.96</strong></div><div class="bar-track"><div class="bar-val muted" style="width:84%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span><strong>Speech Latency: OmniCharacter</strong> — 20 distinct character voices (faster than GPT-4o)</span><strong>289 ms</strong></div><div class="bar-track"><div class="bar-val sage" style="width:72%"></div></div></div>
-    <div class="bar-row"><div class="bar-meta"><span>Speech Latency: GPT-4o / LLaMA-Omni (single generic female voice)</span><strong>320 ms / 226 ms</strong></div><div class="bar-track"><div class="bar-val muted" style="width:80%"></div></div></div>
+    <p>Overall SocialBench score (Table 3).</p>
+    <div class="bar-row"><div class="bar-meta"><span>Qwen-14B-Chat</span><strong>62.80</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:62.80%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>OmniCharacter</span><strong>58.53</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val warm" style="width:58.53%"></div></div></div>
+    <div class="bar-row"><div class="bar-meta"><span>Qwen-7B-Chat</span><strong>56.93</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-val" style="width:56.93%"></div></div></div>
   </div>
 </div>
 
----
+The difference from LLaMA-Omni on immersion was 3.84 points. On appropriateness it was only 0.85. Those numbers come from a small expert panel. And the models differ in more ways than the information sent to the decoder.
 
-## Audio sharpens character fidelity, even in pure text
+A separate comparison stripped audio out of training and evaluated **written** replies on CharacterEval, whose characters differ from the training set. The overall score moved from 3.206 without audio to 3.221 with it. The two tests use different characters and scoring scales. For someone building a voice assistant, the practical point is to include a listening test even when a text benchmark looks encouraging.
 
-Beyond giving characters distinct voices, OmniCharacter surfaces three useful takeaways for multimodal interactive agents:
-
-- **Audio supervision strengthens textual role-playing.** Even when tested purely in text on unseen CharacterEval roles, full OmniCharacter (`3.221` automated / `3.26` human) edges past its own `w/o audio` ablation (`3.206` / `3.11`) and outperforms larger models like `InternLM-20B` (`3.123`) and `GPT-4` (`3.006`).
-- **Decoupled speech token prediction prevents multimodal drift.** Conditioning a lightweight `0.5B` SpeechLLM on projected hidden states from the `7B` backbone avoids duplicate speech tokens while keeping general ASR solid (`4.23` WER on LibriSpeech test-other, slightly better than `Whisper-large-v3` at `4.53` and `Qwen2-Audio` at `4.50`).
-- **Distinct vocal personas need not break real-time latency.** Injecting discriminative character speaker embeddings into OT-CFM + HiFi-GAN delivers `8.52/10` immersion across 20 roles at `289ms` — clearing the real-time threshold ahead of `GPT-4o` (`320ms`).
+Here's the listening test I'd try next. Keep the actor, line, and volume fixed. Play both readings to listeners who know the two backstories, without telling them which is which. Can they match each recording to its scene? That would reveal whether the story survived the trip through the synthesizer.
 
 Read the full ACL 2025 paper on [arXiv:2505.20277](https://arxiv.org/abs/2505.20277) or explore the **OmniCharacter-10K** dataset on [Hugging Face](https://huggingface.co/datasets/Tongyi-ConvAI/OmniCharacter).
