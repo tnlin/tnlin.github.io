@@ -33,7 +33,8 @@ papers:
     venue: "NeurIPS 2026"
     category: model-editing
     tags: ["Knowledge Editing", "Multi-Task", "LLM"]
-    paper_url: "https://arxiv.org/abs/2611.14910"
+    paper_url: "https://neurips.cc/virtual/2026/poster/151125"
+    arxiv_url: "https://arxiv.org/abs/2611.14910"
     blog_url: "/blog/muedit/"
     blog_slug: "muedit"
     tldr: "MuEdit changes the order of edits and compresses preservation matrices to reduce interference when updating knowledge across domains."
@@ -45,7 +46,7 @@ papers:
         author={Liang, Songshi and Lin, Ting-En and Huang, Zixuan and Wu, Yuchuan and Li, Yongbin and Wang, Zihe and Yan, Rui},
         booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
         year={2026},
-        url={https://arxiv.org/abs/2611.14910}
+        url={https://neurips.cc/virtual/2026/poster/151125}
       }
 
   - id: stride-2026
@@ -56,7 +57,8 @@ papers:
     category: reasoning-tools
     secondary_topic: alignment
     tags: ["LLM Reasoning", "Stepwise Feedback", "RL"]
-    paper_url: "https://arxiv.org/abs/2605.18851"
+    paper_url: "https://neurips.cc/virtual/2026/poster/148237"
+    arxiv_url: "https://arxiv.org/abs/2605.18851"
     code_url: "https://github.com/pipixiaqishi1/STRIDE"
     blog_url: "/blog/stride/"
     blog_slug: "stride"
@@ -69,18 +71,19 @@ papers:
         author={Zhang, Junjie and Ma, Guozheng and Liu, Shunyu and Hu, Zetian and Jing, Yongcheng and Lin, Ting-En and Li, Yongbin and Tao, Dacheng},
         booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
         year={2026},
-        url={https://arxiv.org/abs/2605.18851}
+        url={https://neurips.cc/virtual/2026/poster/148237}
       }
 
   - id: p-genrm-2026
     year: 2026
     title: "P-GenRM: Personalized Generative Reward Model with Test-time User-based Scaling"
-    authors: "Pinyi Zhang, <strong>Ting-En Lin</strong>, Yuchuan Wu, Jingyang Chen, Zongqi Wang, Hua Yang, Ze Xu, Fei Huang, Kai Zhang, Yongbin Li"
+    authors: "Pinyi Zhang, <strong>Ting-En Lin</strong>, Yuchuan Wu, Jingyang Chen, Zongqi Wang, Hua Yang, Ze Xu, Fei Huang, Yongbin Li, Kai Zhang"
     venue: "ICLR 2026"
     honor: "Oral Presentation · Top 1%"
     category: alignment
     tags: ["Generative Reward Model", "Personalization", "Test-Time Scaling", "RLHF"]
-    paper_url: "https://arxiv.org/abs/2602.12116"
+    paper_url: "https://proceedings.iclr.cc/paper_files/paper/2026/hash/73bda9a20f6f9f6074ce822e76f126bb-Abstract-Conference.html"
+    arxiv_url: "https://arxiv.org/abs/2602.12116"
     openreview_url: "https://openreview.net/forum?id=hXNApWLBZG"
     code_url: "https://github.com/Tongyi-ConvAI/Qwen-Character/tree/main/Character-GenRM"
     hf_url: "https://huggingface.co/Tongyi-ConvAI/P-GenRM-8B-PRISM"
@@ -92,11 +95,11 @@ papers:
     bibtex: |
       @inproceedings{zhang2026pgenrm,
         title={P-GenRM: Personalized Generative Reward Model with Test-time User-based Scaling},
-        author={Zhang, Pinyi and Lin, Ting-En and Wu, Yuchuan and Chen, Jingyang and Wang, Zongqi and Yang, Hua and Xu, Ze and Huang, Fei and Zhang, Kai and Li, Yongbin},
+        author={Zhang, Pinyi and Lin, Ting-En and Wu, Yuchuan and Chen, Jingyang and Wang, Zongqi and Yang, Hua and Xu, Ze and Huang, Fei and Li, Yongbin and Zhang, Kai},
         booktitle={International Conference on Learning Representations (ICLR)},
         year={2026},
         note={Oral Presentation (Top 1\%)},
-        url={https://arxiv.org/abs/2602.12116}
+        url={https://proceedings.iclr.cc/paper_files/paper/2026/hash/73bda9a20f6f9f6074ce822e76f126bb-Abstract-Conference.html}
       }
 
   - id: aam-2026
@@ -125,6 +128,90 @@ papers:
         year={2026},
         doi={10.18653/v1/2026.acl-long.710},
         url={https://aclanthology.org/2026.acl-long.710/}
+      }
+
+  - id: merf-2026
+    year: 2026
+    title: "A Simple \"Motivation\" Can Enhance Reinforcement Finetuning of Large Reasoning Models"
+    authors: "Junjie Zhang, Guozheng Ma, Shunyu Liu, Haoyu Wang, Jiaxing Huang, <strong>Ting-En Lin</strong>, Fei Huang, Yongbin Li, Dacheng Tao"
+    venue: "ICLR 2026"
+    category: "alignment"
+    paper_url: "https://proceedings.iclr.cc/paper_files/paper/2026/hash/4947292b9f5e7d4ab792fa35537f8b96-Abstract-Conference.html"
+    tldr: "MeRF puts the reward criteria in the prompt so a reasoning model can see how its answer will be evaluated during training."
+    tldr_zh: "MeRF 把奖励标准写进提示词，让推理模型在训练时知道答案如何评分。"
+    tldr_tw: "MeRF 把獎勵標準寫進提示詞，讓推理模型在訓練時知道答案如何評分。"
+    bibtex: |
+      @inproceedings{zhang2026merf,
+        author = {Zhang, Junjie and Ma, Guozheng and Liu, Shunyu and Wang, Haoyu and Huang, Jiaxing and Lin, Ting-En and Huang, Fei and Li, Yongbin and Tao, Dacheng},
+        title = {A Simple "Motivation" Can Enhance Reinforcement Finetuning of Large Reasoning Models},
+        booktitle = {International Conference on Learning Representations (ICLR)},
+        year = {2026},
+        url = {https://proceedings.iclr.cc/paper_files/paper/2026/hash/4947292b9f5e7d4ab792fa35537f8b96-Abstract-Conference.html}
+      }
+
+  - id: rge-dpo-2026
+    year: 2026
+    title: "Reasoning-Guided Exploration for Online DPO"
+    authors: "Zetian Hu, Shunyu Liu, <strong>Ting-En Lin</strong>, Fei Huang, Yongbin Li, Dacheng Tao"
+    venue: "ACL 2026 Findings"
+    category: "alignment"
+    paper_url: "https://aclanthology.org/2026.findings-acl.1370/"
+    doi: "10.18653/v1/2026.findings-acl.1370"
+    tldr: "RGE-DPO scores the reasoning process and the final answer separately to guide exploration on open-ended tasks."
+    tldr_zh: "RGE-DPO 分别评估推理过程和最终答案，引导模型探索开放任务的解法。"
+    tldr_tw: "RGE-DPO 分別評估推理過程和最終答案，引導模型探索開放任務的解法。"
+    bibtex: |
+      @inproceedings{hu-etal-2026-reasoning,
+        pages = {27526--27542},
+        doi = {10.18653/v1/2026.findings-acl.1370},
+        url = {https://aclanthology.org/2026.findings-acl.1370/},
+        publisher = {Association for Computational Linguistics},
+        year = {2026},
+        booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
+        author = {Hu, Zetian and Liu, Shunyu and Lin, Ting-En and Huang, Fei and Li, Yongbin and Tao, Dacheng},
+        title = {Reasoning-Guided Exploration for Online DPO}
+      }
+
+  - id: cig-2026
+    year: 2026
+    title: "Causal Improvement Graph for Agentic Harness Optimization"
+    authors: "Junjie Zhang, Shunyu Liu, Haoyu Wang, <strong>Ting-En Lin</strong>, Yongbin Li, Dacheng Tao"
+    venue: "arXiv 2026"
+    category: "self-improvement"
+    paper_url: "https://arxiv.org/abs/2610.05039"
+    doi: "10.48550/arXiv.2610.05039"
+    tldr: "CIG links evidence, hypotheses, interventions and outcomes so each experiment can guide the next change to an agent’s runtime."
+    tldr_zh: "CIG 用图记录证据、假设、干预和结果，让每次实验都能指导下一次智能体运行环境的改进。"
+    tldr_tw: "CIG 用圖記錄證據、假設、介入和結果，讓每次實驗都能指引下一次智慧代理執行環境的改進。"
+    bibtex: |
+      @misc{zhang2026causal,
+        author = {Zhang, Junjie and Liu, Shunyu and Wang, Haoyu and Lin, Ting-En and Li, Yongbin and Tao, Dacheng},
+        title = {Causal Improvement Graph for Agentic Harness Optimization},
+        year = {2026},
+        howpublished = {arXiv preprint arXiv:2610.05039},
+        doi = {10.48550/arXiv.2610.05039},
+        url = {https://arxiv.org/abs/2610.05039}
+      }
+
+  - id: eppo-2026
+    year: 2026
+    title: "Entropy Pacing Policy Optimization for Multi-Task Agentic Reinforcement Learning"
+    authors: "Zetian Hu, Shunyu Liu, Junjie Zhang, Yongcheng Jing, <strong>Ting-En Lin</strong>, Yongbin Li, Dacheng Tao"
+    venue: "arXiv 2026"
+    category: "alignment"
+    paper_url: "https://arxiv.org/abs/2607.07178"
+    doi: "10.48550/arXiv.2607.07178"
+    tldr: "EPPO adjusts policy updates for each task so an agent can keep exploring harder tasks after it learns easier ones."
+    tldr_zh: "EPPO 按任务调整策略更新幅度，让智能体学会简单任务后仍能探索难题。"
+    tldr_tw: "EPPO 按任務調整策略更新幅度，讓智慧代理學會簡單任務後仍能探索難題。"
+    bibtex: |
+      @misc{hu2026entropy,
+        author = {Hu, Zetian and Liu, Shunyu and Zhang, Junjie and Jing, Yongcheng and Lin, Ting-En and Li, Yongbin and Tao, Dacheng},
+        title = {Entropy Pacing Policy Optimization for Multi-Task Agentic Reinforcement Learning},
+        year = {2026},
+        howpublished = {arXiv preprint arXiv:2607.07178},
+        doi = {10.48550/arXiv.2607.07178},
+        url = {https://arxiv.org/abs/2607.07178}
       }
 
   - id: openomni-2025
@@ -270,6 +357,48 @@ papers:
         url={https://aclanthology.org/2025.tacl-1.19/}
       }
 
+  - id: deem-2025
+    year: 2025
+    title: "DEEM: Diffusion models serve as the eyes of large language models for image perception"
+    authors: "Run Luo, Yunshui Li, Longze Chen, Wanwei He, <strong>Ting-En Lin</strong>, Ziqiang Liu, Lei Zhang, Zikai Song, Hamid Alinejad-Rokny, Xiaobo Xia, Tongliang Liu, Binyuan Hui, Min Yang"
+    venue: "ICLR 2025"
+    category: "speech-vision"
+    paper_url: "https://proceedings.iclr.cc/paper_files/paper/2025/hash/a8399aace3dfa6dfb8b635117748c561-Abstract-Conference.html"
+    tldr: "DEEM uses a diffusion model to give a language model visual features for understanding images."
+    tldr_zh: "DEEM 用扩散模型提取视觉特征，帮助语言模型理解图像。"
+    tldr_tw: "DEEM 用擴散模型擷取視覺特徵，幫助語言模型理解影像。"
+    bibtex: |
+      @inproceedings{luo2025deem,
+        author = {Luo, Run and Li, Yunshui and Chen, Longze and He, Wanwei and Lin, Ting-En and Liu, Ziqiang and Zhang, Lei and Song, Zikai and Alinejad-Rokny, Hamid and Xia, Xiaobo and Liu, Tongliang and Hui, Binyuan and Yang, Min},
+        title = {DEEM: Diffusion models serve as the eyes of large language models for image perception},
+        booktitle = {International Conference on Learning Representations (ICLR)},
+        year = {2025},
+        url = {https://proceedings.iclr.cc/paper_files/paper/2025/hash/a8399aace3dfa6dfb8b635117748c561-Abstract-Conference.html}
+      }
+
+  - id: soc-2025
+    year: 2025
+    title: "Supervised Optimism Correction: Be Confident When LLMs Are Sure"
+    authors: "Junjie Zhang, Rushuai Yang, Shunyu Liu, <strong>Ting-En Lin</strong>, Fei Huang, Yi Chen, Yongbin Li, Dacheng Tao"
+    venue: "ACL 2025 Findings"
+    category: "alignment"
+    paper_url: "https://aclanthology.org/2025.findings-acl.463/"
+    doi: "10.18653/v1/2025.findings-acl.463"
+    tldr: "SOC adds a training loss that reduces the tendency of beam search to overvalue poorly supported next steps."
+    tldr_zh: "SOC 在监督微调中加入辅助损失，减少束搜索对缺乏依据的后续步骤的高估。"
+    tldr_tw: "SOC 在監督式微調中加入輔助損失，減少束搜尋對缺乏依據的後續步驟的高估。"
+    bibtex: |
+      @inproceedings{zhang-etal-2025-supervised,
+        pages = {8867--8880},
+        doi = {10.18653/v1/2025.findings-acl.463},
+        url = {https://aclanthology.org/2025.findings-acl.463/},
+        publisher = {Association for Computational Linguistics},
+        year = {2025},
+        booktitle = {Findings of the Association for Computational Linguistics: ACL 2025},
+        author = {Zhang, Junjie and Yang, Rushuai and Liu, Shunyu and Lin, Ting-En and Huang, Fei and Chen, Yi and Li, Yongbin and Tao, Dacheng},
+        title = {Supervised Optimism Correction: Be Confident When LLMs Are Sure}
+      }
+
   - id: dpo-survey-2025
     year: 2025
     title: "A Survey of Direct Preference Optimization"
@@ -395,6 +524,29 @@ papers:
         pages={14567--14578},
         year={2024},
         url={https://aclanthology.org/2024.lrec-main.1269/}
+      }
+
+  - id: cpo-news-2024
+    year: 2024
+    title: "Improving Factual Consistency of News Summarization by Contrastive Preference Optimization"
+    authors: "Huawen Feng, Yan Fan, Xiong Liu, <strong>Ting-En Lin</strong>, Zekun Yao, Yuchuan Wu, Fei Huang, Yongbin Li, Qianli Ma"
+    venue: "EMNLP 2024 Findings"
+    category: "alignment"
+    paper_url: "https://aclanthology.org/2024.findings-emnlp.648/"
+    doi: "10.18653/v1/2024.findings-emnlp.648"
+    tldr: "Contrastive preference training helps a summarizer tell facts in the source article from plausible but unsupported details."
+    tldr_zh: "对比偏好训练帮助模型分辨新闻原文中的事实和看似合理却没有依据的细节。"
+    tldr_tw: "對比偏好訓練幫助模型分辨新聞原文中的事實和看似合理卻沒有依據的細節。"
+    bibtex: |
+      @inproceedings{feng-etal-2024-improving-factual,
+        pages = {11084--11100},
+        doi = {10.18653/v1/2024.findings-emnlp.648},
+        url = {https://aclanthology.org/2024.findings-emnlp.648/},
+        publisher = {Association for Computational Linguistics},
+        year = {2024},
+        booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2024},
+        author = {Feng, Huawen and Fan, Yan and Liu, Xiong and Lin, Ting-En and Yao, Zekun and Wu, Yuchuan and Huang, Fei and Li, Yongbin and Ma, Qianli},
+        title = {Improving Factual Consistency of News Summarization by Contrastive Preference Optimization}
       }
 
   - id: intent-book-2023
@@ -559,6 +711,28 @@ papers:
         url={https://doi.org/10.1109/ICASSP49357.2023.10095652}
       }
 
+  - id: multi-view-2023
+    year: 2023
+    title: "Multi-View Active Fine-Grained Visual Recognition"
+    authors: "Ruoyi Du, Wenqing Yu, Heqing Wang, <strong>Ting-En Lin</strong>, Dongliang Chang, Zhanyu Ma"
+    venue: "ICCV 2023"
+    category: "speech-vision"
+    paper_url: "https://doi.org/10.1109/iccv51070.2023.00151"
+    doi: "10.1109/iccv51070.2023.00151"
+    tldr: "This work studies which views to label when a model must distinguish visually similar categories."
+    tldr_zh: "这项研究探讨区分外观相近的类别时，应该优先标注哪些视角的图像。"
+    tldr_tw: "這項研究探討區分外觀相近的類別時，應該優先標註哪些視角的影像。"
+    bibtex: |
+      @inproceedings{du2023multi,
+        author = {Du, Ruoyi and Yu, Wenqing and Wang, Heqing and Lin, Ting-En and Chang, Dongliang and Ma, Zhanyu},
+        title = {Multi-View Active Fine-Grained Visual Recognition},
+        booktitle = {2023 IEEE/CVF International Conference on Computer Vision (ICCV)},
+        year = {2023},
+        doi = {10.1109/iccv51070.2023.00151},
+        url = {https://doi.org/10.1109/iccv51070.2023.00151},
+        pages = {1568--1578}
+      }
+
   - id: unimse-2022
     year: 2022
     title: "UniMSE: Towards Unified Multimodal Sentiment Analysis and Emotion Recognition"
@@ -704,6 +878,30 @@ papers:
         url={https://doi.org/10.1609/aaai.v34i05.6353}
       }
 
+  - id: intent-abstract-2020
+    year: 2020
+    title: "Constrained Self-Supervised Clustering for Discovering New Intents (Student Abstract)"
+    authors: "<strong>Ting-En Lin</strong>, Hua Xu, Hanlei Zhang"
+    venue: "AAAI 2020 · Student Abstract"
+    category: "dialogue-intent"
+    paper_url: "https://doi.org/10.1609/aaai.v34i10.7204"
+    doi: "10.1609/aaai.v34i10.7204"
+    tldr: "Pairwise constraints help a self-supervised clustering model discover new user intents in dialogue."
+    tldr_zh: "模型借助样本对之间的约束，通过自监督聚类发现新的对话意图。"
+    tldr_tw: "模型藉助樣本對之間的限制，透過自監督分群發現新的對話意圖。"
+    bibtex: |
+      @inproceedings{lin2020student,
+        author = {Lin, Ting-En and Xu, Hua and Zhang, Hanlei},
+        title = {Constrained Self-Supervised Clustering for Discovering New Intents (Student Abstract)},
+        booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+        year = {2020},
+        doi = {10.1609/aaai.v34i10.7204},
+        url = {https://doi.org/10.1609/aaai.v34i10.7204},
+        pages = {13863--13864},
+        volume = {34},
+        number = {10}
+      }
+
   - id: smdn-2019
     year: 2019
     title: "A Post-processing Method for Detecting Unknown Intent of Dialogue System via Pre-trained Deep Neural Network Classifier"
@@ -763,6 +961,26 @@ papers:
         url={https://aclanthology.org/P19-1548/}
       }
 
+  - id: automl-iot-2017
+    year: 2017
+    title: "Automated machine learning for Internet of Things"
+    authors: "Che-Min Chung, Cai-Cing Chen, Wei-Ping Shih, <strong>Ting-En Lin</strong>, Rui-Jun Yeh, Iru Wang"
+    venue: "ICCE-TW 2017"
+    paper_url: "https://doi.org/10.1109/icce-china.2017.7991112"
+    doi: "10.1109/icce-china.2017.7991112"
+    tldr: "This paper examines how automated machine learning can help analyze data collected by connected devices."
+    tldr_zh: "这项研究探讨如何用自动机器学习分析物联网设备采集的数据。"
+    tldr_tw: "這項研究探討如何用自動化機器學習分析物聯網裝置蒐集的資料。"
+    bibtex: |
+      @inproceedings{chung2017automated,
+        author = {Chung, Che-Min and Chen, Cai-Cing and Shih, Wei-Ping and Lin, Ting-En and Yeh, Rui-Jun and Wang, Iru},
+        title = {Automated machine learning for Internet of Things},
+        booktitle = {2017 IEEE International Conference on Consumer Electronics - Taiwan (ICCE-TW)},
+        year = {2017},
+        doi = {10.1109/icce-china.2017.7991112},
+        url = {https://doi.org/10.1109/icce-china.2017.7991112}
+      }
+
 patents:
   - number: "CN116136869B"
     title: "对话内容生成、虚拟对话、对话内容的数据处理方法"
@@ -784,6 +1002,16 @@ patents:
     inventors: "<strong>林廷恩</strong>, 武玉川, 李永彬, 孙健"
     year: 2025
     url: "https://patents.google.com/patent/CN114936560B/zh"
+  - number: "CN114077666B"
+    title: "对话意图分类方法、装置和非易失性计算机存储介质"
+    inventors: "徐华, 张瀚镭, <strong>林廷恩</strong>"
+    year: 2025
+    url: "https://patents.google.com/patent/CN114077666B/zh"
+  - number: "CN113887554B"
+    title: "处理反馈语的方法以及装置"
+    inventors: "<strong>林廷恩</strong>, 武玉川, 李永彬, 孙健"
+    year: 2024
+    url: "https://patents.google.com/patent/CN113887554B/zh"
   - number: "CN117633196B"
     title: "问答模型构建方法及项目问答方法"
     inventors: "武玉川, 王睿, 马文涛, 黎航宇, 王轲, <strong>林廷恩</strong>, 刘雄, 樊艳, 黄非, 李永彬"
@@ -799,13 +1027,3 @@ patents:
     inventors: "<strong>林廷恩</strong>, 武玉川, 李永彬, 孙健"
     year: 2022
     url: "https://patents.google.com/patent/CN114267345B/zh"
-  - number: "CN113887554B"
-    title: "处理反馈语的方法以及装置"
-    inventors: "<strong>林廷恩</strong>, 武玉川, 李永彬, 孙健"
-    year: 2021
-    url: "https://patents.google.com/patent/CN113887554B/zh"
-  - number: "CN114077666B"
-    title: "对话意图分类方法、装置和非易失性计算机存储介质"
-    inventors: "徐华, 张瀚镭, <strong>林廷恩</strong>"
-    year: 2020
-    url: "https://patents.google.com/patent/CN114077666B/zh"

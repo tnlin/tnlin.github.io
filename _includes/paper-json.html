@@ -1,7 +1,7 @@
 {% assign record = include.record %}
 {% assign authors = record.authors | strip_html | remove: '*' | split: ', ' %}
 {
-  "@type": "{% if record.blog_slug %}ScholarlyArticle{% else %}Book{% endif %}",
+  "@type": "{% if record.tags contains 'Book' %}Book{% else %}ScholarlyArticle{% endif %}",
   "@id": "{{ site.url }}/publications/#{{ record.id }}",
   "name": {{ record.title | jsonify }},
   "url": {{ record.paper_url | jsonify }},
